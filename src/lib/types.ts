@@ -97,3 +97,41 @@ export interface GuideFollow {
   currentKey: string | null;
   atSummary: boolean;
 }
+
+/** Umpan balik (Tahap 5): one recorded answer next to the persona's key. */
+export interface FeedbackQuestion extends Question {
+  mine: Answer | null;
+  expected: Answer | null;
+  /** null: not scored (free text, or a question off the persona's path). */
+  correct: boolean | null;
+  mistake: string | null;
+  note: string | null;
+}
+
+export interface FeedbackSheet {
+  observer: string;
+  staff: boolean;
+  scores: Record<string, 'ya' | 'tidak' | 'na'>;
+  itemNotes: Record<string, string>;
+  leading: number;
+  neutral: number;
+  notes: string;
+}
+
+export interface FeedbackInterview {
+  id: string;
+  session: 1 | 2;
+  round: number;
+  status: 'in_progress' | 'submitted';
+  respondent: string | null;
+  persona: { name: string; profile: string | null };
+  correct: number;
+  scored: number;
+  questions: FeedbackQuestion[];
+  observations: FeedbackSheet[];
+}
+
+export interface FeedbackResponse {
+  indicators: { id: string; text: string; group?: string }[];
+  interviews: FeedbackInterview[];
+}

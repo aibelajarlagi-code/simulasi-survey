@@ -111,6 +111,18 @@ export default function Home() {
           <span className="font-semibold">{id.phases[h.event.phase]}</span>
         </Card>
         {h.round && <RoundCard r={h.round} />}
+        {h.myPersonas && (h.event.phase === 'feedback' || h.event.phase === 'closed') && (
+          <Card className="border-2 border-primary">
+            <span className="text-xl font-semibold">{id.feedback.title}</span>
+            <p className="text-sm">{id.feedback.homeHint}</p>
+            <Link
+              to="/umpan-balik"
+              className="flex min-h-11 items-center self-start rounded-lg bg-primary px-4 font-medium text-white"
+            >
+              {id.feedback.open}
+            </Link>
+          </Card>
+        )}
         <Link
           to="/wawancara"
           className={`flex flex-col gap-2 rounded-xl p-4 ${h.interviews.open ? 'border-2 border-primary bg-white' : 'border border-dashed border-[#9aa7c2] bg-[#f4f6fa]'}`}
