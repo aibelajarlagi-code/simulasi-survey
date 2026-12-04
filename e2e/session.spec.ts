@@ -1,5 +1,6 @@
 // E2E: satu triad masuk, menjalani tiga ronde Sesi 1 dengan peran bergiliran, dan hasilnya tampil di panel.
-// Observer mengisi form observasi; responden membuka panduan persona; di Sesi 2 layar panduannya mengikuti pertanyaan yang dibuka enumerator.
+// Observer mengisi form observasi; responden membuka panduan persona; di Sesi 2 layar panduannya mengikuti pertanyaan
+// yang dibuka enumerator; di fase Umpan balik enumerator melihat jawabannya dibanding kunci dan catatan observer.
 // Jawaban wawancara diisi lewat API simpan-draf (sama seperti simpan otomatis aplikasi); semua langkah lain lewat layar.
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { id } from '../src/i18n/id';
@@ -173,4 +174,13 @@ test('satu triad: tiga ronde Sesi 1 bergiliran, lalu panduan responden mengikuti
   await fac.goto('/skor');
   await expect(fac.getByRole('heading', { name: id.scores.ranking })).toBeVisible();
   await expect(fac.getByText(id.scores.awardNames.most_accurate)).toBeVisible();
+
+  // Umpan balik: the enumerator compares the session 1 interview with the key and reads the observer's sheet.
+  await setPhase(fac, 'feedback');
+  await enumerator.goto('/beranda');
+  await enumerator.getByRole('link', { name: id.feedback.open }).click();
+  await expect(enumerator.getByRole('heading', { name: id.feedback.title })).toBeVisible();
+  await expect(enumerator.getByText(id.feedback.compare)).toBeVisible();
+  await expect(enumerator.getByText(MEMBERS[2]).first()).toBeVisible();
+  await expect(enumerator.getByText(id.feedback.notSent)).toBeVisible();
 });
