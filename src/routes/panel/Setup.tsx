@@ -1,14 +1,14 @@
-// Setup event (SPEC 5.8): data event, bobot skor, impor peserta, survei per tim, cetak kode tim.
+// Setup event: data event, bobot skor, impor peserta, survei dan persona per tim, cetak kode tim.
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { assignTeams, isBlocking, readRoster } from '../../../shared/roster';
+import { assignTeams, isBlocking, readRoster, type SurveyCatalog } from '../../../shared/roster';
 import { Button, Card, ErrorText, Pill, TextField } from '../../components/ui';
 import { id } from '../../i18n/id';
 import { api, getViewTeam, setViewTeam } from '../../lib/api';
 import { issueText, useSetup, type SetupData } from './data';
 
-const COMPONENTS = ['accuracy', 'qc_catch', 'probing', 'decisions', 'audit', 'commitment'];
+const COMPONENTS = ['accuracy', 'probing'];
 const selectCls =
   'h-11 w-full rounded-lg border border-[#b9c4da] bg-white px-3 text-ink outline-none focus:ring-2 focus:ring-primary';
 
@@ -73,11 +73,27 @@ function EventForm({ data }: { data: SetupData['event'] }) {
   );
 }
 
-function RosterImport({ phase }: { phase: string }) {
+/** Surveys and their personas, for checking the CSV the same way the server does. */
+const catalogOf = (data: SetupData): SurveyCatalog[] =>
+  data.clusters.flatMap((c) => c.instruments.map((i) => ({ key: i.key, title: i.title, personas: i.personas })));
+
+/** "Ani (Lembaga A) · Bu Sari / Pak Joko" for one member. */
+function memberText(
+  m: { name: string; partner: string | null },
+  personas: { persona1: string | null; persona2: string | null } | null,
+  survey: SurveyCatalog | undefined,
+) {
+  const name = (k: string | null) => (k ? (survey?.personas.find((p) => p.key === k)?.name ?? k) : '—');
+  return `${m.name}${m.partner ? ` (${m.partner})` : ''}${personas ? ` · ${name(personas.persona1)} / ${name(personas.persona2)}` : ''}`;
+}
+
+function RosterImport({ data }: { data: SetupData }) {
   const client = useQueryClient();
   const [csv, setCsv] = useState('');
-  const read = csv ? readRoster(csv) : null;
-  const plan = read ? assignTeams(read.rows) : null;
+  const catalog = catalogOf(data);
+  const phase = data.event.phase;
+  const read = csv ? readRoster(csv, catalog) : null;
+  const plan = read ? assignTeams(read.rows, catalog) : null;
   const issues = [...(read?.issues ?? []), ...(plan?.issues ?? [])];
   const blocked = !read?.rows.length || issues.some(isBlocking);
   const go = useMutation({
@@ -119,14 +135,22 @@ function RosterImport({ phase }: { phase: string }) {
         <details className="text-sm">
           <summary className="min-h-11 cursor-pointer py-2 text-primary">{id.panel.teams}</summary>
           <ol className="grid gap-2 sm:grid-cols-2">
-            {plan.teams.map((t, i) => (
-              <li key={i} className="rounded-lg bg-[#f4f6fa] px-3 py-2">
-                <b className="font-medium">Tim {i + 1}</b>
-                <span className="block text-xs text-muted">
-                  {t.map((m) => `${m.name}${m.partner ? ` (${m.partner})` : ''}`).join(' · ')}
-                </span>
-              </li>
-            ))}
+            {plan.teams.map((t) => {
+              const survey = catalog.find((x) => x.key === t.survey);
+              return (
+                <li key={t.number} className="rounded-lg bg-[#f4f6fa] px-3 py-2">
+                  <b className="font-medium">
+                    Tim {t.number}
+                    {survey ? ` · ${survey.title}` : ''}
+                  </b>
+                  <ol className="text-xs text-muted">
+                    {t.members.map((m, k) => (
+                      <li key={m.line}>{memberText(m, t.personas?.[k] ?? null, survey)}</li>
+                    ))}
+                  </ol>
+                </li>
+              );
+            })}
           </ol>
         </details>
       )}
@@ -191,9 +215,18 @@ function TeamSurveys({ data }: { data: SetupData }) {
                 ))}
               </select>
             </label>
-            <span className="text-xs text-muted">
-              {t.members.map((m) => `${m.name} (${id.roles[m.role]}${m.partner ? `, ${m.partner}` : ''})`).join(' · ')}
-            </span>
+            <ol className="text-xs text-muted">
+              {t.members.map((m) => (
+                <li key={m.seat ?? m.name}>
+                  {m.seat}.{' '}
+                  {memberText(
+                    m,
+                    m,
+                    catalogOf(data).find((x) => x.key === t.surveyKey),
+                  )}
+                </li>
+              ))}
+            </ol>
           </li>
         ))}
       </ul>
@@ -208,7 +241,7 @@ export default function Setup() {
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
       <div className="flex min-w-0 flex-1 flex-col gap-4">
-        <RosterImport phase={q.data.event.phase} />
+        <RosterImport data={q.data} />
         <TeamSurveys data={q.data} />
       </div>
       <div className="lg:w-96 lg:flex-none">

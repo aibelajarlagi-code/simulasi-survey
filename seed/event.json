@@ -116,17 +116,20 @@
         {
           "name": "Andi A.",
           "partner": "Mitra A",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Bunga H.",
           "partner": "Mitra B",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Cahyo O.",
           "partner": "Mitra C",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -139,17 +142,20 @@
         {
           "name": "Fitri J.",
           "partner": "Mitra B",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Gilang Q.",
           "partner": "Mitra C",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Hana X.",
           "partner": "Mitra D",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -162,17 +168,20 @@
         {
           "name": "Kartika S.",
           "partner": "Mitra C",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Lukman Z.",
           "partner": "Mitra D",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Maya G.",
           "partner": "Mitra E",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -185,17 +194,20 @@
         {
           "name": "Putri B.",
           "partner": "Mitra D",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Rizal I.",
           "partner": "Mitra E",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Sari P.",
           "partner": "Mitra F",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -208,17 +220,20 @@
         {
           "name": "Vina K.",
           "partner": "Mitra E",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Wahyu R.",
           "partner": "Mitra F",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Yuni Y.",
           "partner": "Mitra A",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -231,17 +246,20 @@
         {
           "name": "Bella T.",
           "partner": "Mitra F",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Citra A.",
           "partner": "Mitra A",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Dimas H.",
           "partner": "Mitra B",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -254,17 +272,20 @@
         {
           "name": "Gita C.",
           "partner": "Mitra A",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Hendra J.",
           "partner": "Mitra B",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Indah Q.",
           "partner": "Mitra C",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -277,17 +298,20 @@
         {
           "name": "Andi L.",
           "partner": "Mitra B",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Bunga S.",
           "partner": "Mitra C",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Cahyo Z.",
           "partner": "Mitra D",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -300,17 +324,20 @@
         {
           "name": "Fitri U.",
           "partner": "Mitra C",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Gilang B.",
           "partner": "Mitra D",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Hana I.",
           "partner": "Mitra E",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -323,17 +350,20 @@
         {
           "name": "Kartika D.",
           "partner": "Mitra D",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Lukman K.",
           "partner": "Mitra E",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Maya R.",
           "partner": "Mitra F",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -346,17 +376,20 @@
         {
           "name": "Putri M.",
           "partner": "Mitra E",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Rizal T.",
           "partner": "Mitra F",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r2"
         },
         {
           "name": "Sari A.",
           "partner": "Mitra A",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r1"
         }
       ]
     },
@@ -369,17 +402,20 @@
         {
           "name": "Vina V.",
           "partner": "Mitra F",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Wahyu C.",
           "partner": "Mitra A",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Yuni J.",
           "partner": "Mitra B",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -392,17 +428,20 @@
         {
           "name": "Bella E.",
           "partner": "Mitra A",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Citra L.",
           "partner": "Mitra B",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r3"
         },
         {
           "name": "Dimas S.",
           "partner": "Mitra C",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r1"
         }
       ]
     },
@@ -415,17 +454,20 @@
         {
           "name": "Gita N.",
           "partner": "Mitra B",
-          "role": "enumerator"
+          "persona1": "r1",
+          "persona2": "r4"
         },
         {
           "name": "Hendra U.",
           "partner": "Mitra C",
-          "role": "enumerator"
+          "persona1": "r3",
+          "persona2": "r2"
         },
         {
           "name": "Indah B.",
           "partner": "Mitra D",
-          "role": "enumerator"
+          "persona1": "r2",
+          "persona2": "r1"
         }
       ]
     }

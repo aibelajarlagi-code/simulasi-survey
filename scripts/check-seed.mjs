@@ -16,12 +16,10 @@ const clusters = event.clusters.map((c) => c.key);
 const CHOICE = ['choice', 'scale5', 'multi_choice'];
 
 const surveys = new Map();
+const usableKeys = new Map();
 for (const c of clusters) {
   const instruments = read(`instruments/${c}.json`);
   const personas = read(`personas/${c}.json`);
-  const active = personas.filter((p) => !p.behavior?.reserve);
-  if (active.length < 6 || active.length > 8)
-    warnings.push(`${c}: ${active.length} persona aktif per klaster (SPEC 8: 6-8).`);
   for (const ins of instruments) {
     surveys.set(ins.survey_key, ins);
     const qs = ins.questions;
@@ -37,10 +35,14 @@ for (const c of clusters) {
         warnings.push(`${ins.survey_key}.${q.key}: tanpa pilihan satuan.`);
     }
     const ps = personas.filter((p) => p.survey_key === ins.survey_key);
-    if (ps.filter((p) => !p.behavior?.reserve).length < 2)
-      errors.push(`${ins.survey_key}: kurang dari 2 persona aktif (injeksi butuh 2 wawancara per tim).`);
-    // Reserve personas cannot be interviewed (the app refuses them), so they need no answer key.
-    for (const p of ps.filter((x) => !x.behavior?.reserve)) {
+    // Personas with an answer key can be given to participants; reserves without one cannot.
+    const usable = ps.filter((x) => !x.behavior?.reserve || Object.keys(x.answer_key ?? {}).length);
+    usableKeys.set(ins.survey_key, new Set(usable.map((x) => x.key)));
+    if (usable.length < 4)
+      warnings.push(
+        `${ins.survey_key}: ${usable.length} persona berkunci jawaban; triad butuh 4 agar sesi 2 tidak mengulang.`,
+      );
+    for (const p of usable) {
       for (const q of qs) {
         if (q.answer_type === 'text') continue;
         // Skip logic: a question the persona's own answers skip needs no key (and must not have one).
@@ -83,7 +85,12 @@ for (const c of clusters) {
 
 for (const t of event.teams) {
   if (!surveys.has(t.survey_key)) errors.push(`${t.name}: survei "${t.survey_key}" tidak ada di instruments/.`);
-  if (t.members.length !== 3) warnings.push(`${t.name}: ${t.members.length} anggota (triad: 3).`);
+  if (t.members.length < 3 || t.members.length > 4)
+    warnings.push(`${t.name}: ${t.members.length} anggota (kelompok: 3 atau 4).`);
+  for (const m of t.members)
+    for (const k of [m.persona1, m.persona2])
+      if (!usableKeys.get(t.survey_key)?.has(k))
+        errors.push(`${t.name}/${m.name}: persona "${k}" tidak ada atau belum punya kunci jawaban.`);
 }
 
 console.log(`Konten seed: ${surveys.size} survei, ${clusters.length} klaster, ${event.teams.length} tim.`);

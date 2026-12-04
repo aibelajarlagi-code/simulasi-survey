@@ -42,8 +42,8 @@ describe('join dan sesi', () => {
 
 describe('batas data antartim', () => {
   it('peserta tim A tidak bisa membaca wawancara tim B; anggota tim B bisa', async () => {
-    await setEventPhase(env.DB, 'interview');
-    const { id } = await submittedInterview(TEAM_B, 1, 'r1');
+    await setEventPhase(env.DB, 'session1');
+    const { id } = await submittedInterview(TEAM_B);
     const other = await api(`/interviews/${id}`, { token: await joinAs(TEAM_A, 1) });
     expect(other.status).toBe(404);
     expect((await api(`/interviews/${id}`, { token: await joinAs(TEAM_B, 2) })).status).toBe(200);
@@ -56,8 +56,8 @@ describe('batas data antartim', () => {
   });
 
   it('observer dan fasilitator bisa melihat tim mana pun', async () => {
-    await setEventPhase(env.DB, 'interview');
-    const { id } = await submittedInterview(TEAM_B, 1, 'r1');
+    await setEventPhase(env.DB, 'session1');
+    const { id } = await submittedInterview(TEAM_B);
     expect((await api(`/interviews/${id}`, { token: await staff('observer') })).status).toBe(200);
     expect((await api(`/team?code=${TEAM_B}`, { token: await staff('facilitator') })).json.team.code).toBe(TEAM_B);
   });
@@ -65,9 +65,9 @@ describe('batas data antartim', () => {
 
 describe('kerahasiaan kunci jawaban', () => {
   it('layar wawancara tidak memuat kunci jawaban persona', async () => {
-    await setEventPhase(env.DB, 'interview');
+    await setEventPhase(env.DB, 'session1');
     const token = await joinAs(TEAM_A, 1);
-    const start = await api('/interviews', { token, body: { personaKey: 'r1' } });
+    const start = await api('/interviews', { token, body: {} });
     const res = await api(`/interviews/${start.json.id}`, { token });
     expect(res.status).toBe(200);
     expect(res.text).not.toMatch(/answer_?key|clarifications/i);
@@ -77,18 +77,24 @@ describe('kerahasiaan kunci jawaban', () => {
 describe('kontrol fasilitator', () => {
   it('peserta tidak bisa mengubah fase', async () => {
     const token = await joinAs(TEAM_A, 1);
-    expect((await api('/facilitator/phase', { token, body: { phase: 'interview' } })).status).toBe(403);
+    expect((await api('/facilitator/phase', { token, body: { phase: 'session1' } })).status).toBe(403);
   });
 
   it('observer tidak bisa memakai kontrol fasilitator', async () => {
     const token = await staff('observer');
-    expect((await api('/facilitator/phase', { token, body: { phase: 'interview' } })).status).toBe(403);
+    expect((await api('/facilitator/phase', { token, body: { phase: 'session1' } })).status).toBe(403);
   });
 
   it('fase yang tidak dikenal ditolak', async () => {
     const token = await staff('facilitator');
     expect((await api('/facilitator/phase', { token, body: { phase: 'audit' } })).status).toBe(400);
-    expect((await api('/facilitator/phase', { token, body: { phase: 'interview' } })).status).toBe(200);
+    expect((await api('/facilitator/phase', { token, body: { phase: 'session1', round: 5 } })).status).toBe(400);
+    expect((await api('/facilitator/phase', { token, body: { phase: 'session1', round: 3 } })).status).toBe(200);
+    expect(await env.DB.prepare('SELECT phase, round FROM events').first()).toEqual({ phase: 'session1', round: 3 });
+    // Groups of three: no round 4 to step to.
+    expect((await api('/facilitator/phase', { token, body: { phase: 'session1', round: 4 } })).status).toBe(400);
+    expect((await api('/facilitator/phase', { token, body: { phase: 'session2' } })).status).toBe(200);
+    expect(await env.DB.prepare('SELECT phase, round FROM events').first()).toEqual({ phase: 'session2', round: 1 });
   });
 
   it('PIN salah ditolak dan dibatasi lima percobaan per sepuluh menit', async () => {

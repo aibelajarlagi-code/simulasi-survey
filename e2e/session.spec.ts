@@ -1,4 +1,4 @@
-// E2E: satu triad dari masuk sampai wawancara terkirim dan muncul di pantauan fasilitator, di tampilan HP.
+// E2E: satu triad masuk, menjalani tiga ronde Sesi 1 dengan peran bergiliran, dan hasilnya tampil di panel.
 // Jawaban wawancara diisi lewat API simpan-draf (sama seperti simpan otomatis aplikasi); semua langkah lain lewat layar.
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { id } from '../src/i18n/id';
@@ -7,8 +7,6 @@ const EVENT = 'SF0611';
 const PIN = process.env.E2E_PIN ?? '0611';
 const TEAM = 'PSR1KQ';
 const MEMBERS = ['Andi A.', 'Bunga H.', 'Cahyo O.'];
-// Actor cards: P1 and P2 of PIHPS Pasar Tradisional.
-const PERSONAS = ['Bu Sari', 'Pak Joko'];
 
 async function open(browser: Browser): Promise<Page> {
   const ctx = await browser.newContext();
@@ -79,7 +77,7 @@ function calmAnswers(questions: IvQuestion[], period: string) {
   return answers;
 }
 
-test('satu triad dari masuk sampai wawancara terkirim', async ({ browser }) => {
+test('satu triad: tiga ronde Sesi 1 dengan peran bergiliran', async ({ browser }) => {
   const fac = await open(browser);
   await staffLogin(fac);
 
@@ -91,26 +89,32 @@ test('satu triad dari masuk sampai wawancara terkirim', async ({ browser }) => {
 
   const pages = await Promise.all(MEMBERS.map(() => open(browser)));
   for (let i = 0; i < MEMBERS.length; i++) await join(pages[i], MEMBERS[i]);
-  const enumerator = pages[1];
 
-  // Interviews stay locked until the facilitator opens the interview phase.
-  await enumerator.goto('/wawancara');
-  await expect(enumerator.getByText(id.stage.locked.wawancara)).toBeVisible();
-  await setPhase(fac, 'interview');
+  // Interviews stay locked until the facilitator opens Sesi 1.
+  await pages[0].goto('/wawancara');
+  await expect(pages[0].getByText(id.stage.locked.wawancara)).toBeVisible();
+  await setPhase(fac, 'session1');
 
-  for (const persona of PERSONAS) {
-    await enumerator.goto('/wawancara');
-    await enumerator
-      .getByRole('listitem')
-      .filter({ hasText: persona })
-      .getByRole('button', { name: id.interviews.start })
-      .click();
+  // Three rounds: seat r interviews the next seat, the third member observes. Roles rotate each round.
+  for (let round = 1; round <= 3; round++) {
+    const enumerator = pages[round - 1];
+    const respondent = pages[round % 3];
+    const observer = pages[(round + 1) % 3];
+    await respondent.goto('/beranda');
+    await expect(respondent.getByText(`${id.home.yourRole}: ${id.roundRoles.respondent}`)).toBeVisible();
+    await observer.goto('/beranda');
+    await expect(observer.getByText(`${id.home.yourRole}: ${id.roundRoles.observer}`)).toBeVisible();
+
+    await enumerator.goto('/beranda');
+    await expect(enumerator.getByText(`${id.home.yourRole}: ${id.roundRoles.enumerator}`)).toBeVisible();
+    await enumerator.getByRole('button', { name: id.home.startInterview }).click();
     await enumerator.waitForURL(/\/wawancara\/[\w-]+$/);
     const ivId = enumerator.url().split('/').pop()!;
     const iv = await apiAs<{ questions: IvQuestion[]; instrument: { currentPeriod: string } }>(
       enumerator,
       `/interviews/${ivId}`,
     );
+    // Session 1: the answers written on paper are typed in afterwards.
     await apiAs(enumerator, `/interviews/${ivId}/draft`, {
       method: 'PUT',
       data: { answers: calmAnswers(iv.questions, iv.instrument.currentPeriod), index: iv.questions.length },
@@ -118,16 +122,24 @@ test('satu triad dari masuk sampai wawancara terkirim', async ({ browser }) => {
     await enumerator.reload();
     await enumerator.getByRole('button', { name: id.interview.submit }).click();
     await enumerator.waitForURL(/\/wawancara$/);
-    const card = enumerator.getByRole('listitem').filter({ hasText: persona });
+    const card = enumerator
+      .getByRole('listitem')
+      .filter({ hasText: id.round(round) })
+      .first();
     await expect(card.getByText(id.interviews.status.submitted)).toBeVisible();
+    // The answer key never reaches the participant's screen.
+    await expect(enumerator.locator('body')).not.toContainText(/answer_?key|clarifications/i);
+
+    if (round < 3) {
+      await fac.goto('/fasilitator?bagian=fase');
+      await fac.getByRole('button', { name: id.panel.nextRound }).click();
+      await expect(fac.getByText(id.roundOf(round + 1, 3)).first()).toBeVisible();
+    }
   }
 
-  // The answer key never reaches the participant's screen.
-  await expect(enumerator.locator('body')).not.toContainText(/answer_?key|clarifications/i);
-
-  // The facilitator sees both interviews on the monitor and the score dashboard.
+  // The facilitator sees the three interviews on the monitor and the score dashboard.
   await fac.goto('/fasilitator');
-  await expect(fac.getByText(id.home.submitted(2)).first()).toBeVisible();
+  await expect(fac.getByText(id.home.submitted(3)).first()).toBeVisible();
   await fac.goto('/skor');
   await expect(fac.getByRole('heading', { name: id.scores.ranking })).toBeVisible();
   await expect(fac.getByText(id.scores.awardNames.most_accurate)).toBeVisible();

@@ -9,7 +9,8 @@ Aplikasi simulasi survei untuk pelatihan enumerator: peserta mewawancarai aktor 
 | `src/` | Tampilan React + TypeScript + Tailwind (teks di `src/i18n/id.ts`) |
 | `worker/` | API Cloudflare Worker (Hono) di `/api/*`, aturan akses di `worker/lib/access.ts` |
 | `migrations/` | Skema database D1 |
-| `seed/` | Data dummy: instrumen, persona, tim (triad) dan peserta |
+| `seed/` | Data dummy: instrumen, persona, tim (triad) dan peserta beserta persona yang mereka perankan |
+| `shared/` | Logika yang dipakai server dan tampilan: validasi jawaban, impor CSV, giliran peran per ronde |
 | `scripts/` | Pembuat SQL seed dan reset database lokal |
 | `mockup/` | Prototipe HTML untuk proposal beserta screenshot (`mockup/mockup-screens/`) |
 
@@ -25,6 +26,8 @@ npm run dev                      # http://localhost:5173
 ```
 
 Kode demo lokal: event `SF0611`, tim misalnya `PSR1KQ`, PIN fasilitator `0611`.
+
+Impor peserta (Panel > Setup) memakai CSV dengan kolom `nama, lembaga, survei, tim, persona 1, persona 2`; hanya `nama` yang wajib. Kolom yang kosong diisi otomatis (tim bertiga, sisa peserta jadi tim berempat; persona dipilih dari survei tim).
 
 ```bash
 npm test            # tes API (runtime Workers + D1) dan UI

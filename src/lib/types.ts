@@ -20,7 +20,21 @@ export interface Member {
   displayName: string;
   partnerName: string | null;
   role: Role;
+  seat?: number;
   isMe?: boolean;
+}
+
+export type RoundRole = 'enumerator' | 'respondent' | 'observer' | 'rest';
+
+export interface RoundInfo {
+  session: 1 | 2;
+  round: number;
+  rounds: number;
+  myRole: RoundRole | null;
+  enumerator: { id: string; name: string } | null;
+  respondent: { id: string; name: string; persona: string | null } | null;
+  observers: { id: string; name: string }[];
+  interview: { id: string; status: string } | null;
 }
 
 export interface HomeResponse {
@@ -28,6 +42,8 @@ export interface HomeResponse {
   team: { code: string; name: string; cluster: string; instrument: string | null; period: string | null };
   members: Member[];
   interviews: { open: boolean; inProgress: number; submitted: number };
+  myPersonas: { 1: string | null; 2: string | null } | null;
+  round: RoundInfo | null;
   activity: { at: string; actor: string | null; text: string }[];
 }
 

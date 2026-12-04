@@ -30,6 +30,10 @@ export interface InterviewResponse {
     startedAt: string | null;
     submittedAt: string | null;
     enumerator: { id: string; name: string } | null;
+    /** The participant playing the persona. */
+    respondent: string | null;
+    session: 1 | 2;
+    round: number;
     canEdit: boolean;
   };
   persona: { key: string; name: string; profile: string; difficulty: number };

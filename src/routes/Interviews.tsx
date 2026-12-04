@@ -1,4 +1,4 @@
-// Daftar responden simulasi tim dan status wawancaranya.
+// Jadwal wawancara kelompok: satu wawancara per ronde di setiap sesi, siapa mewawancarai siapa.
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { Button, Card, ErrorText, Pill } from '../components/ui';
@@ -7,19 +7,24 @@ import { api, getViewTeam } from '../lib/api';
 import { POLL_MS, useHome } from '../lib/session';
 import StagePage from './StagePage';
 
-interface Respondent {
-  key: string;
-  name: string;
-  profile: string;
-  channel: string;
-  difficulty: number;
-  interview: {
-    id: string;
-    status: string;
-    enumerator: string;
-    answered: number;
-  } | null;
+interface Slot {
+  session: 1 | 2;
+  round: number;
+  current: boolean;
+  enumerator: { id: string; name: string };
+  respondent: { id: string; name: string };
+  observers: { id: string; name: string }[];
+  persona: { key: string; name: string; profile: string | null; channel: string; difficulty: number } | null;
+  interview: { id: string; status: string; answered: number } | null;
   canStart: boolean;
+}
+
+interface ScheduleResponse {
+  open: boolean;
+  phase: string;
+  session: 1 | 2 | null;
+  round: number;
+  slots: Slot[];
 }
 
 export default function Interviews() {
@@ -29,24 +34,21 @@ export default function Interviews() {
   const home = useHome();
   const list = useQuery({
     queryKey: ['interviews', team],
-    queryFn: () =>
-      api<{ open: boolean; respondents: Respondent[] }>(
-        '/interviews' + (team ? `?code=${encodeURIComponent(team)}` : ''),
-      ),
+    queryFn: () => api<ScheduleResponse>('/interviews' + (team ? `?code=${encodeURIComponent(team)}` : '')),
     refetchInterval: POLL_MS,
     refetchIntervalInBackground: false,
   });
   const start = useMutation({
-    mutationFn: (personaKey: string) => api<{ id: string }>('/interviews', { body: { personaKey } }),
+    mutationFn: () => api<{ id: string }>('/interviews', { body: {} }),
     onSuccess: async (res) => {
-      await client.invalidateQueries({ queryKey: ['interviews'] });
+      await client.invalidateQueries();
       navigate(`/wawancara/${res.id}`);
     },
   });
 
   if (list.isPending) return <p className="text-muted">{id.status.checking}</p>;
   if (list.isError) return <ErrorText>{list.error.message}</ErrorText>;
-  if (!list.data.open) return <StagePage stage="wawancara" />;
+  if (list.data.phase === 'setup') return <StagePage stage="wawancara" />;
 
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
@@ -56,51 +58,77 @@ export default function Interviews() {
           <p className="mt-1 text-sm text-muted">{id.interviews.lead(home.data?.team.instrument ?? '')}</p>
         </div>
         <ErrorText>{start.error?.message}</ErrorText>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {list.data.respondents.map((r) => {
-            const status = r.interview?.status ?? 'none';
-            const tone = status === 'submitted' ? 'ok' : status === 'in_progress' ? 'run' : 'wait';
-            return (
-              <li key={r.key}>
-                <Card className="h-full">
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="font-semibold">{r.name}</span>
-                    <Pill tone={tone}>{id.interviews.status[status]}</Pill>
-                  </div>
-                  <span className="text-sm text-muted">{r.profile}</span>
-                  <div className="flex flex-wrap gap-2">
-                    <Pill tone="ok">{id.interviews.channels[r.channel] ?? r.channel}</Pill>
-                    <Pill tone="wait">{id.interviews.difficulty(r.difficulty)}</Pill>
-                  </div>
-                  <span className="text-sm text-muted">
-                    {r.interview
-                      ? `${id.interviews.answered(r.interview.answered)} · ${id.interviews.by(r.interview.enumerator)}`
-                      : id.interviews.notStarted}
-                  </span>
-                  {r.canStart ? (
-                    <Button
-                      className="self-start"
-                      disabled={start.isPending}
-                      onClick={() => (r.interview ? navigate(`/wawancara/${r.interview.id}`) : start.mutate(r.key))}
-                    >
-                      {r.interview ? id.interviews.resume : id.interviews.start}
-                    </Button>
-                  ) : (
-                    r.interview && (
-                      <Button
-                        variant="outline"
-                        className="self-start"
-                        onClick={() => navigate(`/wawancara/${r.interview!.id}`)}
-                      >
-                        {id.interviews.view}
-                      </Button>
-                    )
-                  )}
-                </Card>
-              </li>
-            );
-          })}
-        </ul>
+        {([1, 2] as const).map((session) => (
+          <div key={session} className="flex flex-col gap-2">
+            <h2 className="font-semibold">
+              {id.session(session)} ·{' '}
+              <span className="font-normal text-muted">{session === 1 ? id.interviews.paper : id.interviews.app}</span>
+            </h2>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {list.data.slots
+                .filter((x) => x.session === session)
+                .map((x) => {
+                  const status = x.interview?.status ?? 'none';
+                  const tone = status === 'submitted' ? 'ok' : status === 'in_progress' ? 'run' : 'wait';
+                  return (
+                    <li key={x.round}>
+                      <Card className={`h-full ${x.current ? 'border-2 border-primary' : ''}`}>
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-xs text-muted">
+                            {id.round(x.round)}
+                            {x.current ? ` · ${id.interviews.now}` : ''}
+                          </span>
+                          <Pill tone={tone}>{id.interviews.status[status]}</Pill>
+                        </div>
+                        <span className="font-semibold">
+                          {id.interviews.interviews(x.enumerator.name, x.respondent.name)}
+                        </span>
+                        {x.persona && (
+                          <span className="text-sm text-muted">
+                            {id.interviews.plays(x.persona.name)}
+                            {x.persona.profile ? ` · ${x.persona.profile}` : ''}
+                          </span>
+                        )}
+                        {x.persona && (
+                          <div className="flex flex-wrap gap-2">
+                            <Pill tone="ok">{id.interviews.channels[x.persona.channel] ?? x.persona.channel}</Pill>
+                            <Pill tone="wait">{id.interviews.difficulty(x.persona.difficulty)}</Pill>
+                          </div>
+                        )}
+                        {x.observers.length > 0 && (
+                          <span className="text-sm text-muted">
+                            {id.home.observers}: {x.observers.map((o) => o.name).join(', ')}
+                          </span>
+                        )}
+                        {x.interview && (
+                          <span className="text-sm text-muted">{id.interviews.answered(x.interview.answered)}</span>
+                        )}
+                        {x.canStart ? (
+                          <Button
+                            className="self-start"
+                            disabled={start.isPending}
+                            onClick={() => (x.interview ? navigate(`/wawancara/${x.interview.id}`) : start.mutate())}
+                          >
+                            {x.interview ? id.interviews.resume : id.interviews.start}
+                          </Button>
+                        ) : (
+                          x.interview && (
+                            <Button
+                              variant="outline"
+                              className="self-start"
+                              onClick={() => navigate(`/wawancara/${x.interview!.id}`)}
+                            >
+                              {id.interviews.view}
+                            </Button>
+                          )
+                        )}
+                      </Card>
+                    </li>
+                  );
+                })}
+            </ul>
+          </div>
+        ))}
       </section>
       <aside className="flex flex-col gap-4 lg:w-80 lg:flex-none">
         <Card>

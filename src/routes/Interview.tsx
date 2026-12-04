@@ -63,6 +63,12 @@ function PersonaCard({ data }: { data: InterviewResponse }) {
       <span className="text-sm font-medium text-primary">
         {id.interview.surveyPeriod(data.instrument.title, data.instrument.period)}
       </span>
+      {data.interview.session && (
+        <span className="text-xs text-muted">
+          {id.session(data.interview.session)} · {id.round(data.interview.round)}
+          {data.interview.respondent ? ` · ${id.interview.playedBy(data.interview.respondent)}` : ''}
+        </span>
+      )}
       <div className="flex items-start justify-between gap-2">
         <span className="font-semibold">{data.persona.name}</span>
         <div className="flex gap-1.5">
@@ -82,6 +88,9 @@ function PersonaCard({ data }: { data: InterviewResponse }) {
       </div>
       {id.interview.channelHint[data.interview.channel] && (
         <p className="text-sm text-muted">{id.interview.channelHint[data.interview.channel]}</p>
+      )}
+      {data.interview.session === 1 && data.interview.canEdit && (
+        <p className="text-sm text-muted">{id.home.paperNote}</p>
       )}
       {data.interview.status === 'submitted' && <p className="text-sm font-medium">{id.interview.submitted}</p>}
     </Card>

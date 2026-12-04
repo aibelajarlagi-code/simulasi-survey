@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { api, EVENT, joinAs, staff, submittedInterview, TEAM_A } from './helpers';
 import { setEventPhase } from './phase';
 
-const setPhase = (phase: string) => setEventPhase(env.DB, phase);
+const setPhase = (phase: string, round = 1) => setEventPhase(env.DB, phase, round);
 const count = async (sql: string) => (await env.DB.prepare(sql).first<{ n: number }>())!.n;
 
 function csv(teams: number) {
@@ -49,7 +49,7 @@ describe('setup', () => {
 
   it('impor CSV membangun ulang tim: kode lama dipertahankan, tim baru dibuat, peserta bisa masuk', async () => {
     const fac = await staff('facilitator');
-    await setPhase('interview');
+    await setPhase('session1');
     expect((await api('/facilitator/roster', { token: fac, body: { csv: csv(3) } })).status).toBe(409);
     await setPhase('setup');
     const bad = await api('/facilitator/roster', { token: fac, body: { csv: 'nama;tim\nAni;x' } });
@@ -78,27 +78,64 @@ describe('setup', () => {
     expect(await count('SELECT COUNT(*) AS n FROM teams')).toBe(2);
   });
 
+  it('impor CSV dengan survei, kelompok berempat, dan persona', async () => {
+    const fac = await staff('facilitator');
+    const lines = ['nama;lembaga;survei;persona 1;persona 2'];
+    for (let i = 0; i < 7; i++) lines.push(`SPH ${i + 1};Lembaga ${i % 3};sph;;`);
+    lines.push('Konsumen 1;L1;Survei Konsumen;Bu Wati;Mas Fikri', 'Konsumen 2;L2;sk;;', 'Konsumen 3;L3;sk;;');
+    const res = await api('/facilitator/roster', { token: fac, body: { csv: lines.join('\n') } });
+    expect(res.status, res.text).toBe(200);
+    expect(res.json).toMatchObject({ teams: 3, participants: 10 });
+    const setup = (await api('/facilitator/setup', { token: fac })).json;
+    expect(setup.event.maxRound).toBe(4);
+    type M = { seat: number; persona1: string; persona2: string };
+    expect(setup.teams.map((t: { surveyKey: string; members: M[] }) => [t.surveyKey, t.members.length])).toEqual([
+      ['sph', 4],
+      ['sph', 3],
+      ['sk', 3],
+    ]);
+    expect(setup.teams[0].members.map((m: M) => m.seat)).toEqual([1, 2, 3, 4]);
+    expect(setup.teams[2].members[0]).toMatchObject({ persona1: 'r1', persona2: 'r4' });
+    for (const t of setup.teams) expect(new Set(t.members.map((m: M) => m.persona1)).size).toBe(t.members.length);
+    const sk = setup.clusters
+      .flatMap((c: { instruments: { key: string }[] }) => c.instruments)
+      .find((i: { key: string }) => i.key === 'sk');
+    // Reserve personas without an answer key cannot be given to anyone.
+    expect(sk.personas.map((p: { key: string }) => p.key)).toEqual(['r1', 'r2', 'r3', 'r4']);
+
+    const bad = await api('/facilitator/roster', {
+      token: fac,
+      body: { csv: 'nama;survei;persona 1\nAni;sk;Rumah tangga E\nBudi;xyz;' },
+    });
+    expect(bad.status).toBe(400);
+    expect(bad.json.issues.map((i: { code: string }) => i.code)).toEqual(['bad_survey', 'short', 'bad_persona']);
+  });
+
   it('mengganti survei tim sebelum wawancara dimulai', async () => {
     const fac = await staff('facilitator');
     const put = (code: string, surveyKey: string) =>
       api(`/facilitator/teams/${code}`, { token: fac, method: 'PUT', body: { surveyKey } });
     expect((await put(TEAM_A, 'nope')).status).toBe(400);
     expect((await put(TEAM_A, 'sph')).status).toBe(200);
-    expect((await api('/facilitator/setup', { token: fac })).json.teams[0].surveyKey).toBe('sph');
+    const team = (await api('/facilitator/setup', { token: fac })).json.teams[0];
+    expect(team.surveyKey).toBe('sph');
+    // Personas follow the new survey.
+    expect(team.members.map((m: { persona1: string }) => m.persona1)).toEqual(['r1', 'r2', 'r3']);
     await put(TEAM_A, 'pihps-trad');
-    await setPhase('interview');
-    await submittedInterview(TEAM_A, 2, 'r1');
+    await setPhase('session1');
+    await submittedInterview(TEAM_A);
     expect((await put(TEAM_A, 'sph')).status).toBe(409);
   });
 });
 
 describe('pantauan, mode latihan, dan ekspor', () => {
   it('pantauan menghitung anggota, wawancara, record, dan observasi tiap tim', async () => {
-    await setPhase('interview');
-    await submittedInterview(TEAM_A, 2, 'r1');
-    await api('/interviews', { token: await joinAs(TEAM_A, 1), body: { personaKey: 'r2' } });
+    await setPhase('session1');
+    await submittedInterview(TEAM_A);
+    await setPhase('session1', 2);
+    await api('/interviews', { token: await joinAs(TEAM_A, 2), body: {} });
     const res = (await api('/facilitator/monitor', { token: await staff('facilitator') })).json;
-    expect(res.phase).toBe('interview');
+    expect(res).toMatchObject({ phase: 'session1', round: 2, maxRound: 3 });
     expect(res.teams).toHaveLength(14);
     const a = res.teams[0];
     expect(a).toMatchObject({ code: TEAM_A, members: 3, inProgress: 1, submitted: 1, observations: 0 });
@@ -107,8 +144,8 @@ describe('pantauan, mode latihan, dan ekspor', () => {
   });
 
   it('mode latihan menghapus pekerjaan tim, tim dan peserta tetap', async () => {
-    await setPhase('interview');
-    await submittedInterview(TEAM_A, 2, 'r1');
+    await setPhase('session1');
+    await submittedInterview(TEAM_A);
     const fac = await staff('facilitator');
     expect((await api('/facilitator/reset', { token: fac, body: { confirm: 'SALAH' } })).status).toBe(400);
     expect((await api('/facilitator/reset', { token: fac, body: { confirm: EVENT.toLowerCase() } })).status).toBe(200);
@@ -119,8 +156,8 @@ describe('pantauan, mode latihan, dan ekspor', () => {
   });
 
   it('ekspor skor dan seluruh data event sebagai CSV', async () => {
-    await setPhase('interview');
-    await submittedInterview(TEAM_A, 2, 'r1');
+    await setPhase('session1');
+    await submittedInterview(TEAM_A);
     const fac = await staff('facilitator');
     for (const kind of ['teams', 'individuals', 'partners']) {
       const r = await api(`/facilitator/scores.csv?kind=${kind}`, { token: fac });
@@ -129,7 +166,7 @@ describe('pantauan, mode latihan, dan ekspor', () => {
     }
     expect((await api('/facilitator/scores.csv', { token: fac })).text.split('\n')).toHaveLength(16);
     const all = await api('/facilitator/export.csv', { token: fac });
-    expect(all.text).toContain('tim,kode_tim,wawancara');
-    expect(all.text).toContain('Tim 1,PSR1KQ');
+    expect(all.text).toContain('tim,kode_tim,survei,sesi,ronde,wawancara');
+    expect(all.text).toContain('Tim 1,PSR1KQ,pihps-trad,1,1,');
   });
 });

@@ -1,9 +1,11 @@
 import type { Role, StageKey } from './types';
 
 /** Event phases the facilitator switches. */
-export const EVENT_PHASES = ['setup', 'interview', 'closed'] as const;
+export const EVENT_PHASES = ['setup', 'session1', 'session2', 'feedback', 'closed'] as const;
 
-export const phaseStep = (phase: string) => (phase === 'setup' ? 0 : phase === 'closed' ? 2 : 1);
+export const phaseStep = (phase: string) => Math.max(0, (EVENT_PHASES as readonly string[]).indexOf(phase));
+
+export const isSessionPhase = (phase: string) => phase === 'session1' || phase === 'session2';
 
 export const STAGE_KEYS: StageKey[] = ['wawancara'];
 

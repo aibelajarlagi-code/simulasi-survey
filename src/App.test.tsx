@@ -24,7 +24,7 @@ function home(phase: string) {
     event: { name: 'Event', phase },
     team: TEAM,
     members: MEMBERS.map((m) => ({ ...m, isMe: m.id === 'pt_2' })),
-    interviews: { open: phase === 'interview', inProgress: 1, submitted: 2 },
+    interviews: { open: phase === 'session1' || phase === 'session2', inProgress: 1, submitted: 2 },
     activity: [{ at: '2026-11-06T02:00:00Z', actor: 'Bunga H.', text: 'bergabung ke tim' }],
   };
 }
@@ -57,7 +57,7 @@ beforeEach(() => {
         : [404, { error: 'Kode event atau kode tim tidak dikenal.' }],
     'POST /api/join': () => [200, { token: 'tok-enum' }],
     'GET /api/me': () => [200, me('enumerator')],
-    'GET /api/home': () => [200, home('interview')],
+    'GET /api/home': () => [200, home('session1')],
     'POST /api/logout': () => [200, { ok: true }],
   };
   vi.stubGlobal(
@@ -139,6 +139,34 @@ describe('Beranda Tim dan navigasi', () => {
     expect(screen.getByText('bergabung ke tim', { exact: false })).toBeInTheDocument();
   });
 
+  it('kartu ronde: peran, siapa diwawancarai, dan tombol mulai untuk enumerator', async () => {
+    routes['GET /api/home'] = () => [
+      200,
+      {
+        ...home('session1'),
+        myPersonas: { 1: 'Pedagang C', 2: 'Bu Sari' },
+        round: {
+          session: 1,
+          round: 2,
+          rounds: 3,
+          myRole: 'enumerator',
+          enumerator: { id: 'pt_2', name: 'Bunga H.' },
+          respondent: { id: 'pt_3', name: 'Cahyo O.', persona: 'Pedagang C' },
+          observers: [{ id: 'pt_1', name: 'Andi K.' }],
+          interview: null,
+        },
+      },
+    ];
+    routes['POST /api/interviews'] = () => [201, { id: 'iv1' }];
+    renderAt('/beranda');
+    expect(await screen.findByText(`${id.home.yourRole}: ${id.roundRoles.enumerator}`)).toBeInTheDocument();
+    expect(screen.getByText(id.home.roleHint.enumerator('Cahyo O.', 'Pedagang C'))).toBeInTheDocument();
+    expect(screen.getByText(id.home.paperNote)).toBeInTheDocument();
+    expect(screen.getByText('Bu Sari')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: id.home.startInterview }));
+    await waitFor(() => expect(calls).toContain('POST /api/interviews'));
+  });
+
   it('tab bawah enumerator berisi Wawancara', async () => {
     renderAt('/beranda');
     const nav = await screen.findByRole('navigation', { name: id.nav.menu });
@@ -147,7 +175,7 @@ describe('Beranda Tim dan navigasi', () => {
 
   it('wawancara yang belum dibuka menampilkan Terkunci beserta fasenya', async () => {
     routes['GET /api/home'] = () => [200, home('setup')];
-    routes['GET /api/interviews'] = () => [200, { open: false, respondents: [] }];
+    routes['GET /api/interviews'] = () => [200, { open: false, phase: 'setup', session: null, round: 1, slots: [] }];
     renderAt('/wawancara');
     expect(await screen.findByRole('heading', { name: id.stage.lockedTitle })).toBeInTheDocument();
     expect(screen.getByText(id.stage.locked.wawancara)).toBeInTheDocument();

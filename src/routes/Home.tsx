@@ -1,12 +1,74 @@
-// Beranda tim: kartu wawancara, anggota triad, aktivitas terbaru.
-import { Link } from 'react-router';
+// Beranda tim: peran di ronde berjalan, kartu wawancara, anggota kelompok, aktivitas terbaru.
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Link, useNavigate } from 'react-router';
 import { Button, Card, ErrorText, Pill } from '../components/ui';
 import { id } from '../i18n/id';
+import { api } from '../lib/api';
 import { useHome } from '../lib/session';
+import type { RoundInfo } from '../lib/types';
 
 function time(at: string) {
   const d = new Date(at);
   return isNaN(d.getTime()) ? '' : d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+}
+
+/** What this participant does in the current round, with a button for the enumerator. */
+function RoundCard({ r }: { r: RoundInfo }) {
+  const navigate = useNavigate();
+  const client = useQueryClient();
+  const start = useMutation({
+    mutationFn: () => api<{ id: string }>('/interviews', { body: {} }),
+    onSuccess: async (res) => {
+      await client.invalidateQueries();
+      navigate(`/wawancara/${res.id}`);
+    },
+  });
+  const role = r.myRole;
+  const persona = r.respondent?.persona ?? id.home.noPersona;
+  const hint =
+    role === 'enumerator'
+      ? id.home.roleHint.enumerator(r.respondent?.name ?? '', persona)
+      : role === 'respondent'
+        ? id.home.roleHint.respondent(r.enumerator?.name ?? '', persona)
+        : role === 'observer'
+          ? id.home.roleHint.observer(r.enumerator?.name ?? '', r.respondent?.name ?? '')
+          : role === 'rest'
+            ? id.home.roleHint.rest
+            : r.enumerator && r.respondent
+              ? id.interviews.interviews(r.enumerator.name, r.respondent.name)
+              : id.home.roleHint.rest;
+  return (
+    <Card className="border-2 border-primary">
+      <span className="text-xs text-muted">
+        {id.home.roundNow} · {id.session(r.session)} · {id.roundOf(r.round, r.rounds)}
+      </span>
+      {role && (
+        <span className="text-xl font-semibold">
+          {id.home.yourRole}: {id.roundRoles[role]}
+        </span>
+      )}
+      <p className="text-sm">{hint}</p>
+      {r.observers.length > 0 && role !== 'observer' && (
+        <p className="text-sm text-muted">
+          {id.home.observers}: {r.observers.map((o) => o.name).join(', ')}
+        </p>
+      )}
+      {role === 'enumerator' && r.session === 1 && <p className="text-sm text-muted">{id.home.paperNote}</p>}
+      {role === 'enumerator' &&
+        (r.interview?.status === 'submitted' ? (
+          <Pill tone="ok">{id.home.interviewDone}</Pill>
+        ) : (
+          <Button
+            className="self-start"
+            disabled={start.isPending}
+            onClick={() => (r.interview ? navigate(`/wawancara/${r.interview.id}`) : start.mutate())}
+          >
+            {r.interview ? id.home.resumeInterview : id.home.startInterview}
+          </Button>
+        ))}
+      <ErrorText>{start.error?.message}</ErrorText>
+    </Card>
+  );
 }
 
 export default function Home() {
@@ -38,6 +100,7 @@ export default function Home() {
           <span className="text-xs text-muted">{id.home.phaseNow}</span>
           <span className="font-semibold">{id.phases[h.event.phase]}</span>
         </Card>
+        {h.round && <RoundCard r={h.round} />}
         <Link
           to="/wawancara"
           className={`flex flex-col gap-2 rounded-xl p-4 ${h.interviews.open ? 'border-2 border-primary bg-white' : 'border border-dashed border-[#9aa7c2] bg-[#f4f6fa]'}`}
@@ -66,11 +129,24 @@ export default function Home() {
                   {m.isMe && <span className="font-medium"> ({id.home.you})</span>}
                   {m.partnerName && <span className="text-muted"> · {m.partnerName}</span>}
                 </span>
-                <span className="text-right text-muted">{id.roles[m.role]}</span>
+                {m.seat != null && <span className="text-right text-muted">{id.home.seat(m.seat)}</span>}
               </li>
             ))}
           </ul>
         </Card>
+        {h.myPersonas && (
+          <Card>
+            <h2 className="font-semibold">{id.home.myPersonas}</h2>
+            <ul className="flex flex-col gap-1 text-sm">
+              {([1, 2] as const).map((n) => (
+                <li key={n} className="flex justify-between gap-3">
+                  <span className="text-muted">{id.session(n)}</span>
+                  <span>{h.myPersonas![n] ?? id.home.noPersona}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )}
         <Card>
           <h2 className="font-semibold">{id.home.activity}</h2>
           {h.activity.length ? (

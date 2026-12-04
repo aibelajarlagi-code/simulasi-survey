@@ -14,8 +14,8 @@ describe('hapus otomatis data event', () => {
   });
 
   it('menghapus pekerjaan tim dan semua nama peserta setelah 30 hari, sekali saja', async () => {
-    await setEventPhase(env.DB, 'interview');
-    await submittedInterview(TEAM_A, 2, 'r1');
+    await setEventPhase(env.DB, 'session1');
+    await submittedInterview(TEAM_A);
     await staff('facilitator');
     expect(await purgeExpired(env.DB, new Date('2026-12-07T00:00:00Z'))).toEqual(['evt_sf2026']);
     expect(await count('SELECT COUNT(*) AS n FROM participants')).toBe(0);

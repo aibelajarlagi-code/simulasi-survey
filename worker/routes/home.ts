@@ -1,6 +1,7 @@
 // Beranda peserta dan daftar tim untuk staf.
 import { Hono } from 'hono';
 import { requireRole, viewedTeam } from '../lib/access';
+import { loadGroup, myRole, slotOf } from '../lib/rounds';
 import { interviewsOpen } from '../lib/stages';
 import type { AppEnv, Phase } from '../lib/types';
 
@@ -11,16 +12,13 @@ home.get('/home', async (c) => {
   const db = c.env.DB;
   const teamId = await viewedTeam(c);
 
-  const [team, members, ivs, activity] = await db.batch([
+  const [team, ivs, activity, current] = await db.batch([
     db
       .prepare(
         `SELECT t.code, t.name, e.name AS event_name, e.phase, c.name AS cluster, i.title AS instrument, i.meta
          FROM teams t JOIN events e ON e.id = t.event_id JOIN clusters c ON c.id = t.cluster_id
          LEFT JOIN instruments i ON i.id = t.instrument_id WHERE t.id = ?`,
       )
-      .bind(teamId),
-    db
-      .prepare('SELECT id, display_name, partner_name, role FROM participants WHERE team_id = ? ORDER BY id')
       .bind(teamId),
     db.prepare('SELECT status, COUNT(*) AS n FROM interviews WHERE team_id = ? GROUP BY status').bind(teamId),
     db
@@ -29,7 +27,18 @@ home.get('/home', async (c) => {
          WHERE a.team_id = ? ORDER BY a.created_at DESC LIMIT 10`,
       )
       .bind(teamId),
+    db
+      .prepare(
+        `SELECT i.id, i.status FROM interviews i JOIN teams t ON t.id = i.team_id JOIN events e ON e.id = t.event_id
+         WHERE i.team_id = ? AND i.session = CASE e.phase WHEN 'session1' THEN 1 WHEN 'session2' THEN 2 END AND i.round = e.round`,
+      )
+      .bind(teamId),
   ]);
+  const group = await loadGroup(db, teamId);
+  const slot = group.session ? slotOf(group, group.session, group.round) : null;
+  const person = (m: { id: string; name: string }) => ({ id: m.id, name: m.name });
+  const iv = current.results[0] as { id: string; status: string } | undefined;
+  const mine = group.members.find((m) => m.id === me.id);
 
   const t = team.results[0] as {
     code: string;
@@ -46,15 +55,30 @@ home.get('/home', async (c) => {
   return c.json({
     event: { name: t.event_name, phase: t.phase },
     team: { code: t.code, name: t.name, cluster: t.cluster, instrument: t.instrument, period: meta.period ?? null },
-    members: (members.results as { id: string; display_name: string; partner_name: string | null; role: string }[]).map(
-      (m) => ({
-        id: m.id,
-        displayName: m.display_name,
-        partnerName: m.partner_name,
-        role: m.role,
-        isMe: m.id === me.id,
-      }),
-    ),
+    members: group.members.map((m) => ({
+      id: m.id,
+      displayName: m.name,
+      partnerName: m.partner,
+      role: 'enumerator',
+      seat: m.seat,
+      isMe: m.id === me.id,
+    })),
+    // The personas this participant plays as respondent (not the answer key).
+    myPersonas: mine ? { 1: mine.personas[1]?.name ?? null, 2: mine.personas[2]?.name ?? null } : null,
+    round: group.session
+      ? {
+          session: group.session,
+          round: group.round,
+          rounds: group.members.length,
+          myRole: myRole(group, me.id),
+          enumerator: slot ? person(slot.enumerator) : null,
+          respondent: slot
+            ? { ...person(slot.respondent), persona: slot.respondent.personas[group.session]?.name ?? null }
+            : null,
+          observers: slot ? slot.observers.map(person) : [],
+          interview: iv ? { id: iv.id, status: iv.status } : null,
+        }
+      : null,
     interviews: {
       open: interviewsOpen(t.phase),
       inProgress: counts.in_progress ?? 0,

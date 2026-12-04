@@ -1,22 +1,58 @@
-// Impor peserta dari CSV dan pembagian tim otomatis (Panel > Setup).
+// Impor peserta dari CSV dan pembagian kelompok otomatis (Panel > Setup).
 // Dipakai server (penentu akhir) dan layar Setup (pratinjau) agar hasilnya sama.
-// Semua peserta adalah enumerator; satu tim berisi tiga orang (triad).
+// Semua peserta adalah enumerator. Satu kelompok berisi tiga orang (triad); sisa peserta membuat kelompok
+// berempat. Satu kelompok mensimulasikan satu survei.
+import { defaultPersonas, MAX_GROUP, MIN_GROUP } from './rotation';
 
-/** People per team: a triad of enumerator, respondent, and observer who swap roles each round. */
-export const TEAM_SIZE = 3;
+/** People per group: a triad of enumerator, respondent, and observer who swap roles each round. */
+export const TEAM_SIZE = MIN_GROUP;
+
+export interface SurveyCatalog {
+  key: string;
+  title: string;
+  /** Personas in default order: main ones first, then reserves. */
+  personas: { key: string; name: string }[];
+}
 
 export interface RosterRow {
   line: number;
   name: string;
   partner: string;
-  /** Team number from the CSV, if given. */
+  /** Survey key, when the CSV names one. */
+  survey: string | null;
+  /** Group number from the CSV, if given. */
   team: number | null;
+  /** Persona played as respondent in session 1 and 2, as written in the CSV (key or name). */
+  persona1: string | null;
+  persona2: string | null;
 }
+
+export type RosterIssueCode =
+  | 'no_header'
+  | 'missing_name'
+  | 'bad_team'
+  | 'duplicate'
+  | 'empty'
+  | 'team_full'
+  | 'short'
+  | 'bad_survey'
+  | 'mixed_survey'
+  | 'bad_persona'
+  | 'persona_needs_survey'
+  | 'empty_team';
 
 export interface RosterIssue {
   line?: number;
-  code: 'no_header' | 'missing_name' | 'bad_team' | 'duplicate' | 'empty' | 'team_full' | 'short';
+  code: RosterIssueCode;
   params?: Record<string, string | number>;
+}
+
+export interface TeamPlan {
+  number: number;
+  survey: string | null;
+  members: (RosterRow & { seat: number })[];
+  /** Persona keys per member (same order), when the survey is known. */
+  personas: { persona1: string; persona2: string }[] | null;
 }
 
 /** Splits CSV text into rows; handles quotes, and comma, semicolon or tab separators. */
@@ -58,93 +94,195 @@ export function parseCsv(text: string): string[][] {
 
 const HEADERS: Record<string, string[]> = {
   name: ['nama', 'name', 'nama peserta'],
-  partner: ['mitra', 'partner', 'instansi', 'perusahaan', 'lembaga'],
-  team: ['tim', 'team', 'nomor tim'],
+  partner: ['lembaga', 'mitra', 'partner', 'instansi', 'perusahaan'],
+  survey: ['survei', 'survey', 'kode survei'],
+  team: ['kelompok', 'tim', 'triad', 'team', 'nomor tim', 'nomor kelompok'],
+  persona1: ['persona 1', 'persona1', 'persona sesi 1', 'persona_1'],
+  persona2: ['persona 2', 'persona2', 'persona sesi 2', 'persona_2'],
 };
 
-/** Reads the roster CSV (columns nama, mitra/lembaga, tim; tim may be empty). Other columns are ignored. */
-export function readRoster(text: string): { rows: RosterRow[]; issues: RosterIssue[] } {
+const norm = (v: string) => v.trim().toLowerCase();
+
+/**
+ * Reads the roster CSV. Columns: nama, lembaga, survei, kelompok, persona 1, persona 2; only nama is required.
+ * Survey keys or titles are checked against `surveys`. Other columns are ignored.
+ */
+export function readRoster(text: string, surveys: SurveyCatalog[] = []): { rows: RosterRow[]; issues: RosterIssue[] } {
   const table = parseCsv(text);
   const issues: RosterIssue[] = [];
   if (!table.length) return { rows: [], issues: [{ code: 'empty' }] };
-  const header = table[0].map((h) => h.toLowerCase());
+  const header = table[0].map(norm);
   const col = (k: string) => header.findIndex((h) => HEADERS[k].includes(h));
-  const idx = { name: col('name'), partner: col('partner'), team: col('team') };
+  const idx = Object.fromEntries(Object.keys(HEADERS).map((k) => [k, col(k)])) as Record<string, number>;
   if (idx.name < 0) return { rows: [], issues: [{ code: 'no_header' }] };
+  const cell = (r: string[], k: string, max = 60) => (idx[k] >= 0 ? (r[idx[k]] ?? '') : '').slice(0, max);
   const rows: RosterRow[] = [];
   const seen = new Set<string>();
   table.slice(1).forEach((r, i) => {
     const line = i + 2;
-    const name = (r[idx.name] ?? '').slice(0, 60);
+    const name = cell(r, 'name');
     if (!name) return issues.push({ line, code: 'missing_name' });
-    const rawTeam = idx.team >= 0 ? (r[idx.team] ?? '').replace(/^tim\s*/i, '') : '';
+    const rawTeam = cell(r, 'team').replace(/^(tim|kelompok|triad)\s*/i, '');
     const team = rawTeam ? Number(rawTeam) : null;
     if (team != null && (!Number.isInteger(team) || team < 1 || team > 99))
-      return issues.push({ line, code: 'bad_team', params: { value: r[idx.team] } });
-    const partner = (idx.partner >= 0 ? (r[idx.partner] ?? '') : '').slice(0, 60);
+      return issues.push({ line, code: 'bad_team', params: { value: cell(r, 'team') } });
+    const rawSurvey = cell(r, 'survey');
+    let survey: string | null = null;
+    if (rawSurvey) {
+      const found = surveys.find((x) => norm(x.key) === norm(rawSurvey) || norm(x.title) === norm(rawSurvey));
+      if (!found) return issues.push({ line, code: 'bad_survey', params: { value: rawSurvey } });
+      survey = found.key;
+    }
+    const partner = cell(r, 'partner');
     const key = `${name.toLowerCase()}|${partner.toLowerCase()}`;
     if (seen.has(key)) return issues.push({ line, code: 'duplicate', params: { name } });
     seen.add(key);
-    rows.push({ line, name, partner, team });
+    rows.push({
+      line,
+      name,
+      partner,
+      survey,
+      team,
+      persona1: cell(r, 'persona1') || null,
+      persona2: cell(r, 'persona2') || null,
+    });
   });
   if (!rows.length && !issues.length) issues.push({ code: 'empty' });
   return { rows, issues };
 }
 
-/**
- * Places everyone in a team of TEAM_SIZE. Rows with a team number stay there; the rest fill open slots with
- * as few colleagues from the same partner as possible. `team_full` blocks the import; `short` is a warning.
- */
-export function assignTeams(rows: RosterRow[]): { teams: RosterRow[][]; issues: RosterIssue[] } {
-  const issues: RosterIssue[] = [];
-  const fixed = rows.map((r) => r.team).filter((t): t is number => t != null);
-  const n = Math.max(Math.ceil(rows.length / TEAM_SIZE), ...fixed, rows.length ? 1 : 0);
-  const teams: RosterRow[][] = Array.from({ length: n }, () => []);
+type Group = { number: number | null; survey: string; members: RosterRow[] };
 
-  for (const r of rows.filter((x) => x.team != null)) {
-    const t = teams[r.team! - 1];
-    if (t.length >= TEAM_SIZE) issues.push({ line: r.line, code: 'team_full', params: { team: r.team! } });
-    else t.push(r);
-  }
-
-  // Largest partner groups first, so they are spread before the slots run out.
-  const free = rows.filter((x) => x.team == null);
-  const size = new Map<string, number>();
-  for (const r of free) size.set(r.partner, (size.get(r.partner) ?? 0) + 1);
-  free.sort(
-    (a, b) => size.get(b.partner)! - size.get(a.partner)! || a.partner.localeCompare(b.partner) || a.line - b.line,
-  );
-  for (const r of free) {
-    let best = -1;
-    let bestCost: number[] = [];
-    teams.forEach((t, i) => {
-      if (t.length >= TEAM_SIZE) return;
-      const cost = [r.partner ? t.filter((m) => m.partner === r.partner).length : 0, t.length, i];
-      if (best < 0 || lexLess(cost, bestCost)) {
-        best = i;
-        bestCost = cost;
-      }
-    });
-    teams[best].push(r);
-  }
-
-  balancePartners(teams);
-
-  teams.forEach((t, i) => {
-    if (t.length < TEAM_SIZE) issues.push({ code: 'short', params: { team: i + 1, missing: TEAM_SIZE - t.length } });
-    t.sort((a, b) => a.line - b.line);
+/** Cost of adding a row to a group: same-partner colleagues first, then group size. */
+function cheapest(r: RosterRow, groups: Group[], cap: number): Group | null {
+  let best: Group | null = null;
+  let bestCost: number[] = [];
+  groups.forEach((g, i) => {
+    if (g.members.length >= cap) return;
+    const cost = [r.partner ? g.members.filter((m) => m.partner === r.partner).length : 0, g.members.length, i];
+    if (!best || lexLess(cost, bestCost)) {
+      best = g;
+      bestCost = cost;
+    }
   });
+  return best;
+}
+
+/**
+ * Places everyone in a group of 3, with leftovers making groups of 4. Rows with a group number stay there.
+ * Groups never mix surveys. Persona keys are checked and filled for groups whose survey is known.
+ * Blocking issues: team_full, mixed_survey, bad_persona, persona_needs_survey, empty_team. `short` is a warning.
+ */
+export function assignTeams(
+  rows: RosterRow[],
+  surveys: SurveyCatalog[] = [],
+): { teams: TeamPlan[]; issues: RosterIssue[] } {
+  const issues: RosterIssue[] = [];
+  const fixed = new Map<number, Group>();
+  for (const r of rows.filter((x) => x.team != null)) {
+    const g = fixed.get(r.team!) ?? { number: r.team!, survey: '', members: [] };
+    fixed.set(r.team!, g);
+    if (g.members.length >= MAX_GROUP) {
+      issues.push({ line: r.line, code: 'team_full', params: { team: r.team! } });
+      continue;
+    }
+    if (r.survey && g.survey && r.survey !== g.survey) {
+      issues.push({ line: r.line, code: 'mixed_survey', params: { team: r.team! } });
+      continue;
+    }
+    if (r.survey) g.survey = r.survey;
+    g.members.push(r);
+  }
+
+  // Free rows by survey, largest partner groups first so they are spread before the slots run out.
+  const groups: Group[] = [...fixed.values()].sort((a, b) => a.number! - b.number!);
+  const free = rows.filter((x) => x.team == null);
+  const pools = [...new Set([...groups.map((g) => g.survey), ...free.map((r) => r.survey ?? '')])];
+  for (const pool of pools) {
+    const mine = free.filter((r) => (r.survey ?? '') === pool);
+    const size = new Map<string, number>();
+    for (const r of mine) size.set(r.partner, (size.get(r.partner) ?? 0) + 1);
+    mine.sort(
+      (a, b) => size.get(b.partner)! - size.get(a.partner)! || a.partner.localeCompare(b.partner) || a.line - b.line,
+    );
+    const poolGroups = groups.filter((g) => g.survey === pool);
+    const open = poolGroups.reduce((n, g) => n + Math.max(0, MIN_GROUP - g.members.length), 0);
+    const fresh: Group[] = Array.from({ length: Math.floor(Math.max(0, mine.length - open) / MIN_GROUP) }, () => ({
+      number: null,
+      survey: pool,
+      members: [],
+    }));
+    const all = [...poolGroups, ...fresh];
+    for (const r of mine) {
+      const g =
+        cheapest(r, all, MIN_GROUP) ??
+        // Leftovers turn a triad of this survey into a group of four; new groups first, so fixed ones stay as set.
+        cheapest(r, [...fresh, ...poolGroups], MAX_GROUP) ??
+        (() => {
+          const g: Group = { number: null, survey: pool, members: [] };
+          fresh.push(g);
+          all.push(g);
+          return g;
+        })();
+      g.members.push(r);
+    }
+    balancePartners(all.map((g) => g.members));
+    groups.push(...fresh);
+  }
+
+  // New groups take the lowest free numbers.
+  const used = new Set(groups.map((g) => g.number).filter((n): n is number => n != null));
+  let next = 1;
+  for (const g of groups)
+    if (g.number == null) {
+      while (used.has(next)) next++;
+      g.number = next;
+      used.add(next);
+    }
+  groups.sort((a, b) => a.number! - b.number!);
+  const max = groups.length ? groups[groups.length - 1].number! : 0;
+  for (let n = 1; n <= max; n++) if (!used.has(n)) issues.push({ code: 'empty_team', params: { team: n } });
+
+  const teams: TeamPlan[] = groups
+    .filter((g) => g.members.length)
+    .map((g) => {
+      g.members.sort((a, b) => a.line - b.line);
+      if (g.members.length < MIN_GROUP)
+        issues.push({ code: 'short', params: { team: g.number!, missing: MIN_GROUP - g.members.length } });
+      const cat = surveys.find((x) => x.key === g.survey);
+      let personas: TeamPlan['personas'] = null;
+      if (cat) {
+        const resolve = (r: RosterRow, v: string | null) => {
+          if (!v) return null;
+          const p = cat.personas.find((x) => norm(x.key) === norm(v) || norm(x.name) === norm(v));
+          if (!p) issues.push({ line: r.line, code: 'bad_persona', params: { value: v, survey: cat.title } });
+          return p?.key ?? null;
+        };
+        personas = defaultPersonas(
+          g.members.map((m) => ({ persona1: resolve(m, m.persona1), persona2: resolve(m, m.persona2) })),
+          cat.personas.map((x) => x.key),
+        );
+      } else
+        for (const m of g.members)
+          if (m.persona1 || m.persona2) issues.push({ line: m.line, code: 'persona_needs_survey' });
+      return {
+        number: g.number!,
+        survey: g.survey || null,
+        members: g.members.map((m, i) => ({ ...m, seat: i + 1 })),
+        personas,
+      };
+    });
   return { teams, issues };
 }
 
-/** Same-partner pairs in a team (a partner with k people adds k - 1). */
+/** Same-partner pairs in a group (a partner with k people adds k - 1). */
 function duplicates(t: RosterRow[]): number {
   const c = new Map<string, number>();
   for (const m of t) if (m.partner) c.set(m.partner, (c.get(m.partner) ?? 0) + 1);
   return [...c.values()].reduce((a, k) => a + k - 1, 0);
 }
 
-/** Swaps one pair of people between two teams if that lowers same-partner pairs. */
+/** Swaps one pair of people between two groups if that lowers same-partner pairs. */
 function swapOnce(teams: RosterRow[][], a: number, b: number): boolean {
   const before = duplicates(teams[a]) + duplicates(teams[b]);
   for (const x of teams[a])
@@ -153,15 +291,15 @@ function swapOnce(teams: RosterRow[][], a: number, b: number): boolean {
       const ta = teams[a].map((m) => (m === x ? y : m));
       const tb = teams[b].map((m) => (m === y ? x : m));
       if (duplicates(ta) + duplicates(tb) < before) {
-        teams[a] = ta;
-        teams[b] = tb;
+        teams[a].splice(0, teams[a].length, ...ta);
+        teams[b].splice(0, teams[b].length, ...tb);
         return true;
       }
     }
   return false;
 }
 
-/** Swaps people between teams while that lowers same-partner pairs. Fixed rows stay. */
+/** Swaps people between groups of one survey while that lowers same-partner pairs. Fixed rows stay. */
 function balancePartners(teams: RosterRow[][]) {
   for (let pass = 0; pass < 10; pass++) {
     let improved = false;

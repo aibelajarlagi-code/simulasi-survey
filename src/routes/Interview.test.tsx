@@ -1,4 +1,4 @@
-// Fase 4: layar wawancara, daftar responden, dan observasi.
+// Layar wawancara, jadwal kelompok, dan observasi.
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, useNavigate, type NavigateFunction } from 'react-router';
@@ -56,6 +56,9 @@ function interview(over: Record<string, unknown> = {}) {
       startedAt: '2026-11-06T02:00:00Z',
       submittedAt: null,
       enumerator: { id: 'pt_2', name: 'Bunga H.' },
+      respondent: 'Cahyo O.',
+      session: 2,
+      round: 2,
       canEdit: true,
     },
     persona: { key: 'r1', name: 'Pedagang A', profile: 'Pasar A', difficulty: 1 },
@@ -123,26 +126,31 @@ beforeEach(() => {
       if (path === '/interviews' && method === 'GET')
         return json({
           open: true,
-          respondents: [
+          phase: 'session2',
+          session: 2,
+          round: 2,
+          slots: [
             {
-              key: 'r1',
-              name: 'Pedagang A',
-              profile: 'Pasar A',
-              channel: 'face_to_face',
-              difficulty: 1,
-              assignedTo: null,
-              interview: null,
-              canStart: true,
+              session: 1,
+              round: 1,
+              current: false,
+              enumerator: { id: 'pt_1', name: 'Andi A.' },
+              respondent: { id: 'pt_2', name: 'Bunga H.' },
+              observers: [{ id: 'pt_3', name: 'Cahyo O.' }],
+              persona: { key: 'r2', name: 'Pedagang B', profile: 'Pasar A', channel: 'phone', difficulty: 2 },
+              interview: { id: 'iv9', status: 'submitted', answered: 10 },
+              canStart: false,
             },
             {
-              key: 'r2',
-              name: 'Pedagang B',
-              profile: 'Pasar A',
-              channel: 'phone',
-              difficulty: 2,
-              assignedTo: null,
-              interview: { id: 'iv9', status: 'submitted', enumerator: 'Cahyo O.', answered: 10 },
-              canStart: false,
+              session: 2,
+              round: 2,
+              current: true,
+              enumerator: { id: 'pt_2', name: 'Bunga H.' },
+              respondent: { id: 'pt_3', name: 'Cahyo O.' },
+              observers: [{ id: 'pt_1', name: 'Andi A.' }],
+              persona: { key: 'r1', name: 'Pedagang A', profile: 'Pasar A', channel: 'face_to_face', difficulty: 1 },
+              interview: null,
+              canStart: true,
             },
           ],
         });
@@ -280,15 +288,14 @@ describe('wawancara satu pertanyaan per layar', () => {
   });
 });
 
-describe('daftar responden', () => {
-  it('Mulai membuat wawancara lalu membuka pertanyaan pertama', async () => {
+describe('jadwal kelompok', () => {
+  it('jadwal per sesi; Mulai membuat wawancara ronde ini lalu membuka pertanyaan pertama', async () => {
     renderAt('/wawancara');
-    expect(await screen.findByText('Pedagang B')).toBeInTheDocument();
-    expect(screen.getByText(/10 terjawab · oleh Cahyo O\./)).toBeInTheDocument();
+    expect(await screen.findByText(id.interviews.interviews('Andi A.', 'Bunga H.'))).toBeInTheDocument();
+    expect(screen.getByText(id.interviews.answered(10))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(id.interviews.plays('Pedagang A')))).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: id.interviews.start }));
-    await waitFor(() =>
-      expect(calls).toContainEqual({ method: 'POST', path: '/interviews', body: { personaKey: 'r1' } }),
-    );
+    await waitFor(() => expect(calls).toContainEqual({ method: 'POST', path: '/interviews', body: {} }));
     expect(await screen.findByText(QUESTIONS[0].text)).toBeInTheDocument();
   });
 });

@@ -1,10 +1,12 @@
-// Wawancara. Kriteria: enumerator menyelesaikan satu wawancara, versi `entry` tercatat.
+// Wawancara per ronde. Kriteria: enumerator ronde itu menyelesaikan wawancaranya, versi `entry` tercatat.
+// Persona tim 1 (seed): kursi 1 r1/r4, kursi 2 r2/r3, kursi 3 r3/r1. Sesi 2 ronde 2: kursi 2 mewawancarai
+// kursi 3 yang memerankan r1 (Bu Sari).
 import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
 import { api, calmAnswers, joinAs, staff, TEAM_A, TEAM_B } from './helpers';
 import { setEventPhase } from './phase';
 
-const setPhase = (phase: string) => setEventPhase(env.DB, phase);
+const setPhase = (phase: string, round = 1) => setEventPhase(env.DB, phase, round);
 const SPE = 'UKN6RA';
 
 interface Q {
@@ -14,9 +16,9 @@ interface Q {
   history: number[];
 }
 
-async function start(team: string, member: number, personaKey: string) {
+async function start(team: string, member: number) {
   const token = await joinAs(team, member);
-  const res = await api('/interviews', { token, body: { personaKey } });
+  const res = await api('/interviews', { token, body: {} });
   return { token, id: res.json?.id as string, status: res.status };
 }
 
@@ -44,45 +46,86 @@ async function load(token: string, id: string) {
 }
 
 describe('memulai wawancara', () => {
-  it('ditolak sebelum fase wawancara dibuka dan setelah acara ditutup', async () => {
-    expect((await start(TEAM_A, 2, 'r1')).status).toBe(409);
-    await setPhase('closed');
-    expect((await start(TEAM_A, 2, 'r1')).status).toBe(409);
+  it('ditolak sebelum sesi simulasi dibuka dan setelahnya', async () => {
+    expect((await start(TEAM_A, 1)).status).toBe(409);
+    for (const phase of ['feedback', 'closed']) {
+      await setPhase(phase);
+      expect((await start(TEAM_A, 1)).status).toBe(409);
+    }
   });
 
-  it('daftar menampilkan responden kartu aktor (Bu Sari, Pak Joko) dan siapa yang bisa memulai', async () => {
-    await setPhase('interview');
-    const res = await api('/interviews', { token: await joinAs(TEAM_A, 2) });
-    expect(res.json.open).toBe(true);
-    expect(res.json.respondents.map((r: { name: string }) => r.name)).toEqual(['Bu Sari', 'Pak Joko']);
-    expect(res.json.respondents.every((r: { canStart: boolean }) => r.canStart)).toBe(true);
+  it('jadwal: tiap ronde satu wawancara, hanya enumerator ronde berjalan yang bisa memulai', async () => {
+    await setPhase('session1');
+    const res = await api('/interviews', { token: await joinAs(TEAM_A, 1) });
+    expect(res.json).toMatchObject({ open: true, session: 1, round: 1 });
+    type Slot = {
+      session: number;
+      round: number;
+      current: boolean;
+      canStart: boolean;
+      enumerator: { name: string };
+      respondent: { name: string };
+      persona: { key: string; name: string };
+    };
+    const slots = res.json.slots as Slot[];
+    expect(slots.map((x) => `${x.session}.${x.round}:${x.persona.key}`)).toEqual([
+      '1.1:r2',
+      '1.2:r3',
+      '1.3:r1',
+      '2.1:r3',
+      '2.2:r1',
+      '2.3:r4',
+    ]);
+    expect(slots[0]).toMatchObject({
+      current: true,
+      canStart: true,
+      enumerator: { name: 'Andi A.' },
+      respondent: { name: 'Bunga H.' },
+      persona: { name: 'Pak Joko' },
+    });
+    expect(slots.filter((x) => x.canStart)).toHaveLength(1);
+    const other = await api('/interviews', { token: await joinAs(TEAM_A, 2) });
+    expect(other.json.slots.some((x: Slot) => x.canStart)).toBe(false);
     const obs = await api(`/interviews?code=${TEAM_A}`, { token: await staff('observer') });
-    expect(obs.json.respondents.some((r: { canStart: boolean }) => r.canStart)).toBe(false);
+    expect(obs.json.slots.some((x: Slot) => x.canStart)).toBe(false);
   });
 
-  it('hanya enumerator; tidak bisa merebut responden enumerator lain', async () => {
-    await setPhase('interview');
-    expect((await api('/interviews', { token: await staff('observer'), body: { personaKey: 'r1' } })).status).toBe(403);
-    const first = await start(TEAM_A, 3, 'r1');
+  it('hanya enumerator ronde ini; memulai lagi membuka wawancara yang sama', async () => {
+    await setPhase('session1');
+    expect((await api('/interviews', { token: await staff('observer'), body: {} })).status).toBe(403);
+    expect((await start(TEAM_A, 2)).status).toBe(403);
+    const first = await start(TEAM_A, 1);
     expect(first.status).toBe(201);
-    const again = await api('/interviews', { token: first.token, body: { personaKey: 'r1' } });
+    const again = await api('/interviews', { token: first.token, body: {} });
     expect(again.json.id).toBe(first.id);
-    expect((await start(TEAM_A, 2, 'r1')).status).toBe(409);
-    const list = await api('/interviews', { token: await joinAs(TEAM_A, 2) });
-    expect(list.json.respondents.find((r: { key: string }) => r.key === 'r1').canStart).toBe(false);
+    const iv = await load(first.token, first.id);
+    expect(iv.interview).toMatchObject({ session: 1, round: 1, respondent: 'Bunga H.' });
+    expect(iv.persona.name).toBe('Pak Joko');
   });
 
-  it('responden cadangan dan responden dari instrumen lain ditolak', async () => {
-    await setPhase('interview');
-    expect((await start(TEAM_A, 2, 'r5')).status).toBe(404);
-    expect((await start(TEAM_A, 2, 'tidak-ada')).status).toBe(404);
+  it('ronde berikutnya: wawancara lama tetap bisa diselesaikan; triad istirahat di ronde 4', async () => {
+    await setPhase('session1');
+    const first = await start(TEAM_A, 1);
+    await setPhase('session1', 2);
+    // Joining again replaces the session token.
+    const later = await start(TEAM_A, 1);
+    expect(later.status).toBe(403);
+    const list = await api('/interviews', { token: later.token });
+    expect(list.json.slots[0]).toMatchObject({ current: false, canStart: true });
+    const body = { answers: { gula: { amount: 18000, unit: 'kg', period: 'hari ini' } } };
+    expect((await api(`/interviews/${first.id}/draft`, { token: later.token, method: 'PUT', body })).status).toBe(200);
+    expect((await start(TEAM_A, 2)).status).toBe(201);
+    await setPhase('session1', 4);
+    expect((await api('/interviews', { token: later.token, body: {} })).status).toBe(409);
+    await setPhase('feedback');
+    expect((await api(`/interviews/${first.id}/draft`, { token: later.token, method: 'PUT', body })).status).toBe(409);
   });
 });
 
 describe('isi wawancara', () => {
   it('memuat pertanyaan, riwayat responden ini, dan hanya pemiliknya yang bisa mengedit', async () => {
-    await setPhase('interview');
-    const { token, id } = await start(TEAM_A, 2, 'r1');
+    await setPhase('session2', 2);
+    const { token, id } = await start(TEAM_A, 2);
     const iv = await load(token, id);
     expect(iv.questions).toHaveLength(21);
     expect(iv.questions[0]).toMatchObject({
@@ -98,8 +141,8 @@ describe('isi wawancara', () => {
   });
 
   it('draf tersimpan otomatis; kunci yang tidak dikenal dibuang; hanya pemilik', async () => {
-    await setPhase('interview');
-    const { token, id } = await start(TEAM_A, 2, 'r1');
+    await setPhase('session2', 2);
+    const { token, id } = await start(TEAM_A, 2);
     const body = {
       answers: { gula: { amount: 18000, unit: 'kg', period: 'hari ini' }, palsu: { amount: 1 } },
       flags: ['terburu_buru', 'bukan'],
@@ -117,16 +160,16 @@ describe('isi wawancara', () => {
 
 describe('mengirim wawancara', () => {
   it('menolak wawancara yang belum lengkap dan menyebut apa yang kurang', async () => {
-    await setPhase('interview');
-    const { token, id } = await start(TEAM_A, 2, 'r1');
+    await setPhase('session2', 2);
+    const { token, id } = await start(TEAM_A, 2);
     const res = await api(`/interviews/${id}/submit`, { token, method: 'POST' });
     expect(res.status).toBe(400);
     expect(res.json.problems.missing).toHaveLength(21);
   });
 
   it('wawancara selesai dan setiap jawaban tercatat sebagai versi entry', async () => {
-    await setPhase('interview');
-    const { token, id } = await start(TEAM_A, 2, 'r1');
+    await setPhase('session2', 2);
+    const { token, id } = await start(TEAM_A, 2);
     const iv = await load(token, id);
     await api(`/interviews/${id}/draft`, {
       token,
@@ -155,8 +198,8 @@ describe('mengirim wawancara', () => {
   });
 
   it('skip logic: jawaban pada cabang yang tidak dilalui tidak tercatat', async () => {
-    await setPhase('interview');
-    const { token, id } = await start(SPE, 2, 'r1');
+    await setPhase('session2', 2);
+    const { token, id } = await start(SPE, 2);
     const iv = await load(token, id);
     expect(iv.questions.find((q: Q) => q.key === 'eksp_jual_3_tetap').showIf).toEqual({
       any: [{ q: 'eksp_jual_3', in: [1] }],
@@ -176,8 +219,8 @@ describe('mengirim wawancara', () => {
   });
 
   it('anomali harga komoditas wajib alasan (tanpa tiga konfirmasi); tersimpan di nilai versi', async () => {
-    await setPhase('interview');
-    const { token, id } = await start(TEAM_A, 2, 'r1');
+    await setPhase('session2', 2);
+    const { token, id } = await start(TEAM_A, 2);
     const iv = await load(token, id);
     const answers = calmAnswers(iv.questions, 'hari ini') as Record<string, Record<string, unknown>>;
     answers.cabai_rawit = { amount: 60000, unit: 'kg', period: 'hari ini' };
@@ -197,8 +240,8 @@ describe('mengirim wawancara', () => {
   });
 
   it('wawancara telepon wajib bukti rekaman (SPE)', async () => {
-    await setPhase('interview');
-    const { token, id } = await start(SPE, 2, 'r3');
+    await setPhase('session2', 1);
+    const { token, id } = await start(SPE, 1);
     const iv = await load(token, id);
     expect(iv.interview.channel).toBe('phone');
     const answers = calmAnswers(iv.questions, 'bulan ini');
@@ -216,9 +259,9 @@ describe('mengirim wawancara', () => {
   });
 
   it('jawaban yang sudah dikirim menjadi pembanding (median) untuk wawancara berikutnya', async () => {
-    await setPhase('interview');
-    for (const [member, persona] of [[3, 'r2']] as const) {
-      const { token, id } = await start(TEAM_A, member, persona);
+    await setPhase('session2', 1);
+    for (const member of [1]) {
+      const { token, id } = await start(TEAM_A, member);
       const iv = await load(token, id);
       await api(`/interviews/${id}/draft`, {
         token,
@@ -227,7 +270,8 @@ describe('mengirim wawancara', () => {
       });
       expect((await api(`/interviews/${id}/submit`, { token, method: 'POST' })).status).toBe(200);
     }
-    const { token, id } = await start(TEAM_A, 2, 'r1');
+    await setPhase('session2', 2);
+    const { token, id } = await start(TEAM_A, 2);
     expect((await load(token, id)).peers.telur).toHaveLength(1);
   });
 });
@@ -236,8 +280,8 @@ describe('foto bukti', () => {
   const PNG = btoa(String.fromCharCode(137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 0));
 
   it('unggah, lihat oleh rekan tim, tidak oleh tim lain, dan hapus', async () => {
-    await setPhase('interview');
-    const { token, id } = await start(TEAM_A, 2, 'r1');
+    await setPhase('session2', 2);
+    const { token, id } = await start(TEAM_A, 2);
     const up = await api(`/interviews/${id}/photos`, {
       token,
       body: { questionKey: 'gula', mime: 'image/png', data: PNG },
@@ -252,8 +296,8 @@ describe('foto bukti', () => {
   });
 
   it('menolak jenis file lain dan lebih dari tiga foto per pertanyaan', async () => {
-    await setPhase('interview');
-    const { token, id } = await start(TEAM_A, 2, 'r1');
+    await setPhase('session2', 2);
+    const { token, id } = await start(TEAM_A, 2);
     expect(
       (
         await api(`/interviews/${id}/photos`, {
@@ -273,8 +317,8 @@ describe('foto bukti', () => {
 
 describe('observasi', () => {
   it('observer menandai 15 indikator Ya / Tidak / Tidak berlaku dengan catatan; peserta tidak bisa', async () => {
-    await setPhase('interview');
-    const { id } = await start(TEAM_A, 2, 'r1');
+    await setPhase('session2', 2);
+    const { id } = await start(TEAM_A, 2);
     const obs = await staff('observer');
     const list = await api(`/observations?code=${TEAM_A}`, { token: obs });
     expect(list.json.indicators).toHaveLength(15);

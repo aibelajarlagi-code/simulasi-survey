@@ -6,15 +6,35 @@ import { api } from '../../lib/api';
 import { POLL_MS } from '../../lib/session';
 
 export interface SetupData {
-  event: { name: string; eventDate: string; phase: string; joinCode: string; weights: Record<string, number> };
-  clusters: { key: string; name: string; instruments: { key: string; title: string }[] }[];
+  event: {
+    name: string;
+    eventDate: string;
+    phase: string;
+    round: number;
+    maxRound: number;
+    joinCode: string;
+    weights: Record<string, number>;
+  };
+  clusters: {
+    key: string;
+    name: string;
+    instruments: { key: string; title: string; personas: { key: string; name: string }[] }[];
+  }[];
   teams: {
     code: string;
     name: string;
     clusterKey: string;
     surveyKey: string;
     interviews: number;
-    members: { name: string; partner: string | null; role: string; joined: boolean }[];
+    members: {
+      name: string;
+      partner: string | null;
+      role: string;
+      seat: number | null;
+      joined: boolean;
+      persona1: string | null;
+      persona2: string | null;
+    }[];
   }[];
 }
 
@@ -38,7 +58,8 @@ export interface MonitorTeam {
 export const useMonitor = () =>
   useQuery({
     queryKey: ['panelMonitor'],
-    queryFn: () => api<{ phase: string; teams: MonitorTeam[] }>('/facilitator/monitor'),
+    queryFn: () =>
+      api<{ phase: string; round: number; maxRound: number; teams: MonitorTeam[] }>('/facilitator/monitor'),
     refetchInterval: POLL_MS,
     refetchIntervalInBackground: false,
   });

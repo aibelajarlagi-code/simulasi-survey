@@ -6,7 +6,10 @@ CREATE TABLE events (
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   name TEXT NOT NULL,
   event_date TEXT NOT NULL,
-  phase TEXT NOT NULL DEFAULT 'setup' CHECK (phase IN ('setup', 'interview', 'closed')),
+  -- Persiapan → Sesi 1 (kertas) → Sesi 2 (aplikasi) → Umpan balik → Selesai.
+  phase TEXT NOT NULL DEFAULT 'setup' CHECK (phase IN ('setup', 'session1', 'session2', 'feedback', 'closed')),
+  -- Ronde berjalan dalam sesi. Triad memakai ronde 1-3; kelompok berempat sampai ronde 4.
+  round INTEGER NOT NULL DEFAULT 1 CHECK (round BETWEEN 1 AND 4),
   join_code TEXT NOT NULL UNIQUE,
   facilitator_pin_hash TEXT NOT NULL,
   settings TEXT NOT NULL DEFAULT '{}' CHECK (json_valid(settings))
@@ -55,9 +58,15 @@ CREATE TABLE participants (
   display_name TEXT NOT NULL,
   partner_name TEXT,
   role TEXT NOT NULL CHECK (role IN ('enumerator', 'facilitator', 'observer')),
+  -- Urutan di kelompok (1-4); menentukan giliran peran tiap ronde.
+  seat INTEGER CHECK (seat BETWEEN 1 AND 4),
+  -- Persona yang diperankan peserta ini saat menjadi responden di sesi 1 dan sesi 2.
+  persona1_id TEXT,
+  persona2_id TEXT,
   CHECK ((role IN ('facilitator', 'observer')) OR team_id IS NOT NULL)
 );
 CREATE INDEX participants_team ON participants (team_id);
+CREATE UNIQUE INDEX participants_seat ON participants (team_id, seat) WHERE seat IS NOT NULL;
 CREATE UNIQUE INDEX participants_auth ON participants (auth_uid) WHERE auth_uid IS NOT NULL;
 
 CREATE TABLE questions (
@@ -110,6 +119,11 @@ CREATE TABLE interviews (
   team_id TEXT NOT NULL REFERENCES teams (id) ON DELETE CASCADE,
   enumerator_id TEXT REFERENCES participants (id),
   persona_id TEXT NOT NULL REFERENCES personas (id),
+  -- Sesi 1: dicatat di kertas lalu diketik; sesi 2: langsung di aplikasi.
+  session INTEGER NOT NULL CHECK (session IN (1, 2)),
+  round INTEGER NOT NULL CHECK (round BETWEEN 1 AND 4),
+  -- Peserta yang memerankan persona.
+  respondent_id TEXT REFERENCES participants (id),
   channel TEXT NOT NULL CHECK (channel IN ('face_to_face', 'phone', 'online_self_fill')),
   status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'in_progress', 'submitted', 'nonresponse')),
   quality_flags TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(quality_flags)),
@@ -117,7 +131,7 @@ CREATE TABLE interviews (
   submitted_at TEXT,
   -- Draf yang disimpan otomatis. Record dibuat saat wawancara dikirim.
   draft TEXT NOT NULL DEFAULT '{}' CHECK (json_valid(draft)),
-  UNIQUE (team_id, persona_id)
+  UNIQUE (team_id, session, round)
 );
 CREATE INDEX interviews_team ON interviews (team_id);
 

@@ -4,7 +4,8 @@ import { HTTPException } from 'hono/http-exception';
 import { assignTeams, isBlocking, readRoster } from '../../shared/roster';
 import { requireRole } from '../lib/access';
 import { csvResponse } from '../lib/csv';
-import { resetStatements, rosterStatements } from '../lib/event';
+import { loadCatalog, personaIds, resetStatements, rosterStatements } from '../lib/event';
+import { maxRound } from '../lib/rounds';
 import { COMPONENTS, computeScores, loadScoreFacts } from '../lib/scoring';
 import type { AppEnv, Phase } from '../lib/types';
 
@@ -15,9 +16,17 @@ const TEAM_ORDER = 'CAST(SUBSTR(t.name, 5) AS INTEGER)';
 
 async function eventRow(db: D1Database, eventId: string) {
   return (await db
-    .prepare('SELECT id, name, event_date, phase, join_code, settings FROM events WHERE id = ?')
+    .prepare('SELECT id, name, event_date, phase, round, join_code, settings FROM events WHERE id = ?')
     .bind(eventId)
-    .first<{ id: string; name: string; event_date: string; phase: Phase; join_code: string; settings: string }>())!;
+    .first<{
+      id: string;
+      name: string;
+      event_date: string;
+      phase: Phase;
+      round: number;
+      join_code: string;
+      settings: string;
+    }>())!;
 }
 
 // ---------- Setup ----------
@@ -40,7 +49,10 @@ panel.get('/setup', async (c) => {
       .bind(eventId),
     db
       .prepare(
-        'SELECT team_id, display_name, partner_name, role, auth_uid IS NOT NULL AS joined FROM participants WHERE event_id = ? AND team_id IS NOT NULL ORDER BY id',
+        `SELECT u.team_id, u.display_name, u.partner_name, u.role, u.seat, u.auth_uid IS NOT NULL AS joined,
+           p1.key AS persona1, p2.key AS persona2
+         FROM participants u LEFT JOIN personas p1 ON p1.id = u.persona1_id LEFT JOIN personas p2 ON p2.id = u.persona2_id
+         WHERE u.event_id = ? AND u.team_id IS NOT NULL ORDER BY u.seat, u.id`,
       )
       .bind(eventId),
     db
@@ -56,21 +68,36 @@ panel.get('/setup', async (c) => {
     display_name: string;
     partner_name: string | null;
     role: string;
+    seat: number | null;
     joined: number;
+    persona1: string | null;
+    persona2: string | null;
   }[];
+  const catalog = await loadCatalog(db, eventId);
   const ivCount = new Map((ivs.results as { team_id: string; n: number }[]).map((r) => [r.team_id, r.n]));
   return c.json({
     event: {
       name: ev.name,
       eventDate: ev.event_date,
       phase: ev.phase,
+      round: ev.round,
+      maxRound: await maxRound(db, eventId),
       joinCode: ev.join_code,
       weights: (JSON.parse(ev.settings) as { scoring_weights?: Record<string, number> }).scoring_weights ?? {},
     },
     clusters: (clusters.results as { key: string; name: string }[]).map((cl) => ({
       key: cl.key,
       name: cl.name,
-      instruments: ins.filter((i) => i.cluster_key === cl.key).map((i) => ({ key: i.survey_key, title: i.title })),
+      instruments: ins
+        .filter((i) => i.cluster_key === cl.key)
+        .map((i) => ({
+          key: i.survey_key,
+          title: i.title,
+          personas: (catalog.find((e) => e.key === i.survey_key)?.personas ?? []).map((p) => ({
+            key: p.key,
+            name: p.name,
+          })),
+        })),
     })),
     teams: (teams.results as { id: string; code: string; name: string; cluster_key: string; survey_key: string }[]).map(
       (t) => ({
@@ -81,7 +108,15 @@ panel.get('/setup', async (c) => {
         interviews: ivCount.get(t.id) ?? 0,
         members: members
           .filter((m) => m.team_id === t.id)
-          .map((m) => ({ name: m.display_name, partner: m.partner_name, role: m.role, joined: !!m.joined })),
+          .map((m) => ({
+            name: m.display_name,
+            partner: m.partner_name,
+            role: m.role,
+            seat: m.seat,
+            joined: !!m.joined,
+            persona1: m.persona1,
+            persona2: m.persona2,
+          })),
       }),
     ),
   });
@@ -125,25 +160,18 @@ panel.post('/roster', async (c) => {
   const { csv } = (await c.req.json().catch(() => ({}))) as { csv?: unknown };
   if (typeof csv !== 'string' || csv.length > 100_000)
     throw new HTTPException(400, { message: 'Berkas CSV tidak valid.' });
-  const read = readRoster(csv);
-  const plan = assignTeams(read.rows);
+  const catalog = await loadCatalog(db, ev.id);
+  const read = readRoster(csv, catalog);
+  const plan = assignTeams(read.rows, catalog);
   const issues = [...read.issues, ...plan.issues];
   if (issues.some(isBlocking) || !read.rows.length) return c.json({ error: 'Periksa kembali isi CSV.', issues }, 400);
-  const [existing, clusters] = await db.batch([
-    db.prepare('SELECT id, code, name FROM teams WHERE event_id = ?').bind(ev.id),
-    db
-      .prepare(
-        'SELECT c.id, c.key, (SELECT i.id FROM instruments i WHERE i.cluster_id = c.id ORDER BY i.id LIMIT 1) AS instrumentId FROM clusters c WHERE c.event_id = ? ORDER BY c.id',
-      )
-      .bind(ev.id),
-  ]);
-  const { statements, codes } = rosterStatements(
-    db,
-    ev.id,
-    plan.teams,
-    existing.results as { id: string; code: string; name: string }[],
-    clusters.results as { id: string; key: string; instrumentId: string | null }[],
-  );
+  const existing = await db
+    .prepare(
+      'SELECT t.id, t.code, t.name, i.survey_key FROM teams t LEFT JOIN instruments i ON i.id = t.instrument_id WHERE t.event_id = ?',
+    )
+    .bind(ev.id)
+    .all<{ id: string; code: string; name: string; survey_key: string | null }>();
+  const { statements, codes } = rosterStatements(db, ev.id, plan.teams, existing.results, catalog);
   await db.batch([...resetStatements(db, ev.id), ...statements]);
   return c.json({ teams: codes.length, participants: read.rows.length, issues });
 });
@@ -168,8 +196,23 @@ panel.put('/teams/:code', async (c) => {
     .bind(String(surveyKey ?? ''), eventId)
     .first<{ id: string; cluster_id: string }>();
   if (!ins) throw new HTTPException(400, { message: 'Survei tidak dikenal.' });
+  // The members' personas belong to the old survey; they get the new survey's defaults.
+  const entry = (await loadCatalog(db, eventId)).find((e) => e.instrumentId === ins.id)!;
+  const people = await db
+    .prepare('SELECT id FROM participants WHERE team_id = ? ORDER BY seat, id')
+    .bind(team.id)
+    .all<{ id: string }>();
+  const ids = personaIds(
+    entry,
+    people.results.map(() => ({ persona1: null, persona2: null })),
+  );
   await db.batch([
     db.prepare('UPDATE teams SET instrument_id = ?, cluster_id = ? WHERE id = ?').bind(ins.id, ins.cluster_id, team.id),
+    ...people.results.map((m, i) =>
+      db
+        .prepare('UPDATE participants SET persona1_id = ?, persona2_id = ? WHERE id = ?')
+        .bind(ids[i].persona1, ids[i].persona2, m.id),
+    ),
   ]);
   return c.json({ saved: true });
 });
@@ -224,6 +267,8 @@ panel.get('/monitor', async (c) => {
     ivRows.find((r) => r.team_id === teamId && r.status === status)?.n ?? 0;
   return c.json({
     phase: ev.phase,
+    round: ev.round,
+    maxRound: await maxRound(db, ev.id),
     teams: (
       teams.results as { id: string; code: string; name: string; cluster: string; instrument: string | null }[]
     ).map((t) => ({
@@ -482,10 +527,12 @@ panel.get('/observations/summary', async (c) => {
 /** The whole event's data as CSV, one row per record version. Raw values stay as JSON. */
 panel.get('/export.csv', async (c) => {
   const { results } = await c.env.DB.prepare(
-    `SELECT t.name AS team, t.code, i.id AS interview_id, p.name AS persona, e.display_name AS enumerator, q.label,
+    `SELECT t.name AS team, t.code, ins.survey_key AS survey, i.session, i.round, i.id AS interview_id, p.name AS persona,
+       e.display_name AS enumerator, e.partner_name AS partner, q.label,
        v.version_no, v.change_type, v.actor_role, a.display_name AS actor, v.value, v.note, v.created_at
      FROM record_versions v JOIN records r ON r.id = v.record_id JOIN interviews i ON i.id = r.interview_id
      JOIN teams t ON t.id = i.team_id JOIN personas p ON p.id = i.persona_id JOIN questions q ON q.id = r.question_id
+     JOIN instruments ins ON ins.id = p.instrument_id
      LEFT JOIN participants e ON e.id = i.enumerator_id LEFT JOIN participants a ON a.id = v.actor_id
      WHERE t.event_id = ? ORDER BY ${TEAM_ORDER}, i.id, q.ord, v.version_no`,
   )
@@ -496,9 +543,13 @@ panel.get('/export.csv', async (c) => {
     [
       'tim',
       'kode_tim',
+      'survei',
+      'sesi',
+      'ronde',
       'wawancara',
       'responden',
       'enumerator',
+      'lembaga_enumerator',
       'pertanyaan',
       'versi',
       'jenis_perubahan',
@@ -511,9 +562,13 @@ panel.get('/export.csv', async (c) => {
     results.map((r) => [
       r.team,
       r.code,
+      r.survey,
+      r.session,
+      r.round,
       r.interview_id,
       r.persona,
       r.enumerator,
+      r.partner,
       r.label,
       r.version_no,
       r.change_type,

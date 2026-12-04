@@ -6,59 +6,83 @@ import { Button, Card, ErrorText, Pill } from '../../components/ui';
 import { id } from '../../i18n/id';
 import { api, downloadFile, setViewTeam } from '../../lib/api';
 import { time } from '../../lib/format';
-import { EVENT_PHASES, phaseStep } from '../../lib/stages';
+import { EVENT_PHASES, isSessionPhase, phaseStep } from '../../lib/stages';
 import { useMonitor, useSetup } from './data';
 
 export function PhaseControl() {
   const client = useQueryClient();
   const setup = useSetup();
   const phase = setup.data?.event.phase;
+  const round = setup.data?.event.round ?? 1;
+  const max = setup.data?.event.maxRound ?? 3;
   const set = useMutation({
-    mutationFn: (p: string) => api('/facilitator/phase', { body: { phase: p } }),
+    mutationFn: (to: { phase: string; round?: number }) => api('/facilitator/phase', { body: to }),
     onSuccess: () => client.invalidateQueries(),
   });
   return (
-    <Card>
-      <h2 className="font-semibold">
-        {id.panel.phaseNow}: {phase ? id.phases[phase] : '…'}
-      </h2>
-      <ol className="flex flex-col gap-2">
-        {EVENT_PHASES.map((p, i) => {
-          const current = !!phase && phaseStep(phase) === i;
-          const past = phase ? phaseStep(phase) > i : false;
-          return (
-            <li
-              key={p}
-              className={`flex flex-col gap-2 rounded-lg border px-3 py-3 sm:flex-row sm:items-center sm:justify-between ${current ? 'border-2 border-primary bg-active' : 'border-line'}`}
-              aria-current={current ? 'step' : undefined}
+    <div className="flex flex-col gap-4">
+      {phase && isSessionPhase(phase) && (
+        <Card className="border-2 border-primary">
+          <h2 className="font-semibold">
+            {id.panel.roundControl}: {id.phases[phase]} · {id.roundOf(round, max)}
+          </h2>
+          <p className="text-sm text-muted">{id.panel.roundHint(max)}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              disabled={round <= 1 || set.isPending}
+              onClick={() => set.mutate({ phase, round: round - 1 })}
             >
-              <div className="flex min-w-0 gap-3">
-                <span
-                  className={`flex size-7 flex-none items-center justify-center rounded-full text-sm font-semibold ${current ? 'bg-primary text-white' : past ? 'bg-[#dbe8f8]' : 'border border-[#9aa7c2] text-muted'}`}
-                >
-                  {i + 1}
-                </span>
-                <div className="flex min-w-0 flex-col">
-                  <b className="font-medium">{id.phases[p]}</b>
-                  <span className="text-sm text-muted">{id.panel.phaseInfo[p]}</span>
+              {id.panel.prevRound}
+            </Button>
+            <Button disabled={round >= max || set.isPending} onClick={() => set.mutate({ phase, round: round + 1 })}>
+              {id.panel.nextRound}
+            </Button>
+          </div>
+        </Card>
+      )}
+      <Card>
+        <h2 className="font-semibold">
+          {id.panel.phaseNow}: {phase ? id.phases[phase] : '…'}
+        </h2>
+        <ol className="flex flex-col gap-2">
+          {EVENT_PHASES.map((p, i) => {
+            const current = !!phase && phaseStep(phase) === i;
+            const past = phase ? phaseStep(phase) > i : false;
+            return (
+              <li
+                key={p}
+                className={`flex flex-col gap-2 rounded-lg border px-3 py-3 sm:flex-row sm:items-center sm:justify-between ${current ? 'border-2 border-primary bg-active' : 'border-line'}`}
+                aria-current={current ? 'step' : undefined}
+              >
+                <div className="flex min-w-0 gap-3">
+                  <span
+                    className={`flex size-7 flex-none items-center justify-center rounded-full text-sm font-semibold ${current ? 'bg-primary text-white' : past ? 'bg-[#dbe8f8]' : 'border border-[#9aa7c2] text-muted'}`}
+                  >
+                    {i + 1}
+                  </span>
+                  <div className="flex min-w-0 flex-col">
+                    <b className="font-medium">{id.phases[p]}</b>
+                    <span className="text-sm text-muted">{id.panel.phaseInfo[p]}</span>
+                  </div>
                 </div>
-              </div>
-              {!current && (
-                <Button
-                  variant="outline"
-                  className="flex-none self-start sm:self-center"
-                  disabled={set.isPending}
-                  onClick={() => window.confirm(id.panel.phaseConfirm(id.phases[p])) && set.mutate(p)}
-                >
-                  {id.panel.setPhase}
-                </Button>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-      <ErrorText>{set.error?.message}</ErrorText>
-    </Card>
+                {!current && (
+                  <Button
+                    variant="outline"
+                    className="flex-none self-start sm:self-center"
+                    disabled={set.isPending}
+                    onClick={() => window.confirm(id.panel.phaseConfirm(id.phases[p])) && set.mutate({ phase: p })}
+                  >
+                    {id.panel.setPhase}
+                  </Button>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+        <ErrorText>{set.error?.message}</ErrorText>
+      </Card>
+    </div>
   );
 }
 
@@ -75,7 +99,12 @@ export function Monitor() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted">
-          {id.panel.phaseNow}: <b className="text-ink">{q.data ? id.phases[q.data.phase] : '…'}</b>
+          {id.panel.phaseNow}:{' '}
+          <b className="text-ink">
+            {q.data
+              ? `${id.phases[q.data.phase]}${isSessionPhase(q.data.phase) ? ` · ${id.roundOf(q.data.round, q.data.maxRound)}` : ''}`
+              : '…'}
+          </b>
         </p>
         <Link to="/proyektor" className="min-h-11 py-2 text-sm text-primary underline">
           {id.panel.projector}

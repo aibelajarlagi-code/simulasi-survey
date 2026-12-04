@@ -32,12 +32,12 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 
 ## Rencana tahap
 1. ✅ **Pangkas peran dan alur.** (selesai 4 Des) Hapus rute, layar, tabel, dan tes untuk peran non-enumerator, serah terima, injeksi, audit, mode kertas lama, keputusan, rencana lapangan, dan ganti peran. Skema disederhanakan (belum ada data produksi). Semua tes tersisa lulus.
-2. **Triad, ronde, dan impor peserta.** CSV fasilitator: nama, lembaga, survei, nomor triad, kode persona sesi 1 dan sesi 2. Fase: Persiapan → Sesi 1 ronde 1–3 → Sesi 2 ronde 1–3 → Umpan balik → Selesai. Rotasi peran dihitung otomatis. Beranda peserta menampilkan perannya di ronde berjalan dan pasangan triadnya.
+2. ✅ **Triad, ronde, dan impor peserta.** (selesai 4 Des) CSV fasilitator: nama, lembaga, survei, nomor triad, kode persona sesi 1 dan sesi 2. Fase: Persiapan → Sesi 1 ronde 1–3 → Sesi 2 ronde 1–3 → Umpan balik → Selesai. Rotasi peran dihitung otomatis. Beranda peserta menampilkan perannya di ronde berjalan dan pasangan triadnya.
 3. **Layar responden (panduan persona).** Per pertanyaan: jawaban yang harus diberikan dan cara memerankannya. Sesi 1 geser manual; sesi 2 mengikuti enumerator (tarik data tiap ±4 detik).
 4. **Observer antarpeserta.** Form observasi diisi peserta yang jadi observer di ronde itu, untuk enumerator di triadnya.
 5. **Umpan balik.** Saat fasilitator membuka fase Umpan balik, enumerator melihat jawabannya dibanding kunci, jebakan yang terpicu, dan catatan observer.
 6. **Skor, dasbor, ekspor.** Skor per peserta; rekap per lembaga dan survei untuk analisis akhir (pengelompokan hanya di belakang layar, tidak untuk diskusi tim).
-7. **Konten dan uji.** 2 persona per peserta, kartu aktor, uji perangkat, deploy ke database sendiri.
+7. **Konten dan uji.** 2 persona per peserta, kartu aktor, uji perangkat, deploy ke database sendiri. Saat ini tiap survei hanya punya 4 persona berkunci jawaban (2 utama + 2 cadangan; persona cadangan r5/r6 belum berkunci), cukup untuk triad tetapi tim berempat akan mengulang persona di sesi 2.
 
 ## Keputusan terbuka
 1. Tanggal pelatihan dan jumlah peserta (menentukan jumlah triad dan persona).
@@ -65,4 +65,5 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 ## Log sesi
 - 4 Des: folder dibuat dari Survey Floor, konfigurasi dipisahkan, dokumen asal dipindah ke `docs/asal-survey-floor/`.
 - 4 Des: keputusan format triad dicatat, rencana tahap disusun ulang (7 tahap). Tahap 1 dimulai.
+- 4 Des: Tahap 2 selesai. Fase acara: Persiapan → Sesi 1 (kertas) → Sesi 2 (aplikasi) → Umpan balik → Selesai, dengan ronde 1–3 (sampai 4 bila ada tim berempat) yang dipindah fasilitator di Panel > Fase. Rotasi: kursi r mewawancarai kursi berikutnya, sisanya observer (`shared/rotation.ts`). Impor CSV: nama, lembaga, survei, tim, persona 1, persona 2 (hanya nama wajib); sisa peserta jadi tim berempat; satu survei per tim; persona kosong diisi otomatis sehingga di sesi 2 tidak ada enumerator yang mewawancarai persona yang sudah ia kenal. Persona tanpa kunci jawaban tidak bisa dipakai. Beranda menampilkan peran di ronde berjalan dan persona yang diperankan; halaman Wawancara jadi jadwal per sesi/ronde. Ekspor CSV kini memuat survei, sesi, ronde, dan lembaga enumerator. Skema berubah lagi: jalankan `npm run db:reset`. Tes: 122 unit/API lulus, 1 E2E (tiga ronde bergiliran) lulus. Catatan teknis: saat E2E, server dev mencatat beberapa "fetch failed" tanpa memengaruhi hasil; diduga permintaan yang dibatalkan saat halaman dimuat ulang, perlu dicek di Tahap 7.
 - 4 Des: Tahap 1 selesai. Worker dan tampilan dipangkas ke peran enumerator; skema D1 jadi satu migrasi; fase acara tinggal Persiapan → Wawancara → Selesai (diganti ronde di Tahap 2). Seed: 14 tim × 3 orang. Panel fasilitator: pantauan, fase, setup, mode latihan. Cetak kertas: kartu persona, lembar catatan, lembar observer. Skor: akurasi dan probing, per tim/individu/lembaga. Tes: 111 unit/API lulus, 1 E2E lulus, typecheck dan lint bersih. Database lokal lama perlu `npm run db:reset` sekali karena skema berubah.

@@ -8,10 +8,12 @@ import { id } from '../i18n/id';
 import { setToken, setViewTeam } from '../lib/api';
 
 let role: string;
+let phase: string;
 let calls: { method: string; path: string; body: unknown }[];
 
 beforeEach(() => {
   role = 'facilitator';
+  phase = 'setup';
   calls = [];
   setToken('tok');
   setViewTeam(null);
@@ -30,8 +32,33 @@ beforeEach(() => {
         });
       if (path === '/facilitator/setup')
         return json({
-          event: { name: 'Gladi', eventDate: '2026-11-06', phase: 'setup', joinCode: 'SF0611', weights: {} },
-          clusters: [{ key: 'pasar_harga', name: 'Pasar dan Harga', instruments: [{ key: 'sph', title: 'SPH' }] }],
+          event: {
+            name: 'Gladi',
+            eventDate: '2026-11-06',
+            phase,
+            round: 2,
+            maxRound: 4,
+            joinCode: 'SF0611',
+            weights: {},
+          },
+          clusters: [
+            {
+              key: 'pasar_harga',
+              name: 'Pasar dan Harga',
+              instruments: [
+                {
+                  key: 'sph',
+                  title: 'SPH',
+                  personas: [
+                    { key: 'r1', name: 'Bu Ratna' },
+                    { key: 'r2', name: 'Pak Andi' },
+                    { key: 'r3', name: 'Pedagang C' },
+                    { key: 'r4', name: 'Pedagang D' },
+                  ],
+                },
+              ],
+            },
+          ],
           teams: [
             {
               code: 'PSR1KQ',
@@ -45,7 +72,9 @@ beforeEach(() => {
         });
       if (path === '/facilitator/monitor')
         return json({
-          phase: 'interview',
+          phase: 'session1',
+          round: 2,
+          maxRound: 3,
           teams: [
             {
               code: 'PSR1KQ',
@@ -99,23 +128,36 @@ describe('Panel fasilitator', () => {
 
   it('kontrol fase menampilkan konsekuensi dan memindahkan fase', async () => {
     renderAt('/fasilitator?bagian=fase');
-    expect(await screen.findByText(id.panel.phaseInfo.interview)).toBeTruthy();
+    expect(await screen.findByText(id.panel.phaseInfo.session1)).toBeTruthy();
     // Once the current phase (setup) is known, it has no button of its own.
-    await waitFor(() => expect(screen.getAllByRole('button', { name: id.panel.setPhase })).toHaveLength(2));
+    await waitFor(() => expect(screen.getAllByRole('button', { name: id.panel.setPhase })).toHaveLength(4));
     const buttons = screen.getAllByRole('button', { name: id.panel.setPhase });
     fireEvent.click(buttons[0]);
     await waitFor(() =>
-      expect(calls.find((c) => c.path === '/facilitator/phase')?.body).toEqual({ phase: 'interview' }),
+      expect(calls.find((c) => c.path === '/facilitator/phase')?.body).toEqual({ phase: 'session1' }),
+    );
+  });
+
+  it('selama sesi berjalan, fasilitator memindahkan ronde', async () => {
+    phase = 'session2';
+    renderAt('/fasilitator?bagian=fase');
+    expect(await screen.findByText(id.panel.roundHint(4))).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: id.panel.nextRound }));
+    await waitFor(() =>
+      expect(calls.find((c) => c.path === '/facilitator/phase')?.body).toEqual({ phase: 'session2', round: 3 }),
     );
   });
 
   it('pratinjau impor CSV membagi tim sebelum dikirim', async () => {
     renderAt('/fasilitator?bagian=setup');
     const input = (await screen.findByLabelText(id.panel.chooseFile)) as HTMLInputElement;
-    const rows = ['nama,lembaga', 'A,L1', 'B,L2', 'C,L3'];
+    const rows = ['nama,lembaga,survei,persona 1', 'A,L1,sph,Pak Andi', 'B,L2,SPH,', 'C,L3,sph,'];
     const file = new File([rows.join('\n')], 'peserta.csv', { type: 'text/csv' });
     fireEvent.change(input, { target: { files: [file] } });
     expect(await screen.findByText(id.panel.preview(3, 1))).toBeTruthy();
+    expect(screen.getByText('Tim 1 · SPH')).toBeTruthy();
+    // A's session-1 persona comes from the CSV; the rest are filled in.
+    expect(screen.getByText('A (L1) · Pak Andi / Pedagang D')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: id.panel.import }));
     await waitFor(() => expect(calls.some((c) => c.path === '/facilitator/roster')).toBe(true));
   });

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { api, joinAs, staff, submittedInterview, TEAM_A, TEAM_B } from './helpers';
 import { setEventPhase } from './phase';
 
-const setPhase = (phase: string) => setEventPhase(env.DB, phase);
+const setPhase = (phase: string, round = 1) => setEventPhase(env.DB, phase, round);
 
 describe('Beranda Tim', () => {
   it('menampilkan tim, instrumen, tiga anggota, dan menandai diri sendiri', async () => {
@@ -17,21 +17,55 @@ describe('Beranda Tim', () => {
     ]);
   });
 
-  it('wawancara tertutup pada fase setup dan terbuka pada fase wawancara', async () => {
+  it('wawancara tertutup pada fase setup, terbuka di sesi 1 dan 2, tertutup lagi di umpan balik', async () => {
     const token = await joinAs(TEAM_A, 1);
-    expect((await api('/home', { token })).json.interviews).toEqual({ open: false, inProgress: 0, submitted: 0 });
-    await setPhase('interview');
-    expect((await api('/home', { token })).json.interviews.open).toBe(true);
-    await setPhase('closed');
-    expect((await api('/home', { token })).json.interviews.open).toBe(false);
+    const home = async () => (await api('/home', { token })).json;
+    expect((await home()).interviews).toEqual({ open: false, inProgress: 0, submitted: 0 });
+    expect((await home()).round).toBeNull();
+    for (const [phase, open] of [
+      ['session1', true],
+      ['session2', true],
+      ['feedback', false],
+      ['closed', false],
+    ] as const) {
+      await setPhase(phase);
+      expect((await home()).interviews.open).toBe(open);
+    }
+  });
+
+  it('peran tiap anggota di ronde berjalan dan persona yang ia perankan', async () => {
+    await setPhase('session1', 2);
+    const res = (await api('/home', { token: await joinAs(TEAM_A, 3) })).json;
+    expect(res.round).toMatchObject({
+      session: 1,
+      round: 2,
+      rounds: 3,
+      myRole: 'respondent',
+      enumerator: { name: 'Bunga H.' },
+      respondent: { name: 'Cahyo O.', persona: 'Pedagang C' },
+      observers: [{ name: 'Andi A.' }],
+      interview: null,
+    });
+    expect(res.myPersonas).toEqual({ 1: 'Pedagang C', 2: 'Bu Sari' });
+    expect(res.members.map((m: { seat: number }) => m.seat)).toEqual([1, 2, 3]);
+    const roles = [];
+    for (const n of [1, 2]) roles.push((await api('/home', { token: await joinAs(TEAM_A, n) })).json.round.myRole);
+    expect(roles).toEqual(['observer', 'enumerator']);
+    await setPhase('session1', 4);
+    expect((await api('/home', { token: await joinAs(TEAM_A, 1) })).json.round).toMatchObject({
+      myRole: 'rest',
+      enumerator: null,
+    });
   });
 
   it('menghitung wawancara yang berjalan dan yang sudah dikirim', async () => {
-    await setPhase('interview');
-    await submittedInterview(TEAM_A, 1, 'r1');
-    await api('/interviews', { token: await joinAs(TEAM_A, 2), body: { personaKey: 'r2' } });
+    await setPhase('session1');
+    await submittedInterview(TEAM_A);
+    await setPhase('session1', 2);
+    await api('/interviews', { token: await joinAs(TEAM_A, 2), body: {} });
     const res = await api('/home', { token: await joinAs(TEAM_A, 3) });
     expect(res.json.interviews).toEqual({ open: true, inProgress: 1, submitted: 1 });
+    expect(res.json.round.interview.status).toBe('in_progress');
   });
 
   it('mencatat aktivitas saat anggota bergabung', async () => {

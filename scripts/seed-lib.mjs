@@ -125,7 +125,10 @@ export async function buildSeedStatements({ pin }) {
         team_id: teamId,
         display_name: m.name,
         partner_name: m.partner,
-        role: m.role,
+        role: 'enumerator',
+        seat: j + 1,
+        persona1_id: `per_${t.survey_key}_${m.persona1}`,
+        persona2_id: `per_${t.survey_key}_${m.persona2}`,
       }),
     );
   }

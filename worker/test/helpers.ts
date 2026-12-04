@@ -27,7 +27,7 @@ export async function api(path: string, init: { method?: string; token?: string;
   return { status: res.status, text, json, type: res.headers.get('content-type') };
 }
 
-/** Joins as the n-th member (1-3, all enumerators) of a team and returns the token. */
+/** Joins as the n-th member (seat n) of a team and returns the token. */
 export async function joinAs(teamCode: string, n: number): Promise<string> {
   const res = await api('/join', { body: { joinCode: EVENT, teamCode, participantId: `pt_${teamCode}_${n}` } });
   if (res.status !== 200) throw new Error(`join failed: ${res.status} ${res.text}`);
@@ -72,10 +72,15 @@ export function calmAnswers(questions: SeedQuestion[], period: string) {
   return answers;
 }
 
-/** An enumerator starts, fills calmly, and submits an interview. Requires the interview phase. */
-export async function submittedInterview(team: string, member: number, personaKey: string) {
-  const token = await joinAs(team, member);
-  const start = await api('/interviews', { token, body: { personaKey } });
+/**
+ * The current round's enumerator (seat = round, as in the seed) starts, fills calmly, and submits the round's
+ * interview. Requires a session phase.
+ */
+export async function submittedInterview(team: string) {
+  const ev = await env.DB.prepare('SELECT round FROM events').first<{ round: number }>();
+  const token = await joinAs(team, ev!.round);
+  const start = await api('/interviews', { token, body: {} });
+  if (start.status >= 300) throw new Error(`start failed: ${start.status} ${start.text}`);
   const id = start.json.id as string;
   const iv = (await api(`/interviews/${id}`, { token })).json;
   await api(`/interviews/${id}/draft`, {

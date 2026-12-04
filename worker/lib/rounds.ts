@@ -1,0 +1,95 @@
+// Sesi, ronde, dan giliran peran sebuah kelompok, dibaca dari database.
+import { roundRoles, type RoleInRound, roleOf } from '../../shared/rotation';
+import type { Phase } from './types';
+
+export interface GroupMember {
+  id: string;
+  name: string;
+  partner: string | null;
+  seat: number;
+  personas: Record<1 | 2, { id: string; key: string; name: string } | null>;
+}
+
+export interface GroupState {
+  phase: Phase;
+  round: number;
+  /** 1 or 2 while a simulation session runs, otherwise null. */
+  session: 1 | 2 | null;
+  members: GroupMember[];
+}
+
+export const sessionOf = (phase: Phase): 1 | 2 | null => (phase === 'session1' ? 1 : phase === 'session2' ? 2 : null);
+
+export async function loadGroup(db: D1Database, teamId: string): Promise<GroupState> {
+  const [ev, people] = await db.batch([
+    db.prepare('SELECT e.phase, e.round FROM teams t JOIN events e ON e.id = t.event_id WHERE t.id = ?').bind(teamId),
+    db
+      .prepare(
+        `SELECT u.id, u.display_name, u.partner_name, u.seat,
+           p1.id AS p1_id, p1.key AS p1_key, p1.name AS p1_name, p2.id AS p2_id, p2.key AS p2_key, p2.name AS p2_name
+         FROM participants u LEFT JOIN personas p1 ON p1.id = u.persona1_id LEFT JOIN personas p2 ON p2.id = u.persona2_id
+         WHERE u.team_id = ? ORDER BY u.seat, u.id`,
+      )
+      .bind(teamId),
+  ]);
+  const e = ev.results[0] as { phase: Phase; round: number };
+  type Row = Record<string, string | number | null>;
+  const persona = (r: Row, n: 1 | 2) =>
+    r[`p${n}_id`] ? { id: String(r[`p${n}_id`]), key: String(r[`p${n}_key`]), name: String(r[`p${n}_name`]) } : null;
+  return {
+    phase: e.phase,
+    round: e.round,
+    session: sessionOf(e.phase),
+    members: (people.results as Row[]).map((r, i) => ({
+      id: String(r.id),
+      name: String(r.display_name),
+      partner: r.partner_name == null ? null : String(r.partner_name),
+      seat: Number(r.seat ?? i + 1),
+      personas: { 1: persona(r, 1), 2: persona(r, 2) },
+    })),
+  };
+}
+
+export interface Slot {
+  session: 1 | 2;
+  round: number;
+  enumerator: GroupMember;
+  respondent: GroupMember;
+  observers: GroupMember[];
+}
+
+/** One interview slot of the group, or null when the group rests in that round. */
+export function slotOf(g: GroupState, session: 1 | 2, round: number): Slot | null {
+  const r = roundRoles(g.members.length, round);
+  if (!r) return null;
+  const at = (seat: number) => g.members[seat - 1];
+  return { session, round, enumerator: at(r.enumerator), respondent: at(r.respondent), observers: r.observers.map(at) };
+}
+
+/** Every slot of both sessions, in order. */
+export function schedule(g: GroupState): Slot[] {
+  const out: Slot[] = [];
+  for (const session of [1, 2] as const)
+    for (let round = 1; round <= g.members.length; round++) {
+      const s = slotOf(g, session, round);
+      if (s) out.push(s);
+    }
+  return out;
+}
+
+export function myRole(g: GroupState, participantId: string): RoleInRound | null {
+  if (!g.session) return null;
+  const i = g.members.findIndex((m) => m.id === participantId);
+  return i < 0 ? null : roleOf(g.members.length, g.round, i + 1);
+}
+
+/** Rounds the facilitator can step through: the size of the largest group (at least 3). */
+export async function maxRound(db: D1Database, eventId: string): Promise<number> {
+  const r = await db
+    .prepare(
+      `SELECT MAX(n) AS n FROM (SELECT COUNT(*) AS n FROM participants WHERE event_id = ? AND team_id IS NOT NULL GROUP BY team_id)`,
+    )
+    .bind(eventId)
+    .first<{ n: number | null }>();
+  return Math.min(4, Math.max(3, r?.n ?? 3));
+}

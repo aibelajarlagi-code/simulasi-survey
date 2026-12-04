@@ -14,7 +14,8 @@ import {
   isShown,
 } from '../../shared/validation';
 import { assertTeamAccess, viewedTeam } from '../lib/access';
-import { assertInterviewsOpen, interviewsOpen, phaseOfTeam } from '../lib/stages';
+import { loadGroup, schedule, slotOf } from '../lib/rounds';
+import { assertInterviewsOpen, interviewsOpen } from '../lib/stages';
 import type { AppEnv, Phase } from '../lib/types';
 
 const interviews = new Hono<AppEnv>();
@@ -36,6 +37,9 @@ export interface InterviewRow {
   team_id: string;
   enumerator_id: string | null;
   persona_id: string;
+  session: number;
+  round: number;
+  respondent_id: string | null;
   channel: string;
   status: string;
   quality_flags: string;
@@ -141,112 +145,114 @@ export async function instrumentFor(c: Context<AppEnv>, iv: InterviewRow) {
   return { persona: p, meta, rows, qs, history, peerValues, threshold: ctx.priceThreshold, ctx };
 }
 
+/** The group's schedule: one interview per round in each session, with who interviews whom. */
 interviews.get('/interviews', async (c) => {
   const me = c.get('me');
   const teamId = await viewedTeam(c);
   const db = c.env.DB;
-  const [personas, ivs] = await db.batch([
+  const [group, ivs, personas] = await Promise.all([
+    loadGroup(db, teamId),
     db
       .prepare(
-        `SELECT p.id, p.key, p.name, p.profile, p.channel, p.difficulty FROM personas p JOIN teams t ON t.instrument_id = p.instrument_id
-         WHERE t.id = ? AND COALESCE(json_extract(p.behavior, '$.reserve'), 0) = 0 ORDER BY p.key`,
-      )
-      .bind(teamId),
-    db
-      .prepare(
-        `SELECT i.id, i.persona_id, i.status, i.started_at, i.submitted_at, i.enumerator_id, i.draft, u.display_name AS enumerator,
+        `SELECT i.id, i.session, i.round, i.status, i.started_at, i.submitted_at, i.enumerator_id, i.draft,
            (SELECT COUNT(*) FROM records r WHERE r.interview_id = i.id) AS records
-         FROM interviews i LEFT JOIN participants u ON u.id = i.enumerator_id WHERE i.team_id = ?`,
+         FROM interviews i WHERE i.team_id = ?`,
       )
-      .bind(teamId),
+      .bind(teamId)
+      .all<{
+        id: string;
+        session: number;
+        round: number;
+        status: string;
+        started_at: string | null;
+        submitted_at: string | null;
+        enumerator_id: string;
+        draft: string;
+        records: number;
+      }>(),
+    db
+      .prepare(
+        'SELECT p.id, p.profile, p.channel, p.difficulty FROM personas p JOIN teams t ON t.instrument_id = p.instrument_id WHERE t.id = ?',
+      )
+      .bind(teamId)
+      .all<{ id: string; profile: string | null; channel: string; difficulty: number }>(),
   ]);
-  const open = interviewsOpen(await phaseOfTeam(db, teamId));
-  type IvRow = {
-    id: string;
-    persona_id: string;
-    status: string;
-    started_at: string | null;
-    submitted_at: string | null;
-    enumerator_id: string;
-    enumerator: string;
-    draft: string;
-    records: number;
-  };
-  const byPersona = new Map((ivs.results as IvRow[]).map((r) => [r.persona_id, r]));
+  const open = interviewsOpen(group.phase);
   return c.json({
     open,
-    respondents: (
-      personas.results as {
-        id: string;
-        key: string;
-        name: string;
-        profile: string;
-        channel: string;
-        difficulty: number;
-      }[]
-    ).map((p) => {
-      const iv = byPersona.get(p.id);
+    phase: group.phase,
+    session: group.session,
+    round: group.round,
+    slots: schedule(group).map((slot) => {
+      const iv = ivs.results.find((r) => r.session === slot.session && r.round === slot.round);
+      const persona = slot.respondent.personas[slot.session];
+      const info = personas.results.find((x) => x.id === persona?.id);
+      const current = group.session === slot.session && group.round === slot.round;
+      const mineToFill = slot.enumerator.id === me.id && open;
       const answered = iv
         ? iv.status === 'submitted'
           ? iv.records
           : Object.keys((JSON.parse(iv.draft) as Draft).answers ?? {}).length
         : 0;
       return {
-        key: p.key,
-        name: p.name,
-        profile: p.profile,
-        channel: p.channel,
-        difficulty: p.difficulty,
-        interview: iv
+        session: slot.session,
+        round: slot.round,
+        current,
+        enumerator: { id: slot.enumerator.id, name: slot.enumerator.name },
+        respondent: { id: slot.respondent.id, name: slot.respondent.name },
+        observers: slot.observers.map((m) => ({ id: m.id, name: m.name })),
+        persona: persona
           ? {
-              id: iv.id,
-              status: iv.status,
-              enumerator: iv.enumerator,
-              startedAt: iv.started_at,
-              submittedAt: iv.submitted_at,
-              answered,
+              key: persona.key,
+              name: persona.name,
+              profile: info?.profile ?? null,
+              channel: info?.channel ?? 'face_to_face',
+              difficulty: info?.difficulty ?? 1,
             }
           : null,
-        canStart:
-          open && me.role === 'enumerator' && (!iv || (iv.enumerator_id === me.id && iv.status === 'in_progress')),
+        interview: iv
+          ? { id: iv.id, status: iv.status, startedAt: iv.started_at, submittedAt: iv.submitted_at, answered }
+          : null,
+        // Start in the current round; an unfinished interview (e.g. typing up session 1 paper) can be finished later.
+        canStart: mineToFill && !!persona && (iv ? iv.status === 'in_progress' : current),
       };
     }),
   });
 });
 
+/** Starts (or reopens) the current round's interview. Only that round's enumerator can. */
 interviews.post('/interviews', async (c) => {
   const me = c.get('me');
-  if (me.role !== 'enumerator') throw new HTTPException(403, { message: 'Hanya enumerator yang memulai wawancara.' });
+  if (me.role !== 'enumerator' || !me.teamId)
+    throw new HTTPException(403, { message: 'Hanya peserta yang memulai wawancara.' });
   await assertInterviewsOpen(c.env.DB, me.teamId);
-  const { personaKey } = (await c.req.json().catch(() => ({}))) as { personaKey?: string };
   const db = c.env.DB;
-  const persona = await db
-    .prepare(
-      `SELECT p.id, p.key, p.name, p.channel, COALESCE(json_extract(p.behavior, '$.reserve'), 0) AS reserve
-       FROM personas p JOIN teams t ON t.instrument_id = p.instrument_id WHERE t.id = ? AND p.key = ?`,
-    )
-    .bind(me.teamId, String(personaKey ?? ''))
-    .first<{ id: string; key: string; name: string; channel: string; reserve: number }>();
-  if (!persona || persona.reserve) throw new HTTPException(404, { message: 'Responden tidak ada di daftar tim.' });
+  const group = await loadGroup(db, me.teamId);
+  const slot = slotOf(group, group.session!, group.round);
+  if (!slot) throw new HTTPException(409, { message: 'Kelompok Anda istirahat di ronde ini.' });
+  if (slot.enumerator.id !== me.id)
+    throw new HTTPException(403, { message: `Enumerator ronde ini adalah ${slot.enumerator.name}.` });
+  const persona = slot.respondent.personas[slot.session];
+  if (!persona) throw new HTTPException(409, { message: 'Responden belum mendapat persona. Hubungi fasilitator.' });
 
   const existing = await db
-    .prepare('SELECT id, enumerator_id FROM interviews WHERE team_id = ? AND persona_id = ?')
-    .bind(me.teamId, persona.id)
-    .first<{ id: string; enumerator_id: string }>();
-  if (existing) {
-    if (existing.enumerator_id !== me.id)
-      throw new HTTPException(409, { message: 'Responden ini sedang diwawancarai enumerator lain.' });
-    return c.json({ id: existing.id });
-  }
+    .prepare('SELECT id FROM interviews WHERE team_id = ? AND session = ? AND round = ?')
+    .bind(me.teamId, slot.session, slot.round)
+    .first<{ id: string }>();
+  if (existing) return c.json({ id: existing.id });
+  const channel = await db
+    .prepare('SELECT channel FROM personas WHERE id = ?')
+    .bind(persona.id)
+    .first<{ channel: string }>();
   const id = crypto.randomUUID();
   await db.batch([
     db
       .prepare(
-        `INSERT INTO interviews (id, team_id, enumerator_id, persona_id, channel, status, started_at)
-         VALUES (?, ?, ?, ?, ?, 'in_progress', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
+        `INSERT INTO interviews (id, team_id, enumerator_id, persona_id, session, round, respondent_id, channel, status, started_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'in_progress', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
       )
-      .bind(id, me.teamId, me.id, persona.id, persona.channel),
-    activity(c, me.teamId!, `mulai mewawancarai ${persona.name}`),
+      .bind(id, me.teamId, me.id, persona.id, slot.session, slot.round, slot.respondent.id, channel!.channel),
+    activity(c, me.teamId, `mulai mewawancarai ${slot.respondent.name} (${persona.name})`),
   ]);
   return c.json({ id }, 201);
 });
@@ -256,7 +262,7 @@ interviews.get('/interviews/:id', async (c) => {
   const iv = await loadInterview(c, c.req.param('id'));
   const ins = await instrumentFor(c, iv);
   const db = c.env.DB;
-  const [enumerator, submitted, photos] = await db.batch([
+  const [enumerator, submitted, photos, respondent] = await db.batch([
     db.prepare('SELECT id, display_name FROM participants WHERE id = ?').bind(iv.enumerator_id),
     db
       .prepare(
@@ -269,6 +275,7 @@ interviews.get('/interviews/:id', async (c) => {
         'SELECT ph.id, q.key FROM interview_photos ph JOIN questions q ON q.id = ph.question_id WHERE ph.interview_id = ?',
       )
       .bind(iv.id),
+    db.prepare('SELECT display_name FROM participants WHERE id = ?').bind(iv.respondent_id),
   ]);
   const draft = JSON.parse(iv.draft) as Draft;
   const answers =
@@ -286,6 +293,9 @@ interviews.get('/interviews/:id', async (c) => {
       startedAt: iv.started_at,
       submittedAt: iv.submitted_at,
       enumerator: enu ? { id: enu.id, name: enu.display_name } : null,
+      respondent: (respondent.results[0] as { display_name: string } | undefined)?.display_name ?? null,
+      session: iv.session,
+      round: iv.round,
       canEdit: canFill(me, iv),
     },
     persona: {

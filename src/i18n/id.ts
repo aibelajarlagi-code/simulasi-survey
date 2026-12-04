@@ -82,14 +82,25 @@ export const id = {
   } as Record<string, string>,
   phases: {
     setup: 'Persiapan acara',
-    interview: 'Wawancara berjalan',
+    session1: 'Sesi 1 · Kertas',
+    session2: 'Sesi 2 · Aplikasi',
+    feedback: 'Umpan balik',
     closed: 'Selesai',
+  } as Record<string, string>,
+  session: (n: number) => `Sesi ${n}`,
+  roundOf: (round: number, rounds: number) => `Ronde ${round} dari ${rounds}`,
+  round: (n: number) => `Ronde ${n}`,
+  roundRoles: {
+    enumerator: 'Enumerator',
+    respondent: 'Responden',
+    observer: 'Observer',
+    rest: 'Istirahat',
   } as Record<string, string>,
   stages: {
     wawancara: {
       label: 'Wawancara dan pencatatan',
       short: 'Wawancara',
-      session: 'Sesi 2 · Pengumpulan data',
+      session: 'Sesi 1 dan 2 · Simulasi wawancara',
       desc: 'Pertanyaan dibaca apa adanya, jawaban dicek terhadap periode lalu.',
       phase: 4,
     },
@@ -104,12 +115,36 @@ export const id = {
     interviewsOpen: 'Terbuka',
     inProgress: (n: number) => `${n} berjalan`,
     submitted: (n: number) => `${n} terkirim`,
+    roundNow: 'Ronde sekarang',
+    yourRole: 'Peran Anda',
+    roleHint: {
+      enumerator: (respondent: string, persona: string) => `Wawancarai ${respondent}, yang memerankan ${persona}.`,
+      respondent: (enumerator: string, persona: string) =>
+        `${enumerator} mewawancarai Anda. Perankan ${persona}; jawab sesuai panduan persona.`,
+      observer: (enumerator: string, respondent: string) =>
+        `Amati ${enumerator} mewawancarai ${respondent}. Catat probing dan sikap netralnya.`,
+      rest: 'Kelompok Anda tidak punya giliran di ronde ini. Tunggu ronde berikutnya.',
+    },
+    paperNote: 'Sesi 1: catat jawaban di kertas saat wawancara, lalu ketik ke aplikasi setelah selesai.',
+    startInterview: 'Mulai wawancara',
+    resumeInterview: 'Lanjutkan wawancara',
+    interviewDone: 'Wawancara ronde ini sudah dikirim.',
+    observers: 'Observer',
+    myPersonas: 'Persona yang Anda perankan',
+    noPersona: 'Belum ditentukan',
+    seat: (n: number) => `Urutan ${n}`,
     loadError: 'Data tim tidak bisa dimuat. Periksa koneksi lalu coba lagi.',
     retry: 'Coba lagi',
   },
   interviews: {
     title: 'Wawancara',
-    lead: (type: string) => `Sesi 2 · ${type}. Pilih responden untuk mulai.`,
+    lead: (type: string) => `${type}. Tiap ronde satu orang menjadi enumerator, satu responden, sisanya observer.`,
+    schedule: 'Jadwal kelompok',
+    now: 'Sekarang',
+    interviews: (enumerator: string, respondent: string) => `${enumerator} mewawancarai ${respondent}`,
+    plays: (persona: string) => `memerankan ${persona}`,
+    paper: 'Kertas, lalu diketik',
+    app: 'Langsung di aplikasi',
     start: 'Mulai',
     resume: 'Lanjutkan',
     view: 'Lihat',
@@ -135,6 +170,7 @@ export const id = {
   interview: {
     back: 'Semua responden',
     blankShort: 'Kosong di lembar',
+    playedBy: (name: string) => `diperankan ${name}`,
     readAsIs: 'Baca apa adanya',
     position: (i: number, n: number) => `${i} dari ${n}`,
     answer: 'Jawaban',
@@ -395,7 +431,7 @@ export const id = {
     saved: 'Tersimpan',
     roster: 'Impor peserta (CSV)',
     rosterHint:
-      'Kolom: nama, lembaga, tim. Kolom tim boleh kosong: sistem membagi peserta ke tim bertiga (triad), seimbang antar lembaga.',
+      'Kolom: nama, lembaga, survei, tim, persona 1, persona 2. Hanya nama yang wajib. Tim yang kosong dibagi otomatis: bertiga (triad), sisa peserta membuat tim berempat; satu survei per tim, seimbang antar lembaga. Persona yang kosong dipilih otomatis.',
     rosterSetupOnly: 'Impor hanya bisa pada fase setup, karena seluruh pekerjaan tim akan dihapus.',
     chooseFile: 'Pilih berkas CSV',
     preview: (people: number, teams: number) => `${people} peserta dalam ${teams} tim`,
@@ -403,13 +439,20 @@ export const id = {
     importConfirm: 'Semua tim, anggota, dan pekerjaan tim akan diganti. Lanjutkan?',
     imported: (people: number, teams: number) => `${people} peserta diimpor ke ${teams} tim.`,
     issues: {
-      no_header: 'Baris pertama harus berisi judul kolom: nama, lembaga, tim.',
+      no_header: 'Baris pertama harus berisi judul kolom, minimal "nama".',
       empty: 'Berkas kosong.',
       missing_name: 'Nama kosong.',
       bad_team: (p: Record<string, string | number>) => `Nomor tim "${p.value}" tidak valid.`,
       duplicate: (p: Record<string, string | number>) => `${p.name} tercantum dua kali.`,
-      team_full: (p: Record<string, string | number>) => `Tim ${p.team} sudah berisi 3 orang.`,
+      team_full: (p: Record<string, string | number>) => `Tim ${p.team} sudah berisi 4 orang.`,
       short: (p: Record<string, string | number>) => `Tim ${p.team} kurang ${p.missing} orang untuk menjadi triad.`,
+      bad_survey: (p: Record<string, string | number>) => `Survei "${p.value}" tidak dikenal.`,
+      mixed_survey: (p: Record<string, string | number>) => `Tim ${p.team} berisi lebih dari satu survei.`,
+      bad_persona: (p: Record<string, string | number>) =>
+        `Persona "${p.value}" tidak ada di ${p.survey} atau belum punya kunci jawaban.`,
+      persona_needs_survey: 'Isi kolom survei agar persona bisa dicocokkan.',
+      empty_team: (p: Record<string, string | number>) =>
+        `Tim ${p.team} tidak punya anggota; nomor tim harus berurutan.`,
     } as Record<string, string | ((p: Record<string, string | number>) => string)>,
     line: (n: number) => `Baris ${n}`,
     teams: 'Tim dan survei',
@@ -421,9 +464,16 @@ export const id = {
     phaseNow: 'Status acara',
     phaseInfo: {
       setup: 'Impor peserta dan siapkan tim. Wawancara masih terkunci.',
-      interview: 'Wawancara simulasi terbuka untuk semua tim.',
+      session1: 'Enumerator mencatat di kertas lalu mengetiknya; responden memakai HP untuk panduan persona.',
+      session2: 'Enumerator mencatat langsung di aplikasi.',
+      feedback: 'Wawancara dikunci. Kunci jawaban dan catatan observer dibuka (Tahap 5).',
       closed: 'Semua isian dikunci, skor final.',
     } as Record<string, string>,
+    roundControl: 'Ronde',
+    roundHint: (max: number) =>
+      max > 3 ? 'Tim berempat memakai ronde 4; triad istirahat di ronde itu.' : 'Setiap triad punya 3 ronde per sesi.',
+    prevRound: 'Ronde sebelumnya',
+    nextRound: 'Ronde berikutnya',
     setPhase: 'Pindah ke fase ini',
     phaseConfirm: (name: string) => `Pindahkan seluruh event ke fase "${name}"?`,
     // Pantauan
@@ -492,7 +542,7 @@ export const id = {
   stage: {
     lockedTitle: 'Terkunci',
     locked: {
-      wawancara: 'Wawancara terbuka setelah fasilitator memulai sesi simulasi.',
+      wawancara: 'Wawancara terbuka setelah fasilitator memulai Sesi 1.',
     } as Record<string, string>,
   },
   nav: {
