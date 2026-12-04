@@ -41,13 +41,20 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 
 ## Keputusan terbuka
 1. Tanggal pelatihan dan jumlah peserta (menentukan jumlah triad dan persona).
-2. Survei mana saja yang dipakai (semua tujuh atau sebagian)?
+2. Survei mana saja yang dipakai? (4 Des: semua kecuali SHPR Sekunder, karena tidak ada di Riau.)
 3. Apakah ada penghargaan/peringkat, dan komponen skornya apa saja?
 4. Indikator form observasi: sama dengan Survey Floor atau disesuaikan untuk observer sesama peserta?
 5. Format panduan persona per pertanyaan: siapa yang menulis dan isinya apa (jawaban + catatan cara memerankan)?
 6. Nama aplikasi dan kode event (sementara: "Survey Enumerator", kode event seed masih `SF0611`).
+7. Peserta memilih sendiri survei saat pertama masuk (isi nama, instansi, survei yang mau disimulasikan), usulan pemilik 4 Des. Ini mengubah alur Tahap 2 (sekarang fasilitator mengimpor CSV berisi survei dan kelompok). Perlu diputuskan: bagaimana kelompok/triad terbentuk bila peserta memilih sendiri, dan apakah impor CSV tetap ada?
+8. Jumlah persona per survei (mis. SKDU: 10 persona sesi 1 + 10 persona sesi 2 bila tiap sektor dipakai triad sendiri). Pemilik akan menentukan di akhir; sementara 4 persona berkunci per survei.
 
 ## Keputusan yang sudah diambil
+- 4 Des 2026: konten pertanyaan memakai seluruh pertanyaan kuesioner BI di zip "TOR & Kuesioner_Share" (disimpan di `../bahan-bi/`), bukan sebagian. SHPR Sekunder tidak dipakai (tidak ada di Riau).
+- 4 Des 2026: SKDU 10 sektor dan PPKom 7 jenis properti masing-masing jadi survei sendiri. (SKDU: ±60–70% isi sama antarsektor; beda di bagian kondisi triwulan dan pilihan penyebab.)
+- 4 Des 2026: tabel berbaris banyak (SHPR, PPKom, SPE): semua kolom ditanyakan, tetapi hanya untuk baris yang dimiliki persona; baris lain 'tidak ada'.
+- 4 Des 2026: bagian identitas kuesioner ikut ditanyakan, dengan isian rekaan pada persona.
+- 4 Des 2026: pelatihan di Riau; pasar, kota, alamat, dan komoditas persona disesuaikan dengan Riau. Angka tetap rekaan.
 - 4 Des 2026: peserta tetap dikelompokkan per lembaga survei dan survei yang disimulasikan, hanya untuk analisis di belakang layar (tidak ada diskusi tim).
 - 4 Des 2026: format triad antarpeserta (enumerator, responden, observer) bergiliran dalam 3 ronde; tidak ada fasilitator/aktor sebagai penilai saat wawancara.
 - 4 Des 2026: dua sesi simulasi; sesi 1 enumerator memakai kertas, sesi 2 memakai aplikasi. Responden selalu memakai HP untuk panduan persona.
