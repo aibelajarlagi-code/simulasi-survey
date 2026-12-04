@@ -48,6 +48,20 @@ export interface HomeResponse {
   activity: { at: string; actor: string | null; text: string }[];
 }
 
+export interface Person {
+  id: string;
+  displayName: string;
+  partnerName: string | null;
+  joined: boolean;
+  team: string;
+  survey: string | null;
+}
+
+export interface PeopleResponse {
+  event: { name: string; date: string } | null;
+  people: Person[];
+}
+
 export interface LookupResponse {
   team: { code: string; name: string; cluster: string; instrument: string | null };
   members: Member[];

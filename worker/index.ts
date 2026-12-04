@@ -17,7 +17,7 @@ import team from './routes/team';
 const app = new Hono<AppEnv>().basePath('/api');
 
 // Every endpoint needs a session except these. Checked once here so each request costs one lookup.
-const PUBLIC = new Set(['/api/health', '/api/join/lookup', '/api/join', '/api/staff/login']);
+const PUBLIC = new Set(['/api/health', '/api/join/lookup', '/api/join/people', '/api/join', '/api/staff/login']);
 app.use('*', (c, next) => (PUBLIC.has(c.req.path) ? next() : requireSession(c, next)));
 
 app.get('/health', (c) => c.json({ ok: true }));

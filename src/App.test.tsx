@@ -32,6 +32,7 @@ function home(phase: string) {
 type Handler = (body: Record<string, unknown>, url: string) => [number, unknown];
 let routes: Record<string, Handler>;
 const calls: string[] = [];
+let sent: Record<string, unknown> = {};
 
 function me(role: string) {
   return {
@@ -51,11 +52,23 @@ beforeEach(() => {
   setViewTeam(null);
   calls.length = 0;
   routes = {
-    'POST /api/join/lookup': (b) =>
-      b.teamCode === 'PSR1KQ'
-        ? [200, { team: TEAM, members: MEMBERS }]
-        : [404, { error: 'Kode event atau kode tim tidak dikenal.' }],
-    'POST /api/join': () => [200, { token: 'tok-enum' }],
+    'GET /api/join/people': () => [
+      200,
+      {
+        event: { name: 'Event', date: '2026-12-10' },
+        people: MEMBERS.map((m, i) => ({
+          ...m,
+          partnerName: i === 0 ? m.partnerName : null,
+          joined: i === 0,
+          team: 'Tim 1',
+          survey: 'PIHPS Pasar Tradisional',
+        })),
+      },
+    ],
+    'POST /api/join': (b) => {
+      sent = b;
+      return [200, { token: 'tok-enum' }];
+    },
     'GET /api/me': () => [200, me('enumerator')],
     'GET /api/home': () => [200, home('session1')],
     'POST /api/logout': () => [200, { ok: true }],
@@ -87,29 +100,51 @@ function renderAt(path: string) {
 }
 
 describe('masuk peserta', () => {
-  it('kode event, kode tim, pilih nama, lalu Beranda Tim', async () => {
+  it('pilih nama, isi instansi, lalu Beranda Tim', async () => {
     renderAt('/');
-    fireEvent.change(screen.getByLabelText(id.join.eventCode), { target: { value: 'sf0611' } });
-    fireEvent.change(screen.getByLabelText(id.join.teamCode), { target: { value: 'psr1kq' } });
-    fireEvent.click(screen.getByRole('button', { name: id.join.find }));
-
-    const bunga = await screen.findByRole('radio', { name: /Bunga H\./ });
-    expect(screen.getAllByRole('radio')).toHaveLength(3);
+    const pick = await screen.findByLabelText(id.join.pickLabel);
+    expect(screen.queryByText(/kode/i)).toBeNull();
+    fireEvent.change(pick, { target: { value: 'pt_2' } });
+    expect(screen.getByText(id.join.teamOf('Tim 1', 'PIHPS Pasar Tradisional'))).toBeInTheDocument();
     expect(screen.getByRole('button', { name: id.join.submit })).toBeDisabled();
-    fireEvent.click(bunga);
+    fireEvent.change(screen.getByLabelText(id.join.partnerLabel), { target: { value: 'PT Contoh' } });
     fireEvent.click(screen.getByRole('button', { name: id.join.submit }));
 
     expect(await screen.findByRole('heading', { name: id.home.title })).toBeInTheDocument();
     expect(getToken()).toBe('tok-enum');
-    expect(calls).toContain('POST /api/join');
+    expect(sent).toEqual({ participantId: 'pt_2', partnerName: 'PT Contoh' });
   });
 
-  it('menampilkan pesan bila kode tim salah', async () => {
+  it('instansi yang sudah tersimpan terisi otomatis', async () => {
+    renderAt('/');
+    fireEvent.change(await screen.findByLabelText(id.join.pickLabel), { target: { value: 'pt_1' } });
+    expect(screen.getByLabelText(id.join.partnerLabel)).toHaveValue('Lembaga A');
+    expect(screen.getByText(id.join.replaceNote)).toBeInTheDocument();
+  });
+
+  it('peserta pengganti menulis nama dan memilih yang digantikan (yang belum pernah masuk)', async () => {
+    renderAt('/');
+    fireEvent.change(await screen.findByLabelText(id.join.pickLabel), { target: { value: '__lainnya' } });
+    const replace = screen.getByLabelText(id.join.replaceLabel);
+    expect(
+      within(replace)
+        .getAllByRole('option')
+        .map((o) => o.getAttribute('value')),
+    ).toEqual(['', 'pt_2', 'pt_3']);
+    fireEvent.change(screen.getByLabelText(id.join.ownName), { target: { value: 'Dewi P.' } });
+    fireEvent.change(replace, { target: { value: 'pt_3' } });
+    fireEvent.change(screen.getByLabelText(id.join.partnerLabel), { target: { value: 'Lembaga D' } });
+    fireEvent.click(screen.getByRole('button', { name: id.join.submit }));
+    expect(await screen.findByRole('heading', { name: id.home.title })).toBeInTheDocument();
+    expect(sent).toEqual({ replaceId: 'pt_3', displayName: 'Dewi P.', partnerName: 'Lembaga D' });
+  });
+
+  it('menampilkan pesan dari server', async () => {
+    routes['POST /api/join'] = () => [409, { error: 'Cahyo O. sudah pernah masuk.' }];
     renderAt('/masuk');
-    fireEvent.change(screen.getByLabelText(id.join.eventCode), { target: { value: 'SF0611' } });
-    fireEvent.change(screen.getByLabelText(id.join.teamCode), { target: { value: 'XXXXXX' } });
-    fireEvent.click(screen.getByRole('button', { name: id.join.find }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Kode event atau kode tim tidak dikenal.');
+    fireEvent.change(await screen.findByLabelText(id.join.pickLabel), { target: { value: 'pt_1' } });
+    fireEvent.click(screen.getByRole('button', { name: id.join.submit }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Cahyo O. sudah pernah masuk.');
   });
 
   it('tanpa sesi diarahkan ke layar masuk', () => {

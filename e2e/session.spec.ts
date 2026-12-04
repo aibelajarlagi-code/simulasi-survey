@@ -7,7 +7,8 @@ import { id } from '../src/i18n/id';
 
 const EVENT = 'SF0611';
 const PIN = process.env.E2E_PIN ?? '0611';
-const TEAM = 'PSR1KQ';
+const TEAM_NAME = 'Tim 1';
+const SURVEY = 'PIHPS Pasar Tradisional';
 const MEMBERS = ['Andi A.', 'Bunga H.', 'Cahyo O.'];
 
 /** The narrowest phone the app supports (360 px), with touch. */
@@ -22,7 +23,6 @@ async function open(browser: Browser): Promise<Page> {
 
 async function staffLogin(page: Page) {
   await page.goto('/masuk/staf');
-  await page.getByLabel(id.staff.eventCode).fill(EVENT);
   await page.getByLabel(id.staff.pin).fill(PIN);
   await page.getByRole('button', { name: id.staff.submit, exact: true }).click();
   await expect(page.getByRole('heading', { name: id.panel.title })).toBeVisible();
@@ -30,10 +30,9 @@ async function staffLogin(page: Page) {
 
 async function join(page: Page, name: string) {
   await page.goto('/masuk');
-  await page.getByLabel(id.join.eventCode).fill(EVENT);
-  await page.getByLabel(id.join.teamCode).fill(TEAM);
-  await page.getByRole('button', { name: id.join.find }).click();
-  await page.getByRole('radio', { name: new RegExp(name) }).check();
+  await page.getByLabel(id.join.pickLabel).selectOption({ label: `${name} · ${SURVEY}` });
+  await expect(page.getByText(id.join.teamOf(TEAM_NAME, SURVEY))).toBeVisible();
+  await page.getByLabel(id.join.partnerLabel).fill(`Instansi ${name}`);
   await page.getByRole('button', { name: id.join.submit, exact: true }).click();
   await expect(page.getByRole('heading', { name: id.home.title })).toBeVisible();
 }

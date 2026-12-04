@@ -1,4 +1,4 @@
-// Fasilitator dan observer masuk dengan PIN event (SPEC 3).
+// Fasilitator dan observer masuk dengan PIN acara (tanpa kode event).
 import { useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -9,7 +9,6 @@ import { api, ApiError, setToken, setViewTeam } from '../lib/api';
 export default function StaffLogin() {
   const navigate = useNavigate();
   const client = useQueryClient();
-  const [eventCode, setEventCode] = useState('');
   const [pin, setPin] = useState('');
   const [role, setRole] = useState<'facilitator' | 'observer'>('facilitator');
   const [name, setName] = useState('');
@@ -22,7 +21,7 @@ export default function StaffLogin() {
     setBusy(true);
     try {
       const res = await api<{ token: string }>('/staff/login', {
-        body: { joinCode: eventCode, pin, role, displayName: name },
+        body: { pin, role, displayName: name },
       });
       setToken(res.token);
       setViewTeam(null);
@@ -42,14 +41,6 @@ export default function StaffLogin() {
       </div>
       <Card>
         <form onSubmit={submit} className="flex flex-col gap-3">
-          <TextField
-            id="s-event"
-            label={id.staff.eventCode}
-            autoComplete="off"
-            value={eventCode}
-            onChange={(e) => setEventCode(e.target.value.toUpperCase())}
-            required
-          />
           <TextField
             id="s-pin"
             label={id.staff.pin}
@@ -87,7 +78,7 @@ export default function StaffLogin() {
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
-          <Button type="submit" disabled={busy || !eventCode || !pin}>
+          <Button type="submit" disabled={busy || !pin}>
             {id.staff.submit}
           </Button>
           <ErrorText>{error}</ErrorText>
