@@ -25,7 +25,7 @@ npm run db:reset                 # buat database lokal, migrasi, seed
 npm run dev                      # http://localhost:5173
 ```
 
-Kode demo lokal: event `SF0611`, tim misalnya `PSR1KQ`, PIN fasilitator `0611`.
+Masuk lokal: peserta memilih nama di layar masuk (tanpa kode); fasilitator memakai PIN lokal `0611`. Daftar peserta asli (di `.wrangler/`, tidak masuk git) dimuat dengan `node scripts/load-roster.mjs <berkas.csv>` saat fase Persiapan.
 
 Impor peserta (Panel > Setup) memakai CSV dengan kolom `nama, lembaga, survei, tim, persona 1, persona 2`; hanya `nama` yang wajib. Kolom yang kosong diisi otomatis (tim bertiga, sisa peserta jadi tim berempat; persona dipilih dari survei tim).
 

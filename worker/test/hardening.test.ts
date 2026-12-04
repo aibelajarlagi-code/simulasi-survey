@@ -9,7 +9,7 @@ const count = async (sql: string) => (await env.DB.prepare(sql).first<{ n: numbe
 
 describe('hapus otomatis data event', () => {
   it('tidak menghapus sebelum 30 hari setelah acara', async () => {
-    expect(await purgeExpired(env.DB, new Date('2026-12-06T00:00:00Z'))).toEqual([]);
+    expect(await purgeExpired(env.DB, new Date('2027-01-03T00:00:00Z'))).toEqual([]);
     expect(await count('SELECT COUNT(*) AS n FROM participants')).toBe(42);
   });
 
@@ -17,15 +17,15 @@ describe('hapus otomatis data event', () => {
     await setEventPhase(env.DB, 'session1');
     await submittedInterview(TEAM_A);
     await staff('facilitator');
-    expect(await purgeExpired(env.DB, new Date('2026-12-07T00:00:00Z'))).toEqual(['evt_sf2026']);
+    expect(await purgeExpired(env.DB, new Date('2027-01-04T00:00:00Z'))).toEqual(['evt_sf2026']);
     expect(await count('SELECT COUNT(*) AS n FROM participants')).toBe(0);
     expect(await count('SELECT COUNT(*) AS n FROM interviews')).toBe(0);
     expect(await count('SELECT COUNT(*) AS n FROM record_versions')).toBe(0);
     expect(await count('SELECT COUNT(*) AS n FROM activity')).toBe(0);
     expect(await count('SELECT COUNT(*) AS n FROM teams')).toBe(14);
     const ev = await env.DB.prepare("SELECT phase, json_extract(settings, '$.purged_at') AS at FROM events").first();
-    expect(ev).toMatchObject({ phase: 'closed', at: '2026-12-07T00:00:00.000Z' });
-    expect(await purgeExpired(env.DB, new Date('2026-12-08T00:00:00Z'))).toEqual([]);
+    expect(ev).toMatchObject({ phase: 'closed', at: '2027-01-04T00:00:00.000Z' });
+    expect(await purgeExpired(env.DB, new Date('2027-01-05T00:00:00Z'))).toEqual([]);
   });
 });
 

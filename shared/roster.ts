@@ -134,7 +134,8 @@ export function readRoster(text: string, surveys: SurveyCatalog[] = []): { rows:
       survey = found.key;
     }
     const partner = cell(r, 'partner');
-    const key = `${name.toLowerCase()}|${partner.toLowerCase()}`;
+    // Same name in another group is another person (two people called Winarti from different instansi).
+    const key = `${name.toLowerCase()}|${partner.toLowerCase()}|${team ?? ''}`;
     if (seen.has(key)) return issues.push({ line, code: 'duplicate', params: { name } });
     seen.add(key);
     rows.push({

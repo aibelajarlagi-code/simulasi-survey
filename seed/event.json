@@ -1,8 +1,8 @@
 {
   "event": {
     "key": "sf2026",
-    "name": "Capacity Building Surveyor KPw BI DKI Jakarta",
-    "event_date": "2026-11-06",
+    "name": "Pelatihan Enumerator KPw BI Provinsi Riau",
+    "event_date": "2026-12-04",
     "join_code": "SF0611",
     "settings": {
       "price_anomaly_threshold": 0.2,
