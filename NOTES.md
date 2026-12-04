@@ -18,7 +18,7 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 - Daftar responden, wawancara satu pertanyaan per layar, simpan otomatis dan cadangan di perangkat, skip logic.
 - Mesin validasi bersama (`shared/validation.ts`): satuan, periode, anomali terhadap riwayat dan responden lain, alasan perubahan, "sama dengan periode kapan", tiga konfirmasi harga properti, grup persen 100%.
 - Saran probing netral, jebakan istilah, penanda kualitas, bukti rekaman untuk wawancara telepon, foto bukti.
-- Konten survei BI (PIHPS, SPH, SPE, SK, SKDU, SHPR, PPKom) dan kartu aktor (`scripts/apply-actor-cards.mjs`).
+- Konten survei BI (PIHPS, SPH, SPE, SK, SKDU, SHPR, PPKom). Kartu aktor lama dibuang 4 Des karena konten ditulis ulang dari kuesioner 2026.
 - Form observasi (simpan otomatis) dan rangkuman observasi per enumerator; pengisinya nanti peserta yang sedang jadi observer.
 - Panel fasilitator: setup event, impor CSV peserta, fase, pantauan, cetak kartu kode dan cadangan kertas, layar proyektor.
 - Skor akurasi (terhadap kunci jawaban) dan skor probing (dari observasi).
@@ -37,7 +37,7 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 4. **Observer antarpeserta.** Form observasi diisi peserta yang jadi observer di ronde itu, untuk enumerator di triadnya.
 5. **Umpan balik.** Saat fasilitator membuka fase Umpan balik, enumerator melihat jawabannya dibanding kunci, jebakan yang terpicu, dan catatan observer.
 6. **Skor, dasbor, ekspor.** Skor per peserta; rekap per lembaga dan survei untuk analisis akhir (pengelompokan hanya di belakang layar, tidak untuk diskusi tim).
-7. **Konten dan uji.** 2 persona per peserta, kartu aktor, uji perangkat, deploy ke database sendiri. Saat ini tiap survei hanya punya 4 persona berkunci jawaban (2 utama + 2 cadangan; persona cadangan r5/r6 belum berkunci), cukup untuk triad tetapi tim berempat akan mengulang persona di sesi 2.
+7. **Konten dan uji.** 2 persona per peserta, uji perangkat, deploy ke database sendiri. Konten pertanyaan sudah lengkap (4 Des, 24 survei); tiap survei punya 4 persona berkunci jawaban (r1–r4), cukup untuk triad tetapi tim berempat akan mengulang persona di sesi 2. Jumlah persona akhir menunggu keputusan terbuka 8.
 
 ## Keputusan terbuka
 1. Tanggal pelatihan dan jumlah peserta (menentukan jumlah triad dan persona).
@@ -64,12 +64,15 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 - 4 Des 2026: satu survei per triad.
 - 4 Des 2026: kunci jawaban dan umpan balik dibuka sekaligus di fase Umpan balik, bukan setelah tiap wawancara.
 - 4 Des 2026: bila peserta tidak habis dibagi 3, sisanya masuk kelompok berempat dengan dua observer (tidak ada kelompok berdua). Kelompok berempat mendapat 4 ronde per sesi agar semua sempat jadi enumerator; triad tetap 3 ronde.
+- 4 Des 2026 (dipilih pengembang, bisa diubah): SPE memakai bulan periode simulasi (realisasi Oktober 2026, perkiraan November 2026), bukan Januari/Februari seperti contoh di kuesioner. Kuesioner 2026 sudah menyebut bulan pembanding di kalimat pertanyaan, jadi pilihan "bulan pembanding" SPE yang dulu ada tidak dipakai lagi (SK tetap memakainya).
+- 4 Des 2026 (dipilih pengembang): Tim 8 (dulu SKDU) memakai SKDU Perdagangan, Tim 12 (dulu SHPR Sekunder) memakai PPKom Hotel, Tim 13 (dulu PPKom) memakai PPKom Perkantoran. Ini hanya data contoh; tim sebenarnya dari impor CSV.
 - 4 Des 2026: jawaban kertas Sesi 1 diketik enumerator ke aplikasi setelah wawancara, agar akurasi kertas (Sesi 1) dan aplikasi (Sesi 2) bisa dibandingkan.
 
 ## Deploy
 - Belum pernah dideploy. Langkah membuat Worker dan database sendiri ada di README.
 
 ## Log sesi
+- 4 Des: konten pertanyaan ditulis ulang dari zip kuesioner BI 2026: 24 survei (PIHPS 3, SPH, SPE, SK, SKDU 10 sektor, SHPR Primer, PPKom 7 jenis), seluruh pertanyaan, latar Riau, 4 persona berkunci per survei. Pertanyaan pilihan ganda dan isian "Lainnya, sebutkan" didukung. Isi per survei di `scripts/content/*.mjs`; jalankan `node scripts/build-content.mjs && node scripts/apply-probes.mjs && node scripts/render-questions.mjs`, lalu `npm run db:reset`. Daftar lengkap ada di `docs/usulan-pertanyaan-bi.md`. Survei panjang (SPE 195, SPH 157, SHPR 128 pertanyaan) memakai pertanyaan pembuka agar hanya baris milik responden yang muncul (persona SPH menjawab 16–50, SPE 43–93). Tes: lihat laporan akhir sesi.
 - 4 Des: folder dibuat dari Survey Floor, konfigurasi dipisahkan, dokumen asal dipindah ke `docs/asal-survey-floor/`.
 - 4 Des: keputusan format triad dicatat, rencana tahap disusun ulang (7 tahap). Tahap 1 dimulai.
 - 4 Des: Tahap 2 selesai. Fase acara: Persiapan → Sesi 1 (kertas) → Sesi 2 (aplikasi) → Umpan balik → Selesai, dengan ronde 1–3 (sampai 4 bila ada tim berempat) yang dipindah fasilitator di Panel > Fase. Rotasi: kursi r mewawancarai kursi berikutnya, sisanya observer (`shared/rotation.ts`). Impor CSV: nama, lembaga, survei, tim, persona 1, persona 2 (hanya nama wajib); sisa peserta jadi tim berempat; satu survei per tim; persona kosong diisi otomatis sehingga di sesi 2 tidak ada enumerator yang mewawancarai persona yang sudah ia kenal. Persona tanpa kunci jawaban tidak bisa dipakai. Beranda menampilkan peran di ronde berjalan dan persona yang diperankan; halaman Wawancara jadi jadwal per sesi/ronde. Ekspor CSV kini memuat survei, sesi, ronde, dan lembaga enumerator. Skema berubah lagi: jalankan `npm run db:reset`. Tes: 122 unit/API lulus, 1 E2E (tiga ronde bergiliran) lulus. Catatan teknis: saat E2E, server dev mencatat beberapa "fetch failed" tanpa memengaruhi hasil; diduga permintaan yang dibatalkan saat halaman dimuat ulang, perlu dicek di Tahap 7.

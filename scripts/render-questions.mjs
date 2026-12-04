@@ -25,71 +25,66 @@ const UNIT = {
   kiloliterq: 'kiloliter',
   literq: 'liter',
 };
-const TYPE = { price: 'Harga', number: 'Angka', percent: 'Persen', choice: 'Pilihan', scale5: 'Skala 5', text: 'Teks' };
+const TYPE = {
+  price: 'Harga',
+  number: 'Angka',
+  percent: 'Persen',
+  choice: 'Pilihan',
+  scale5: 'Skala 5',
+  multi_choice: 'Pilihan ganda',
+  text: 'Teks',
+};
 const esc = (s) => String(s).replace(/\|/g, '\\|');
 
-const SURVEYS = [
+// Source and notes per survey family (matched on the survey code prefix).
+const FAMILIES = [
   [
     'pihps-trad',
-    'PIHPS Pasar Tradisional',
     'TOR PIHPS-Pasar Trad, Lampiran I (formulir survei).',
-    'Semua 21 baris komoditas di formulir. Formulir berupa tabel, jadi kalimat tanya disusun dari kolom komoditas dan kualitas. Komoditas yang tidak dijual dibiarkan kosong, bukan 0.',
+    'Identitas pasar dan pedagang, lalu semua 21 baris komoditas. Komoditas yang tidak dijual pedagang diisi "tidak tersedia", bukan 0.',
   ],
   [
     'pihps-pb',
-    'PIHPS Pedagang Besar',
-    'TOR PIHPS-Pedagang Besar, Lampiran II (kategori pedagang besar + formulir survei).',
-    'Kategori pedagang besar sebagai pembuka, lalu semua 21 baris komoditas (harga grosir).',
+    'TOR PIHPS-Pedagang Besar, Lampiran II.',
+    'Identitas dan kategori pedagang besar, lalu semua 21 baris komoditas (harga grosir).',
   ],
   [
     'pihps-pasokan',
-    'PIHPS Data Pasokan',
-    'TOR PIHPS Pasokan 2020, Lampiran 1.',
-    'Semua baris komoditas di formulir. Pasokan = barang masuk (inflow) yang diakumulasi dari Kamis minggu lalu sampai Rabu. Pertanyaan penyebab naik/turunnya pasokan ditambahkan karena TOR mewajibkan penggalian informasinya.',
+    'TOR PIHPS Pasokan, Lampiran 1.',
+    'Pasokan = barang masuk dari Kamis minggu lalu sampai Rabu. Pertanyaan penyebab naik/turunnya pasokan ditambahkan karena TOR mewajibkan penggalian informasinya.',
   ],
   [
     'sph',
-    'SPH (Formulir I, pasar tradisional)',
     'TOR SPH 2026, Lampiran 2 Formulir I.',
-    'Formulir lengkap berisi 58 komoditas, terlalu panjang untuk satu wawancara, jadi dipilih 20 komoditas yang mewakili, termasuk satuan yang sering menjebak (per bungkus, per pack, per tabung, telur per butir). Alasan perubahan harga wajib diisi bila harga berubah, dan jawaban "sama" wajib dikonfirmasi "sama dengan periode kapan".',
+    'Seluruh 58 kelompok komoditas. Pertanyaan pembuka menanyakan kelompok yang dijual; hanya baris kelompok itu yang muncul. Setiap perubahan harga wajib alasan.',
   ],
   [
     'spe',
-    'SPE',
-    'Kuesioner SPE periode Januari 2026.',
-    'Semua pertanyaan bertanda bintang (1a–2c dan 4a–7), ditambah omzet sebagai pembuka. Kotak "…%" pada jawaban Naik/Turun dijadikan pertanyaan besaran persen yang muncul bila jawabannya naik atau turun. Alasan di kuesioner boleh lebih dari satu; di simulasi dicatat satu alasan utama.',
+    'Kuesioner SPE 2026.',
+    'Seluruh pertanyaan. Bulan pada kuesioner (Januari/Februari 2026) disesuaikan ke periode simulasi: realisasi Oktober 2026, perkiraan November 2026. Perincian penjualan hanya untuk kelompok barang yang dijual responden.',
   ],
-  [
-    'sk',
-    'SK',
-    'Kuesioner SK 2026 18 kota.',
-    'Teks apa adanya. Bagian alasan (boleh lebih dari satu) tidak dijadikan pertanyaan tersendiri. Porsi C5 harus berjumlah 100%.',
-  ],
+  ['sk', 'Kuesioner SK 2026 (Oktober).', 'Seluruh pertanyaan bagian A, B, dan C. Porsi C5 harus berjumlah 100%.'],
   [
     'skdu',
-    'SKDU (sektor Perdagangan Besar dan Eceran)',
-    'Kuesioner SKDU TW I-2026 Perdagangan Besar dan Eceran (bintang yang sama ada di sektor Industri Pengolahan).',
-    'Peluang latihan QC: margin minimum (VI.5) lebih besar dari margin saat ini (VI.4) layak di-probing.',
+    'Kuesioner SKDU TW I-2026 per sektor.',
+    'Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penjualan 2025 paling banyak Rp15 miliar.',
   ],
   [
     'shpr-primer',
-    'SHPR Primer (pengembang)',
-    'Kuesioner SHPR 2026. Tidak ada bintang.',
-    'Tipe kecil: LB s.d. 36 m²; menengah: >36–70 m²; besar: >70 m². Porsi pembiayaan konsumen harus berjumlah 100%. Harga rumah memakai tiga konfirmasi (diskon, bonus, spesifikasi).',
-  ],
-  [
-    'shpr-sekunder',
-    'SHPR Sekunder (broker, segmen menengah)',
-    'Kuesioner SHPR Sekunder 2026. Tidak ada bintang.',
-    'Segmen menengah (LB ≥80 s.d. 150 m²). Harga penawaran, harga transaksi, dan perkiraan harga memakai tiga konfirmasi.',
+    'Kuesioner SHPR Primer 2026.',
+    'Tabel rincian diisi per tipe unit (1 sampai 3 tipe, sesuai jawaban pembuka). Bagian V (diisi sendiri oleh petugas survei) tidak dimasukkan karena bukan pertanyaan ke responden. Harga rumah memakai tiga konfirmasi (diskon, bonus, spesifikasi).',
   ],
   [
     'ppkom',
-    'PPKom (Perkantoran sewa)',
-    'Kuesioner PPKom 2026 Perkantoran (6 jenis properti lainnya juga sudah dibaca, tanpa bintang).',
-    'Harga sewa, service charge, dan perkiraan harga sewa memakai tiga konfirmasi.',
+    'Kuesioner PPKom 2026 per jenis properti.',
+    'Tabel C.1 hanya diisi untuk baris (tipe unit, lantai, tipe kamar) yang dimiliki properti. Harga sewa/jual dan service charge memakai tiga konfirmasi.',
   ],
 ];
+const familyOf = (k) => FAMILIES.find(([p]) => k === p || k.startsWith(p + '-'));
+const SURVEYS = instruments.map((ins) => {
+  const [, source, note] = familyOf(ins.survey_key) ?? [null, '-', ''];
+  return [ins.survey_key, ins.title, source, note];
+});
 
 function choices(q) {
   if (q.options?.length) return q.options.map(esc).join(' / ');
@@ -108,16 +103,14 @@ function condition(q, qs) {
 
 const lines = [];
 const total = (k) => byKey[k].questions.length;
-const stars = (k) => byKey[k].questions.filter((q) => q.star).length;
 lines.push('# Usulan daftar pertanyaan simulasi (dari kuesioner dan TOR BI)');
 lines.push('');
 lines.push(
-  'Versi terpasang di aplikasi per 3 November 2026. Dokumen ini dibuat otomatis dari isi aplikasi (`node scripts/render-questions.mjs`), jadi isinya sama persis dengan yang dilihat peserta.',
+  'Versi terpasang di aplikasi per 4 Desember 2026: seluruh pertanyaan kuesioner BI 2026 kecuali SHPR Sekunder (tidak ada di Riau), dengan latar Riau. Dokumen ini dibuat otomatis dari isi aplikasi (`node scripts/render-questions.mjs`), jadi isinya sama persis dengan yang dilihat peserta.',
 );
 lines.push('');
 lines.push('**Tanda:**');
-lines.push('- ★ = pertanyaan bertanda bintang di PDF BI (wajib masuk).');
-lines.push('- Tanpa tanda = tambahan agar alur wawancara mengalir.');
+lines.push('- Pertanyaan pembuka yang menentukan baris tabel (komoditas, tipe unit, lantai) ditandai *(disusun)*.');
 lines.push(
   '- *(disusun)* = formulir BI hanya berupa tabel tanpa kalimat tanya, jadi kalimatnya disusun dari judul kolom dan aturan TOR. Kalimatnya sengaja tidak mengarahkan; TOR SPH melarang pertanyaan seperti "apakah harga X masih sama dengan minggu lalu?".',
 );
@@ -130,21 +123,10 @@ lines.push('Semua angka jawaban, persona, dan riwayat periode lalu adalah data d
 lines.push('');
 lines.push('## Ringkasan');
 lines.push('');
-lines.push('| Survei | Jumlah pertanyaan | Bertanda bintang | Bersyarat |');
-lines.push('| --- | --- | --- | --- |');
+lines.push('| Survei | Jumlah pertanyaan | Bersyarat |');
+lines.push('| --- | --- | --- |');
 for (const [k, name] of SURVEYS)
-  lines.push(
-    `| ${name} | ${total(k)} | ${stars(k) || '-'} | ${byKey[k].questions.filter((q) => q.skip_logic).length || '-'} |`,
-  );
-lines.push('');
-lines.push('Bintang yang ditemukan di PDF:');
-lines.push('- **SK:** B4, B6, B9.');
-lines.push(
-  '- **SPE:** seluruh bagian "Ekspektasi Penjualan" (1a–2c) dan "Ekspektasi Harga Jual Produk Utama dan Inflasi" (4a–7).',
-);
-lines.push('- **SKDU:** VI.2 (a, b, c), VI.4, VI.5.');
-lines.push('- **PIHPS (3 jenis), SPH, SHPR Primer, SHPR Sekunder, PPKom:** tidak ada bintang.');
-
+  lines.push(`| ${name} | ${total(k)} | ${byKey[k].questions.filter((q) => q.skip_logic).length || '-'} |`);
 SURVEYS.forEach(([k, name, source, note], n) => {
   const ins = byKey[k];
   const qs = ins.questions;
@@ -162,12 +144,12 @@ SURVEYS.forEach(([k, name, source, note], n) => {
   lines.push('');
   lines.push(note);
   lines.push('');
-  lines.push(`| No | | Pertanyaan | Jawaban | Pilihan / satuan |${anyCond ? ' Muncul bila |' : ''}`);
-  lines.push(`| --- | --- | --- | --- | --- |${anyCond ? ' --- |' : ''}`);
+  lines.push(`| No | Pertanyaan | Jawaban | Pilihan / satuan |${anyCond ? ' Muncul bila |' : ''}`);
+  lines.push(`| --- | --- | --- | --- |${anyCond ? ' --- |' : ''}`);
   qs.forEach((q, i) => {
     const text = `${q.composed ? '*(disusun)* ' : ''}${esc(q.text_verbatim)}`;
     const group = q.percent_group ? ' (total grup = 100%)' : '';
-    const row = `| ${i + 1} | ${q.star ? '★' : ''} | ${text} | ${TYPE[q.answer_type] ?? q.answer_type} | ${choices(q)}${group} |`;
+    const row = `| ${i + 1} | ${text} | ${TYPE[q.answer_type] ?? q.answer_type} | ${choices(q)}${group} |`;
     lines.push(anyCond ? `${row} ${condition(q, qs)} |` : row);
   });
 });
@@ -183,6 +165,9 @@ lines.push(
 );
 lines.push(
   '- **3 Nov:** kunci jawaban persona untuk grup persen (SK C5, SHPR Primer pembiayaan konsumen) dibetulkan agar berjumlah 100%.',
+);
+lines.push(
+  '- **4 Des:** seluruh pertanyaan kuesioner BI 2026 dipakai (zip "TOR & Kuesioner"); SHPR Sekunder dihapus; SKDU per sektor (10) dan PPKom per jenis properti (7) menjadi survei sendiri; tabel hanya ditanyakan untuk baris milik persona; identitas responden ditanyakan dengan isian rekaan; latar dipindah ke Riau.',
 );
 lines.push('');
 

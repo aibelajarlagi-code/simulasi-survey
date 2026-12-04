@@ -40,4 +40,4 @@ Status kerja, rencana, dan keputusan ada di `NOTES.md`. Baca di awal sesi, perba
 - `npm run typecheck`, `npm run lint`, `npm run format`.
 - `npm run db:reset`: hapus D1 lokal, migrasi, lalu seed dari `seed/`.
 - `npm run deploy`: build lalu `wrangler deploy` (hanya setelah `database_id` sendiri diisi, lihat README).
-- Konten: `scripts/build-content.mjs` membangun pertanyaan dan persona, `scripts/apply-actor-cards.mjs` menyamakan persona dengan kartu aktor.
+- Konten: isi tiap survei di `scripts/content/*.mjs`. `node scripts/build-content.mjs` membangun pertanyaan dan persona, `node scripts/apply-probes.mjs` menulis petunjuk probing, `node scripts/render-questions.mjs` menulis `docs/usulan-pertanyaan-bi.md`.
