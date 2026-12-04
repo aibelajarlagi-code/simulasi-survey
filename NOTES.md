@@ -43,7 +43,6 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 1. Tanggal pelatihan dan jumlah peserta (menentukan jumlah triad dan persona).
 2. Survei mana saja yang dipakai? (4 Des: semua kecuali SHPR Sekunder, karena tidak ada di Riau.)
 3. Apakah ada penghargaan/peringkat, dan komponen skornya apa saja?
-4. Indikator form observasi: sama dengan Survey Floor atau disesuaikan untuk observer sesama peserta? (4 Des: Tahap 4 memakai 15 indikator Survey Floor yang ada di `seed/event.json` (`witness_indicators`). Mengganti indikator cukup mengubah daftar itu, tanpa mengubah kode.)
 5. Format panduan persona per pertanyaan: siapa yang menulis dan isinya apa (jawaban + catatan cara memerankan)? (4 Des: mekanisme sudah dibuat. Sekarang panduan menampilkan jawaban, tips umum per jenis pertanyaan, nilai periode lalu, dan catatan per pertanyaan dari `clarifications` persona, yang saat ini masih jarang terisi. Tinggal diputuskan siapa yang menulis catatan cara memerankan per pertanyaan, dan untuk persona mana.)
 6. Nama aplikasi dan kode event (sementara: "Survey Enumerator", kode event seed masih `SF0611`).
 7. Peserta memilih sendiri survei saat pertama masuk (isi nama, instansi, survei yang mau disimulasikan), usulan pemilik 4 Des. Ini mengubah alur Tahap 2 (sekarang fasilitator mengimpor CSV berisi survei dan kelompok). Perlu diputuskan: bagaimana kelompok/triad terbentuk bila peserta memilih sendiri, dan apakah impor CSV tetap ada?
@@ -66,6 +65,7 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 - 4 Des 2026: bila peserta tidak habis dibagi 3, sisanya masuk kelompok berempat dengan dua observer (tidak ada kelompok berdua). Kelompok berempat mendapat 4 ronde per sesi agar semua sempat jadi enumerator; triad tetap 3 ronde.
 - 4 Des 2026 (dipilih pengembang, bisa diubah): SPE memakai bulan periode simulasi (realisasi Oktober 2026, perkiraan November 2026), bukan Januari/Februari seperti contoh di kuesioner. Kuesioner 2026 sudah menyebut bulan pembanding di kalimat pertanyaan, jadi pilihan "bulan pembanding" SPE yang dulu ada tidak dipakai lagi (SK tetap memakainya).
 - 4 Des 2026 (dipilih pengembang): Tim 8 (dulu SKDU) memakai SKDU Perdagangan, Tim 12 (dulu SHPR Sekunder) memakai PPKom Hotel, Tim 13 (dulu PPKom) memakai PPKom Perkantoran. Ini hanya data contoh; tim sebenarnya dari impor CSV.
+- 4 Des 2026: form observasi peserta memakai 15 indikator Survey Floor apa adanya (`witness_indicators` di `seed/event.json`).
 - 4 Des 2026: jawaban kertas Sesi 1 diketik enumerator ke aplikasi setelah wawancara, agar akurasi kertas (Sesi 1) dan aplikasi (Sesi 2) bisa dibandingkan.
 - 4 Des 2026 (dipilih pengembang, aturan keamanan): panduan hanya memuat kunci jawaban persona yang diperankan peserta di sesi berjalan, dan hanya saat Sesi 1/Sesi 2. Bila peserta pernah mewawancarai persona yang sama dan wawancaranya belum dikirim (mis. jawaban kertas Sesi 1 belum diketik), panduan ditutup sampai wawancara itu dikirim, agar kunci tidak bocor ke catatannya sendiri.
 
