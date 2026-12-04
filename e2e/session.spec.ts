@@ -1,4 +1,5 @@
 // E2E: satu triad masuk, menjalani tiga ronde Sesi 1 dengan peran bergiliran, dan hasilnya tampil di panel.
+// Responden membuka panduan persona; di Sesi 2 layar panduannya mengikuti pertanyaan yang dibuka enumerator.
 // Jawaban wawancara diisi lewat API simpan-draf (sama seperti simpan otomatis aplikasi); semua langkah lain lewat layar.
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { id } from '../src/i18n/id';
@@ -66,18 +67,23 @@ function calmAnswers(questions: IvQuestion[], period: string) {
   const answers: Record<string, unknown> = {};
   for (const q of questions) {
     const prev = q.history[q.history.length - 1];
-    if (q.answerType === 'text') continue;
     answers[q.key] =
-      q.answerType === 'choice' || q.answerType === 'scale5'
-        ? { choice: prev ?? 0 }
-        : prev == null
-          ? { na: true }
-          : { amount: prev, unit: q.unitRule.std, period, same_as: 'periode lalu' };
+      q.answerType === 'text'
+        ? { text: 'Isian latihan' }
+        : q.answerType === 'multi_choice'
+          ? { choices: [0] }
+          : q.answerType === 'choice' || q.answerType === 'scale5'
+            ? { choice: prev ?? 0 }
+            : prev == null
+              ? { na: true }
+              : { amount: prev, unit: q.unitRule.std, period, same_as: 'periode lalu' };
   }
   return answers;
 }
 
-test('satu triad: tiga ronde Sesi 1 dengan peran bergiliran', async ({ browser }) => {
+test('satu triad: tiga ronde Sesi 1 bergiliran, lalu panduan responden mengikuti enumerator di Sesi 2', async ({
+  browser,
+}) => {
   const fac = await open(browser);
   await staffLogin(fac);
 
@@ -102,6 +108,11 @@ test('satu triad: tiga ronde Sesi 1 dengan peran bergiliran', async ({ browser }
     const observer = pages[(round + 1) % 3];
     await respondent.goto('/beranda');
     await expect(respondent.getByText(`${id.home.yourRole}: ${id.roundRoles.respondent}`)).toBeVisible();
+    // The respondent's guide: the persona's answer for each question, moved by hand in Sesi 1.
+    await respondent.getByRole('button', { name: id.guide.open }).click();
+    await expect(respondent.getByRole('heading', { name: id.guide.title })).toBeVisible();
+    await expect(respondent.getByText(id.guide.paper)).toBeVisible();
+    await expect(respondent.getByTestId('guide-answer')).not.toBeEmpty();
     await observer.goto('/beranda');
     await expect(observer.getByText(`${id.home.yourRole}: ${id.roundRoles.observer}`)).toBeVisible();
 
@@ -136,6 +147,20 @@ test('satu triad: tiga ronde Sesi 1 dengan peran bergiliran', async ({ browser }
       await expect(fac.getByText(id.roundOf(round + 1, 3)).first()).toBeVisible();
     }
   }
+
+  // Sesi 2, round 1: seat 1 interviews seat 2 in the app; the respondent's guide follows the enumerator.
+  await fac.goto('/fasilitator?bagian=fase');
+  await setPhase(fac, 'session2');
+  const [enumerator, respondent] = pages;
+  await respondent.goto('/panduan');
+  await expect(respondent.getByText(id.guide.following)).toBeVisible();
+  await expect(respondent.getByText(id.guide.waiting)).toBeVisible();
+  await enumerator.goto('/beranda');
+  await enumerator.getByRole('button', { name: id.home.startInterview }).click();
+  await enumerator.waitForURL(/\/wawancara\/[\w-]+$/);
+  await expect(respondent.getByText(/^Pertanyaan 1 dari \d+$/)).toBeVisible();
+  await enumerator.getByRole('button', { name: id.interview.nextBtn }).click();
+  await expect(respondent.getByText(/^Pertanyaan 2 dari \d+$/)).toBeVisible({ timeout: 15_000 });
 
   // The facilitator sees the three interviews on the monitor and the score dashboard.
   await fac.goto('/fasilitator');

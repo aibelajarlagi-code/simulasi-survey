@@ -33,7 +33,7 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 ## Rencana tahap
 1. ✅ **Pangkas peran dan alur.** (selesai 4 Des) Hapus rute, layar, tabel, dan tes untuk peran non-enumerator, serah terima, injeksi, audit, mode kertas lama, keputusan, rencana lapangan, dan ganti peran. Skema disederhanakan (belum ada data produksi). Semua tes tersisa lulus.
 2. ✅ **Triad, ronde, dan impor peserta.** (selesai 4 Des) CSV fasilitator: nama, lembaga, survei, nomor triad, kode persona sesi 1 dan sesi 2. Fase: Persiapan → Sesi 1 ronde 1–3 → Sesi 2 ronde 1–3 → Umpan balik → Selesai. Rotasi peran dihitung otomatis. Beranda peserta menampilkan perannya di ronde berjalan dan pasangan triadnya.
-3. **Layar responden (panduan persona).** Per pertanyaan: jawaban yang harus diberikan dan cara memerankannya. Sesi 1 geser manual; sesi 2 mengikuti enumerator (tarik data tiap ±4 detik).
+3. ✅ **Layar responden (panduan persona).** (selesai 4 Des) Halaman `/panduan`: profil persona, lalu satu pertanyaan per layar berisi jawaban persona, tips cara menjawab sesuai jenis pertanyaan, nilai periode lalu, dan catatan per pertanyaan bila ada. Urutan mengikuti skip logic jawaban persona. Sesi 1 digeser sendiri (tombol, geser jari, atau daftar lompat); Sesi 2 mengikuti pertanyaan yang sedang dibuka enumerator (tarik data tiap 4 detik), bisa pindah manual lalu kembali mengikuti.
 4. **Observer antarpeserta.** Form observasi diisi peserta yang jadi observer di ronde itu, untuk enumerator di triadnya.
 5. **Umpan balik.** Saat fasilitator membuka fase Umpan balik, enumerator melihat jawabannya dibanding kunci, jebakan yang terpicu, dan catatan observer.
 6. **Skor, dasbor, ekspor.** Skor per peserta; rekap per lembaga dan survei untuk analisis akhir (pengelompokan hanya di belakang layar, tidak untuk diskusi tim).
@@ -44,7 +44,7 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 2. Survei mana saja yang dipakai? (4 Des: semua kecuali SHPR Sekunder, karena tidak ada di Riau.)
 3. Apakah ada penghargaan/peringkat, dan komponen skornya apa saja?
 4. Indikator form observasi: sama dengan Survey Floor atau disesuaikan untuk observer sesama peserta?
-5. Format panduan persona per pertanyaan: siapa yang menulis dan isinya apa (jawaban + catatan cara memerankan)?
+5. Format panduan persona per pertanyaan: siapa yang menulis dan isinya apa (jawaban + catatan cara memerankan)? (4 Des: mekanisme sudah dibuat. Sekarang panduan menampilkan jawaban, tips umum per jenis pertanyaan, nilai periode lalu, dan catatan per pertanyaan dari `clarifications` persona, yang saat ini masih jarang terisi. Tinggal diputuskan siapa yang menulis catatan cara memerankan per pertanyaan, dan untuk persona mana.)
 6. Nama aplikasi dan kode event (sementara: "Survey Enumerator", kode event seed masih `SF0611`).
 7. Peserta memilih sendiri survei saat pertama masuk (isi nama, instansi, survei yang mau disimulasikan), usulan pemilik 4 Des. Ini mengubah alur Tahap 2 (sekarang fasilitator mengimpor CSV berisi survei dan kelompok). Perlu diputuskan: bagaimana kelompok/triad terbentuk bila peserta memilih sendiri, dan apakah impor CSV tetap ada?
 8. Jumlah persona per survei (mis. SKDU: 10 persona sesi 1 + 10 persona sesi 2 bila tiap sektor dipakai triad sendiri). Pemilik akan menentukan di akhir; sementara 4 persona berkunci per survei.
@@ -67,11 +67,13 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 - 4 Des 2026 (dipilih pengembang, bisa diubah): SPE memakai bulan periode simulasi (realisasi Oktober 2026, perkiraan November 2026), bukan Januari/Februari seperti contoh di kuesioner. Kuesioner 2026 sudah menyebut bulan pembanding di kalimat pertanyaan, jadi pilihan "bulan pembanding" SPE yang dulu ada tidak dipakai lagi (SK tetap memakainya).
 - 4 Des 2026 (dipilih pengembang): Tim 8 (dulu SKDU) memakai SKDU Perdagangan, Tim 12 (dulu SHPR Sekunder) memakai PPKom Hotel, Tim 13 (dulu PPKom) memakai PPKom Perkantoran. Ini hanya data contoh; tim sebenarnya dari impor CSV.
 - 4 Des 2026: jawaban kertas Sesi 1 diketik enumerator ke aplikasi setelah wawancara, agar akurasi kertas (Sesi 1) dan aplikasi (Sesi 2) bisa dibandingkan.
+- 4 Des 2026 (dipilih pengembang, aturan keamanan): panduan hanya memuat kunci jawaban persona yang diperankan peserta di sesi berjalan, dan hanya saat Sesi 1/Sesi 2. Bila peserta pernah mewawancarai persona yang sama dan wawancaranya belum dikirim (mis. jawaban kertas Sesi 1 belum diketik), panduan ditutup sampai wawancara itu dikirim, agar kunci tidak bocor ke catatannya sendiri.
 
 ## Deploy
 - Belum pernah dideploy. Langkah membuat Worker dan database sendiri ada di README.
 
 ## Log sesi
+- 4 Des: Tahap 3 selesai. API `/guide` (isi panduan) dan `/guide/follow` (posisi enumerator, ringan untuk paket gratis), layar `/panduan`, tombol "Buka panduan persona" di Beranda. Satu responden yang mengikuti selama 30 menit memakai ±450 permintaan. Catatan teknis: server dev lokal sesekali mencatat "fetch failed" antara Vite dan Worker lokal (Worker sendiri tidak error); aplikasi kini mengulang permintaan yang gagal sementara, dan layar error Vite dimatikan di mode dev. Perlu dicek lagi di Cloudflare sungguhan (Tahap 7). Tes: 135 unit/API/UI lulus, 1 E2E (tiga ronde Sesi 1 + panduan mengikuti enumerator di Sesi 2) lulus, typecheck, lint, dan format bersih.
 - 4 Des: konten pertanyaan ditulis ulang dari zip kuesioner BI 2026: 24 survei (PIHPS 3, SPH, SPE, SK, SKDU 10 sektor, SHPR Primer, PPKom 7 jenis), seluruh pertanyaan, latar Riau, 4 persona berkunci per survei. Pertanyaan pilihan ganda dan isian "Lainnya, sebutkan" didukung. Isi per survei di `scripts/content/*.mjs`; jalankan `node scripts/build-content.mjs && node scripts/apply-probes.mjs && node scripts/render-questions.mjs`, lalu `npm run db:reset`. Daftar lengkap ada di `docs/usulan-pertanyaan-bi.md`. Survei panjang (SPE 195, SPH 157, SHPR 128 pertanyaan) memakai pertanyaan pembuka agar hanya baris milik responden yang muncul (persona SPH menjawab 16–50, SPE 43–93). Tes: lihat laporan akhir sesi.
 - 4 Des: folder dibuat dari Survey Floor, konfigurasi dipisahkan, dokumen asal dipindah ke `docs/asal-survey-floor/`.
 - 4 Des: keputusan format triad dicatat, rencana tahap disusun ulang (7 tahap). Tahap 1 dimulai.
