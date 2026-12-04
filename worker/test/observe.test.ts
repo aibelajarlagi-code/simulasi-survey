@@ -122,7 +122,10 @@ describe('ronde dilanjutkan observer kelompok', () => {
     expect(next.json).toEqual({ round: 2 });
     // A second tap from the old screen does not skip a round.
     expect((await api('/round/next', { token: observer, body: { from: 1 } })).status).toBe(403);
-    const rounds = await env.DB.prepare('SELECT code, round FROM teams ORDER BY code').all<{ code: string; round: number }>();
+    const rounds = await env.DB.prepare('SELECT code, round FROM teams ORDER BY code').all<{
+      code: string;
+      round: number;
+    }>();
     expect(rounds.results.find((t) => t.code === TEAM_A)?.round).toBe(2);
     expect(rounds.results.filter((t) => t.code !== TEAM_A).every((t) => t.round === 1)).toBe(true);
     // Round 2: seat 2 interviews seat 3, seat 1 observes; the home screen shows the new roles.
@@ -137,7 +140,9 @@ describe('ronde dilanjutkan observer kelompok', () => {
     expect(last.status).toBe(409);
     expect(last.json.error).toMatch(/ronde terakhir/);
     const fac = await staff('facilitator');
-    expect((await api(`/facilitator/teams/${TEAM_A}/round`, { token: fac, body: { round: 1 } })).json).toEqual({ round: 1 });
+    expect((await api(`/facilitator/teams/${TEAM_A}/round`, { token: fac, body: { round: 1 } })).json).toEqual({
+      round: 1,
+    });
     expect((await api(`/facilitator/teams/${TEAM_A}/round`, { token: fac, body: { round: 9 } })).status).toBe(400);
     const monitor = await api('/facilitator/monitor', { token: fac });
     expect(monitor.json.teams.find((t: { code: string }) => t.code === TEAM_A).round).toBe(1);

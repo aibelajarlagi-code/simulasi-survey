@@ -15,6 +15,7 @@ const base = {
   blankAllowed: false,
   note: null,
   prior: null,
+  challenge: null,
 };
 const QUESTIONS = [
   {
@@ -37,6 +38,13 @@ const QUESTIONS = [
     text: 'Harga cabai rawit per kg hari ini?',
     answer: { amount: 37000, unit: 'kg', period: null },
     prior: 35500,
+    challenge: {
+      kind: 'periode',
+      first: 'Sebut angka kemarin: "Rp35.500 per kg".',
+      probe: 'Enumerator menegaskan periodenya tanpa menyodorkan angka.',
+      then: 'Koreksi: "Kalau hari ini Rp37.000 per kg."',
+      trap: 'Bila enumerator bertanya "masih sama, ya?", jawab "iya" saja.',
+    },
   },
   {
     ...base,
@@ -141,8 +149,16 @@ describe('panduan responden', () => {
     // Gula is skipped on this persona's path: 4 of 5 questions.
     expect(screen.getByText(id.guide.position(1, 4))).toBeInTheDocument();
 
+    expect(screen.getByText(id.guide.challengeCount(1))).toBeInTheDocument();
+    expect(screen.queryByTestId('guide-challenge')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: id.guide.next }));
     expect(answer()).toBe('Rp37.000 per kg');
+    // The challenge: what to say first, which probing earns the right answer, then the right answer.
+    const challenge = screen.getByTestId('guide-challenge');
+    expect(challenge).toHaveTextContent('Sebut angka kemarin');
+    expect(challenge).toHaveTextContent(id.guide.challengeProbe);
+    expect(challenge).toHaveTextContent('masih sama, ya?');
+    expect(screen.getByRole('option', { name: /⚑ Cabai rawit/ })).toBeInTheDocument();
     expect(screen.getByText('Rp35.500/kg')).toBeInTheDocument();
 
     // Swipe left: next question.

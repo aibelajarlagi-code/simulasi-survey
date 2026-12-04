@@ -611,7 +611,8 @@ export const id = {
     tips: [
       'Jawab hanya yang ditanyakan. Jangan membacakan layar ini atau menunjukkannya ke enumerator.',
       'Jangan menyebut angka periode lalu atau alasan sebelum ditanya.',
-      'Bila enumerator menyebut angka atau pilihan lebih dulu (mengarahkan), jangan langsung mengiyakan; jawab sesuai panduan.',
+      'Pertanyaan bertanda TANTANGAN: jawab dulu sesuai langkah 1. Beri jawaban tepat hanya bila enumerator melakukan probing seperti langkah 2. Ini latihan probing untuk enumerator, jadi jangan dibantu.',
+      'Bila enumerator menyebut angka atau pilihan lebih dulu (mengarahkan), jangan langsung mengiyakan; jawab sesuai panduan, kecuali tantangan meminta Anda mengiyakan.',
       'Bila pertanyaan tidak jelas, minta enumerator mengulang atau menjelaskan.',
     ],
     position: (i: number, n: number) => `Pertanyaan ${i} dari ${n}`,
@@ -619,6 +620,14 @@ export const id = {
     answer: 'Jawaban Anda',
     prior: 'Periode lalu (sebut hanya bila ditanya)',
     note: 'Catatan memerankan',
+    challengeTitle: 'Tantangan untuk enumerator',
+    challengeFirst: '1. Jawab dulu',
+    challengeProbe: '2. Beri jawaban tepat hanya bila enumerator',
+    challengeThen: '3. Lalu jawab',
+    challengeTrap: 'Bila enumerator mengarahkan',
+    challengeCount: (n: number) =>
+      n ? `Persona ini punya ${n} tantangan untuk enumerator (bertanda ⚑ di daftar pertanyaan).` : '',
+    challengeMark: '⚑ ',
     noAnswer: 'Tidak ada jawaban di panduan. Jawab "tidak tahu".',
     na: 'Tidak ada / tidak menjual',
     typeTip: {
@@ -656,7 +665,7 @@ export const id = {
     accuracy: (correct: number, scored: number) => `${correct} dari ${scored} jawaban tepat`,
     notSent:
       'Belum dikirim saat sesi ditutup, jadi tidak masuk skor. Perbandingan di bawah memakai isian terakhir yang tersimpan.',
-    onlyWrong: 'Hanya yang perlu dicek',
+    onlyWrong: 'Hanya yang perlu dicek dan tantangan',
     all: 'Semua pertanyaan',
     allRight: 'Semua jawaban tepat.',
     mine: 'Catatan Anda',
@@ -666,6 +675,9 @@ export const id = {
     notScored: 'Tidak dinilai',
     na: 'Tidak tersedia',
     note: 'Catatan persona',
+    challenge: 'Tantangan dari responden',
+    challengeHow: (first: string, probe: string) =>
+      `Responden sengaja menjawab: ${first} Jawaban tepat keluar bila enumerator: ${probe}`,
     mistakes: {
       missing: 'Tidak tercatat. Pertanyaan terlewat atau jawabannya kosong.',
       na_filled: 'Responden menjawab tidak ada/tidak tersedia, tetapi tercatat ada isinya.',

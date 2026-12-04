@@ -39,6 +39,21 @@ describe('panduan persona', () => {
     expect((await guideOf(2)).json.persona.key).toBe('r2');
   });
 
+  it('memuat tantangan: jawaban awal, probing yang membuka jawaban tepat, lalu jawaban tepat', async () => {
+    await setPhase('session1');
+    const qs = (await guideOf(1)).json.questions as (GuideQ & { challenge: Record<string, string> | null })[];
+    const challenged = qs.filter((q) => q.challenge);
+    // Persona r1 has difficulty 2: four challenges, each with the three steps.
+    expect(challenged).toHaveLength(4);
+    for (const q of challenged)
+      expect(q.challenge).toMatchObject({
+        first: expect.any(String),
+        probe: expect.any(String),
+        then: expect.any(String),
+      });
+    expect(challenged.find((q) => q.challenge!.kind === 'kosong')?.answer).toEqual({ na: true });
+  });
+
   it('tertutup bila peserta belum mengirim wawancaranya atas persona yang sama', async () => {
     // Seat 2 interviews r3 in session 1 round 2, and plays r3 in session 2.
     await setPhase('session2');

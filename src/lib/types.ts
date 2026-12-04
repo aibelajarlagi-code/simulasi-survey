@@ -77,11 +77,20 @@ export interface TeamListItem {
 export const isStaffRole = (r: Role) => r === 'facilitator' || r === 'observer';
 
 /** Respondent guide (GET /guide): the persona this participant plays in the running session. */
+export interface Challenge {
+  kind: string;
+  first: string;
+  probe: string;
+  then: string;
+  trap?: string;
+}
+
 export interface GuideQuestion extends Question {
   text: string;
   answer: Answer | null;
   prior: number | null;
   note: string | null;
+  challenge: Challenge | null;
 }
 
 export interface GuideResponse {
@@ -120,6 +129,7 @@ export interface FeedbackQuestion extends Question {
   correct: boolean | null;
   mistake: string | null;
   note: string | null;
+  challenge: Challenge | null;
 }
 
 export interface FeedbackSheet {

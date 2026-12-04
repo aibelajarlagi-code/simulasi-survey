@@ -9,6 +9,7 @@ import { mistakeOf } from '../lib/feedback';
 import { computeScores, isCorrect, loadScoreFacts } from '../lib/scoring';
 import type { AppEnv } from '../lib/types';
 import { readStored } from './observations';
+import { challengesOf } from './guide';
 
 const feedback = new Hono<AppEnv>();
 
@@ -23,6 +24,7 @@ interface IvRow {
   profile: string | null;
   answer_key: string;
   clarifications: string;
+  behavior: string;
   respondent: string | null;
 }
 
@@ -43,7 +45,7 @@ feedback.get('/feedback', async (c) => {
     db
       .prepare(
         `SELECT i.id, i.session, i.round, i.status, i.draft, p.key AS persona_key, p.name AS persona_name, p.profile,
-           p.answer_key, p.clarifications, u.display_name AS respondent
+           p.answer_key, p.clarifications, p.behavior, u.display_name AS respondent
          FROM interviews i JOIN personas p ON p.id = i.persona_id LEFT JOIN participants u ON u.id = i.respondent_id
          WHERE i.id IN (${mine}) ORDER BY i.session, i.round`,
       )
@@ -99,6 +101,7 @@ feedback.get('/feedback', async (c) => {
     interviews: (ivs.results as unknown as IvRow[]).map((iv) => {
       const key = JSON.parse(iv.answer_key) as Answers;
       const notes = JSON.parse(iv.clarifications) as Record<string, string>;
+      const challenges = challengesOf(iv.behavior);
       // Submitted: the records. Not sent before the session closed: the last autosaved draft.
       const answers =
         iv.status === 'submitted'
@@ -126,6 +129,7 @@ feedback.get('/feedback', async (c) => {
             correct: ok,
             mistake: counted && !ok ? mistakeOf(q, k!, a, hist.length ? hist[hist.length - 1] : null, period) : null,
             note: notes[q.key] ?? null,
+            challenge: challenges[q.key] ?? null,
           },
         ];
       });

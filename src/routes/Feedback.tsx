@@ -68,6 +68,12 @@ function QuestionRow({ q }: { q: FeedbackQuestion }) {
         <dt className="text-muted">{id.feedback.expected}</dt>
         <dd className="font-medium">{q.expected ? fmtAnswer(q, q.expected, na) : '—'}</dd>
       </dl>
+      {q.challenge && (
+        <p className="rounded-lg bg-accent-soft px-3 py-2 text-sm">
+          <b>⚑ {id.feedback.challenge}: </b>
+          {id.feedback.challengeHow(q.challenge.first, q.challenge.probe)}
+        </p>
+      )}
       {q.mistake && <ErrorText>{id.feedback.mistakes[q.mistake] ?? id.feedback.mistakes.value}</ErrorText>}
       {q.note && (
         <p className="text-sm">
@@ -129,7 +135,7 @@ function Sheets({ iv, indicators }: { iv: FeedbackInterview; indicators: Feedbac
 
 function InterviewCard({ iv, indicators }: { iv: FeedbackInterview; indicators: FeedbackResponse['indicators'] }) {
   const [all, setAll] = useState(false);
-  const wrong = iv.questions.filter((q) => q.correct === false);
+  const wrong = iv.questions.filter((q) => q.correct === false || q.challenge);
   const shown = all ? iv.questions : wrong;
   return (
     <Card>

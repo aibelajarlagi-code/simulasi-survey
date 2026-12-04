@@ -6,7 +6,8 @@
 //
 // Isi per survei ada di scripts/content/*.mjs; mesin pembangunnya di scripts/content/lib.mjs.
 //
-//   node scripts/build-content.mjs && node scripts/apply-probes.mjs && node scripts/render-questions.mjs
+//   node scripts/build-content.mjs && node scripts/apply-probes.mjs && node scripts/apply-challenges.mjs &&
+//   node scripts/render-questions.mjs
 //   lalu  npm run seed:check && npm run db:reset
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

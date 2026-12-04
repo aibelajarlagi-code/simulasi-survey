@@ -7,9 +7,14 @@ import { HTTPException } from 'hono/http-exception';
 import { toQuestion, type InstrumentMeta, type QuestionRow } from '../../shared/instrument';
 import { visibleQuestions, type Answers } from '../../shared/validation';
 import { loadGroup, myRole, schedule, type GroupState } from '../lib/rounds';
-import type { AppEnv } from '../lib/types';
+import type { AppEnv, Challenge } from '../lib/types';
 
 const guide = new Hono<AppEnv>();
+
+/** Questions the persona first answers imprecisely on purpose, and the probing that gets the right answer. */
+export function challengesOf(behavior: string): Record<string, Challenge> {
+  return (JSON.parse(behavior) as { challenges?: Record<string, Challenge> }).challenges ?? {};
+}
 
 interface Played {
   group: GroupState;
@@ -73,7 +78,7 @@ guide.get('/guide', async (c) => {
   const [persona, questions] = await db.batch([
     db
       .prepare(
-        `SELECT p.key, p.name, p.profile, p.channel, p.difficulty, p.answer_key, p.clarifications, i.title, i.meta
+        `SELECT p.key, p.name, p.profile, p.channel, p.difficulty, p.behavior, p.answer_key, p.clarifications, i.title, i.meta
          FROM personas p JOIN instruments i ON i.id = p.instrument_id WHERE p.id = ?`,
       )
       .bind(p.persona.id),
@@ -89,6 +94,7 @@ guide.get('/guide', async (c) => {
     profile: string | null;
     channel: string;
     difficulty: number;
+    behavior: string;
     answer_key: string;
     clarifications: string;
     title: string;
@@ -97,6 +103,7 @@ guide.get('/guide', async (c) => {
   const meta = JSON.parse(row.meta) as InstrumentMeta;
   const key = JSON.parse(row.answer_key) as Answers;
   const notes = JSON.parse(row.clarifications) as Record<string, string>;
+  const challenges = challengesOf(row.behavior);
   const rows = questions.results as (QuestionRow & { text_verbatim: string; prior_value: string })[];
   const { slot } = await myRespondentSlot(c, p);
 
@@ -123,6 +130,7 @@ guide.get('/guide', async (c) => {
         answer: key[r.key] ?? null,
         prior: prior.length ? prior[prior.length - 1] : null,
         note: notes[r.key] ?? null,
+        challenge: challenges[r.key] ?? null,
       };
     }),
   });

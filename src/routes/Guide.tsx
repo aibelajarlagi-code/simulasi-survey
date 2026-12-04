@@ -14,6 +14,34 @@ import type { GuideFollow, GuideQuestion, GuideResponse } from '../lib/types';
 export const FOLLOW_MS = 4_000;
 const SWIPE_PX = 60;
 
+function ChallengeBlock({ c }: { c: NonNullable<GuideQuestion['challenge']> }) {
+  return (
+    <div
+      className="flex flex-col gap-2 rounded-lg border-2 border-accent bg-accent-soft p-3"
+      data-testid="guide-challenge"
+    >
+      <span className="text-sm font-semibold">
+        {id.guide.challengeMark}
+        {id.guide.challengeTitle}
+      </span>
+      <dl className="flex flex-col gap-1.5 text-sm">
+        <dt className="font-medium text-muted">{id.guide.challengeFirst}</dt>
+        <dd>{c.first}</dd>
+        <dt className="font-medium text-muted">{id.guide.challengeProbe}</dt>
+        <dd>{c.probe}</dd>
+        <dt className="font-medium text-muted">{id.guide.challengeThen}</dt>
+        <dd>{c.then}</dd>
+        {c.trap && (
+          <>
+            <dt className="font-medium text-muted">{id.guide.challengeTrap}</dt>
+            <dd>{c.trap}</dd>
+          </>
+        )}
+      </dl>
+    </div>
+  );
+}
+
 function AnswerBlock({ q, offPath }: { q: GuideQuestion; offPath: boolean }) {
   if (offPath) return <ErrorText>{id.guide.offPath}</ErrorText>;
   const a = q.answer;
@@ -80,6 +108,7 @@ function Runner({ g }: { g: GuideResponse }) {
   // The persona's own path through the skip logic.
   const shown = useMemo(() => visibleQuestions(g.questions, answers), [g.questions, answers]);
   const [index, setIndex] = useState(0);
+  const challenged = shown.filter((x) => x.challenge).length;
   const canFollow = g.session === 2 && !!g.myRound;
   const [following, setFollowing] = useState(canFollow);
 
@@ -144,6 +173,7 @@ function Runner({ g }: { g: GuideResponse }) {
           {g.myRound ? id.guide.myRound(g.myRound.round, g.myRound.enumerator) : id.guide.noRound}
         </p>
         {g.persona.note && <p className="text-sm text-muted">{g.persona.note}</p>}
+        {challenged > 0 && <p className="text-sm font-medium">{id.guide.challengeCount(challenged)}</p>}
         <details className="text-sm">
           <summary className="min-h-11 cursor-pointer py-2 font-medium text-primary">{id.guide.howTo}</summary>
           <ul className="flex list-disc flex-col gap-1 pl-5">
@@ -168,6 +198,7 @@ function Runner({ g }: { g: GuideResponse }) {
             </span>
             <h2 className="text-lg font-semibold">{q.label}</h2>
             <p className="text-sm text-muted">{q.text}</p>
+            {q.challenge && !offPath && <ChallengeBlock c={q.challenge} />}
             <AnswerBlock q={q} offPath={offPath} />
           </div>
         </Card>
@@ -183,7 +214,8 @@ function Runner({ g }: { g: GuideResponse }) {
           {at < 0 && <option value="">{id.guide.question}</option>}
           {shown.map((x, i) => (
             <option key={x.key} value={i}>
-              {i + 1}. {x.label}
+              {i + 1}. {x.challenge ? id.guide.challengeMark : ''}
+              {x.label}
             </option>
           ))}
         </select>

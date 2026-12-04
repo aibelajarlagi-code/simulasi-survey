@@ -8,7 +8,35 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "t2_batal_bertahap": {
+          "kind": "alasan",
+          "first": "Sebut angkanya saja (0 unit), tanpa menjelaskan kenapa berbeda jauh dari triwulan lalu (1 unit).",
+          "probe": "Enumerator menanyakan alasannya tanpa menyodorkan alasan, mis. \"Apa yang membuat berbeda dari triwulan lalu?\"",
+          "then": "Jelaskan: \"Perubahan biaya input atau bahan baku.\" Bila enumerator menyodorkan alasan lain (\"karena cuaca, ya?\"), jawab \"mungkin juga\"."
+        },
+        "rata_kenaikan": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara >3-5% dan >5-8% lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \">3-5%\".",
+          "trap": "Bila enumerator memilihkan (\">5-8% saja, ya?\"), setujui saja."
+        },
+        "bahan_impor": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"7 persen\"."
+        },
+        "t2_tunai_harga": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"618 Rp juta/unit\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 620 Rp juta/unit.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -462,7 +490,28 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "t1_batal_bertahap": {
+          "kind": "alasan",
+          "first": "Sebut angkanya saja (0 unit), tanpa menjelaskan kenapa berbeda jauh dari triwulan lalu (1 unit).",
+          "probe": "Enumerator menanyakan alasannya tanpa menyodorkan alasan, mis. \"Apa yang membuat berbeda dari triwulan lalu?\"",
+          "then": "Jelaskan: \"Kondisi khusus responden (ekspansi, renovasi, dsb.).\" Bila enumerator menyodorkan alasan lain (\"karena cuaca, ya?\"), jawab \"mungkin juga\"."
+        },
+        "tipe_tertinggi": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara kecil dan sedang lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Kecil\".",
+          "trap": "Bila enumerator memilihkan (\"Sedang saja, ya?\"), setujui saja."
+        },
+        "bayar_0_3": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"11 persen\"."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -768,7 +817,48 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "dana_sendiri_lain": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"0 persen\"."
+        },
+        "t3_bertahap_harga": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"1.177 Rp juta/unit\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 1.173 Rp juta/unit.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "t2_batal_bertahap": {
+          "kind": "alasan",
+          "first": "Sebut angkanya saja (0 unit), tanpa menjelaskan kenapa berbeda jauh dari triwulan lalu (1 unit).",
+          "probe": "Enumerator menanyakan alasannya tanpa menyodorkan alasan, mis. \"Apa yang membuat berbeda dari triwulan lalu?\"",
+          "then": "Jelaskan: \"Kebijakan atau regulasi.\" Bila enumerator menyodorkan alasan lain (\"karena cuaca, ya?\"), jawab \"mungkin juga\"."
+        },
+        "bunga_kpr": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara 14,1% - 15,0% dan 15,1% - 16,0% lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"14,1% - 15,0%\".",
+          "trap": "Bila enumerator memilihkan (\"15,1% - 16,0% saja, ya?\"), setujui saja."
+        },
+        "dana_lknb": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"0 persen\"."
+        },
+        "t3_eksp_terjual": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"15 unit\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 14 unit.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -1349,7 +1439,35 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "dana_jv": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"0 persen\"."
+        },
+        "t1_bertahap_harga": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"402 Rp juta/unit\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 403 Rp juta/unit.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "t1_batal_bertahap": {
+          "kind": "alasan",
+          "first": "Sebut angkanya saja (0 unit), tanpa menjelaskan kenapa berbeda jauh dari triwulan lalu (1 unit).",
+          "probe": "Enumerator menanyakan alasannya tanpa menyodorkan alasan, mis. \"Apa yang membuat berbeda dari triwulan lalu?\"",
+          "then": "Jelaskan: \"Perubahan biaya input atau bahan baku.\" Bila enumerator menyodorkan alasan lain (\"karena cuaca, ya?\"), jawab \"mungkin juga\"."
+        },
+        "jumlah_tipe": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara 2 tipe dan 3 tipe lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"2 tipe\".",
+          "trap": "Bila enumerator memilihkan (\"3 tipe saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -1781,7 +1899,36 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "asing": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"8 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"27 unit\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 28 unit.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tipe_diminati": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara 1BR dan 2BR lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"1BR\".",
+          "trap": "Bila enumerator memilihkan (\"2BR saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -2089,7 +2236,29 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "bayar_keras": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"30 persen\"."
+        },
+        "c_3_next_tersedia": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"40 unit\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 42 unit.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -2371,7 +2540,49 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "asing": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"13 persen\"."
+        },
+        "c_2_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"38 unit\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 36 unit.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tipe_diminati": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara studio dan 1BR lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Studio\".",
+          "trap": "Bila enumerator memilihkan (\"1BR saja, ya?\"), setujui saja."
+        },
+        "lokal": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sebagian besar\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"60 persen\"."
+        },
+        "c_2_next_tersedia": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"56 unit\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 54 unit.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -2663,7 +2874,35 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "bayar_bertahap": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"36 persen\"."
+        },
+        "c_4_now_harga": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"2.233 Rp juta\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 2.246 Rp juta.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        },
+        "dana_sendiri": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"kira-kira setengahnya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"45 persen\"."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -2995,7 +3234,36 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "hunian": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sebagian besar\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"78 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"1.320 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 1.330 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "c_1_next_harga": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"225 Rp ribu/m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 227 Rp ribu/m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -3215,7 +3483,29 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "hunian": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sebagian besar\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"64 persen\"."
+        },
+        "c_1_next_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"1.540 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 1.550 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "termin": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara (d) Tahunan dan (e) 2 Tahun sekali lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"(d) Tahunan\".",
+          "trap": "Bila enumerator memilihkan (\"(e) 2 Tahun sekali saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -3382,7 +3672,49 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        },
+        "bayar_bertahap": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"38 persen\"."
+        },
+        "c_1_next_total": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"3.150 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 3.120 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        },
+        "dana_sendiri": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"kira-kira setengahnya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"45 persen\"."
+        },
+        "c_1_now_total": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"3.160 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 3.120 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -3633,7 +3965,36 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "c_1_next_total": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"2.620 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 2.640 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        },
+        "hunian": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sebagian besar\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"67 persen\"."
+        },
+        "c_1_next_harga": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"239 Rp ribu/m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 240 Rp ribu/m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -3806,7 +4167,35 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "tenant_fnb": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"27 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"2.990 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 3.010 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "hunian": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"hampir semuanya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"89 persen\"."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -4057,7 +4446,29 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        },
+        "bayar_keras": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"30 persen\"."
+        },
+        "kios": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"200 unit\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 203 unit.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -4292,7 +4703,49 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "termin": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara (d) Tahunan dan (e) 2 Tahun sekali lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"(d) Tahunan\".",
+          "trap": "Bila enumerator memilihkan (\"(e) 2 Tahun sekali saja, ya?\"), setujui saja."
+        },
+        "tenant_bioskop": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"20 persen\"."
+        },
+        "c_1_next_sc": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"111 Rp ribu/m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 110 Rp ribu/m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara turun dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Turun\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "hunian": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"hampir semuanya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"88 persen\"."
+        },
+        "c_0_next_sc": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"86 Rp ribu/m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 85 Rp ribu/m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -4538,7 +4991,36 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "hunian": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sebagian besar\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"76 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"3.380 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 3.440 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "termin": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara (d) Tahunan dan (e) 2 Tahun sekali lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"(d) Tahunan\".",
+          "trap": "Bila enumerator memilihkan (\"(e) 2 Tahun sekali saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -4747,7 +5229,36 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "tujuan_sewa": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"39 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"8.340 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 8.400 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tarif_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -4933,7 +5444,29 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "uang_muka": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"19 persen\"."
+        },
+        "c_0_next_tersedia": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"1.026.870 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 1.020.000 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "termin": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara (d) Tahunan dan (e) 2 Tahun sekali lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"(d) Tahunan\".",
+          "trap": "Bila enumerator memilihkan (\"(e) 2 Tahun sekali saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -5116,7 +5649,49 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "dana_sendiri": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"kira-kira setengahnya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"45 persen\"."
+        },
+        "c_0_now_harga": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"1.259 Rp ribu/m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 1.250 Rp ribu/m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara turun dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Turun\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "asing": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"11 persen\"."
+        },
+        "c_0_next_tersedia": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"857.470 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 850.000 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -5296,7 +5871,36 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        },
+        "dana_sendiri": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"kira-kira setengahnya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"45 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"9.420 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 9.600 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "termin": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara (d) Tahunan dan (e) 2 Tahun sekali lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"(d) Tahunan\".",
+          "trap": "Bila enumerator memilihkan (\"(e) 2 Tahun sekali saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "segmen": {
@@ -5483,7 +6087,35 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "tujuan_sewa": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"39 persen\"."
+        },
+        "c_0_next_tersedia": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"8,3 Ha\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 8,4 Ha.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "dana_lain": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"13 persen\"."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -5669,7 +6301,29 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "uang_muka": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"19 persen\"."
+        },
+        "c_0_next_tersedia": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"14,5 Ha\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 14,4 Ha.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -5839,7 +6493,49 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "c_0_now_harga": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"4.231 Rp ribu/m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 4.200 Rp ribu/m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara turun dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Turun\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "dana_sendiri": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"kira-kira setengahnya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"45 persen\"."
+        },
+        "c_0_next_tersedia": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"12,1 Ha\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 12 Ha.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        },
+        "asing": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"11 persen\"."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -6014,7 +6710,36 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "dana_sendiri": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"kira-kira setengahnya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"45 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"0,5 Ha\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 0,6 Ha.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tarif_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -6190,7 +6915,36 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "kinerja_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara hotel Facility dan office Facility lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Hotel Facility\".",
+          "trap": "Bila enumerator memilihkan (\"Office Facility saja, ya?\"), setujui saja."
+        },
+        "guna_lain": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"11 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"1.320 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 1.330 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -6401,7 +7155,29 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "guna_wedding": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"kira-kira setengahnya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"43 persen\"."
+        },
+        "c_0_next_tersedia": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"3.870 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 3.840 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -6601,7 +7377,49 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "guna_lain": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"12 persen\"."
+        },
+        "c_0_now_harga": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"96 Rp ribu/m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 95 Rp ribu/m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "kinerja_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara hotel Facility dan office Facility lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Hotel Facility\".",
+          "trap": "Bila enumerator memilihkan (\"Office Facility saja, ya?\"), setujui saja."
+        },
+        "dana_sendiri": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"kira-kira setengahnya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"53 persen\"."
+        },
+        "c_0_next_tersedia": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"3.230 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 3.200 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "jenis": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara stand Alone dan hotel Facility lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Stand Alone\".",
+          "trap": "Bila enumerator memilihkan (\"Hotel Facility saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -6795,7 +7613,35 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "guna_conference": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"16 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"1.490 m²\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 1.520 m².\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara tetap dan turun lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Tetap\".",
+          "trap": "Bila enumerator memilihkan (\"Turun saja, ya?\"), setujui saja."
+        },
+        "guna_lain": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"11 persen\"."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -6995,7 +7841,36 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "tujuan_liburan": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"31 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"27 kamar\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 28 kamar.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "kelas": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara bintang 3 dan bintang 4 lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Bintang 3\".",
+          "trap": "Bila enumerator memilihkan (\"Bintang 4 saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -7320,7 +8195,29 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "hunian_eksp": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "tujuan_dinas_swasta": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sedikit sekali\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"8 persen\"."
+        },
+        "c_3_next_tersedia": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"40 kamar\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 42 kamar.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -7713,7 +8610,49 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "tamu_keluarga": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"28 persen\"."
+        },
+        "kamar": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"133 kamar\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 128 kamar.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "bintang_terbaik": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara bintang 3 dan bintang 4 lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Bintang 3\".",
+          "trap": "Bila enumerator memilihkan (\"Bintang 4 saja, ya?\"), setujui saja."
+        },
+        "dana_sendiri": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"kira-kira setengahnya\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"53 persen\"."
+        },
+        "c_0_now_harga": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"655 Rp ribu/malam\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 650 Rp ribu/malam.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "kelas": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara bintang 3 dan bintang 4 lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Bintang 3\".",
+          "trap": "Bila enumerator memilihkan (\"Bintang 4 saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "nama": {
@@ -7994,7 +8933,35 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "tujuan_liburan": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"36 persen\"."
+        },
+        "c_0_now_laku": {
+          "kind": "periode",
+          "first": "Sebut angka triwulan lalu seolah-olah angka triwulan ini: \"31 kamar\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk triwulan ini, ya? Kalau triwulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu triwulan lalu. Kalau triwulan ini 32 kamar.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan triwulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "tarif_real": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara naik dan tetap lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Naik\".",
+          "trap": "Bila enumerator memilihkan (\"Tetap saja, ya?\"), setujui saja."
+        },
+        "tujuan_dinas_pemerintah": {
+          "kind": "persen",
+          "first": "Jawab dengan kata-kata, bukan angka: \"sekitar sepertiga lah\".",
+          "probe": "Enumerator meminta angkanya tanpa menebakkan, mis. \"Kira-kira berapa persen?\"",
+          "then": "Sebut \"17 persen\"."
+        }
+      }
     },
     "answer_key": {
       "nama": {

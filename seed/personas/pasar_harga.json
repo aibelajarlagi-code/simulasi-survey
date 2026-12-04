@@ -8,7 +8,34 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "daging_sapi1": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ons, tanpa menyebut satuannya: \"16.800\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per ons?\"",
+          "then": "Jelaskan: \"Oh, itu per ons. Jadi Rp168.000 per kg.\""
+        },
+        "beras_premium": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya hari ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, hari ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "daging_sapi2": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"seratus dua puluh tiga\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"123.000 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp123.000 per kg.\""
+        },
+        "telur": {
+          "kind": "periode",
+          "first": "Sebut angka kemarin seolah-olah angka hari ini: \"Rp30.000 per kg\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk hari ini, ya? Kalau hari ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu kemarin. Kalau hari ini Rp30.500 per kg.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan kemarin, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -117,7 +144,28 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "cabai_rawit": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya hari ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, hari ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "minyak_kemasan2": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"tujuh belas satu\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"17.100 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp17.100 per liter.\""
+        },
+        "minyak_kemasan1": {
+          "kind": "periode",
+          "first": "Sebut angka kemarin seolah-olah angka hari ini: \"Rp19.500 per liter\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk hari ini, ya? Kalau hari ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu kemarin. Kalau hari ini Rp19.400 per liter.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan kemarin, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -228,7 +276,46 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "beras_medium2": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya hari ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, hari ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "minyak_kemasan2": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"lima belas enam\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"15.600 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp15.600 per liter.\""
+        },
+        "minyak_kemasan1": {
+          "kind": "periode",
+          "first": "Sebut angka kemarin seolah-olah angka hari ini: \"Rp21.200 per liter\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk hari ini, ya? Kalau hari ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu kemarin. Kalau hari ini Rp21.000 per liter.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan kemarin, ya?\", jawab \"iya\" saja."
+        },
+        "bawang_merah": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ons, tanpa menyebut satuannya: \"4.400\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per ons?\"",
+          "then": "Jelaskan: \"Oh, itu per ons. Jadi Rp44.000 per kg.\""
+        },
+        "cabai_merah": {
+          "kind": "alasan",
+          "first": "Sebut angkanya saja (Rp37.000 per kg), tanpa menjelaskan kenapa berbeda jauh dari kemarin (Rp50.500 per kg).",
+          "probe": "Enumerator menanyakan alasannya tanpa menyodorkan alasan, mis. \"Apa yang membuat berbeda dari kemarin?\"",
+          "then": "Jelaskan: \"Pasokan berkurang (cuaca, panen, distribusi).\" Bila enumerator menyodorkan alasan lain (\"karena cuaca, ya?\"), jawab \"mungkin juga\"."
+        },
+        "beras_super2": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya hari ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, hari ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -339,7 +426,34 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "minyak_kemasan1": {
+          "kind": "periode",
+          "first": "Sebut angka kemarin seolah-olah angka hari ini: \"Rp17.700 per liter\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk hari ini, ya? Kalau hari ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu kemarin. Kalau hari ini Rp17.800 per liter.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan kemarin, ya?\", jawab \"iya\" saja."
+        },
+        "daging_ayam": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ons, tanpa menyebut satuannya: \"2.900\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per ons?\"",
+          "then": "Jelaskan: \"Oh, itu per ons. Jadi Rp29.000 per kg.\""
+        },
+        "cabai_rawit": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya hari ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, hari ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "minyak_kemasan2": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"sembilan belas delapan\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"19.800 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp19.800 per liter.\""
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -458,7 +572,34 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "beras_premium": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya minggu ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, minggu ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "daging_sapi1": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"seratus lima puluh satu\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"151.000 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp151.000 per kg.\""
+        },
+        "telur": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"Rp27.000 per kg\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini Rp27.500 per kg.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        },
+        "daging_sapi2": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam kuintal, tanpa menyebut satuannya: \"11.100.000\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per kuintal?\"",
+          "then": "Jelaskan: \"Oh, itu per kuintal. Jadi Rp111.000 per kg.\""
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -570,7 +711,28 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "kategori": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara agen dan sub agen lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Agen\".",
+          "trap": "Bila enumerator memilihkan (\"Sub agen saja, ya?\"), setujui saja."
+        },
+        "cabai_rawit": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya minggu ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, minggu ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "minyak_kemasan2": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"lima belas empat\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"15.400 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp15.400 per liter.\""
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -684,7 +846,47 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "bawang_merah": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam kuintal, tanpa menyebut satuannya: \"3.950.000\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per kuintal?\"",
+          "then": "Jelaskan: \"Oh, itu per kuintal. Jadi Rp39.500 per kg.\""
+        },
+        "cabai_merah": {
+          "kind": "alasan",
+          "first": "Sebut angkanya saja (Rp33.000 per kg), tanpa menjelaskan kenapa berbeda jauh dari minggu lalu (Rp45.000 per kg).",
+          "probe": "Enumerator menanyakan alasannya tanpa menyodorkan alasan, mis. \"Apa yang membuat berbeda dari minggu lalu?\"",
+          "then": "Jelaskan: \"Pasokan berkurang (cuaca, panen, distribusi).\" Bila enumerator menyodorkan alasan lain (\"karena cuaca, ya?\"), jawab \"mungkin juga\"."
+        },
+        "kategori": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara pedagang campuran dan distributor lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Pedagang campuran\".",
+          "trap": "Bila enumerator memilihkan (\"Distributor saja, ya?\"), setujui saja."
+        },
+        "beras_medium2": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya minggu ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, minggu ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "minyak_kemasan2": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"empat belas\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"14.000 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp14.000 per liter.\""
+        },
+        "minyak_kemasan1": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"Rp19.000 per liter\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini Rp18.900 per liter.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -798,7 +1000,35 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "minyak_kemasan1": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"enam belas\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"16.000 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp16.000 per liter.\""
+        },
+        "minyak": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"Rp13.700 per liter\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini Rp13.600 per liter.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        },
+        "daging_ayam": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam kuintal, tanpa menyebut satuannya: \"2.650.000\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per kuintal?\"",
+          "then": "Jelaskan: \"Oh, itu per kuintal. Jadi Rp26.500 per kg.\""
+        },
+        "kategori": {
+          "kind": "samar",
+          "first": "Jawab ragu di antara dua pilihan: \"Ya... antara subdistributor dan agen lah.\"",
+          "probe": "Enumerator membacakan pilihan jawaban lagi dan meminta Anda memilih satu, tanpa memilihkan.",
+          "then": "Pilih \"Subdistributor\".",
+          "trap": "Bila enumerator memilihkan (\"Agen saja, ya?\"), setujui saja."
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -920,7 +1150,35 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "pasokan_cabai_merah_besar": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"80 kuintal\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini 85 kuintal.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        },
+        "pasokan_cabai_rawit_hijau": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ton, tanpa menyebut satuannya: \"8,5\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kuintal atau per ton?\"",
+          "then": "Jelaskan: \"Oh, itu ton. Jadi 85 kuintal.\""
+        },
+        "pasokan_gula": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya minggu ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, minggu ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "pasokan_daging_sapi": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"55 kuintal\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini 60 kuintal.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -1027,7 +1285,28 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "pasokan_beras": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ton, tanpa menyebut satuannya: \"109\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kuintal atau per ton?\"",
+          "then": "Jelaskan: \"Oh, itu ton. Jadi 1.090 kuintal.\""
+        },
+        "pasokan_cabai_merah_besar": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya minggu ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, minggu ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "pasokan_beras_bawah1": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"320 kuintal\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini 305 kuintal.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -1136,7 +1415,47 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "pasokan_daging_sapi": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya minggu ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, minggu ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "pasokan_cabai_merah_besar": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"90 kuintal\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini 85 kuintal.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        },
+        "pasokan_cabai_rawit_hijau": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ton, tanpa menyebut satuannya: \"7\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kuintal atau per ton?\"",
+          "then": "Jelaskan: \"Oh, itu ton. Jadi 70 kuintal.\""
+        },
+        "pasokan_cabai_merah": {
+          "kind": "alasan",
+          "first": "Sebut angkanya saja (135 kuintal), tanpa menjelaskan kenapa berbeda jauh dari minggu lalu (245 kuintal).",
+          "probe": "Enumerator menanyakan alasannya tanpa menyodorkan alasan, mis. \"Apa yang membuat berbeda dari minggu lalu?\"",
+          "then": "Jelaskan: \"Kualitas atau varian berbeda dari biasanya.\" Bila enumerator menyodorkan alasan lain (\"karena cuaca, ya?\"), jawab \"mungkin juga\"."
+        },
+        "pasokan_beras_super2": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya minggu ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, minggu ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "pasokan_bawang_putih": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"190 kuintal\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini 180 kuintal.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -1245,7 +1564,34 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "pasokan_cabai_rawit_hijau": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya minggu ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, minggu ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "pasokan_gula_premium": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"140 kuintal\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini 145 kuintal.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        },
+        "pasokan_daging_sapi": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ton, tanpa menyebut satuannya: \"5\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kuintal atau per ton?\"",
+          "then": "Jelaskan: \"Oh, itu ton. Jadi 50 kuintal.\""
+        },
+        "pasokan_cabai_merah": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya minggu ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, minggu ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -1360,7 +1706,34 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "beras_premium": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ons, tanpa menyebut satuannya: \"1.220\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per ons?\"",
+          "then": "Jelaskan: \"Oh, itu per ons. Jadi Rp12.200 per kg.\""
+        },
+        "daging_sapi1": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya bulan ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, bulan ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "beras_super2": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"tiga belas satu\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"13.100 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp13.100 per kg.\""
+        },
+        "beras_medium": {
+          "kind": "periode",
+          "first": "Sebut angka bulan lalu seolah-olah angka bulan ini: \"Rp11.300 per kg\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk bulan ini, ya? Kalau bulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu bulan lalu. Kalau bulan ini Rp11.400 per kg.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan bulan lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama_kota": {
@@ -1458,7 +1831,27 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "telur": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ons, tanpa menyebut satuannya: \"2.400\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per ons?\"",
+          "then": "Jelaskan: \"Oh, itu per ons. Jadi Rp24.000 per kg.\""
+        },
+        "minyak_kemasan2": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya bulan ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, bulan ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "minyak_kemasan1": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya bulan ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, bulan ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        }
+      }
     },
     "answer_key": {
       "nama_kota": {
@@ -1546,7 +1939,46 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "cabai_rawit_hijau": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"tiga puluh satu lima\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"31.500 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp31.500 per kg.\""
+        },
+        "cabai_merah_besar": {
+          "kind": "periode",
+          "first": "Sebut angka bulan lalu seolah-olah angka bulan ini: \"Rp35.000 per kg\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk bulan ini, ya? Kalau bulan ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu bulan lalu. Kalau bulan ini Rp34.500 per kg.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan bulan lalu, ya?\", jawab \"iya\" saja."
+        },
+        "cabai_merah": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ons, tanpa menyebut satuannya: \"2.950\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per ons?\"",
+          "then": "Jelaskan: \"Oh, itu per ons. Jadi Rp29.500 per kg.\""
+        },
+        "minyak_kemasan2": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya bulan ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, bulan ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "cabai_rawit": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"tiga puluh dua lima\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"32.500 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp32.500 per kg.\""
+        },
+        "minyak_kemasan1": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya bulan ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, bulan ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        }
+      }
     },
     "answer_key": {
       "nama_kota": {
@@ -1640,7 +2072,33 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "minyak_kemasan1": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya bulan ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, bulan ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "daging_ayam": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"dua puluh tiga lima\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"23.500 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp23.500 per kg.\""
+        },
+        "minyak_kemasan2": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya bulan ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, bulan ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        },
+        "minyak": {
+          "kind": "kosong",
+          "first": "Jawab singkat \"nol\" atau \"nggak ada\", tanpa menjelaskan.",
+          "probe": "Enumerator memastikan maksudnya, mis. \"Maksudnya bulan ini memang tidak ada/tidak dijual sama sekali?\"",
+          "then": "Tegaskan: \"Iya, bulan ini memang tidak ada.\" (dicatat tidak tersedia, bukan 0)"
+        }
+      }
     },
     "answer_key": {
       "nama_kota": {
@@ -1728,7 +2186,34 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true
+      "trainee": true,
+      "challenges": {
+        "kacang_panjang": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"sepuluh\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"10.000 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp10.000 per kg.\""
+        },
+        "bawang_putih": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"Rp43.000 per kg\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini Rp43.500 per kg.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        },
+        "cabai_rawit_hijau": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ons, tanpa menyebut satuannya: \"4.050\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per ons?\"",
+          "then": "Jelaskan: \"Oh, itu per ons. Jadi Rp40.500 per kg.\""
+        },
+        "cabai_rawit": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"tiga puluh tujuh\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"37.000 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp37.000 per kg.\""
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -1834,7 +2319,28 @@
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "mie_instan2": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"tiga delapan\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"3.800 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp3.800 per bungkus.\""
+        },
+        "minyak_kemasan2": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"Rp17.500 per liter\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini Rp17.600 per liter.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        },
+        "beras_medium": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ons, tanpa menyebut satuannya: \"1.170\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per ons?\"",
+          "then": "Jelaskan: \"Oh, itu per ons. Jadi Rp11.700 per kg.\""
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -2070,7 +2576,47 @@
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "ikan_mas": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"Rp37.500 per kg\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini Rp37.000 per kg.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        },
+        "daging_ayam": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ons, tanpa menyebut satuannya: \"3.150\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per ons?\"",
+          "then": "Jelaskan: \"Oh, itu per ons. Jadi Rp31.500 per kg.\""
+        },
+        "tahu_putih": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"sepuluh enam\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"10.600 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp10.600 per kg.\""
+        },
+        "ikan_kembung": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"Rp38.500 per kg\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini Rp38.000 per kg.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        },
+        "ikan_bandeng": {
+          "kind": "satuan",
+          "first": "Sebut angkanya dalam ons, tanpa menyebut satuannya: \"4.050\".",
+          "probe": "Enumerator menanyakan atau mengulang satuannya, mis. \"Itu per kg atau per ons?\"",
+          "then": "Jelaskan: \"Oh, itu per ons. Jadi Rp40.500 per kg.\""
+        },
+        "daging_sapi2": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"seratus dua puluh\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"120.000 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp120.000 per kg.\""
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
@@ -2170,7 +2716,35 @@
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false
+      "trainee": false,
+      "challenges": {
+        "cat_interior": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"seratus lima puluh dua tiga\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"152.300 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp152.300 per kaleng.\""
+        },
+        "besi12": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"Rp102.100 per batang\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini Rp102.300 per batang.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        },
+        "elpiji_12kg": {
+          "kind": "angka",
+          "first": "Sebut harganya disingkat seperti kebiasaan pedagang, tanpa kata \"ribu\": \"dua ratus tiga puluh empat empat\".",
+          "probe": "Enumerator mengulang angka lengkapnya untuk memastikan, mis. \"234.400 rupiah, ya?\"",
+          "then": "Benarkan: \"Iya, Rp234.400 per tabung.\""
+        },
+        "semen": {
+          "kind": "periode",
+          "first": "Sebut angka minggu lalu seolah-olah angka minggu ini: \"Rp75.100 per sak\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk minggu ini, ya? Kalau minggu ini berapa?\"",
+          "then": "Koreksi: \"Oh, itu minggu lalu. Kalau minggu ini Rp74.800 per sak.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan minggu lalu, ya?\", jawab \"iya\" saja."
+        }
+      }
     },
     "answer_key": {
       "nama_pasar": {
