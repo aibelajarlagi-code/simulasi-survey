@@ -29,7 +29,7 @@ interface Stored {
 }
 
 /** Splits the stored JSON into the marks and notes the form edits; 1-4 numbers from before 5 Nov are dropped. */
-function readStored(json: string) {
+export function readStored(json: string) {
   const scores: Record<string, Mark> = {};
   const itemNotes: Record<string, string> = {};
   for (const [k, raw] of Object.entries(JSON.parse(json) as Record<string, unknown>)) {
