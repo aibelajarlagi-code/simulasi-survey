@@ -54,6 +54,11 @@ function RoundCard({ r }: { r: RoundInfo }) {
         </p>
       )}
       {role === 'enumerator' && r.session === 1 && <p className="text-sm text-muted">{id.home.paperNote}</p>}
+      {role === 'respondent' && (
+        <Button className="self-start" onClick={() => navigate('/panduan')}>
+          {id.guide.open}
+        </Button>
+      )}
       {role === 'enumerator' &&
         (r.interview?.status === 'submitted' ? (
           <Pill tone="ok">{id.home.interviewDone}</Pill>
@@ -145,6 +150,11 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            {h.round && (
+              <Link to="/panduan" className="flex min-h-11 items-center text-sm font-medium text-primary underline">
+                {id.guide.open}
+              </Link>
+            )}
           </Card>
         )}
         <Card>

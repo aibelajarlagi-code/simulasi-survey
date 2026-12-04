@@ -1,4 +1,5 @@
 // Bentuk respons API yang dipakai tampilan.
+import type { Answer, Question } from '../../shared/validation';
 export type Role = 'enumerator' | 'facilitator' | 'observer';
 export type StageKey = 'wawancara';
 
@@ -60,3 +61,39 @@ export interface TeamListItem {
 }
 
 export const isStaffRole = (r: Role) => r === 'facilitator' || r === 'observer';
+
+/** Respondent guide (GET /guide): the persona this participant plays in the running session. */
+export interface GuideQuestion extends Question {
+  text: string;
+  answer: Answer | null;
+  prior: number | null;
+  note: string | null;
+}
+
+export interface GuideResponse {
+  session: 1 | 2;
+  round: number;
+  myRole: RoundRole | null;
+  myRound: { round: number; enumerator: string } | null;
+  persona: {
+    key: string;
+    name: string;
+    profile: string | null;
+    channel: string;
+    difficulty: number;
+    note: string | null;
+  };
+  instrument: { title: string; period: string; currentLabel: string };
+  questions: GuideQuestion[];
+}
+
+/** Where the enumerator is in this participant's Sesi 2 interview (GET /guide/follow). */
+export interface GuideFollow {
+  session: 1 | 2;
+  round: number;
+  myRound: number | null;
+  playingNow: boolean;
+  interview: { id: string; status: string } | null;
+  currentKey: string | null;
+  atSummary: boolean;
+}

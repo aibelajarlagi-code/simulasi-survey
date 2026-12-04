@@ -5,6 +5,7 @@ import { id } from './i18n/id';
 import { ApiError, getToken, getViewTeam, setToken } from './lib/api';
 import { useMe } from './lib/session';
 import { isStaffRole } from './lib/types';
+import Guide from './routes/Guide';
 import Home from './routes/Home';
 import Interview from './routes/Interview';
 import Interviews from './routes/Interviews';
@@ -71,6 +72,7 @@ export default function App() {
       <Route element={<RequireSession />}>
         <Route path="/beranda" element={<Home />} />
         <Route path="/staf/tim" element={<TeamPicker />} />
+        <Route path="/panduan" element={<Guide />} />
         <Route path="/wawancara" element={<Interviews />} />
         <Route path="/wawancara/:interviewId" element={<Interview />} />
         <Route path="/observasi" element={<Observation />} />
