@@ -184,7 +184,8 @@ interviews.get('/interviews', async (c) => {
     session: group.session,
     round: group.round,
     slots: schedule(group).map((slot) => {
-      const iv = ivs.results.find((r) => r.session === slot.session && r.round === slot.round);
+      // A draft row only holds the observer's form: the interview itself has not started.
+      const iv = ivs.results.find((r) => r.session === slot.session && r.round === slot.round && r.status !== 'draft');
       const persona = slot.respondent.personas[slot.session];
       const info = personas.results.find((x) => x.id === persona?.id);
       const current = group.session === slot.session && group.round === slot.round;
@@ -236,10 +237,23 @@ interviews.post('/interviews', async (c) => {
   if (!persona) throw new HTTPException(409, { message: 'Responden belum mendapat persona. Hubungi fasilitator.' });
 
   const existing = await db
-    .prepare('SELECT id FROM interviews WHERE team_id = ? AND session = ? AND round = ?')
+    .prepare('SELECT id, status FROM interviews WHERE team_id = ? AND session = ? AND round = ?')
     .bind(me.teamId, slot.session, slot.round)
-    .first<{ id: string }>();
-  if (existing) return c.json({ id: existing.id });
+    .first<{ id: string; status: string }>();
+  if (existing && existing.status !== 'draft') return c.json({ id: existing.id });
+  if (existing) {
+    // Created earlier by the observer's form: this is the real start.
+    await db.batch([
+      db
+        .prepare(
+          `UPDATE interviews SET status = 'in_progress', enumerator_id = ?, started_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+           WHERE id = ? AND status = 'draft'`,
+        )
+        .bind(me.id, existing.id),
+      activity(c, me.teamId, `mulai mewawancarai ${slot.respondent.name} (${persona.name})`),
+    ]);
+    return c.json({ id: existing.id }, 201);
+  }
   const channel = await db
     .prepare('SELECT channel FROM personas WHERE id = ?')
     .bind(persona.id)

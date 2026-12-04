@@ -30,7 +30,8 @@ home.get('/home', async (c) => {
     db
       .prepare(
         `SELECT i.id, i.status FROM interviews i JOIN teams t ON t.id = i.team_id JOIN events e ON e.id = t.event_id
-         WHERE i.team_id = ? AND i.session = CASE e.phase WHEN 'session1' THEN 1 WHEN 'session2' THEN 2 END AND i.round = e.round`,
+         WHERE i.team_id = ? AND i.session = CASE e.phase WHEN 'session1' THEN 1 WHEN 'session2' THEN 2 END AND i.round = e.round
+           AND i.status != 'draft'`,
       )
       .bind(teamId),
   ]);

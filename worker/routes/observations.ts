@@ -1,13 +1,17 @@
-// Form observasi wawancara (SPEC 5.8). Diisi observer atau fasilitator. Keputusan 5 Nov: 15 indikator lembar
+// Form observasi wawancara (SPEC 5.8). Diisi staf observer/fasilitator (/observations) atau peserta yang jadi observer
+// di ronde itu (/observe, Tahap 4). Keputusan 5 Nov: 15 indikator lembar
 // observer (Sikap dan Probing, Ketepatan Angka), dijawab Ya / Tidak / Tidak berlaku dengan catatan per indikator.
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { assertTeamAccess, requireRole, viewedTeam } from '../lib/access';
+import { loadGroup, schedule, slotInterview, type GroupState, type Slot } from '../lib/rounds';
 import type { AppEnv } from '../lib/types';
 
 const observations = new Hono<AppEnv>();
 observations.use('/observations/*', requireRole('observer', 'facilitator'));
 observations.use('/observations', requireRole('observer', 'facilitator'));
+observations.use('/observe/*', requireRole('enumerator'));
+observations.use('/observe', requireRole('enumerator'));
 
 interface Indicator {
   id: string;
@@ -35,6 +39,50 @@ function readStored(json: string) {
     if (note) itemNotes[k] = note;
   }
   return { scores, itemNotes };
+}
+
+async function indicatorsOf(db: D1Database, eventId: string): Promise<Indicator[]> {
+  const row = await db.prepare('SELECT settings FROM events WHERE id = ?').bind(eventId).first<{ settings: string }>();
+  return (JSON.parse(row!.settings) as { witness_indicators?: Indicator[] }).witness_indicators ?? [];
+}
+
+/** Validates a form body against the event's indicators and saves it as this observer's sheet. */
+async function saveSheet(db: D1Database, interviewId: string, observerId: string, ids: Set<string>, raw: unknown) {
+  const body = (raw ?? {}) as {
+    scores?: Record<string, unknown>;
+    itemNotes?: Record<string, unknown>;
+    leading?: unknown;
+    neutral?: unknown;
+    notes?: unknown;
+  };
+  const stored: Record<string, Stored> = {};
+  for (const k of new Set([...Object.keys(body.scores ?? {}), ...Object.keys(body.itemNotes ?? {})])) {
+    if (!ids.has(k)) throw new HTTPException(400, { message: 'Indikator tidak dikenal.' });
+    const v = body.scores?.[k] ?? null;
+    if (v != null && !(MARKS as readonly unknown[]).includes(v))
+      throw new HTTPException(400, { message: 'Jawaban indikator: Ya, Tidak, atau Tidak berlaku.' });
+    const note = typeof body.itemNotes?.[k] === 'string' ? (body.itemNotes[k] as string).trim().slice(0, 500) : '';
+    if (v == null && !note) continue;
+    stored[k] = note ? { v: v as Mark | null, note } : { v: v as Mark | null };
+  }
+  const count = (v: unknown) => (Number.isInteger(v) && (v as number) >= 0 ? Math.min(v as number, 99) : 0);
+  await db
+    .prepare(
+      `INSERT INTO observations (id, interview_id, observer_id, indicator_scores, leading_questions, neutral_probes, notes)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (interview_id, observer_id) DO UPDATE SET indicator_scores = excluded.indicator_scores,
+         leading_questions = excluded.leading_questions, neutral_probes = excluded.neutral_probes, notes = excluded.notes`,
+    )
+    .bind(
+      crypto.randomUUID(),
+      interviewId,
+      observerId,
+      JSON.stringify(stored),
+      count(body.leading),
+      count(body.neutral),
+      typeof body.notes === 'string' ? body.notes.slice(0, 2000) : null,
+    )
+    .run();
 }
 
 observations.get('/observations', async (c) => {
@@ -100,48 +148,97 @@ observations.put('/observations/:interviewId', async (c) => {
     }>();
   if (!iv) throw new HTTPException(404, { message: 'Data tidak ditemukan.' });
   await assertTeamAccess(c, iv.team_id);
-  const body = (await c.req.json().catch(() => ({}))) as {
-    scores?: Record<string, unknown>;
-    itemNotes?: Record<string, unknown>;
-    leading?: unknown;
-    neutral?: unknown;
-    notes?: unknown;
-  };
-  const settings = await c.env.DB.prepare('SELECT settings FROM events WHERE id = ?')
-    .bind(me.eventId)
-    .first<{ settings: string }>();
-  const ids = new Set(
-    ((JSON.parse(settings!.settings) as { witness_indicators?: Indicator[] }).witness_indicators ?? []).map(
-      (i) => i.id,
-    ),
+  const indicators = await indicatorsOf(c.env.DB, me.eventId);
+  await saveSheet(c.env.DB, iv.id, me.id, new Set(indicators.map((i) => i.id)), await c.req.json().catch(() => ({})));
+  return c.json({ saved: true });
+});
+
+/**
+ * Rounds in which the caller observes and which have begun: earlier sessions, and this session up to the current round.
+ * Sheets stay editable while a simulation session runs, so notes can be finished after the round.
+ */
+function observedSlots(g: GroupState, me: string): Slot[] {
+  if (!g.session) return [];
+  return schedule(g).filter(
+    (s) =>
+      s.observers.some((o) => o.id === me) &&
+      (s.session < g.session! || (s.session === g.session && s.round <= g.round)),
   );
-  const stored: Record<string, Stored> = {};
-  for (const k of new Set([...Object.keys(body.scores ?? {}), ...Object.keys(body.itemNotes ?? {})])) {
-    if (!ids.has(k)) throw new HTTPException(400, { message: 'Indikator tidak dikenal.' });
-    const v = body.scores?.[k] ?? null;
-    if (v != null && !(MARKS as readonly unknown[]).includes(v))
-      throw new HTTPException(400, { message: 'Jawaban indikator: Ya, Tidak, atau Tidak berlaku.' });
-    const note = typeof body.itemNotes?.[k] === 'string' ? (body.itemNotes[k] as string).trim().slice(0, 500) : '';
-    if (v == null && !note) continue;
-    stored[k] = note ? { v: v as Mark | null, note } : { v: v as Mark | null };
-  }
-  const count = (v: unknown) => (Number.isInteger(v) && (v as number) >= 0 ? Math.min(v as number, 99) : 0);
-  await c.env.DB.prepare(
-    `INSERT INTO observations (id, interview_id, observer_id, indicator_scores, leading_questions, neutral_probes, notes)
-     VALUES (?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT (interview_id, observer_id) DO UPDATE SET indicator_scores = excluded.indicator_scores,
-       leading_questions = excluded.leading_questions, neutral_probes = excluded.neutral_probes, notes = excluded.notes`,
-  )
-    .bind(
-      crypto.randomUUID(),
-      iv.id,
-      me.id,
-      JSON.stringify(stored),
-      count(body.leading),
-      count(body.neutral),
-      typeof body.notes === 'string' ? body.notes.slice(0, 2000) : null,
-    )
-    .run();
+}
+
+async function peerGroup(c: Context<AppEnv>) {
+  const me = c.get('me');
+  if (!me.teamId) throw new HTTPException(403, { message: 'Peran Anda tidak memiliki akses ke fitur ini.' });
+  const group = await loadGroup(c.env.DB, me.teamId);
+  if (!group.session)
+    throw new HTTPException(409, { message: 'Form observasi terbuka saat Sesi 1 atau Sesi 2 berjalan.' });
+  return group;
+}
+
+observations.get('/observe', async (c) => {
+  const me = c.get('me');
+  const group = await peerGroup(c);
+  const db = c.env.DB;
+  const [indicators, ivs] = await Promise.all([
+    indicatorsOf(db, me.eventId),
+    db
+      .prepare(
+        `SELECT i.session, i.round, i.status, o.indicator_scores, o.leading_questions, o.neutral_probes, o.notes
+         FROM interviews i LEFT JOIN observations o ON o.interview_id = i.id AND o.observer_id = ? WHERE i.team_id = ?`,
+      )
+      .bind(me.id, me.teamId)
+      .all<{
+        session: number;
+        round: number;
+        status: string;
+        indicator_scores: string | null;
+        leading_questions: number | null;
+        neutral_probes: number | null;
+        notes: string | null;
+      }>(),
+  ]);
+  return c.json({
+    session: group.session,
+    round: group.round,
+    indicators,
+    slots: observedSlots(group, me.id).map((s) => {
+      const iv = ivs.results.find((r) => r.session === s.session && r.round === s.round);
+      return {
+        session: s.session,
+        round: s.round,
+        current: s.session === group.session && s.round === group.round,
+        enumerator: s.enumerator.name,
+        respondent: s.respondent.name,
+        persona: s.respondent.personas[s.session]?.name ?? null,
+        // 'draft' rows exist only because a sheet was saved: the interview itself has not started.
+        status: !iv || iv.status === 'draft' ? 'not_started' : iv.status,
+        observation:
+          iv && iv.indicator_scores != null
+            ? {
+                ...readStored(iv.indicator_scores),
+                leading: iv.leading_questions ?? 0,
+                neutral: iv.neutral_probes ?? 0,
+                notes: iv.notes ?? '',
+              }
+            : null,
+      };
+    }),
+  });
+});
+
+observations.put('/observe/:session/:round', async (c) => {
+  const me = c.get('me');
+  const group = await peerGroup(c);
+  const session = Number(c.req.param('session'));
+  const round = Number(c.req.param('round'));
+  const slot = observedSlots(group, me.id).find((s) => s.session === session && s.round === round);
+  if (!slot) throw new HTTPException(403, { message: 'Anda bukan observer di ronde ini.' });
+  if (!slot.respondent.personas[slot.session])
+    throw new HTTPException(409, { message: 'Responden belum mendapat persona. Hubungi fasilitator.' });
+  const indicators = await indicatorsOf(c.env.DB, me.eventId);
+  const body = await c.req.json().catch(() => ({}));
+  const iv = await slotInterview(c.env.DB, me.teamId!, slot);
+  await saveSheet(c.env.DB, iv.id, me.id, new Set(indicators.map((i) => i.id)), body);
   return c.json({ saved: true });
 });
 

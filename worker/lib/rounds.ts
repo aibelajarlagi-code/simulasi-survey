@@ -93,3 +93,42 @@ export async function maxRound(db: D1Database, eventId: string): Promise<number>
     .first<{ n: number | null }>();
   return Math.min(4, Math.max(3, r?.n ?? 3));
 }
+
+/**
+ * The interview row of a slot, created as 'draft' when nobody has started it yet (e.g. the observer opens the form
+ * before the enumerator starts). The enumerator's start turns a draft into 'in_progress'.
+ */
+export async function slotInterview(
+  db: D1Database,
+  teamId: string,
+  slot: Slot,
+): Promise<{ id: string; status: string }> {
+  const find = () =>
+    db
+      .prepare('SELECT id, status FROM interviews WHERE team_id = ? AND session = ? AND round = ?')
+      .bind(teamId, slot.session, slot.round)
+      .first<{ id: string; status: string }>();
+  const existing = await find();
+  if (existing) return existing;
+  const persona = slot.respondent.personas[slot.session];
+  if (!persona) throw new Error('slot without persona');
+  // ON CONFLICT: the enumerator (or another observer) may create it at the same moment.
+  await db
+    .prepare(
+      `INSERT INTO interviews (id, team_id, enumerator_id, persona_id, session, round, respondent_id, channel, status)
+       SELECT ?, ?, ?, ?, ?, ?, ?, channel, 'draft' FROM personas WHERE id = ?
+       ON CONFLICT (team_id, session, round) DO NOTHING`,
+    )
+    .bind(
+      crypto.randomUUID(),
+      teamId,
+      slot.enumerator.id,
+      persona.id,
+      slot.session,
+      slot.round,
+      slot.respondent.id,
+      persona.id,
+    )
+    .run();
+  return (await find())!;
+}

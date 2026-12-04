@@ -142,7 +142,8 @@ guide.get('/guide/follow', async (c) => {
     playingNow: !!slot && slot.round === p.group.round,
   };
   // Sesi 1 is noted on paper, so there is no screen to follow.
-  if (p.session !== 2 || !iv) return c.json({ ...base, interview: null, currentKey: null, atSummary: false });
+  if (p.session !== 2 || !iv || iv.status === 'draft')
+    return c.json({ ...base, interview: null, currentKey: null, atSummary: false });
   let currentKey: string | null = null;
   let atSummary = iv.status === 'submitted';
   if (iv.status === 'in_progress') {
