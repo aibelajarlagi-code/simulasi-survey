@@ -19,6 +19,7 @@
     "db:reset": "node scripts/reset-local-db.mjs && npm run db:migrate && npm run db:seed",
     "cf-typegen": "wrangler types worker/worker-configuration.d.ts",
     "deploy": "npm run build && wrangler deploy",
+    "deploy:ci": "wrangler d1 migrations apply DB --remote && wrangler deploy",
     "test:e2e": "playwright test",
     "seed:check": "node scripts/check-seed.mjs"
   },

@@ -89,6 +89,7 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 - 6 Des 2026: database D1 `survey-enumerator` dibuat (region APAC) dan `database_id`-nya diisi di `wrangler.jsonc`. PIN fasilitator dan SESSION_SECRET produksi dibuat acak dan disimpan di `.wrangler/produksi.txt` (diabaikan git). Atas persetujuan pemilik produk: migrasi 0001–0003 dan data awal (25 survei, acara 7 Des) diterapkan ke database online, SESSION_SECRET dipasang, aplikasi dideploy, 32 peserta Riau dalam 10 kelompok dimuat. Dicek: halaman masuk menampilkan 32 nama di lebar 375 px, PIN produksi diterima, PIN lokal ditolak.
 
 ## Log sesi
+- 6 Des: persiapan kolaborasi lewat GitHub (opsi A, disetujui pemilik): tes otomatis GitHub Actions, skrip `deploy:ci` untuk Cloudflare Workers Builds, cabang lokal diganti nama ke `main`. Akun Cloudflare tidak dibagikan ke rekan.
 - 6 Des: deploy pertama ke https://survey-enumerator.belajarlagi.workers.dev, database online diisi dan peserta dimuat. Belum diuji di HP sungguhan.
 - 6 Des: periode simulasi digeser ke Desember 2026 (konten dibangun ulang, tes validasi SK/SPE disesuaikan). Tes: 170 unit/API/UI lulus, 1 E2E lulus, typecheck dan lint bersih.
 - 6 Des: tanggal acara 7 Des, indikator observasi 10, ronde per kelompok (migrasi 0003: `npm run db:migrate` untuk D1 lokal; API `POST /round/next` untuk observer, `POST /facilitator/teams/:kode/round` untuk fasilitator), tantangan responden di panduan dan umpan balik. Tes: 170 unit/API/UI lulus, 1 E2E lulus, typecheck, lint, dan format bersih.

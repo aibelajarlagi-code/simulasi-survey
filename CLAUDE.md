@@ -41,5 +41,6 @@ Status kerja, rencana, dan keputusan ada di `NOTES.md`. Baca di awal sesi, perba
 - `npm run db:migrate`: terapkan migrasi baru ke D1 lokal.
 - `npm run typecheck`, `npm run lint`, `npm run format`.
 - `npm run db:reset`: hapus D1 lokal, migrasi, lalu seed dari `seed/`.
-- `npm run deploy`: build lalu `wrangler deploy` (hanya setelah `database_id` sendiri diisi, lihat README).
+- `npm run deploy`: build lalu `wrangler deploy` dari komputer ini.
+- `npm run deploy:ci`: dipakai Cloudflare Workers Builds setelah `npm run build`: migrasi D1 online lalu deploy. Cabang `main` di GitHub = versi online.
 - Konten: isi tiap survei di `scripts/content/*.mjs`. `node scripts/build-content.mjs` membangun pertanyaan dan persona, `node scripts/apply-probes.mjs` menulis petunjuk probing, `node scripts/apply-challenges.mjs` menulis tantangan persona (jalankan sesudah build-content), `node scripts/render-questions.mjs` menulis `docs/usulan-pertanyaan-bi.md`.

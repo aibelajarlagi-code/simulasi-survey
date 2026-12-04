@@ -1,0 +1,20 @@
+# Tes otomatis setiap ada perubahan di GitHub (push dan pull request): tipe, lint, dan semua tes unit/API/UI.
+# Deploy tidak dilakukan di sini; Cloudflare Workers Builds yang memasang aplikasi dari cabang main.
+name: Tes
+on:
+  push:
+  pull_request:
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run seed:check
+      - run: npm test

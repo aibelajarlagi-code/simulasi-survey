@@ -42,6 +42,15 @@ Mockup lama: `node mockup/server.mjs` → http://localhost:5190.
 
 https://survey-enumerator.belajarlagi.workers.dev (sejak 6 Desember 2026). Worker dan database D1-nya sendiri, terpisah dari Survey Floor. PIN fasilitator produksi tersimpan di `.wrangler/produksi.txt` (tidak masuk git). Untuk memperbarui aplikasi: `npm run deploy`; bila ada migrasi baru, jalankan juga `npx wrangler d1 migrations apply DB --remote`.
 
+## Kolaborasi lewat GitHub
+
+Kode disimpan di repositori GitHub pribadi. Rekan pengembang cukup diundang ke repositori itu; akun Cloudflare tidak dibagikan (akun yang sama juga menjalankan produksi Survey Floor).
+
+- Setiap push dan pull request menjalankan tes otomatis (`.github/workflows/tes.yml`).
+- Cloudflare Workers Builds memasang aplikasi otomatis setiap ada perubahan di cabang `main`. Pengaturan di dasbor Cloudflare (Worker `survey-enumerator` › Settings › Build): build command `npm run build`, deploy command `npm run deploy:ci` (menerapkan migrasi database baru, lalu deploy), cabang produksi `main`.
+- Kerjakan fitur di cabang lain lalu buka pull request ke `main`; perubahan baru online setelah digabung ke `main`.
+- Yang tidak pernah masuk GitHub: daftar peserta (nama asli), PIN dan kunci produksi (`.wrangler/`, `.dev.vars`), berkas BI (`../bahan-bi/`). Kunci rahasia tetap di Cloudflare (`wrangler secret put`).
+
 ## Deploy ke Cloudflare dari nol (paket gratis)
 
 Satu Worker melayani tampilan dan API, database di D1. Langkah sekali jalan setelah akun Cloudflare dibuat:
