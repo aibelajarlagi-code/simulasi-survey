@@ -3,18 +3,23 @@
 ## Asal
 - 4 Des 2026: folder ini dibuat dari Survey Floor (commit `85716c8` di `../survey-floor`) dengan `git archive`, jadi hanya file yang tercatat di git yang ikut. PIN produksi, daftar peserta asli, dan database lokal Survey Floor (`.wrangler/`) tidak ikut.
 - Nama Worker dan database diganti menjadi `survey-enumerator`. `database_id` di `wrangler.jsonc` masih placeholder: isi setelah membuat database baru (README). Nama tampilan sementara "Survey Enumerator".
-- Isi kode saat ini **masih sama dengan Survey Floor** (lima peran, serah terima, injeksi, audit). Pemangkasan ke enumerator saja dikerjakan mulai Tahap 1 di bawah.
 
 ## Tujuan
-Pelatihan enumerator: setiap peserta mewawancarai aktor responden (tatap muka atau telepon), mencatat jawaban di HP, dan mendapat umpan balik dari mesin validasi, observer, dan kunci jawaban. Tidak ada supervisor, data entry, QC, serah terima, maupun kesalahan sisipan.
+Pelatihan enumerator dalam **triad antarpeserta**: tiga peserta bergantian menjadi enumerator, responden (memerankan persona), dan observer, sehingga dalam tiga ronde semua kebagian tiap peran. Tidak ada fasilitator atau aktor yang menilai saat wawancara; penilainya observer dari triad itu sendiri. Tidak ada supervisor, data entry, QC, serah terima, maupun kesalahan sisipan.
+
+Simulasi dijalankan dua sesi:
+- **Sesi 1 (kertas):** enumerator mencatat di kertas; responden memakai HP untuk panduan persona dan **menggeser sendiri** nomor pertanyaannya; observer mengisi form observasi di HP.
+- **Sesi 2 (aplikasi):** enumerator mencatat di aplikasi; panduan responden **otomatis mengikuti** pertanyaan yang sedang dibuka enumerator (tetap bisa digeser manual); observer mengisi form observasi.
+
+Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia diwawancarai sekali per sesi memakai persona sesi itu.
 
 ## Yang dipertahankan dari Survey Floor
-- Masuk dengan kode event + kode tim + pilih nama; fasilitator dan observer masuk dengan PIN.
+- Masuk dengan kode event + kode tim + pilih nama; fasilitator masuk dengan PIN.
 - Daftar responden, wawancara satu pertanyaan per layar, simpan otomatis dan cadangan di perangkat, skip logic.
 - Mesin validasi bersama (`shared/validation.ts`): satuan, periode, anomali terhadap riwayat dan responden lain, alasan perubahan, "sama dengan periode kapan", tiga konfirmasi harga properti, grup persen 100%.
 - Saran probing netral, jebakan istilah, penanda kualitas, bukti rekaman untuk wawancara telepon, foto bukti.
 - Konten survei BI (PIHPS, SPH, SPE, SK, SKDU, SHPR, PPKom) dan kartu aktor (`scripts/apply-actor-cards.mjs`).
-- Form observasi oleh observer (simpan otomatis) dan rangkuman observasi per enumerator.
+- Form observasi (simpan otomatis) dan rangkuman observasi per enumerator; pengisinya nanti peserta yang sedang jadi observer.
 - Panel fasilitator: setup event, impor CSV peserta, fase, pantauan, cetak kartu kode dan cadangan kertas, layar proyektor.
 - Skor akurasi (terhadap kunci jawaban) dan skor probing (dari observasi).
 
@@ -22,32 +27,41 @@ Pelatihan enumerator: setiap peserta mewawancarai aktor responden (tatap muka at
 - Peran `pm_supervisor`, `data_entry`, `qc_officer` dan layarnya: Rencana Lapangan, Input Data, Quality Control, Keputusan Lapangan (kartu inject), Audit Data dan komitmen.
 - Serah terima (`handoffs`, `holder`), query QC, routing slip, versi `handoff`/`edit`/`qc_correction`.
 - Mesin injeksi kesalahan (`worker/lib/injection.ts`, `injection_rules`, `seed/injection_rules`) dan pengungkapan (Ungkap).
-- Mode kertas (dibuat untuk data entry) dan perbandingan kertas vs aplikasi.
-- Ganti peran/tim untuk satu orang dua akun (bisa dipertahankan bila masih berguna, lihat keputusan terbuka).
+- Mode kertas lama (dibuat untuk data entry) dan perbandingan kertas vs aplikasi. Sesi 1 kertas yang baru dibangun ulang di Tahap 2–3.
+- Ganti peran/tim untuk satu orang dua akun (peran kini ditentukan oleh rotasi triad).
 
-## Rencana tahap (usulan, sesuaikan dengan jawaban keputusan terbuka)
-1. **Pangkas peran dan alur.** Hapus rute, layar, tabel, dan tes untuk peran non-enumerator, serah terima, injeksi, audit, mode kertas. Satu migrasi baru membersihkan skema (atau mulai ulang dari migrasi awal yang disederhanakan, karena belum ada data produksi). Semua tes tersisa lulus.
-2. **Bentuk sesi latihan.** Sesuaikan fase (misalnya Persiapan → Wawancara → Umpan balik → Selesai), Beranda enumerator, dan pembagian responden (tanpa supervisor yang menugaskan).
-3. **Umpan balik untuk enumerator.** Setelah fasilitator membuka, enumerator melihat jawabannya dibandingkan kunci jawaban, jebakan yang terpicu, dan catatan observer. Ganti Audit Data dengan layar ini.
-4. **Skor dan dasbor.** Skor per enumerator: akurasi, probing (observasi), kelengkapan; dasbor fasilitator dan layar proyektor disesuaikan.
-5. **Konten dan peserta.** Survei yang dipakai, kartu aktor, impor peserta, uji perangkat, deploy ke database sendiri.
+## Rencana tahap
+1. **Pangkas peran dan alur.** Hapus rute, layar, tabel, dan tes untuk peran non-enumerator, serah terima, injeksi, audit, mode kertas lama, keputusan, rencana lapangan, dan ganti peran. Skema disederhanakan (belum ada data produksi). Semua tes tersisa lulus.
+2. **Triad, ronde, dan impor peserta.** CSV fasilitator: nama, lembaga, survei, nomor triad, kode persona sesi 1 dan sesi 2. Fase: Persiapan → Sesi 1 ronde 1–3 → Sesi 2 ronde 1–3 → Umpan balik → Selesai. Rotasi peran dihitung otomatis. Beranda peserta menampilkan perannya di ronde berjalan dan pasangan triadnya.
+3. **Layar responden (panduan persona).** Per pertanyaan: jawaban yang harus diberikan dan cara memerankannya. Sesi 1 geser manual; sesi 2 mengikuti enumerator (tarik data tiap ±4 detik).
+4. **Observer antarpeserta.** Form observasi diisi peserta yang jadi observer di ronde itu, untuk enumerator di triadnya.
+5. **Umpan balik.** Saat fasilitator membuka fase Umpan balik, enumerator melihat jawabannya dibanding kunci, jebakan yang terpicu, dan catatan observer.
+6. **Skor, dasbor, ekspor.** Skor per peserta; rekap per lembaga dan survei untuk analisis akhir (pengelompokan hanya di belakang layar, tidak untuk diskusi tim).
+7. **Konten dan uji.** 2 persona per peserta, kartu aktor, uji perangkat, deploy ke database sendiri.
 
-## Keputusan terbuka (tanyakan ke pemilik produk sebelum Tahap 1–2)
-1. Tanggal pelatihan, jumlah peserta, dan jumlah aktor responden.
-2. Survei mana saja yang dipakai (semua tujuh, atau sebagian)? Kartu aktor sama dengan Survey Floor atau baru?
-3. Peserta bekerja sendiri-sendiri atau tetap berkelompok (tim) agar bisa dibandingkan dan diproyeksikan?
-4. Berapa wawancara per enumerator, dan apakah satu aktor boleh diwawancarai beberapa enumerator (jawaban acuan sama)?
-5. Kapan enumerator boleh melihat kunci jawaban: setelah tiap wawancara, atau sekaligus di sesi umpan balik?
-6. Apakah observer (fasilitator/aktor) tetap mengisi form observasi?
-7. Apakah ada penghargaan/peringkat, dan komponen skornya apa saja?
-8. Perlu cadangan kertas (lembar catatan) atau semua wawancara di aplikasi?
-9. Nama aplikasi dan kode event (sementara: "Survey Enumerator", kode event seed masih `SF0611`).
+## Keputusan terbuka
+1. Tanggal pelatihan dan jumlah peserta (menentukan jumlah triad dan persona).
+2. Survei mana saja yang dipakai (semua tujuh atau sebagian)?
+3. Sesi 1 (kertas): apakah jawaban di kertas nantinya dimasukkan ke aplikasi untuk dibandingkan kunci, atau sesi 1 hanya dinilai lewat observasi?
+4. Apakah ada penghargaan/peringkat, dan komponen skornya apa saja?
+5. Indikator form observasi: sama dengan Survey Floor atau disesuaikan untuk observer sesama peserta?
+6. Format panduan persona per pertanyaan: siapa yang menulis dan isinya apa (jawaban + catatan cara memerankan)?
+7. Nama aplikasi dan kode event (sementara: "Survey Enumerator", kode event seed masih `SF0611`).
+8. Bila jumlah peserta tidak habis dibagi 3: triad berdua, atau berempat dengan dua observer?
 
 ## Keputusan yang sudah diambil
-- (belum ada)
+- 4 Des 2026: peserta tetap dikelompokkan per lembaga survei dan survei yang disimulasikan, hanya untuk analisis di belakang layar (tidak ada diskusi tim).
+- 4 Des 2026: format triad antarpeserta (enumerator, responden, observer) bergiliran dalam 3 ronde; tidak ada fasilitator/aktor sebagai penilai saat wawancara.
+- 4 Des 2026: dua sesi simulasi; sesi 1 enumerator memakai kertas, sesi 2 memakai aplikasi. Responden selalu memakai HP untuk panduan persona.
+- 4 Des 2026: 2 persona per peserta; diwawancarai sekali per sesi.
+- 4 Des 2026: panduan responden sesi 1 digeser sendiri, sesi 2 otomatis mengikuti enumerator.
+- 4 Des 2026: lembaga, survei, triad, dan persona ditentukan lewat impor CSV oleh fasilitator; rotasi peran dihitung aplikasi.
+- 4 Des 2026: satu survei per triad.
+- 4 Des 2026: kunci jawaban dan umpan balik dibuka sekaligus di fase Umpan balik, bukan setelah tiap wawancara.
 
 ## Deploy
 - Belum pernah dideploy. Langkah membuat Worker dan database sendiri ada di README.
 
 ## Log sesi
 - 4 Des: folder dibuat dari Survey Floor, konfigurasi dipisahkan, dokumen asal dipindah ke `docs/asal-survey-floor/`.
+- 4 Des: keputusan format triad dicatat, rencana tahap disusun ulang (7 tahap). Tahap 1 dimulai.
