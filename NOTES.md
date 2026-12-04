@@ -42,12 +42,10 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 ## Keputusan terbuka
 1. Tanggal pelatihan dan jumlah peserta (menentukan jumlah triad dan persona).
 2. Survei mana saja yang dipakai (semua tujuh atau sebagian)?
-3. Sesi 1 (kertas): apakah jawaban di kertas nantinya dimasukkan ke aplikasi untuk dibandingkan kunci, atau sesi 1 hanya dinilai lewat observasi?
-4. Apakah ada penghargaan/peringkat, dan komponen skornya apa saja?
-5. Indikator form observasi: sama dengan Survey Floor atau disesuaikan untuk observer sesama peserta?
-6. Format panduan persona per pertanyaan: siapa yang menulis dan isinya apa (jawaban + catatan cara memerankan)?
-7. Nama aplikasi dan kode event (sementara: "Survey Enumerator", kode event seed masih `SF0611`).
-8. Kelompok berempat: 4 ronde (semua sempat jadi enumerator) atau tetap 3 ronde (satu orang tidak jadi enumerator)?
+3. Apakah ada penghargaan/peringkat, dan komponen skornya apa saja?
+4. Indikator form observasi: sama dengan Survey Floor atau disesuaikan untuk observer sesama peserta?
+5. Format panduan persona per pertanyaan: siapa yang menulis dan isinya apa (jawaban + catatan cara memerankan)?
+6. Nama aplikasi dan kode event (sementara: "Survey Enumerator", kode event seed masih `SF0611`).
 
 ## Keputusan yang sudah diambil
 - 4 Des 2026: peserta tetap dikelompokkan per lembaga survei dan survei yang disimulasikan, hanya untuk analisis di belakang layar (tidak ada diskusi tim).
@@ -58,7 +56,8 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 - 4 Des 2026: lembaga, survei, triad, dan persona ditentukan lewat impor CSV oleh fasilitator; rotasi peran dihitung aplikasi.
 - 4 Des 2026: satu survei per triad.
 - 4 Des 2026: kunci jawaban dan umpan balik dibuka sekaligus di fase Umpan balik, bukan setelah tiap wawancara.
-- 4 Des 2026: bila peserta tidak habis dibagi 3, sisanya masuk kelompok berempat dengan dua observer (tidak ada kelompok berdua).
+- 4 Des 2026: bila peserta tidak habis dibagi 3, sisanya masuk kelompok berempat dengan dua observer (tidak ada kelompok berdua). Kelompok berempat mendapat 4 ronde per sesi agar semua sempat jadi enumerator; triad tetap 3 ronde.
+- 4 Des 2026: jawaban kertas Sesi 1 diketik enumerator ke aplikasi setelah wawancara, agar akurasi kertas (Sesi 1) dan aplikasi (Sesi 2) bisa dibandingkan.
 
 ## Deploy
 - Belum pernah dideploy. Langkah membuat Worker dan database sendiri ada di README.
