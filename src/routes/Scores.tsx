@@ -1,5 +1,7 @@
-// Dasbor skor fasilitator: per tim, per individu, per lembaga, dan penghargaan.
+// Dasbor skor fasilitator (Tahap 6): skor per peserta dengan Sesi 1 vs Sesi 2, penghargaan individu, dan rekap per
+// lembaga dan survei untuk analisis akhir. Tidak ada peringkat kelompok.
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { Button, Card, ErrorText } from '../components/ui';
 import { id } from '../i18n/id';
@@ -8,36 +10,86 @@ import { POLL_MS, useMe } from '../lib/session';
 
 const COMPONENTS = ['accuracy', 'probing'] as const;
 type Comp = (typeof COMPONENTS)[number];
+type CompScores = Record<Comp, number | null>;
+type BySession = Record<1 | 2, CompScores>;
+
+interface Group {
+  name: string;
+  people: number;
+  scores: CompScores;
+  sessions: BySession;
+  total: number | null;
+}
 
 interface ScoresResponse {
   weights: Partial<Record<Comp, number>>;
-  teams: {
-    code: string;
-    name: string;
-    cluster: string;
-    scores: Record<Comp, number | null>;
-    total: number | null;
-    detail: { answers: number; correct: number };
-  }[];
   individuals: {
     id: string;
     name: string;
     partner: string | null;
-    role: string;
     teamCode: string;
-    scores: Partial<Record<Comp, number | null>>;
+    team: string;
+    survey: string;
+    scores: CompScores;
+    sessions: BySession;
     total: number | null;
+    detail: { answers: number; correct: number; observations: number };
   }[];
-  partners: { name: string; people: number; total: number | null }[];
-  awards: { key: string; component: Comp; value: number | null; teams: string[] }[];
+  partners: Group[];
+  surveys: Group[];
+  awards: {
+    key: string;
+    component: Comp;
+    value: number | null;
+    winners: { id: string; name: string; partner: string | null; team: string }[];
+  }[];
 }
 
 const pct = (v: number | null | undefined) => (v == null ? '—' : `${Math.round(v * 100)}`);
 const th = 'px-3 py-2 text-left text-xs font-medium text-muted';
-const td = 'px-3 py-2 text-sm';
+const td = 'px-3 py-2 text-sm align-top';
+type Sort = 'total' | 'team' | 'name';
+
+/** One component: overall in bold, Sesi 1 and Sesi 2 below. */
+function Cell({ all, s1, s2 }: { all: number | null; s1: number | null; s2: number | null }) {
+  return (
+    <>
+      <b className="font-semibold">{pct(all)}</b>
+      <span className="block text-xs whitespace-nowrap text-muted">{id.scores.perSession(pct(s1), pct(s2))}</span>
+    </>
+  );
+}
+
+function GroupCard({ title, groups }: { title: string; groups: Group[] }) {
+  return (
+    <Card>
+      <h2 className="font-semibold">{title}</h2>
+      <p className="text-sm text-muted">{id.scores.groupsHint}</p>
+      <ul className="flex flex-col gap-3">
+        {groups.map((g) => (
+          <li key={g.name} className="flex flex-col gap-0.5 text-sm">
+            <span className="flex items-baseline justify-between gap-2">
+              <span>
+                {g.name} <span className="text-xs text-muted">({id.scores.people(g.people)})</span>
+              </span>
+              <b className="font-semibold">{pct(g.total)}</b>
+            </span>
+            {COMPONENTS.map((k) => (
+              <span key={k} className="text-xs text-muted">
+                {id.scores.components[k]} {pct(g.scores[k])} ·{' '}
+                {id.scores.perSession(pct(g.sessions[1][k]), pct(g.sessions[2][k]))}
+              </span>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
 
 export default function Scores() {
   const me = useMe().data?.me;
+  const [sort, setSort] = useState<Sort>('total');
   const q = useQuery({
     queryKey: ['scores'],
     queryFn: () => api<ScoresResponse>('/facilitator/scores'),
@@ -51,8 +103,13 @@ export default function Scores() {
   });
   if (me && me.role !== 'facilitator') return <Navigate to="/beranda" replace />;
   const d = q.data;
-  const ranked = d ? [...d.teams].sort((a, b) => (b.total ?? -1) - (a.total ?? -1)) : [];
-  const teamName = (code: string) => d?.teams.find((t) => t.code === code)?.name ?? code;
+  const people = d
+    ? sort === 'team'
+      ? d.individuals
+      : [...d.individuals].sort((a, b) =>
+          sort === 'name' ? a.name.localeCompare(b.name, 'id') : (b.total ?? -1) - (a.total ?? -1),
+        )
+    : [];
 
   return (
     <div className="flex flex-col gap-6">
@@ -65,54 +122,30 @@ export default function Scores() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           <section className="flex min-w-0 flex-1 flex-col gap-4">
             <Card className="p-0">
-              <h2 className="px-4 pt-4 font-semibold">{id.scores.ranking}</h2>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[480px] border-collapse">
-                  <thead>
-                    <tr className="border-b border-line">
-                      <th className={th}>#</th>
-                      <th className={th}>{id.scores.team}</th>
-                      {COMPONENTS.map((k) => (
-                        <th key={k} className={th}>
-                          {id.scores.components[k]}
-                        </th>
-                      ))}
-                      <th className={th}>{id.scores.total}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {ranked.map((t, i) => (
-                      <tr key={t.code} className="border-b border-line last:border-b-0">
-                        <td className={td}>{i + 1}</td>
-                        <td className={td}>
-                          <b className="font-medium">{t.name}</b>
-                          <span className="block text-xs text-muted">
-                            {t.cluster} · {id.scores.detail(t.detail.correct, t.detail.answers)}
-                          </span>
-                        </td>
-                        {COMPONENTS.map((k) => (
-                          <td key={k} className={td}>
-                            {pct(t.scores[k])}
-                          </td>
-                        ))}
-                        <td className={`${td} font-semibold`}>{pct(t.total)}</td>
-                      </tr>
+              <div className="flex flex-wrap items-end justify-between gap-3 px-4 pt-4">
+                <div>
+                  <h2 className="font-semibold">{id.scores.individuals}</h2>
+                  <p className="text-sm text-muted">{id.scores.individualsHint}</p>
+                </div>
+                <label className="flex flex-col gap-1 text-sm">
+                  <span className="text-xs font-medium text-muted">{id.scores.sortBy}</span>
+                  <select
+                    className="h-11 rounded-lg border border-[#b9c4da] bg-white px-3 text-base"
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value as Sort)}
+                  >
+                    {(['total', 'team', 'name'] as const).map((k) => (
+                      <option key={k} value={k}>
+                        {id.scores.sorts[k]}
+                      </option>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            </Card>
-
-            <Card className="p-0">
-              <div className="px-4 pt-4">
-                <h2 className="font-semibold">{id.scores.individuals}</h2>
-                <p className="text-sm text-muted">{id.scores.individualsHint}</p>
+                  </select>
+                </label>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[480px] border-collapse">
+                <table className="w-full min-w-[560px] border-collapse">
                   <thead>
                     <tr className="border-b border-line">
-                      <th className={th}>{id.scores.team}</th>
                       <th className={th}>{id.scores.person}</th>
                       {COMPONENTS.map((k) => (
                         <th key={k} className={th}>
@@ -123,19 +156,20 @@ export default function Scores() {
                     </tr>
                   </thead>
                   <tbody>
-                    {d.individuals.map((p) => (
+                    {people.map((p) => (
                       <tr key={p.id} className="border-b border-line last:border-b-0">
-                        <td className={td}>{teamName(p.teamCode)}</td>
                         <td className={td}>
-                          {p.name}
+                          <b className="font-medium">{p.name}</b>
                           <span className="block text-xs text-muted">
-                            {id.roles[p.role]}
-                            {p.partner ? ` · ${p.partner}` : ''}
+                            {[p.partner, p.survey, p.team].filter(Boolean).join(' · ')}
+                          </span>
+                          <span className="block text-xs text-muted">
+                            {id.scores.detail(p.detail.correct, p.detail.answers, p.detail.observations)}
                           </span>
                         </td>
                         {COMPONENTS.map((k) => (
                           <td key={k} className={td}>
-                            {k in p.scores ? pct(p.scores[k]) : ''}
+                            <Cell all={p.scores[k]} s1={p.sessions[1][k]} s2={p.sessions[2][k]} />
                           </td>
                         ))}
                         <td className={`${td} font-semibold`}>{pct(p.total)}</td>
@@ -155,7 +189,9 @@ export default function Scores() {
                   <li key={a.key} className="flex flex-col rounded-lg bg-accent-soft px-3 py-2">
                     <span className="text-xs text-muted">{id.scores.awardNames[a.key]}</span>
                     <b className="font-medium">
-                      {a.teams.length ? a.teams.map(teamName).join(', ') : id.scores.noWinner}
+                      {a.winners.length
+                        ? a.winners.map((w) => (w.partner ? `${w.name} (${w.partner})` : w.name)).join(', ')
+                        : id.scores.noWinner}
                     </b>
                     {a.value != null && (
                       <span className="text-xs text-muted">
@@ -166,28 +202,16 @@ export default function Scores() {
                 ))}
               </ul>
             </Card>
-            <Card>
-              <h2 className="font-semibold">{id.scores.partners}</h2>
-              <p className="text-sm text-muted">{id.scores.partnersHint}</p>
-              <ul className="flex flex-col gap-1">
-                {d.partners.map((p) => (
-                  <li key={p.name} className="flex items-baseline justify-between gap-2 text-sm">
-                    <span>
-                      {p.name} <span className="text-xs text-muted">({id.scores.people(p.people)})</span>
-                    </span>
-                    <b className="font-semibold">{pct(p.total)}</b>
-                  </li>
-                ))}
-              </ul>
-            </Card>
+            <GroupCard title={id.scores.partners} groups={d.partners} />
+            <GroupCard title={id.scores.surveys} groups={d.surveys} />
             <Card className="print:hidden">
               <h2 className="font-semibold">{id.scores.export}</h2>
               <div className="flex flex-col gap-2">
                 {(
                   [
-                    ['teams', id.scores.csvTeams, 'skor-tim.csv'],
-                    ['individuals', id.scores.csvPeople, 'skor-individu.csv'],
+                    ['individuals', id.scores.csvPeople, 'skor-peserta.csv'],
                     ['partners', id.scores.csvPartners, 'skor-lembaga.csv'],
+                    ['surveys', id.scores.csvSurveys, 'skor-survei.csv'],
                   ] as const
                 ).map(([kind, label, file]) => (
                   <Button

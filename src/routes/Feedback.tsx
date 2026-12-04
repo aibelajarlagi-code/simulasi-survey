@@ -9,7 +9,44 @@ import { api, retryTransient } from '../lib/api';
 import { fmtAnswer } from '../lib/format';
 import type { FeedbackInterview, FeedbackQuestion, FeedbackResponse } from '../lib/types';
 
-const share = (iv: { correct: number; scored: number }) => (iv.scored ? iv.correct / iv.scored : 0);
+const pct = (v: number | null | undefined) => (v == null ? '—' : `${Math.round(v * 100)}`);
+
+/** The participant's own official score: sent interviews only, Sesi 1 (paper) next to Sesi 2 (app). */
+function ScoreCard({ score }: { score: NonNullable<FeedbackResponse['score']> }) {
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="font-semibold">{id.scores.mine}</h2>
+        <b className="text-2xl font-semibold" data-testid="fb-total">
+          {pct(score.total)}
+        </b>
+      </div>
+      <p className="text-sm text-muted">{id.scores.mineHint}</p>
+      <ul className="flex flex-col gap-3">
+        {(['accuracy', 'probing'] as const).map((k) => (
+          <li key={k} className="flex flex-col gap-1 text-sm">
+            <span className="flex justify-between gap-3">
+              <span>{id.scores.components[k]}</span>
+              <b className="font-semibold">{pct(score.scores[k])}</b>
+            </span>
+            {([1, 2] as const).map((n) => (
+              <span key={n} className="grid grid-cols-[4.5rem_1fr_2rem] items-center gap-2 text-xs text-muted">
+                <span>{id.session(n)}</span>
+                <span className="h-2 overflow-hidden rounded-full bg-[#e8ecf4]" aria-hidden="true">
+                  <span
+                    className="block h-full bg-primary"
+                    style={{ width: `${(score.sessions[n][k] ?? 0) * 100}%` }}
+                  />
+                </span>
+                <span className="text-right">{pct(score.sessions[n][k])}</span>
+              </span>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
 
 function QuestionRow({ q }: { q: FeedbackQuestion }) {
   const na = q.validation.na ?? id.feedback.na;
@@ -139,16 +176,7 @@ export default function Feedback() {
         </Link>
       </div>
     );
-  const { interviews, indicators } = query.data;
-  const sessions = ([1, 2] as const)
-    .map((s) => {
-      const ivs = interviews.filter((iv) => iv.session === s);
-      const correct = ivs.reduce((n, iv) => n + iv.correct, 0);
-      const scored = ivs.reduce((n, iv) => n + iv.scored, 0);
-      return { s, correct, scored, n: ivs.length };
-    })
-    .filter((x) => x.n > 0);
-
+  const { interviews, indicators, score } = query.data;
   return (
     <div className="flex max-w-3xl flex-col gap-4">
       <div>
@@ -160,22 +188,7 @@ export default function Feedback() {
           <p className="text-sm text-muted">{id.feedback.none}</p>
         </Card>
       ) : (
-        <Card>
-          <h2 className="font-semibold">{id.feedback.compare}</h2>
-          <ul className="flex flex-col gap-2">
-            {sessions.map((x) => (
-              <li key={x.s} className="flex flex-col gap-1 text-sm">
-                <span className="flex justify-between gap-3">
-                  <span>{id.session(x.s)}</span>
-                  <span className="font-medium">{id.feedback.accuracy(x.correct, x.scored)}</span>
-                </span>
-                <span className="h-2 overflow-hidden rounded-full bg-[#e8ecf4]" aria-hidden="true">
-                  <span className="block h-full bg-primary" style={{ width: `${share(x) * 100}%` }} />
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Card>
+        score && <ScoreCard score={score} />
       )}
       {interviews.map((iv) => (
         <InterviewCard key={iv.id} iv={iv} indicators={indicators} />

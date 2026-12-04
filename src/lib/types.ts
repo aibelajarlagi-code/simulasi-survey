@@ -132,6 +132,12 @@ export interface FeedbackInterview {
 }
 
 export interface FeedbackResponse {
+  /** Own official score; null when the participant has no row (never happens for a participant). */
+  score: {
+    scores: Record<'accuracy' | 'probing', number | null>;
+    sessions: Record<1 | 2, Record<'accuracy' | 'probing', number | null>>;
+    total: number | null;
+  } | null;
   indicators: { id: string; text: string; group?: string }[];
   interviews: FeedbackInterview[];
 }

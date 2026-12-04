@@ -75,6 +75,11 @@ beforeEach(() => {
       { id: 'sapa', text: 'Menyapa, menyebut identitas dan tujuan wawancara' },
       { id: 'netral', text: 'Bersikap netral dan sopan' },
     ],
+    score: {
+      scores: { accuracy: 0.5, probing: 0.5 },
+      sessions: { 1: { accuracy: 0.5, probing: 0.5 }, 2: { accuracy: null, probing: null } },
+      total: 0.5,
+    },
     interviews: [interview(1), interview(2, { status: 'in_progress' })],
   };
   setToken('tok');
@@ -110,11 +115,13 @@ function show() {
 }
 
 describe('umpan balik', () => {
-  it('ketepatan per sesi, kesalahan dengan penjelasan, dan catatan observer', async () => {
+  it('skor sendiri per sesi, kesalahan dengan penjelasan, dan catatan observer', async () => {
     show();
-    expect(await screen.findByText(id.feedback.compare)).toBeInTheDocument();
-    expect(screen.getAllByText(id.feedback.accuracy(1, 2))).toHaveLength(2);
-    expect(screen.getAllByText(id.feedback.accuracy(2, 2))).toHaveLength(2);
+    expect(await screen.findByText(id.scores.mine)).toBeInTheDocument();
+    expect(screen.getByTestId('fb-total')).toHaveTextContent('50');
+    // Per interview: what was recorded (session 2 was not sent, so it is not in the score).
+    expect(screen.getByText(id.feedback.accuracy(1, 2))).toBeInTheDocument();
+    expect(screen.getByText(id.feedback.accuracy(2, 2))).toBeInTheDocument();
 
     // Only the answers to check are listed at first.
     expect(screen.getByText('Cabai rawit')).toBeInTheDocument();
@@ -147,7 +154,7 @@ describe('umpan balik', () => {
   });
 
   it('belum pernah jadi enumerator', async () => {
-    body = { indicators: [], interviews: [] };
+    body = { score: null, indicators: [], interviews: [] };
     show();
     expect(await screen.findByText(id.feedback.none)).toBeInTheDocument();
   });

@@ -8,8 +8,12 @@ import { POLL_MS, useMe } from '../lib/session';
 import { useMonitor } from './panel/data';
 
 interface Awards {
-  teams: { code: string; name: string }[];
-  awards: { key: string; component: string; value: number | null; teams: string[] }[];
+  awards: {
+    key: string;
+    component: string;
+    value: number | null;
+    winners: { id: string; name: string; partner: string | null }[];
+  }[];
 }
 
 function AwardsView() {
@@ -19,15 +23,19 @@ function AwardsView() {
     refetchInterval: POLL_MS,
     refetchIntervalInBackground: false,
   });
-  const name = (code: string) => q.data?.teams.find((t) => t.code === code)?.name ?? code;
   return (
     <div className="grid flex-1 gap-6 md:grid-cols-2">
       {q.data?.awards.map((a) => (
         <section key={a.key} className="flex flex-col justify-center rounded-2xl bg-white p-8 text-ink">
           <span className="text-xl text-muted">{id.scores.awardNames[a.key]}</span>
           <b className="mt-2 text-5xl font-semibold">
-            {a.teams.length ? a.teams.map(name).join(', ') : id.scores.noWinner}
+            {a.winners.length ? a.winners.map((w) => w.name).join(', ') : id.scores.noWinner}
           </b>
+          {a.winners.some((w) => w.partner) && (
+            <span className="mt-2 text-2xl text-muted">
+              {[...new Set(a.winners.map((w) => w.partner).filter(Boolean))].join(', ')}
+            </span>
+          )}
           {a.value != null && (
             <span className="mt-3 text-2xl">
               {id.scores.components[a.component]}: {Math.round(a.value * 100)}
