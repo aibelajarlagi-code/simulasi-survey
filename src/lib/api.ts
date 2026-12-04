@@ -72,13 +72,31 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
 }
 
 /** Downloads a file from the API (CSV exports) with the session token. */
-export async function downloadFile(path: string, filename: string): Promise<void> {
+async function fetchFile(path: string): Promise<Response> {
   const res = await fetch('/api' + path, { headers: { authorization: `Bearer ${getToken()}` } });
   if (!res.ok) {
     const data = (await res.json().catch(() => ({}))) as { error?: string };
     throw new ApiError(res.status, data.error ?? id.errors.generic);
   }
-  const url = URL.createObjectURL(await res.blob());
+  return res;
+}
+
+export async function downloadFile(path: string, filename: string): Promise<void> {
+  save(await (await fetchFile(path)).blob(), filename);
+}
+
+/** Downloads CSV parts one after another and saves them as one file (header once). */
+export async function downloadCsvParts(paths: string[], filename: string): Promise<void> {
+  let out = '';
+  for (const path of paths) {
+    const text = (await (await fetchFile(path)).text()).replace(/^\uFEFF/, '');
+    out += out ? text.slice(text.indexOf('\n') + 1) : text;
+  }
+  save(new Blob(['\uFEFF' + out], { type: 'text/csv;charset=utf-8' }), filename);
+}
+
+function save(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;

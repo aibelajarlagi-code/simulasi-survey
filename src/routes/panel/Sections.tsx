@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Button, Card, ErrorText, Pill } from '../../components/ui';
 import { id } from '../../i18n/id';
-import { api, downloadFile, setViewTeam } from '../../lib/api';
+import { api, downloadCsvParts, setViewTeam } from '../../lib/api';
 import { time } from '../../lib/format';
 import { EVENT_PHASES, isSessionPhase, phaseStep } from '../../lib/stages';
 import { useMonitor, useSetup } from './data';
@@ -154,7 +154,16 @@ export function Practice() {
       return client.invalidateQueries();
     },
   });
-  const exp = useMutation({ mutationFn: () => downloadFile('/facilitator/export.csv', 'data-event.csv') });
+  // Per team, joined in the browser: keeps each request within the free plan's CPU limit.
+  const exp = useMutation({
+    mutationFn: async () => {
+      const { teams } = await api<{ teams: { code: string }[] }>('/facilitator/monitor');
+      await downloadCsvParts(
+        teams.map((t) => `/facilitator/export.csv?team=${encodeURIComponent(t.code)}`),
+        'data-event.csv',
+      );
+    },
+  });
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
       <Card className="lg:flex-1">

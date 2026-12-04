@@ -517,8 +517,13 @@ panel.get('/observations/summary', async (c) => {
   });
 });
 
-/** The whole event's data as CSV, one row per record version. Raw values stay as JSON. */
+/**
+ * One team's data as CSV, one row per record version. Raw values stay as JSON. The panel downloads every team and
+ * joins the files in the browser: the whole event in one request would pass the free plan's 10 ms CPU limit.
+ */
 panel.get('/export.csv', async (c) => {
+  const team = c.req.query('team');
+  if (!team) throw new HTTPException(400, { message: 'Pilih kelompok.' });
   const { results } = await c.env.DB.prepare(
     `SELECT t.name AS team, t.code, ins.survey_key AS survey, i.session, i.round, i.id AS interview_id, p.name AS persona,
        e.display_name AS enumerator, e.partner_name AS partner, q.label,
@@ -527,9 +532,9 @@ panel.get('/export.csv', async (c) => {
      JOIN teams t ON t.id = i.team_id JOIN personas p ON p.id = i.persona_id JOIN questions q ON q.id = r.question_id
      JOIN instruments ins ON ins.id = p.instrument_id
      LEFT JOIN participants e ON e.id = i.enumerator_id LEFT JOIN participants a ON a.id = v.actor_id
-     WHERE t.event_id = ? ORDER BY ${TEAM_ORDER}, i.id, q.ord, v.version_no`,
+     WHERE t.event_id = ? AND t.code = ? ORDER BY i.session, i.round, q.ord, v.version_no`,
   )
-    .bind(c.get('me').eventId)
+    .bind(c.get('me').eventId, team.toUpperCase())
     .all<Record<string, string | number | null>>();
   return csvResponse(
     'data-event.csv',

@@ -168,7 +168,8 @@ describe('pantauan, mode latihan, dan ekspor', () => {
     const people = (await api('/facilitator/scores.csv', { token: fac })).text.trim().split('\n');
     expect(people).toHaveLength(43);
     expect(people[0]).toContain('nama,lembaga,survei,tim,accuracy,accuracy_sesi1,accuracy_sesi2,probing');
-    const all = await api('/facilitator/export.csv', { token: fac });
+    expect((await api('/facilitator/export.csv', { token: fac })).status).toBe(400);
+    const all = await api(`/facilitator/export.csv?team=${TEAM_A}`, { token: fac });
     expect(all.text).toContain('tim,kode_tim,survei,sesi,ronde,wawancara');
     expect(all.text).toContain('Tim 1,PSR1KQ,pihps-trad,1,1,');
   });
