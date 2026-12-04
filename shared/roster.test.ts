@@ -61,6 +61,8 @@ describe('CSV peserta', () => {
       [7, 'bad_survey'],
     ]);
     expect(readRoster('a,b\n1,2').issues[0].code).toBe('no_header');
+    // The same name in two different groups is two people.
+    expect(readRoster('Nama,Tim\nSari,1\nSari,6').rows).toHaveLength(2);
   });
 });
 
