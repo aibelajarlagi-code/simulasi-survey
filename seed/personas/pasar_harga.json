@@ -2,16 +2,24 @@
   {
     "survey_key": "pihps-trad",
     "key": "r1",
-    "name": "Bu Sari",
-    "profile": "Pedagang eceran cabai dan bawang (panel), ramai pembeli, menjawab sambil melayani",
+    "name": "Bu Yusnita",
+    "profile": "Pedagang eceran bumbu, daging di Pasar Bundaran Dumai; ramai pembeli, menjawab sambil melayani",
     "channel": "face_to_face",
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true,
-      "actor_card": true
+      "trainee": true
     },
     "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Bundaran Dumai"
+      },
+      "nama_pedagang": {
+        "text": "Yusnita"
+      },
+      "alamat": {
+        "text": "Los A-10, Pasar Bundaran Dumai"
+      },
       "beras_medium": {
         "na": true
       },
@@ -31,44 +39,52 @@
         "na": true
       },
       "daging_sapi1": {
-        "na": true
+        "amount": 168000,
+        "unit": "kg",
+        "period": null
       },
       "daging_sapi2": {
-        "na": true
+        "amount": 123000,
+        "unit": "kg",
+        "period": null
       },
       "daging_ayam": {
-        "na": true
+        "amount": 30000,
+        "unit": "kg",
+        "period": null
       },
       "telur": {
-        "na": true
+        "amount": 30500,
+        "unit": "kg",
+        "period": null
       },
       "bawang_merah": {
-        "amount": 38000,
+        "amount": 43500,
         "unit": "kg",
         "period": null
       },
       "bawang_putih": {
-        "amount": 36000,
+        "amount": 43000,
         "unit": "kg",
         "period": null
       },
       "cabai_merah_besar": {
-        "amount": 45000,
+        "amount": 46000,
         "unit": "kg",
         "period": null
       },
       "cabai_merah": {
-        "amount": 42000,
+        "amount": 51000,
         "unit": "kg",
         "period": null
       },
       "cabai_rawit_hijau": {
-        "amount": 40000,
+        "amount": 40500,
         "unit": "kg",
         "period": null
       },
       "cabai_rawit": {
-        "amount": 55000,
+        "amount": 37000,
         "unit": "kg",
         "period": null
       },
@@ -89,24 +105,32 @@
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk hari ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "pihps-trad",
     "key": "r2",
-    "name": "Pak Joko",
-    "profile": "Pedagang eceran sembako, menjual dalam karung, butiran, dan pouch",
+    "name": "Pak Azwar",
+    "profile": "Pedagang eceran beras, sembako di Pasar Kodim Pekanbaru; santai dan senang bercerita tentang pasokan",
     "channel": "face_to_face",
-    "difficulty": 2,
+    "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false,
-      "actor_card": true
+      "trainee": false
     },
     "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Kodim Pekanbaru"
+      },
+      "nama_pedagang": {
+        "text": "Azwar"
+      },
+      "alamat": {
+        "text": "Los B-17, Pasar Kodim Pekanbaru"
+      },
       "beras_medium": {
-        "amount": 14500,
+        "amount": 11600,
         "unit": "kg",
         "period": null
       },
@@ -116,22 +140,22 @@
         "period": null
       },
       "beras_premium": {
-        "amount": 16000,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_super2": {
         "amount": 15200,
         "unit": "kg",
         "period": null
       },
+      "beras_super2": {
+        "amount": 13100,
+        "unit": "kg",
+        "period": null
+      },
       "beras_bawah1": {
-        "amount": 12800,
+        "amount": 13100,
         "unit": "kg",
         "period": null
       },
       "beras_bawah2": {
-        "amount": 12200,
+        "amount": 9700,
         "unit": "kg",
         "period": null
       },
@@ -145,9 +169,7 @@
         "na": true
       },
       "telur": {
-        "amount": 30000,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "bawang_merah": {
         "na": true
@@ -168,219 +190,329 @@
         "na": true
       },
       "minyak": {
-        "amount": 17000,
+        "amount": 19200,
         "unit": "liter",
         "period": null
       },
       "minyak_kemasan1": {
-        "amount": 19000,
+        "amount": 19400,
         "unit": "liter",
         "period": null
       },
       "minyak_kemasan2": {
-        "amount": 18500,
+        "amount": 17100,
         "unit": "liter",
         "period": null
       },
       "gula": {
-        "na": true
+        "amount": 18900,
+        "unit": "kg",
+        "period": null
       },
       "gula_premium": {
-        "amount": 18500,
+        "amount": 15800,
         "unit": "kg",
         "period": null
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk hari ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "pihps-trad",
     "key": "r3",
-    "name": "Pedagang C",
-    "profile": "Pasar B, Jakarta Pusat · Los campuran",
+    "name": "Bu Lina",
+    "profile": "Pedagang eceran bumbu, sembako di Pasar Pusat Pekanbaru; curiga pada petugas, menjawab singkat",
     "channel": "face_to_face",
     "difficulty": 3,
     "behavior": {
-      "reserve": true,
+      "reserve": false,
       "trainee": false
     },
     "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Pusat Pekanbaru"
+      },
+      "nama_pedagang": {
+        "text": "Lina Wati"
+      },
+      "alamat": {
+        "text": "Los C-24, Pasar Pusat Pekanbaru"
+      },
       "beras_medium": {
-        "amount": 13400,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "beras_medium2": {
-        "amount": 13000,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "beras_premium": {
-        "amount": 15400,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "beras_super2": {
-        "amount": 15000,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "beras_bawah1": {
-        "amount": 12000,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "beras_bawah2": {
-        "amount": 11500,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "daging_sapi1": {
-        "amount": 140000,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "daging_sapi2": {
-        "amount": 130000,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "daging_ayam": {
-        "amount": 36000,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "telur": {
-        "amount": 28500,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "bawang_merah": {
-        "amount": 35500,
+        "amount": 44000,
         "unit": "kg",
         "period": null
       },
       "bawang_putih": {
-        "amount": 39500,
+        "amount": 34000,
         "unit": "kg",
         "period": null
       },
       "cabai_merah_besar": {
-        "amount": 39000,
+        "amount": 43500,
         "unit": "kg",
         "period": null
       },
       "cabai_merah": {
-        "amount": 43000,
+        "amount": 37000,
         "unit": "kg",
         "period": null
       },
       "cabai_rawit_hijau": {
-        "amount": 35500,
+        "amount": 39000,
         "unit": "kg",
         "period": null
       },
       "cabai_rawit": {
-        "amount": 44500,
+        "amount": 41000,
         "unit": "kg",
         "period": null
       },
       "minyak": {
-        "amount": 16900,
+        "amount": 17200,
         "unit": "liter",
         "period": null
       },
       "minyak_kemasan1": {
-        "amount": 18200,
+        "amount": 21000,
         "unit": "liter",
         "period": null
       },
       "minyak_kemasan2": {
-        "amount": 20700,
+        "amount": 15600,
         "unit": "liter",
         "period": null
       },
       "gula": {
-        "amount": 17800,
+        "amount": 16200,
         "unit": "kg",
         "period": null
       },
       "gula_premium": {
-        "amount": 19500,
+        "amount": 22400,
         "unit": "kg",
         "period": null
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk hari ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "pihps-trad",
     "key": "r4",
-    "name": "Pedagang D",
-    "profile": "Pasar C, Jakarta Selatan · Los campuran",
-    "channel": "face_to_face",
+    "name": "Datuk Mansur",
+    "profile": "Pedagang eceran beras, daging, sembako di Pasar Cik Puan; teliti, membuka buku catatan harga",
+    "channel": "phone",
     "difficulty": 2,
     "behavior": {
-      "reserve": true,
+      "reserve": false,
       "trainee": false
     },
     "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Cik Puan"
+      },
+      "nama_pedagang": {
+        "text": "Datuk Mansur"
+      },
+      "alamat": {
+        "text": "Los D-31, Pasar Cik Puan"
+      },
       "beras_medium": {
-        "amount": 13100,
+        "amount": 16100,
         "unit": "kg",
         "period": null
       },
       "beras_medium2": {
-        "amount": 13500,
+        "amount": 10400,
         "unit": "kg",
         "period": null
       },
       "beras_premium": {
-        "amount": 15000,
+        "amount": 15800,
         "unit": "kg",
         "period": null
       },
       "beras_super2": {
-        "amount": 15500,
+        "amount": 13700,
         "unit": "kg",
         "period": null
       },
       "beras_bawah1": {
-        "amount": 12400,
+        "amount": 11800,
         "unit": "kg",
         "period": null
       },
       "beras_bawah2": {
-        "amount": 11900,
+        "amount": 13100,
         "unit": "kg",
         "period": null
       },
       "daging_sapi1": {
-        "amount": 145000,
+        "amount": 158000,
         "unit": "kg",
         "period": null
       },
       "daging_sapi2": {
-        "amount": 135000,
+        "amount": 109000,
         "unit": "kg",
         "period": null
       },
       "daging_ayam": {
-        "amount": 35000,
+        "amount": 29000,
         "unit": "kg",
         "period": null
       },
       "telur": {
-        "amount": 28000,
+        "amount": 26000,
         "unit": "kg",
         "period": null
       },
       "bawang_merah": {
-        "amount": 35500,
+        "na": true
+      },
+      "bawang_putih": {
+        "na": true
+      },
+      "cabai_merah_besar": {
+        "na": true
+      },
+      "cabai_merah": {
+        "na": true
+      },
+      "cabai_rawit_hijau": {
+        "na": true
+      },
+      "cabai_rawit": {
+        "na": true
+      },
+      "minyak": {
+        "amount": 15100,
+        "unit": "liter",
+        "period": null
+      },
+      "minyak_kemasan1": {
+        "amount": 17800,
+        "unit": "liter",
+        "period": null
+      },
+      "minyak_kemasan2": {
+        "amount": 19800,
+        "unit": "liter",
+        "period": null
+      },
+      "gula": {
+        "amount": 14900,
+        "unit": "kg",
+        "period": null
+      },
+      "gula_premium": {
+        "amount": 20900,
+        "unit": "kg",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "pihps-pb",
+    "key": "r1",
+    "name": "Pak Ilham",
+    "profile": "Pedagang besar bumbu, daging di Pasar Sukaramai; ramai pembeli, menjawab sambil melayani",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true
+    },
+    "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Sukaramai"
+      },
+      "nama_pedagang": {
+        "text": "Ilham"
+      },
+      "alamat": {
+        "text": "Los A-10, Pasar Sukaramai"
+      },
+      "kategori": {
+        "choice": 1
+      },
+      "beras_medium": {
+        "na": true
+      },
+      "beras_medium2": {
+        "na": true
+      },
+      "beras_premium": {
+        "na": true
+      },
+      "beras_super2": {
+        "na": true
+      },
+      "beras_bawah1": {
+        "na": true
+      },
+      "beras_bawah2": {
+        "na": true
+      },
+      "daging_sapi1": {
+        "amount": 151000,
+        "unit": "kg",
+        "period": null
+      },
+      "daging_sapi2": {
+        "amount": 111000,
+        "unit": "kg",
+        "period": null
+      },
+      "daging_ayam": {
+        "amount": 27000,
+        "unit": "kg",
+        "period": null
+      },
+      "telur": {
+        "amount": 27500,
+        "unit": "kg",
+        "period": null
+      },
+      "bawang_merah": {
+        "amount": 39000,
         "unit": "kg",
         "period": null
       },
@@ -390,42 +522,260 @@
         "period": null
       },
       "cabai_merah_besar": {
-        "amount": 41000,
+        "amount": 41500,
         "unit": "kg",
         "period": null
       },
       "cabai_merah": {
-        "amount": 42500,
+        "amount": 46000,
         "unit": "kg",
         "period": null
       },
       "cabai_rawit_hijau": {
-        "amount": 35000,
+        "amount": 36500,
         "unit": "kg",
         "period": null
       },
       "cabai_rawit": {
-        "amount": 43000,
+        "amount": 33500,
         "unit": "kg",
         "period": null
       },
       "minyak": {
-        "amount": 16500,
+        "na": true
+      },
+      "minyak_kemasan1": {
+        "na": true
+      },
+      "minyak_kemasan2": {
+        "na": true
+      },
+      "gula": {
+        "na": true
+      },
+      "gula_premium": {
+        "na": true
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "pihps-pb",
+    "key": "r2",
+    "name": "Bu Juliana",
+    "profile": "Pedagang besar beras, sembako di Pasar Senapelan; santai dan senang bercerita tentang pasokan",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Senapelan"
+      },
+      "nama_pedagang": {
+        "text": "Juliana"
+      },
+      "alamat": {
+        "text": "Los B-17, Pasar Senapelan"
+      },
+      "kategori": {
+        "choice": 3
+      },
+      "beras_medium": {
+        "amount": 10400,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_medium2": {
+        "amount": 12400,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_premium": {
+        "amount": 13700,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_super2": {
+        "amount": 11700,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_bawah1": {
+        "amount": 11800,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_bawah2": {
+        "amount": 8700,
+        "unit": "kg",
+        "period": null
+      },
+      "daging_sapi1": {
+        "na": true
+      },
+      "daging_sapi2": {
+        "na": true
+      },
+      "daging_ayam": {
+        "na": true
+      },
+      "telur": {
+        "na": true
+      },
+      "bawang_merah": {
+        "na": true
+      },
+      "bawang_putih": {
+        "na": true
+      },
+      "cabai_merah_besar": {
+        "na": true
+      },
+      "cabai_merah": {
+        "na": true
+      },
+      "cabai_rawit_hijau": {
+        "na": true
+      },
+      "cabai_rawit": {
+        "na": true
+      },
+      "minyak": {
+        "amount": 17300,
         "unit": "liter",
         "period": null
       },
       "minyak_kemasan1": {
-        "amount": 18800,
+        "amount": 17500,
         "unit": "liter",
         "period": null
       },
       "minyak_kemasan2": {
-        "amount": 19700,
+        "amount": 15400,
         "unit": "liter",
         "period": null
       },
       "gula": {
-        "amount": 17400,
+        "amount": 17000,
+        "unit": "kg",
+        "period": null
+      },
+      "gula_premium": {
+        "amount": 14200,
+        "unit": "kg",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "pihps-pb",
+    "key": "r3",
+    "name": "Pak Syahrul",
+    "profile": "Pedagang besar bumbu, sembako di Pasar Bundaran Dumai; curiga pada petugas, menjawab singkat",
+    "channel": "face_to_face",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Bundaran Dumai"
+      },
+      "nama_pedagang": {
+        "text": "Syahrul"
+      },
+      "alamat": {
+        "text": "Los C-24, Pasar Bundaran Dumai"
+      },
+      "kategori": {
+        "choice": 0
+      },
+      "beras_medium": {
+        "na": true
+      },
+      "beras_medium2": {
+        "na": true
+      },
+      "beras_premium": {
+        "na": true
+      },
+      "beras_super2": {
+        "na": true
+      },
+      "beras_bawah1": {
+        "na": true
+      },
+      "beras_bawah2": {
+        "na": true
+      },
+      "daging_sapi1": {
+        "na": true
+      },
+      "daging_sapi2": {
+        "na": true
+      },
+      "daging_ayam": {
+        "na": true
+      },
+      "telur": {
+        "na": true
+      },
+      "bawang_merah": {
+        "amount": 39500,
+        "unit": "kg",
+        "period": null
+      },
+      "bawang_putih": {
+        "amount": 30500,
+        "unit": "kg",
+        "period": null
+      },
+      "cabai_merah_besar": {
+        "amount": 39000,
+        "unit": "kg",
+        "period": null
+      },
+      "cabai_merah": {
+        "amount": 33000,
+        "unit": "kg",
+        "period": null
+      },
+      "cabai_rawit_hijau": {
+        "amount": 35500,
+        "unit": "kg",
+        "period": null
+      },
+      "cabai_rawit": {
+        "amount": 37000,
+        "unit": "kg",
+        "period": null
+      },
+      "minyak": {
+        "amount": 15500,
+        "unit": "liter",
+        "period": null
+      },
+      "minyak_kemasan1": {
+        "amount": 18900,
+        "unit": "liter",
+        "period": null
+      },
+      "minyak_kemasan2": {
+        "amount": 14000,
+        "unit": "liter",
+        "period": null
+      },
+      "gula": {
+        "amount": 14600,
         "unit": "kg",
         "period": null
       },
@@ -436,385 +786,40 @@
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk hari ini."
-    }
-  },
-  {
-    "survey_key": "pihps-trad",
-    "key": "r5",
-    "name": "Pedagang E",
-    "profile": "Pasar A, Jakarta Timur · Cadangan",
-    "channel": "face_to_face",
-    "difficulty": 1,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {},
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk hari ini."
-    }
-  },
-  {
-    "survey_key": "pihps-trad",
-    "key": "r6",
-    "name": "Pedagang F",
-    "profile": "Pasar B, Jakarta Pusat · Cadangan",
-    "channel": "face_to_face",
-    "difficulty": 3,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {},
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk hari ini."
-    }
-  },
-  {
-    "survey_key": "pihps-pb",
-    "key": "r1",
-    "name": "Haji Darmo",
-    "profile": "Pedagang besar (perkulakan) bawang dan cabai di pasar induk; memasok pasar utama dan dua pasar lain",
-    "channel": "face_to_face",
-    "difficulty": 2,
-    "behavior": {
-      "reserve": false,
-      "trainee": true,
-      "actor_card": true
-    },
-    "answer_key": {
-      "kategori": {
-        "choice": 5
-      },
-      "beras_medium": {
-        "na": true
-      },
-      "beras_medium2": {
-        "na": true
-      },
-      "beras_premium": {
-        "na": true
-      },
-      "beras_super2": {
-        "na": true
-      },
-      "beras_bawah1": {
-        "na": true
-      },
-      "beras_bawah2": {
-        "na": true
-      },
-      "daging_sapi1": {
-        "na": true
-      },
-      "daging_sapi2": {
-        "na": true
-      },
-      "daging_ayam": {
-        "na": true
-      },
-      "telur": {
-        "na": true
-      },
-      "bawang_merah": {
-        "amount": 32000,
-        "unit": "kg",
-        "period": null
-      },
-      "bawang_putih": {
-        "amount": 30000,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_merah_besar": {
-        "amount": 38000,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_merah": {
-        "amount": 36000,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_rawit_hijau": {
-        "amount": 33000,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_rawit": {
-        "amount": 47000,
-        "unit": "kg",
-        "period": null
-      },
-      "minyak": {
-        "na": true
-      },
-      "minyak_kemasan1": {
-        "na": true
-      },
-      "minyak_kemasan2": {
-        "na": true
-      },
-      "gula": {
-        "na": true
-      },
-      "gula_premium": {
-        "na": true
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini.",
-      "jebakan": "Menyebut harga grosir per kuintal (bawang merah \"Rp3,2 juta per kuintal\"). Enumerator memilih satuan kuintal atau mengonversi ke per kg."
-    }
-  },
-  {
-    "survey_key": "pihps-pb",
-    "key": "r2",
-    "name": "Koh Liong",
-    "profile": "Distributor beras dan gula pasir curah di pasar induk beras (fiktif); terbiasa menyebut harga per karung",
-    "channel": "face_to_face",
-    "difficulty": 2,
-    "behavior": {
-      "reserve": false,
-      "trainee": false,
-      "actor_card": true
-    },
-    "answer_key": {
-      "kategori": {
-        "choice": 1
-      },
-      "beras_medium": {
-        "amount": 12300,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_medium2": {
-        "amount": 11700,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_premium": {
-        "amount": 14200,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_super2": {
-        "amount": 13600,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_bawah1": {
-        "amount": 10900,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_bawah2": {
-        "amount": 10400,
-        "unit": "kg",
-        "period": null
-      },
-      "daging_sapi1": {
-        "na": true
-      },
-      "daging_sapi2": {
-        "na": true
-      },
-      "daging_ayam": {
-        "na": true
-      },
-      "telur": {
-        "na": true
-      },
-      "bawang_merah": {
-        "na": true
-      },
-      "bawang_putih": {
-        "na": true
-      },
-      "cabai_merah_besar": {
-        "na": true
-      },
-      "cabai_merah": {
-        "na": true
-      },
-      "cabai_rawit_hijau": {
-        "na": true
-      },
-      "cabai_rawit": {
-        "na": true
-      },
-      "minyak": {
-        "na": true
-      },
-      "minyak_kemasan1": {
-        "na": true
-      },
-      "minyak_kemasan2": {
-        "na": true
-      },
-      "gula": {
-        "amount": 16700,
-        "unit": "kg",
-        "period": null
-      },
-      "gula_premium": {
-        "na": true
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini.",
-      "jebakan": "Menyebut harga beras per karung 50 kg (medium Rp615.000/karung = Rp12.300/kg). Harga per kg baru disebut bila ditanya satuannya. Bila ditanya \"masih sama kayak minggu lalu?\", jawab \"iya\" untuk beras super I, padahal naik Rp200.",
-      "tidak_jual": "Daging, ayam, telur, bawang, cabai, minyak, dan gula premium tidak dijual: dikosongkan, bukan 0."
-    }
-  },
-  {
-    "survey_key": "pihps-pb",
-    "key": "r3",
-    "name": "Pedagang besar C",
-    "profile": "Pasar Induk B · Grosir campuran",
-    "channel": "face_to_face",
-    "difficulty": 3,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {
-      "kategori": {
-        "choice": 2
-      },
-      "beras_medium": {
-        "amount": 11900,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_medium2": {
-        "amount": 12300,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_premium": {
-        "amount": 14500,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_super2": {
-        "amount": 14200,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_bawah1": {
-        "amount": 11300,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_bawah2": {
-        "amount": 10900,
-        "unit": "kg",
-        "period": null
-      },
-      "daging_sapi1": {
-        "amount": 132000,
-        "unit": "kg",
-        "period": null
-      },
-      "daging_sapi2": {
-        "amount": 123000,
-        "unit": "kg",
-        "period": null
-      },
-      "daging_ayam": {
-        "amount": 33500,
-        "unit": "kg",
-        "period": null
-      },
-      "telur": {
-        "amount": 25000,
-        "unit": "kg",
-        "period": null
-      },
-      "bawang_merah": {
-        "amount": 29500,
-        "unit": "kg",
-        "period": null
-      },
-      "bawang_putih": {
-        "amount": 33500,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_merah_besar": {
-        "amount": 37500,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_merah": {
-        "amount": 35500,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_rawit_hijau": {
-        "amount": 34000,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_rawit": {
-        "amount": 35500,
-        "unit": "kg",
-        "period": null
-      },
-      "minyak": {
-        "amount": 16000,
-        "unit": "liter",
-        "period": null
-      },
-      "minyak_kemasan1": {
-        "amount": 17200,
-        "unit": "liter",
-        "period": null
-      },
-      "minyak_kemasan2": {
-        "amount": 16400,
-        "unit": "liter",
-        "period": null
-      },
-      "gula": {
-        "amount": 16300,
-        "unit": "kg",
-        "period": null
-      },
-      "gula_premium": {
-        "amount": 18400,
-        "unit": "kg",
-        "period": null
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "pihps-pb",
     "key": "r4",
-    "name": "Pedagang besar D",
-    "profile": "Pasar Induk B · Grosir campuran",
-    "channel": "face_to_face",
+    "name": "Bu Rosmawati",
+    "profile": "Pedagang besar beras, daging, sembako di Pasar Kodim Pekanbaru; teliti, membuka buku catatan harga",
+    "channel": "phone",
     "difficulty": 2,
     "behavior": {
-      "reserve": true,
+      "reserve": false,
       "trainee": false
     },
     "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Kodim Pekanbaru"
+      },
+      "nama_pedagang": {
+        "text": "Rosmawati"
+      },
+      "alamat": {
+        "text": "Los D-31, Pasar Kodim Pekanbaru"
+      },
       "kategori": {
-        "choice": 1
+        "choice": 2
       },
       "beras_medium": {
-        "amount": 11900,
+        "amount": 14500,
         "unit": "kg",
         "period": null
       },
       "beras_medium2": {
-        "amount": 11900,
+        "amount": 9400,
         "unit": "kg",
         "period": null
       },
@@ -824,337 +829,129 @@
         "period": null
       },
       "beras_super2": {
-        "amount": 13800,
+        "amount": 12300,
         "unit": "kg",
         "period": null
       },
       "beras_bawah1": {
-        "amount": 11000,
-        "unit": "kg",
-        "period": null
-      },
-      "beras_bawah2": {
         "amount": 10600,
         "unit": "kg",
         "period": null
       },
+      "beras_bawah2": {
+        "amount": 11800,
+        "unit": "kg",
+        "period": null
+      },
       "daging_sapi1": {
-        "amount": 129000,
+        "amount": 142000,
         "unit": "kg",
         "period": null
       },
       "daging_sapi2": {
-        "amount": 119000,
+        "amount": 98000,
         "unit": "kg",
         "period": null
       },
       "daging_ayam": {
-        "amount": 33000,
+        "amount": 26500,
         "unit": "kg",
         "period": null
       },
       "telur": {
-        "amount": 25000,
+        "amount": 23000,
         "unit": "kg",
         "period": null
       },
       "bawang_merah": {
-        "amount": 29500,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "bawang_putih": {
-        "amount": 32500,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "cabai_merah_besar": {
-        "amount": 36000,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "cabai_merah": {
-        "amount": 36500,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "cabai_rawit_hijau": {
-        "amount": 32000,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "cabai_rawit": {
-        "amount": 35000,
-        "unit": "kg",
-        "period": null
+        "na": true
       },
       "minyak": {
-        "amount": 15600,
+        "amount": 13600,
         "unit": "liter",
         "period": null
       },
       "minyak_kemasan1": {
-        "amount": 20100,
+        "amount": 16000,
         "unit": "liter",
         "period": null
       },
       "minyak_kemasan2": {
-        "amount": 17300,
+        "amount": 17800,
         "unit": "liter",
         "period": null
       },
       "gula": {
-        "amount": 16000,
+        "amount": 13400,
         "unit": "kg",
         "period": null
       },
       "gula_premium": {
-        "amount": 17900,
+        "amount": 18800,
         "unit": "kg",
         "period": null
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
-    }
-  },
-  {
-    "survey_key": "pihps-pb",
-    "key": "r5",
-    "name": "Pedagang besar E",
-    "profile": "Pasar Induk A · Cadangan",
-    "channel": "face_to_face",
-    "difficulty": 1,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {},
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "pihps-pasokan",
     "key": "r1",
-    "name": "Haji Darmo",
-    "profile": "Pedagang besar bawang dan cabai di pasar induk; pasokan dihitung Kamis minggu lalu sampai Rabu, ke pasar utama",
-    "channel": "face_to_face",
-    "difficulty": 3,
-    "behavior": {
-      "reserve": false,
-      "trainee": true,
-      "actor_card": true
-    },
-    "answer_key": {
-      "pasokan_beras_bawah1": {
-        "na": true
-      },
-      "pasokan_beras_bawah2": {
-        "na": true
-      },
-      "pasokan_beras": {
-        "na": true
-      },
-      "pasokan_beras_medium2": {
-        "na": true
-      },
-      "pasokan_beras_super1": {
-        "na": true
-      },
-      "pasokan_beras_super2": {
-        "na": true
-      },
-      "pasokan_daging_sapi": {
-        "na": true
-      },
-      "pasokan_daging_ayam": {
-        "na": true
-      },
-      "pasokan_telur": {
-        "na": true
-      },
-      "pasokan_bawang": {
-        "amount": 60,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_bawang_putih": {
-        "amount": 25,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_cabai_merah_besar": {
-        "amount": 18,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_cabai_merah": {
-        "amount": 22,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_cabai_rawit_hijau": {
-        "amount": 12,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_cabai_rawit": {
-        "amount": 30,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_minyak1": {
-        "na": true
-      },
-      "pasokan_minyak2": {
-        "na": true
-      },
-      "pasokan_gula": {
-        "na": true
-      },
-      "pasokan_gula_premium": {
-        "na": true
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini.",
-      "penyebab_pasokan": "Bawang merah naik karena panen raya; cabai rawit turun karena hujan di sentra produksi (hanya disebut bila ditanya).",
-      "jebakan": "Menyebut pasokan per hari (\"sehari 12 kuintal\") bila periode Kamis–Rabu tidak ditegaskan, atau dalam ton/karung (1 karung ±50 kg). Menyebut total 85 kuintal bawang merah ke semua pasar; 60 kuintal untuk pasar utama keluar bila ditanya porsinya."
-    }
-  },
-  {
-    "survey_key": "pihps-pasokan",
-    "key": "r2",
-    "name": "Koh Liong",
-    "profile": "Distributor beras dan gula pasir curah di pasar induk beras (fiktif); mencatat bongkar muat per truk",
+    "name": "Bu Erni",
+    "profile": "Distributor bumbu, daging di Pasar Cik Puan; ramai pembeli, menjawab sambil melayani",
     "channel": "face_to_face",
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": false,
-      "actor_card": true
+      "trainee": true
     },
     "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Cik Puan"
+      },
+      "nama_pedagang": {
+        "text": "Erni Hasibuan"
+      },
+      "alamat": {
+        "text": "Los A-10, Pasar Cik Puan"
+      },
+      "lokasi": {
+        "text": "Jl. Nangka No. 129, Rokan Hilir, Riau"
+      },
       "pasokan_beras_bawah1": {
-        "amount": 40,
-        "unit": "kuintalq",
-        "period": null
+        "na": true
       },
       "pasokan_beras_bawah2": {
-        "amount": 35,
-        "unit": "kuintalq",
-        "period": null
+        "na": true
       },
       "pasokan_beras": {
-        "amount": 180,
-        "unit": "kuintalq",
-        "period": null
+        "na": true
       },
       "pasokan_beras_medium2": {
-        "amount": 120,
-        "unit": "kuintalq",
-        "period": null
+        "na": true
       },
       "pasokan_beras_super1": {
-        "amount": 60,
-        "unit": "kuintalq",
-        "period": null
+        "na": true
       },
       "pasokan_beras_super2": {
-        "amount": 45,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_daging_sapi": {
         "na": true
-      },
-      "pasokan_daging_ayam": {
-        "na": true
-      },
-      "pasokan_telur": {
-        "na": true
-      },
-      "pasokan_bawang": {
-        "na": true
-      },
-      "pasokan_bawang_putih": {
-        "na": true
-      },
-      "pasokan_cabai_merah_besar": {
-        "na": true
-      },
-      "pasokan_cabai_merah": {
-        "na": true
-      },
-      "pasokan_cabai_rawit_hijau": {
-        "na": true
-      },
-      "pasokan_cabai_rawit": {
-        "na": true
-      },
-      "pasokan_minyak1": {
-        "na": true
-      },
-      "pasokan_minyak2": {
-        "na": true
-      },
-      "pasokan_gula": {
-        "amount": 50,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_gula_premium": {
-        "na": true
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini.",
-      "penyebab_pasokan": "Beras medium turun karena kiriman dari Jawa Tengah tertahan banjir di jalur pantura (hanya disebut bila ditanya).",
-      "jebakan": "Menyebut pasokan dalam truk (\"enam truk, satu truk 3 ton\") untuk beras medium: 18 ton = 180 kuintal. Bila periode tidak ditegaskan, menyebut angka bulan lalu."
-    }
-  },
-  {
-    "survey_key": "pihps-pasokan",
-    "key": "r3",
-    "name": "Distributor C",
-    "profile": "Gudang C · Distributor beras",
-    "channel": "face_to_face",
-    "difficulty": 3,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {
-      "pasokan_beras_bawah1": {
-        "amount": 305,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_beras_bawah2": {
-        "amount": 255,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_beras": {
-        "amount": 1241,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_beras_medium2": {
-        "amount": 890,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_beras_super1": {
-        "amount": 505,
-        "unit": "kuintalq",
-        "period": null
-      },
-      "pasokan_beras_super2": {
-        "amount": 410,
-        "unit": "kuintalq",
-        "period": null
       },
       "pasokan_daging_sapi": {
         "amount": 60,
@@ -1167,99 +964,106 @@
         "period": null
       },
       "pasokan_telur": {
-        "amount": 220,
+        "amount": 190,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_bawang": {
-        "amount": 210,
+        "amount": 170,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_bawang_putih": {
-        "amount": 155,
+        "amount": 180,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_cabai_merah_besar": {
-        "amount": 50,
+        "amount": 85,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_cabai_merah": {
-        "amount": 140,
+        "amount": 120,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_cabai_rawit_hijau": {
-        "amount": 100,
+        "amount": 85,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_cabai_rawit": {
-        "amount": 60,
+        "amount": 100,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_minyak1": {
-        "amount": 12.5,
-        "unit": "kiloliterq",
-        "period": null
+        "na": true
       },
       "pasokan_minyak2": {
-        "amount": 9,
-        "unit": "kiloliterq",
-        "period": null
+        "na": true
       },
       "pasokan_gula": {
-        "amount": 280,
-        "unit": "kuintalq",
-        "period": null
+        "na": true
       },
       "pasokan_gula_premium": {
-        "amount": 155,
-        "unit": "kuintalq",
-        "period": null
+        "na": true
+      },
+      "penyebab_pasokan": {
+        "text": "-"
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "pihps-pasokan",
-    "key": "r4",
-    "name": "Distributor D",
-    "profile": "Gudang D · Distributor bumbu",
+    "key": "r2",
+    "name": "Pak Ahin",
+    "profile": "Distributor beras, sembako di Pasar Sukaramai; santai dan senang bercerita tentang pasokan",
     "channel": "face_to_face",
-    "difficulty": 2,
+    "difficulty": 1,
     "behavior": {
-      "reserve": true,
+      "reserve": false,
       "trainee": false
     },
     "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Sukaramai"
+      },
+      "nama_pedagang": {
+        "text": "Ahin"
+      },
+      "alamat": {
+        "text": "Los B-17, Pasar Sukaramai"
+      },
+      "lokasi": {
+        "text": "Jl. Tuanku Tambusai No. 63, Indragiri Hulu, Riau"
+      },
       "pasokan_beras_bawah1": {
-        "amount": 315,
+        "amount": 305,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_beras_bawah2": {
-        "amount": 270,
+        "amount": 310,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_beras": {
-        "amount": 1271,
+        "amount": 1090,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_beras_medium2": {
-        "amount": 930,
+        "amount": 1000,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_beras_super1": {
-        "amount": 525,
+        "amount": 480,
         "unit": "kuintalq",
         "period": null
       },
@@ -1269,37 +1073,128 @@
         "period": null
       },
       "pasokan_daging_sapi": {
-        "amount": 60,
-        "unit": "kuintalq",
-        "period": null
+        "na": true
       },
       "pasokan_daging_ayam": {
-        "amount": 185,
-        "unit": "kuintalq",
-        "period": null
+        "na": true
       },
       "pasokan_telur": {
-        "amount": 230,
+        "na": true
+      },
+      "pasokan_bawang": {
+        "na": true
+      },
+      "pasokan_bawang_putih": {
+        "na": true
+      },
+      "pasokan_cabai_merah_besar": {
+        "na": true
+      },
+      "pasokan_cabai_merah": {
+        "na": true
+      },
+      "pasokan_cabai_rawit_hijau": {
+        "na": true
+      },
+      "pasokan_cabai_rawit": {
+        "na": true
+      },
+      "pasokan_minyak1": {
+        "amount": 14.5,
+        "unit": "kiloliterq",
+        "period": null
+      },
+      "pasokan_minyak2": {
+        "amount": 8.5,
+        "unit": "kiloliterq",
+        "period": null
+      },
+      "pasokan_gula": {
+        "amount": 290,
         "unit": "kuintalq",
         "period": null
       },
+      "pasokan_gula_premium": {
+        "amount": 125,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "penyebab_pasokan": {
+        "text": "-"
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "pihps-pasokan",
+    "key": "r3",
+    "name": "Bu Maryam",
+    "profile": "Distributor bumbu, sembako di Pasar Senapelan; curiga pada petugas, menjawab singkat",
+    "channel": "face_to_face",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Senapelan"
+      },
+      "nama_pedagang": {
+        "text": "Maryam"
+      },
+      "alamat": {
+        "text": "Los C-24, Pasar Senapelan"
+      },
+      "lokasi": {
+        "text": "Jl. Jenderal Sudirman No. 22, Kampar, Riau"
+      },
+      "pasokan_beras_bawah1": {
+        "na": true
+      },
+      "pasokan_beras_bawah2": {
+        "na": true
+      },
+      "pasokan_beras": {
+        "na": true
+      },
+      "pasokan_beras_medium2": {
+        "na": true
+      },
+      "pasokan_beras_super1": {
+        "na": true
+      },
+      "pasokan_beras_super2": {
+        "na": true
+      },
+      "pasokan_daging_sapi": {
+        "na": true
+      },
+      "pasokan_daging_ayam": {
+        "na": true
+      },
+      "pasokan_telur": {
+        "na": true
+      },
       "pasokan_bawang": {
-        "amount": 205,
+        "amount": 240,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_bawang_putih": {
-        "amount": 160,
+        "amount": 180,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_cabai_merah_besar": {
-        "amount": 90,
+        "amount": 85,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_cabai_merah": {
-        "amount": 150,
+        "amount": 135,
         "unit": "kuintalq",
         "period": null
       },
@@ -1309,505 +1204,693 @@
         "period": null
       },
       "pasokan_cabai_rawit": {
-        "amount": 65,
+        "amount": 80,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_minyak1": {
-        "amount": 12,
+        "amount": 10,
         "unit": "kiloliterq",
         "period": null
       },
       "pasokan_minyak2": {
-        "amount": 9,
+        "amount": 8.5,
         "unit": "kiloliterq",
         "period": null
       },
       "pasokan_gula": {
-        "amount": 305,
+        "amount": 280,
         "unit": "kuintalq",
         "period": null
       },
       "pasokan_gula_premium": {
-        "amount": 220,
+        "amount": 180,
         "unit": "kuintalq",
         "period": null
+      },
+      "penyebab_pasokan": {
+        "text": "-"
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "pihps-pasokan",
-    "key": "r5",
-    "name": "Distributor E",
-    "profile": "Gudang E · Cadangan",
-    "channel": "face_to_face",
-    "difficulty": 1,
+    "key": "r4",
+    "name": "Pak Joni",
+    "profile": "Distributor beras, daging, sembako di Pasar Bundaran Dumai; teliti, membuka buku catatan harga",
+    "channel": "phone",
+    "difficulty": 2,
     "behavior": {
-      "reserve": true,
+      "reserve": false,
       "trainee": false
     },
-    "answer_key": {},
+    "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Bundaran Dumai"
+      },
+      "nama_pedagang": {
+        "text": "Joni Saragih"
+      },
+      "alamat": {
+        "text": "Los D-31, Pasar Bundaran Dumai"
+      },
+      "lokasi": {
+        "text": "Jl. Arifin Achmad No. 38, Rokan Hilir, Riau"
+      },
+      "pasokan_beras_bawah1": {
+        "amount": 285,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "pasokan_beras_bawah2": {
+        "amount": 270,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "pasokan_beras": {
+        "amount": 1070,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "pasokan_beras_medium2": {
+        "amount": 910,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "pasokan_beras_super1": {
+        "amount": 555,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "pasokan_beras_super2": {
+        "amount": 345,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "pasokan_daging_sapi": {
+        "amount": 50,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "pasokan_daging_ayam": {
+        "amount": 210,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "pasokan_telur": {
+        "amount": 260,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "pasokan_bawang": {
+        "na": true
+      },
+      "pasokan_bawang_putih": {
+        "na": true
+      },
+      "pasokan_cabai_merah_besar": {
+        "na": true
+      },
+      "pasokan_cabai_merah": {
+        "na": true
+      },
+      "pasokan_cabai_rawit_hijau": {
+        "na": true
+      },
+      "pasokan_cabai_rawit": {
+        "na": true
+      },
+      "pasokan_minyak1": {
+        "amount": 12.5,
+        "unit": "kiloliterq",
+        "period": null
+      },
+      "pasokan_minyak2": {
+        "amount": 10.5,
+        "unit": "kiloliterq",
+        "period": null
+      },
+      "pasokan_gula": {
+        "amount": 320,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "pasokan_gula_premium": {
+        "amount": 145,
+        "unit": "kuintalq",
+        "period": null
+      },
+      "penyebab_pasokan": {
+        "text": "-"
+      }
+    },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "sph",
     "key": "r1",
-    "name": "Bu Ratna",
-    "profile": "Pedagang warung sembako dan sayur (panel), dicacah tiap Senin",
+    "name": "Pak Yusuf",
+    "profile": "Pedagang sayur dan bumbu di Pasar Sukaramai; ramai pembeli, menjawab sambil melayani",
     "channel": "face_to_face",
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true,
-      "actor_card": true
+      "trainee": true
     },
     "answer_key": {
-      "beras_medium": {
-        "amount": 14500,
-        "unit": "kg",
-        "period": null
+      "nama_pasar": {
+        "text": "Pasar Sukaramai"
       },
-      "beras_super1": {
-        "amount": 16000,
-        "unit": "kg",
-        "period": null
+      "nama_pedagang": {
+        "text": "Yusuf"
       },
-      "minyak": {
-        "amount": 17000,
-        "unit": "liter",
-        "period": null
+      "alamat": {
+        "text": "Kios 10, Pasar Sukaramai"
       },
-      "minyak_kemasan1": {
-        "amount": 19000,
-        "unit": "liter",
-        "period": null
+      "komoditas": {
+        "choices": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
       },
-      "mie_instan1": {
-        "amount": 3500,
-        "unit": "bungkus",
-        "period": null
-      },
-      "susu_bubuk1": {
-        "amount": 48000,
-        "unit": "pack",
-        "period": null
-      },
-      "daging_sapi": {
-        "na": true
-      },
-      "daging_ayam": {
-        "na": true
-      },
-      "telur": {
-        "amount": 30000,
+      "cabai_merah_besar": {
+        "amount": 46000,
         "unit": "kg",
         "period": null
       },
       "cabai_merah": {
-        "amount": 42000,
+        "amount": 51000,
+        "unit": "kg",
+        "period": null
+      },
+      "cabai_rawit_hijau": {
+        "amount": 40500,
         "unit": "kg",
         "period": null
       },
       "cabai_rawit": {
-        "amount": 55000,
+        "amount": 37000,
         "unit": "kg",
         "period": null
       },
       "bawang_merah": {
-        "amount": 38000,
+        "amount": 44000,
         "unit": "kg",
         "period": null
       },
       "bawang_putih": {
-        "amount": 36000,
+        "amount": 43500,
         "unit": "kg",
         "period": null
       },
       "tomat": {
-        "amount": 14000,
+        "amount": 16500,
+        "unit": "kg",
+        "period": null
+      },
+      "wortel": {
+        "amount": 15500,
         "unit": "kg",
         "period": null
       },
       "kentang": {
-        "amount": 18000,
+        "amount": 17000,
         "unit": "kg",
         "period": null
       },
-      "tempe": {
-        "amount": 16000,
+      "kacang_panjang": {
+        "amount": 10000,
         "unit": "kg",
         "period": null
       },
-      "tahu_putih": {
-        "amount": 14000,
+      "kangkung": {
+        "amount": 8500,
         "unit": "kg",
         "period": null
       },
-      "ikan_bandeng": {
-        "na": true
-      },
-      "gula": {
-        "amount": 17500,
+      "bayam": {
+        "amount": 11500,
         "unit": "kg",
         "period": null
       },
-      "elpiji_3kg": {
-        "amount": 22000,
-        "unit": "tabung",
+      "sawi": {
+        "amount": 11000,
+        "unit": "kg",
         "period": null
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "sph",
     "key": "r2",
-    "name": "Pak Andi",
-    "profile": "Pedagang di lorong sebelah, responden pengganti Bu Ratna (merek minyak dan mie berbeda)",
+    "name": "Bu Sri",
+    "profile": "Pemilik toko kelontong di Pasar Senapelan; santai dan senang bercerita tentang pasokan",
     "channel": "face_to_face",
     "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false,
-      "actor_card": true
+      "trainee": false
     },
     "answer_key": {
+      "nama_pasar": {
+        "text": "Pasar Senapelan"
+      },
+      "nama_pedagang": {
+        "text": "Sri Rahayu"
+      },
+      "alamat": {
+        "text": "Kios 13, Pasar Senapelan"
+      },
+      "komoditas": {
+        "choices": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          30,
+          34,
+          35,
+          38,
+          43,
+          52,
+          53
+        ]
+      },
       "beras_medium": {
-        "amount": 14600,
+        "amount": 11700,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_medium2": {
+        "amount": 13900,
         "unit": "kg",
         "period": null
       },
       "beras_super1": {
-        "na": true
+        "amount": 12600,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_super2": {
+        "amount": 13100,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_bawah1": {
+        "amount": 13200,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_bawah2": {
+        "amount": 9700,
+        "unit": "kg",
+        "period": null
       },
       "minyak": {
-        "na": true
-      },
-      "minyak_kemasan1": {
-        "amount": 19500,
+        "amount": 19800,
         "unit": "liter",
         "period": null
       },
+      "minyak_kemasan1_merk": {
+        "text": "Sania"
+      },
+      "minyak_kemasan1": {
+        "amount": 19900,
+        "unit": "liter",
+        "period": null
+      },
+      "minyak_kemasan2_merk": {
+        "text": "Indomie"
+      },
+      "minyak_kemasan2": {
+        "amount": 17600,
+        "unit": "liter",
+        "period": null
+      },
+      "mie_instan1_merk": {
+        "text": "Sarimi"
+      },
       "mie_instan1": {
-        "amount": 3600,
+        "amount": 4100,
         "unit": "bungkus",
         "period": null
       },
+      "mie_instan2_merk": {
+        "text": "Dancow"
+      },
+      "mie_instan2": {
+        "amount": 3800,
+        "unit": "bungkus",
+        "period": null
+      },
+      "susu_bubuk1_merk": {
+        "text": "SGM"
+      },
       "susu_bubuk1": {
-        "na": true
+        "amount": 42600,
+        "unit": "pack",
+        "period": null
       },
-      "daging_sapi": {
-        "na": true
+      "susu_bubuk2_merk": {
+        "text": "Kapal Api"
       },
-      "daging_ayam": {
-        "na": true
+      "susu_bubuk2": {
+        "amount": 44200,
+        "unit": "pack",
+        "period": null
       },
       "telur": {
-        "amount": 30500,
+        "amount": 31000,
         "unit": "kg",
         "period": null
-      },
-      "cabai_merah": {
-        "na": true
-      },
-      "cabai_rawit": {
-        "amount": 56000,
-        "unit": "kg",
-        "period": null
-      },
-      "bawang_merah": {
-        "amount": 38500,
-        "unit": "kg",
-        "period": null
-      },
-      "bawang_putih": {
-        "na": true
-      },
-      "tomat": {
-        "na": true
-      },
-      "kentang": {
-        "na": true
-      },
-      "tempe": {
-        "na": true
-      },
-      "tahu_putih": {
-        "na": true
-      },
-      "ikan_bandeng": {
-        "na": true
       },
       "gula": {
-        "amount": 17500,
+        "amount": 19000,
         "unit": "kg",
         "period": null
       },
-      "elpiji_3kg": {
-        "amount": 22000,
-        "unit": "tabung",
+      "gula_premium": {
+        "amount": 15900,
+        "unit": "kg",
+        "period": null
+      },
+      "air1_merk": {
+        "text": "Sampoerna"
+      },
+      "air1": {
+        "amount": 4100,
+        "unit": "botol",
+        "period": null
+      },
+      "air2_merk": {
+        "text": "Aqua"
+      },
+      "air2": {
+        "amount": 3300,
+        "unit": "botol",
+        "period": null
+      },
+      "detergen1_merk": {
+        "text": "Le Minerale"
+      },
+      "detergen1": {
+        "amount": 20200,
+        "unit": "pack",
+        "period": null
+      },
+      "detergen2_merk": {
+        "text": "Roma"
+      },
+      "detergen2": {
+        "amount": 17600,
+        "unit": "pack",
+        "period": null
+      },
+      "kopi1_merk": {
+        "text": "Sania"
+      },
+      "kopi1": {
+        "amount": 14900,
+        "unit": "pack",
+        "period": null
+      },
+      "kopi2_merk": {
+        "text": "Indomie"
+      },
+      "kopi2": {
+        "amount": 10800,
+        "unit": "pack",
+        "period": null
+      },
+      "biskuit1_merk": {
+        "text": "Sampoerna"
+      },
+      "biskuit1": {
+        "amount": 8800,
+        "unit": "bungkus",
+        "period": null
+      },
+      "biskuit2_merk": {
+        "text": "Aqua"
+      },
+      "biskuit2": {
+        "amount": 9000,
+        "unit": "bungkus",
+        "period": null
+      },
+      "kretek1_merk": {
+        "text": "Bimoli"
+      },
+      "kretek1": {
+        "amount": 25700,
+        "unit": "bungkus",
+        "period": null
+      },
+      "kretek2_merk": {
+        "text": "Sania"
+      },
+      "kretek2": {
+        "amount": 19300,
+        "unit": "bungkus",
+        "period": null
+      },
+      "kretek_filter1_merk": {
+        "text": "Indomie"
+      },
+      "kretek_filter1": {
+        "amount": 32000,
+        "unit": "bungkus",
+        "period": null
+      },
+      "kretek_filter2_merk": {
+        "text": "Sarimi"
+      },
+      "kretek_filter2": {
+        "amount": 34500,
+        "unit": "bungkus",
         "period": null
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "sph",
     "key": "r3",
-    "name": "Pedagang C",
-    "profile": "Kota B · Pasar tradisional",
+    "name": "Pak Darmawan",
+    "profile": "Pedagang lauk segar di Pasar Bundaran Dumai; curiga pada petugas, menjawab singkat",
     "channel": "face_to_face",
     "difficulty": 3,
     "behavior": {
-      "reserve": true,
+      "reserve": false,
       "trainee": false
     },
     "answer_key": {
-      "beras_medium": {
-        "amount": 13500,
-        "unit": "kg",
-        "period": null
+      "nama_pasar": {
+        "text": "Pasar Bundaran Dumai"
       },
-      "beras_super1": {
-        "amount": 15800,
-        "unit": "kg",
-        "period": null
+      "nama_pedagang": {
+        "text": "Darmawan"
       },
-      "minyak": {
-        "amount": 20300,
-        "unit": "liter",
-        "period": null
+      "alamat": {
+        "text": "Kios 16, Pasar Bundaran Dumai"
       },
-      "minyak_kemasan1": {
-        "amount": 18900,
-        "unit": "liter",
-        "period": null
-      },
-      "mie_instan1": {
-        "amount": 3600,
-        "unit": "bungkus",
-        "period": null
-      },
-      "susu_bubuk1": {
-        "amount": 52700,
-        "unit": "pack",
-        "period": null
+      "komoditas": {
+        "choices": [
+          4,
+          5,
+          18,
+          19,
+          20,
+          22,
+          23,
+          24,
+          25,
+          26
+        ]
       },
       "daging_sapi": {
-        "amount": 134000,
+        "amount": 115000,
+        "unit": "kg",
+        "period": null
+      },
+      "daging_sapi2": {
+        "amount": 120000,
         "unit": "kg",
         "period": null
       },
       "daging_ayam": {
-        "amount": 36000,
-        "unit": "kg",
-        "period": null
-      },
-      "telur": {
-        "amount": 29000,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_merah": {
-        "amount": 42500,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_rawit": {
-        "amount": 42500,
-        "unit": "kg",
-        "period": null
-      },
-      "bawang_merah": {
-        "amount": 35000,
-        "unit": "kg",
-        "period": null
-      },
-      "bawang_putih": {
-        "amount": 40000,
-        "unit": "kg",
-        "period": null
-      },
-      "tomat": {
-        "amount": 13500,
-        "unit": "kg",
-        "period": null
-      },
-      "kentang": {
-        "amount": 18500,
+        "amount": 31500,
         "unit": "kg",
         "period": null
       },
       "tempe": {
-        "amount": 16200,
-        "unit": "kg",
-        "period": null
-      },
-      "tahu_putih": {
-        "amount": 12200,
-        "unit": "kg",
-        "period": null
-      },
-      "ikan_bandeng": {
-        "amount": 38500,
-        "unit": "kg",
-        "period": null
-      },
-      "gula": {
         "amount": 17900,
         "unit": "kg",
         "period": null
       },
-      "elpiji_3kg": {
-        "amount": 22300,
-        "unit": "tabung",
+      "tahu_putih": {
+        "amount": 10600,
+        "unit": "kg",
+        "period": null
+      },
+      "tahu_kuning": {
+        "amount": 15600,
+        "unit": "kg",
+        "period": null
+      },
+      "kelapa": {
+        "amount": 9500,
+        "unit": "butir",
+        "period": null
+      },
+      "ikan_bandeng": {
+        "amount": 40500,
+        "unit": "kg",
+        "period": null
+      },
+      "ikan_kembung": {
+        "amount": 38000,
+        "unit": "kg",
+        "period": null
+      },
+      "ikan_mas": {
+        "amount": 37000,
+        "unit": "kg",
+        "period": null
+      },
+      "ikan_tongkol": {
+        "amount": 40000,
+        "unit": "kg",
+        "period": null
+      },
+      "udang": {
+        "amount": 97000,
+        "unit": "kg",
         "period": null
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "sph",
     "key": "r4",
-    "name": "Pedagang D",
-    "profile": "Kota B · Pasar modern",
-    "channel": "face_to_face",
+    "name": "Bu Nurhayati",
+    "profile": "Pemilik toko bangunan di Pasar Kodim Pekanbaru; teliti, membuka buku catatan harga",
+    "channel": "phone",
     "difficulty": 2,
     "behavior": {
-      "reserve": true,
+      "reserve": false,
       "trainee": false
     },
     "answer_key": {
-      "beras_medium": {
-        "amount": 13600,
-        "unit": "kg",
+      "nama_pasar": {
+        "text": "Pasar Kodim Pekanbaru"
+      },
+      "nama_pedagang": {
+        "text": "Nurhayati"
+      },
+      "alamat": {
+        "text": "Kios 19, Pasar Kodim Pekanbaru"
+      },
+      "komoditas": {
+        "choices": [
+          45,
+          46,
+          47,
+          48,
+          49,
+          51
+        ]
+      },
+      "pasir_beton": {
+        "amount": 271600,
+        "unit": "m3",
         "period": null
       },
-      "beras_super1": {
-        "amount": 15300,
-        "unit": "kg",
+      "pasir_pasang": {
+        "amount": 271200,
+        "unit": "m3",
         "period": null
       },
-      "minyak": {
-        "amount": 20600,
+      "batu_bata": {
+        "amount": 800,
+        "unit": "biji",
+        "period": null
+      },
+      "besi12": {
+        "amount": 102300,
+        "unit": "batang",
+        "period": null
+      },
+      "besi8": {
+        "amount": 49400,
+        "unit": "batang",
+        "period": null
+      },
+      "semen_merk": {
+        "text": "Avian"
+      },
+      "semen": {
+        "amount": 74800,
+        "unit": "sak",
+        "period": null
+      },
+      "cat_interior_merk": {
+        "text": "Bimoli"
+      },
+      "cat_interior": {
+        "amount": 152300,
+        "unit": "kaleng",
+        "period": null
+      },
+      "cat_eksterior_merk": {
+        "text": "Sania"
+      },
+      "cat_eksterior": {
+        "amount": 180600,
+        "unit": "kaleng",
+        "period": null
+      },
+      "minyak_tanah": {
+        "amount": 12300,
         "unit": "liter",
         "period": null
       },
-      "minyak_kemasan1": {
-        "amount": 20300,
-        "unit": "liter",
-        "period": null
-      },
-      "mie_instan1": {
-        "amount": 3500,
-        "unit": "bungkus",
-        "period": null
-      },
-      "susu_bubuk1": {
-        "amount": 51700,
-        "unit": "pack",
-        "period": null
-      },
-      "daging_sapi": {
-        "amount": 135000,
-        "unit": "kg",
-        "period": null
-      },
-      "daging_ayam": {
-        "amount": 36000,
-        "unit": "kg",
-        "period": null
-      },
-      "telur": {
-        "amount": 29000,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_merah": {
-        "amount": 44000,
-        "unit": "kg",
-        "period": null
-      },
-      "cabai_rawit": {
-        "amount": 43000,
-        "unit": "kg",
-        "period": null
-      },
-      "bawang_merah": {
-        "amount": 36500,
-        "unit": "kg",
-        "period": null
-      },
-      "bawang_putih": {
-        "amount": 41000,
-        "unit": "kg",
-        "period": null
-      },
-      "tomat": {
-        "amount": 13500,
-        "unit": "kg",
-        "period": null
-      },
-      "kentang": {
-        "amount": 21000,
-        "unit": "kg",
-        "period": null
-      },
-      "tempe": {
-        "amount": 15900,
-        "unit": "kg",
-        "period": null
-      },
-      "tahu_putih": {
-        "amount": 11900,
-        "unit": "kg",
-        "period": null
-      },
-      "ikan_bandeng": {
-        "amount": 38000,
-        "unit": "kg",
-        "period": null
-      },
-      "gula": {
-        "amount": 18200,
-        "unit": "kg",
+      "elpiji_12kg": {
+        "amount": 234400,
+        "unit": "tabung",
         "period": null
       },
       "elpiji_3kg": {
-        "amount": 21800,
+        "amount": 19600,
         "unit": "tabung",
         "period": null
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
-    }
-  },
-  {
-    "survey_key": "sph",
-    "key": "r5",
-    "name": "Pedagang E",
-    "profile": "Kota A · Cadangan",
-    "channel": "face_to_face",
-    "difficulty": 1,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {},
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk minggu ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   }
 ]

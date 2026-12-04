@@ -82,7 +82,7 @@ describe('setup', () => {
     const fac = await staff('facilitator');
     const lines = ['nama;lembaga;survei;persona 1;persona 2'];
     for (let i = 0; i < 7; i++) lines.push(`SPH ${i + 1};Lembaga ${i % 3};sph;;`);
-    lines.push('Konsumen 1;L1;Survei Konsumen;Bu Wati;Mas Fikri', 'Konsumen 2;L2;sk;;', 'Konsumen 3;L3;sk;;');
+    lines.push('Konsumen 1;L1;Survei Konsumen;Bu Rosmawati;Bu Maryam', 'Konsumen 2;L2;sk;;', 'Konsumen 3;L3;sk;;');
     const res = await api('/facilitator/roster', { token: fac, body: { csv: lines.join('\n') } });
     expect(res.status, res.text).toBe(200);
     expect(res.json).toMatchObject({ teams: 3, participants: 10 });

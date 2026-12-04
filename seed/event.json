@@ -293,7 +293,7 @@
       "code": "UKN8LC",
       "name": "Tim 8",
       "cluster": "usaha_konsumen",
-      "survey_key": "skdu",
+      "survey_key": "skdu-perdagangan",
       "members": [
         {
           "name": "Andi L.",
@@ -397,7 +397,7 @@
       "code": "PRP2DY",
       "name": "Tim 12",
       "cluster": "properti",
-      "survey_key": "shpr-sekunder",
+      "survey_key": "ppkom-hotel",
       "members": [
         {
           "name": "Vina V.",
@@ -423,7 +423,7 @@
       "code": "PRP3WU",
       "name": "Tim 13",
       "cluster": "properti",
-      "survey_key": "ppkom",
+      "survey_key": "ppkom-perkantoran",
       "members": [
         {
           "name": "Bella E.",

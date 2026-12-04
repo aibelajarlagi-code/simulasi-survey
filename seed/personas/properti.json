@@ -2,583 +2,3154 @@
   {
     "survey_key": "shpr-primer",
     "key": "r1",
-    "name": "Pak Yoga",
-    "profile": "Manajer pemasaran Griya Asri (fiktif), perumahan tapak di pinggiran Jakarta",
+    "name": "Pak Joni (PT Griya Melayu Permai)",
+    "profile": "Manager marketing PT Griya Melayu Permai (fiktif), pengembang Perumahan Griya Melayu di Pekanbaru; membawa daftar harga",
     "channel": "face_to_face",
     "difficulty": 2,
     "behavior": {
       "reserve": false,
-      "trainee": true,
-      "actor_card": true
+      "trainee": true
     },
     "answer_key": {
-      "harga_kecil": {
-        "amount": 520,
-        "unit": "Rp juta/unit",
-        "period": null
+      "nama": {
+        "text": "PT Griya Melayu Permai"
       },
-      "harga_menengah": {
-        "amount": 820,
-        "unit": "Rp juta/unit",
-        "period": null
+      "alamat": {
+        "text": "Jl. Riau No. 196, Pekanbaru, Riau 28854"
       },
-      "harga_besar": {
-        "amount": 1450,
-        "unit": "Rp juta/unit",
-        "period": null
-      },
-      "unit_terjual": {
-        "amount": 35,
-        "unit": "unit",
-        "period": null
-      },
-      "unit_dibangun": {
-        "amount": 40,
-        "unit": "unit",
-        "period": null
-      },
-      "tunai_keras": {
-        "amount": 10,
+      "modal_asing": {
+        "amount": 0,
         "unit": "%",
         "period": null
       },
-      "tunai_bertahap": {
-        "amount": 20,
-        "unit": "%",
+      "tahun_berdiri": {
+        "amount": 2004,
+        "unit": "tahun",
         "period": null
       },
-      "kpr": {
-        "amount": 70,
-        "unit": "%",
+      "pejabat": {
+        "text": "Joni Saragih"
+      },
+      "jabatan": {
+        "text": "Manager Marketing"
+      },
+      "email_pejabat": {
+        "text": "marketing@griyamelayup.co.id"
+      },
+      "pic": {
+        "text": "Erni Hasibuan"
+      },
+      "jabatan_pic": {
+        "text": "Staf Administrasi Penjualan"
+      },
+      "email_pic": {
+        "text": "admin@griyamelayup.co.id"
+      },
+      "telepon": {
+        "text": "0761-677423"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "penjualan": {
+        "amount": 36860,
+        "unit": "Rp juta",
         "period": null
       },
-      "kenaikan_harga": {
-        "choice": 4
-      },
-      "prospek": {
+      "jumlah_tipe": {
         "choice": 1
       },
-      "hambatan": {
-        "choice": 0
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
-    }
-  },
-  {
-    "survey_key": "shpr-primer",
-    "key": "r2",
-    "name": "Ibu Santi",
-    "profile": "Kepala pemasaran pengembang kedua; proyeknya hanya punya tipe menengah",
-    "channel": "face_to_face",
-    "difficulty": 3,
-    "behavior": {
-      "reserve": true,
-      "trainee": false,
-      "actor_card": true
-    },
-    "answer_key": {
-      "harga_kecil": {
-        "na": true
+      "t1_proyek": {
+        "text": "Perumahan Griya Melayu"
       },
-      "harga_menengah": {
-        "amount": 940,
+      "t1_tipe": {
+        "text": "Alamanda (kecil)"
+      },
+      "t1_lb": {
+        "amount": 36,
+        "unit": "m²",
+        "period": null
+      },
+      "t1_lt": {
+        "amount": 90,
+        "unit": "m²",
+        "period": null
+      },
+      "t1_kt": {
+        "amount": 2,
+        "unit": "kamar",
+        "period": null
+      },
+      "t1_km": {
+        "amount": 1,
+        "unit": "kamar",
+        "period": null
+      },
+      "t1_harga_tanah": {
+        "amount": 900,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t1_dibangun": {
+        "amount": 30,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_tunai_unit": {
+        "amount": 1,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_tunai_harga": {
+        "amount": 380,
         "unit": "Rp juta/unit",
         "period": null
       },
-      "harga_besar": {
-        "na": true
+      "t1_bertahap_unit": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
       },
-      "unit_terjual": {
+      "t1_bertahap_harga": {
+        "amount": 388,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_kpr_unit": {
         "amount": 6,
         "unit": "unit",
         "period": null
       },
-      "unit_dibangun": {
-        "amount": 8,
+      "t1_kpr_harga": {
+        "amount": 399,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_keterangan": {
+        "text": "Harga naik mengikuti bahan bangunan"
+      },
+      "t1_presales": {
+        "amount": 6,
         "unit": "unit",
         "period": null
       },
-      "tunai_keras": {
-        "amount": 17,
-        "unit": "%",
-        "period": null
-      },
-      "tunai_bertahap": {
-        "amount": 33,
-        "unit": "%",
-        "period": null
-      },
-      "kpr": {
-        "amount": 50,
-        "unit": "%",
-        "period": null
-      },
-      "kenaikan_harga": {
-        "choice": 2
-      },
-      "prospek": {
-        "choice": 2
-      },
-      "hambatan": {
-        "choice": 2
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
-    }
-  },
-  {
-    "survey_key": "shpr-primer",
-    "key": "r3",
-    "name": "Pak Hadi",
-    "profile": "Sales manager pengembang klaster townhouse (fiktif); proyeknya hanya punya tipe menengah dan besar",
-    "channel": "face_to_face",
-    "difficulty": 2,
-    "behavior": {
-      "reserve": false,
-      "trainee": false,
-      "actor_card": true
-    },
-    "answer_key": {
-      "harga_kecil": {
-        "na": true
-      },
-      "harga_menengah": {
-        "amount": 1150,
-        "unit": "Rp juta/unit",
-        "period": null
-      },
-      "harga_besar": {
-        "amount": 1850,
-        "unit": "Rp juta/unit",
-        "period": null
-      },
-      "unit_terjual": {
-        "amount": 12,
+      "t1_ready": {
+        "amount": 3,
         "unit": "unit",
         "period": null
       },
-      "unit_dibangun": {
-        "amount": 20,
+      "t1_serah_terima": {
+        "amount": 10,
+        "unit": "bulan",
+        "period": null
+      },
+      "t1_batal_tunai": {
+        "amount": 0,
         "unit": "unit",
         "period": null
       },
-      "tunai_keras": {
-        "amount": 15,
-        "unit": "%",
+      "t1_batal_bertahap": {
+        "amount": 0,
+        "unit": "unit",
         "period": null
       },
-      "tunai_bertahap": {
-        "amount": 25,
-        "unit": "%",
+      "t1_batal_kpr": {
+        "amount": 0,
+        "unit": "unit",
         "period": null
       },
-      "kpr": {
-        "amount": 60,
-        "unit": "%",
+      "t1_eksp_harga_tanah": {
+        "amount": 927,
+        "unit": "Rp ribu/m²",
         "period": null
       },
-      "kenaikan_harga": {
-        "choice": 2
+      "t1_eksp_terjual": {
+        "amount": 10,
+        "unit": "unit",
+        "period": null
       },
-      "prospek": {
-        "choice": 1
-      },
-      "hambatan": {
-        "choice": 3
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini.",
-      "jebakan": "Menyebut harga daftar di brosur (tipe menengah Rp1,25 miliar, sudah termasuk PPN, belum dikurangi cashback Rp100 juta untuk semua pembeli). Harga transaksi rata-rata Rp1,15 miliar baru disebut bila ditanya harga yang benar-benar dibayar pembeli. Menyebut \"terjual 15 unit\" termasuk 3 reservasi; 12 unit keluar bila ditanya yang sudah membayar DP. Tipe kecil \"ada rencana tahun depan\": dikosongkan."
-    }
-  },
-  {
-    "survey_key": "shpr-primer",
-    "key": "r4",
-    "name": "Pengembang D",
-    "profile": "Kab. Bogor",
-    "channel": "phone",
-    "difficulty": 2,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {
-      "harga_kecil": {
-        "amount": 454,
+      "t1_eksp_tunai": {
+        "amount": 391,
         "unit": "Rp juta/unit",
         "period": null
       },
-      "harga_menengah": {
-        "amount": 856,
+      "t1_eksp_bertahap": {
+        "amount": 399,
         "unit": "Rp juta/unit",
         "period": null
       },
-      "harga_besar": {
-        "amount": 1665,
+      "t1_eksp_kpr": {
+        "amount": 411,
         "unit": "Rp juta/unit",
         "period": null
       },
-      "unit_terjual": {
+      "t1_eksp_keterangan": {
+        "text": "-"
+      },
+      "t2_proyek": {
+        "text": "Perumahan Griya Melayu"
+      },
+      "t2_tipe": {
+        "text": "Bougenville (menengah)"
+      },
+      "t2_lb": {
+        "amount": 54,
+        "unit": "m²",
+        "period": null
+      },
+      "t2_lt": {
+        "amount": 120,
+        "unit": "m²",
+        "period": null
+      },
+      "t2_kt": {
+        "amount": 3,
+        "unit": "kamar",
+        "period": null
+      },
+      "t2_km": {
+        "amount": 2,
+        "unit": "kamar",
+        "period": null
+      },
+      "t2_harga_tanah": {
+        "amount": 950,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t2_dibangun": {
         "amount": 40,
         "unit": "unit",
         "period": null
       },
-      "unit_dibangun": {
-        "amount": 55,
+      "t2_tunai_unit": {
+        "amount": 2,
         "unit": "unit",
         "period": null
       },
-      "tunai_keras": {
-        "amount": 8,
-        "unit": "%",
+      "t2_tunai_harga": {
+        "amount": 620,
+        "unit": "Rp juta/unit",
         "period": null
       },
-      "tunai_bertahap": {
-        "amount": 17,
-        "unit": "%",
+      "t2_bertahap_unit": {
+        "amount": 2,
+        "unit": "unit",
         "period": null
       },
-      "kpr": {
-        "amount": 75,
-        "unit": "%",
+      "t2_bertahap_harga": {
+        "amount": 632,
+        "unit": "Rp juta/unit",
         "period": null
       },
-      "kenaikan_harga": {
+      "t2_kpr_unit": {
+        "amount": 6,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_kpr_harga": {
+        "amount": 651,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_keterangan": {
+        "text": "Harga naik mengikuti bahan bangunan"
+      },
+      "t2_presales": {
+        "amount": 6,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_ready": {
+        "amount": 4,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_serah_terima": {
+        "amount": 10,
+        "unit": "bulan",
+        "period": null
+      },
+      "t2_batal_tunai": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_batal_bertahap": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_batal_kpr": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_eksp_harga_tanah": {
+        "amount": 979,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t2_eksp_terjual": {
+        "amount": 11,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_eksp_tunai": {
+        "amount": 639,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_eksp_bertahap": {
+        "amount": 651,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_eksp_kpr": {
+        "amount": 671,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_eksp_keterangan": {
+        "text": "-"
+      },
+      "rata_kenaikan": {
         "choice": 1
       },
-      "prospek": {
-        "choice": 2
+      "naik_real": {
+        "choices": [
+          1
+        ]
       },
-      "hambatan": {
+      "naik_eksp": {
+        "choices": [
+          4
+        ]
+      },
+      "turun_real": {
+        "choices": [
+          0
+        ]
+      },
+      "turun_eksp": {
+        "choices": [
+          0
+        ]
+      },
+      "bahan_impor": {
+        "amount": 7,
+        "unit": "%",
+        "period": null
+      },
+      "jenis_impor": {
+        "text": "Keramik, kloset, besi baja ringan"
+      },
+      "sumbangan_impor": {
         "choice": 0
+      },
+      "prospek": {
+        "choice": 1
+      },
+      "tipe_tertinggi": {
+        "choice": 0
+      },
+      "penghambat": {
+        "choices": [
+          1,
+          2
+        ]
+      },
+      "dana_laba": {
+        "amount": 28,
+        "unit": "%",
+        "period": null
+      },
+      "dana_modal": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "dana_jv": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_sendiri_lain": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_bank": {
+        "amount": 26,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lknb": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_konsumen": {
+        "amount": 27,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 7,
+        "unit": "%",
+        "period": null
+      },
+      "tipe_dijual": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "bayar_0_0": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_0_1": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_0_2": {
+        "amount": 63,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_0_3": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_1_0": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_1_1": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_1_2": {
+        "amount": 63,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_1_3": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "bunga_kpr": {
+        "choice": 2
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
     "survey_key": "shpr-primer",
-    "key": "r5",
-    "name": "Pengembang E",
-    "profile": "Kota Bekasi · Cadangan",
-    "channel": "face_to_face",
-    "difficulty": 1,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {},
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
-    }
-  },
-  {
-    "survey_key": "shpr-sekunder",
-    "key": "r1",
-    "name": "Pak Teddy",
-    "profile": "Broker rumah sekunder, menjawab sambil menyetir",
-    "channel": "phone",
-    "difficulty": 2,
-    "behavior": {
-      "reserve": false,
-      "trainee": true,
-      "actor_card": true
-    },
-    "answer_key": {
-      "tipe_rumah": {
-        "text": "140/160"
-      },
-      "harga_penawaran": {
-        "amount": 2100,
-        "unit": "Rp juta",
-        "period": null
-      },
-      "harga_transaksi": {
-        "amount": 1950,
-        "unit": "Rp juta",
-        "period": null
-      },
-      "harga_tanah": {
-        "amount": 9.5,
-        "unit": "Rp juta/m²",
-        "period": null
-      },
-      "harga_bangunan": {
-        "amount": 4.2,
-        "unit": "Rp juta/m²",
-        "period": null
-      },
-      "kecepatan": {
-        "choice": 1
-      },
-      "konsumen": {
-        "choice": 0
-      },
-      "cara_beli": {
-        "choice": 2
-      },
-      "eksp_harga_rumah": {
-        "amount": 1990,
-        "unit": "Rp juta",
-        "period": null
-      },
-      "naik_harga_rumah": {
-        "amount": 2,
-        "unit": "%",
-        "period": null
-      },
-      "naik_harga_tanah": {
-        "amount": 2.5,
-        "unit": "%",
-        "period": null
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini.",
-      "jebakan": "Menyebut \"laku 2,1 miliar\" (harga penawaran) bila harga transaksi tidak ditanyakan terpisah; harga transaksi Rp1,95 miliar. Awalnya menyebut luas bangunan \"sekitar 180\"; angka 140/160 keluar bila diminta konfirmasi dari dokumen. Menyebut lama penjualan \"120-an hari\": enumerator memetakannya ke Cepat (3-6 bulan)."
-    }
-  },
-  {
-    "survey_key": "shpr-sekunder",
     "key": "r2",
-    "name": "Ibu Lestari",
-    "profile": "Agen properti rumah bekas di Jakarta Timur, kantor agen waralaba (fiktif)",
-    "channel": "face_to_face",
-    "difficulty": 2,
-    "behavior": {
-      "reserve": false,
-      "trainee": false,
-      "actor_card": true
-    },
-    "answer_key": {
-      "tipe_rumah": {
-        "text": "72/120"
-      },
-      "harga_penawaran": {
-        "amount": 1350,
-        "unit": "Rp juta",
-        "period": null
-      },
-      "harga_transaksi": {
-        "amount": 1250,
-        "unit": "Rp juta",
-        "period": null
-      },
-      "harga_tanah": {
-        "amount": 11,
-        "unit": "Rp juta/m²",
-        "period": null
-      },
-      "harga_bangunan": {
-        "amount": 4,
-        "unit": "Rp juta/m²",
-        "period": null
-      },
-      "kecepatan": {
-        "choice": 2
-      },
-      "konsumen": {
-        "choice": 2
-      },
-      "cara_beli": {
-        "choice": 1
-      },
-      "eksp_harga_rumah": {
-        "amount": 1280,
-        "unit": "Rp juta",
-        "period": null
-      },
-      "naik_harga_rumah": {
-        "amount": 2.5,
-        "unit": "%",
-        "period": null
-      },
-      "naik_harga_tanah": {
-        "amount": 3,
-        "unit": "%",
-        "period": null
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini.",
-      "jebakan": "Menyebut harga iklan di portal Rp1,35 miliar sebagai \"harga rumahnya\"; harga transaksi Rp1,25 miliar keluar bila ditanya harga sepakat akhir di akta jual beli. Menyebut harga tanah total \"tanahnya 1,32 miliar\" untuk 120 m²: enumerator menghitung Rp11 juta/m². Menyebut \"laku cepat, 2 bulan\" (dihitung sejak calon pembeli datang), padahal rumah sudah dipasarkan 7 bulan: Sedang (6-9 bulan)."
-    }
-  },
-  {
-    "survey_key": "shpr-sekunder",
-    "key": "r3",
-    "name": "Agen properti C",
-    "profile": "Kota Depok",
-    "channel": "face_to_face",
-    "difficulty": 3,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {
-      "tipe_rumah": {
-        "text": "118/168"
-      },
-      "harga_penawaran": {
-        "amount": 2452,
-        "unit": "Rp juta",
-        "period": null
-      },
-      "harga_transaksi": {
-        "amount": 1010,
-        "unit": "Rp juta/unit",
-        "period": null
-      },
-      "harga_tanah": {
-        "amount": 14.7,
-        "unit": "Rp juta/m²",
-        "period": null
-      },
-      "harga_bangunan": {
-        "amount": 4.3,
-        "unit": "Rp juta/m²",
-        "period": null
-      },
-      "kecepatan": {
-        "choice": 2
-      },
-      "konsumen": {
-        "choice": 1
-      },
-      "cara_beli": {
-        "choice": 2
-      },
-      "eksp_harga_rumah": {
-        "amount": 2269,
-        "unit": "Rp juta",
-        "period": null
-      },
-      "naik_harga_rumah": {
-        "amount": 2,
-        "unit": "%",
-        "period": null
-      },
-      "naik_harga_tanah": {
-        "amount": 2,
-        "unit": "%",
-        "period": null
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
-    }
-  },
-  {
-    "survey_key": "shpr-sekunder",
-    "key": "r4",
-    "name": "Agen properti D",
-    "profile": "Kota Tangerang",
-    "channel": "face_to_face",
-    "difficulty": 2,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {
-      "tipe_rumah": {
-        "text": "103/173"
-      },
-      "harga_penawaran": {
-        "amount": 2371,
-        "unit": "Rp juta",
-        "period": null
-      },
-      "harga_transaksi": {
-        "amount": 1000,
-        "unit": "Rp juta/unit",
-        "period": null
-      },
-      "harga_tanah": {
-        "amount": 14.1,
-        "unit": "Rp juta/m²",
-        "period": null
-      },
-      "harga_bangunan": {
-        "amount": 4.5,
-        "unit": "Rp juta/m²",
-        "period": null
-      },
-      "kecepatan": {
-        "choice": 0
-      },
-      "konsumen": {
-        "choice": 0
-      },
-      "cara_beli": {
-        "choice": 0
-      },
-      "eksp_harga_rumah": {
-        "amount": 2198,
-        "unit": "Rp juta",
-        "period": null
-      },
-      "naik_harga_rumah": {
-        "amount": 1.5,
-        "unit": "%",
-        "period": null
-      },
-      "naik_harga_tanah": {
-        "amount": 1.5,
-        "unit": "%",
-        "period": null
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
-    }
-  },
-  {
-    "survey_key": "shpr-sekunder",
-    "key": "r5",
-    "name": "Agen properti E",
-    "profile": "Jakarta Barat · Cadangan",
+    "name": "Bu Wan (PT Bumi Kampar Sejahtera)",
+    "profile": "Manager marketing PT Bumi Kampar Sejahtera (fiktif), pengembang Kampar Residence di Kampar; menjawab singkat",
     "channel": "face_to_face",
     "difficulty": 1,
     "behavior": {
-      "reserve": true,
+      "reserve": false,
       "trainee": false
     },
-    "answer_key": {},
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
-    }
-  },
-  {
-    "survey_key": "ppkom",
-    "key": "r1",
-    "name": "Pak Arif",
-    "profile": "Building manager Menara Sentral (fiktif), gedung perkantoran sewa",
-    "channel": "face_to_face",
-    "difficulty": 2,
-    "behavior": {
-      "reserve": false,
-      "trainee": true,
-      "actor_card": true
-    },
     "answer_key": {
-      "luas_sewa": {
-        "amount": 1600,
+      "nama": {
+        "text": "PT Bumi Kampar Sejahtera"
+      },
+      "alamat": {
+        "text": "Jl. Soekarno-Hatta No. 9, Kampar, Riau 28880"
+      },
+      "modal_asing": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "tahun_berdiri": {
+        "amount": 2001,
+        "unit": "tahun",
+        "period": null
+      },
+      "pejabat": {
+        "text": "Wan Normah"
+      },
+      "jabatan": {
+        "text": "Manager Marketing"
+      },
+      "email_pejabat": {
+        "text": "marketing@bumikamparse.co.id"
+      },
+      "pic": {
+        "text": "Ahin"
+      },
+      "jabatan_pic": {
+        "text": "Staf Administrasi Penjualan"
+      },
+      "email_pic": {
+        "text": "admin@bumikamparse.co.id"
+      },
+      "telepon": {
+        "text": "0761-763983"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "penjualan": {
+        "amount": 31160,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "jumlah_tipe": {
+        "choice": 0
+      },
+      "t1_proyek": {
+        "text": "Kampar Residence"
+      },
+      "t1_tipe": {
+        "text": "Cempaka (kecil)"
+      },
+      "t1_lb": {
+        "amount": 36,
         "unit": "m²",
         "period": null
       },
-      "sewa": {
-        "amount": 185,
-        "unit": "Rp ribu/m²/bln",
+      "t1_lt": {
+        "amount": 84,
+        "unit": "m²",
         "period": null
       },
-      "service_charge": {
-        "amount": 95,
-        "unit": "Rp ribu/m²/bln",
+      "t1_kt": {
+        "amount": 2,
+        "unit": "kamar",
+        "period": null
+      },
+      "t1_km": {
+        "amount": 1,
+        "unit": "kamar",
+        "period": null
+      },
+      "t1_harga_tanah": {
+        "amount": 1050,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t1_dibangun": {
+        "amount": 30,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_tunai_unit": {
+        "amount": 1,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_tunai_harga": {
+        "amount": 310,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_bertahap_unit": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_bertahap_harga": {
+        "amount": 316,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_kpr_unit": {
+        "amount": 7,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_kpr_harga": {
+        "amount": 326,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_keterangan": {
+        "text": "-"
+      },
+      "t1_presales": {
+        "amount": 7,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_ready": {
+        "amount": 3,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_serah_terima": {
+        "amount": 11,
+        "unit": "bulan",
+        "period": null
+      },
+      "t1_batal_tunai": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_batal_bertahap": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_batal_kpr": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_eksp_harga_tanah": {
+        "amount": 1050,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t1_eksp_terjual": {
+        "amount": 11,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_eksp_tunai": {
+        "amount": 310,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_eksp_bertahap": {
+        "amount": 316,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_eksp_kpr": {
+        "amount": 326,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_eksp_keterangan": {
+        "text": "Perkiraan naik karena permintaan menjelang akhir tahun"
+      },
+      "rata_kenaikan": {
+        "choice": 0
+      },
+      "naik_real": {
+        "choices": [
+          4
+        ]
+      },
+      "naik_eksp": {
+        "choices": [
+          0
+        ]
+      },
+      "turun_real": {
+        "choices": [
+          0
+        ]
+      },
+      "turun_eksp": {
+        "choices": [
+          0
+        ]
+      },
+      "bahan_impor": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "jenis_impor": {
+        "text": "Keramik, kloset, besi baja ringan"
+      },
+      "sumbangan_impor": {
+        "choice": 0
+      },
+      "prospek": {
+        "choice": 0
+      },
+      "tipe_tertinggi": {
+        "choice": 0
+      },
+      "penghambat": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "dana_laba": {
+        "amount": 22,
+        "unit": "%",
+        "period": null
+      },
+      "dana_modal": {
+        "amount": 15,
+        "unit": "%",
+        "period": null
+      },
+      "dana_jv": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_sendiri_lain": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_bank": {
+        "amount": 28,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lknb": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_konsumen": {
+        "amount": 22,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 13,
+        "unit": "%",
+        "period": null
+      },
+      "tipe_dijual": {
+        "choices": [
+          0
+        ]
+      },
+      "bayar_0_0": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_0_1": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_0_2": {
+        "amount": 61,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_0_3": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "bunga_kpr": {
+        "choice": 1
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "shpr-primer",
+    "key": "r3",
+    "name": "Pak Ilham (PT Dumai Indah Properti)",
+    "profile": "Manager marketing PT Dumai Indah Properti (fiktif), pengembang Dumai Bay Garden di Dumai; sibuk, menjawab lewat telepon",
+    "channel": "phone",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama": {
+        "text": "PT Dumai Indah Properti"
+      },
+      "alamat": {
+        "text": "Jl. Riau No. 110, Dumai, Riau 28479"
+      },
+      "modal_asing": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "tahun_berdiri": {
+        "amount": 2001,
+        "unit": "tahun",
+        "period": null
+      },
+      "pejabat": {
+        "text": "Ilham"
+      },
+      "jabatan": {
+        "text": "Manager Marketing"
+      },
+      "email_pejabat": {
+        "text": "marketing@dumaiindahpr.co.id"
+      },
+      "pic": {
+        "text": "Maryam"
+      },
+      "jabatan_pic": {
+        "text": "Staf Administrasi Penjualan"
+      },
+      "email_pic": {
+        "text": "admin@dumaiindahpr.co.id"
+      },
+      "telepon": {
+        "text": "0761-891984"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "penjualan": {
+        "amount": 39900,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "jumlah_tipe": {
+        "choice": 2
+      },
+      "t1_proyek": {
+        "text": "Dumai Bay Garden"
+      },
+      "t1_tipe": {
+        "text": "Teratai (menengah)"
+      },
+      "t1_lb": {
+        "amount": 45,
+        "unit": "m²",
+        "period": null
+      },
+      "t1_lt": {
+        "amount": 105,
+        "unit": "m²",
+        "period": null
+      },
+      "t1_kt": {
+        "amount": 2,
+        "unit": "kamar",
+        "period": null
+      },
+      "t1_km": {
+        "amount": 1,
+        "unit": "kamar",
+        "period": null
+      },
+      "t1_harga_tanah": {
+        "amount": 1200,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t1_dibangun": {
+        "amount": 30,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_tunai_unit": {
+        "amount": 1,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_tunai_harga": {
+        "amount": 470,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_bertahap_unit": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_bertahap_harga": {
+        "amount": 479,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_kpr_unit": {
+        "amount": 8,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_kpr_harga": {
+        "amount": 494,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_keterangan": {
+        "text": "-"
+      },
+      "t1_presales": {
+        "amount": 8,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_ready": {
+        "amount": 3,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_serah_terima": {
+        "amount": 14,
+        "unit": "bulan",
+        "period": null
+      },
+      "t1_batal_tunai": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_batal_bertahap": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_batal_kpr": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_eksp_harga_tanah": {
+        "amount": 1194,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t1_eksp_terjual": {
+        "amount": 12,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_eksp_tunai": {
+        "amount": 468,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_eksp_bertahap": {
+        "amount": 477,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_eksp_kpr": {
+        "amount": 491,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_eksp_keterangan": {
+        "text": "-"
+      },
+      "t2_proyek": {
+        "text": "Dumai Bay Garden"
+      },
+      "t2_tipe": {
+        "text": "Melati (menengah)"
+      },
+      "t2_lb": {
+        "amount": 70,
+        "unit": "m²",
+        "period": null
+      },
+      "t2_lt": {
+        "amount": 150,
+        "unit": "m²",
+        "period": null
+      },
+      "t2_kt": {
+        "amount": 3,
+        "unit": "kamar",
+        "period": null
+      },
+      "t2_km": {
+        "amount": 2,
+        "unit": "kamar",
+        "period": null
+      },
+      "t2_harga_tanah": {
+        "amount": 1250,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t2_dibangun": {
+        "amount": 40,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_tunai_unit": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_tunai_harga": {
+        "amount": 820,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_bertahap_unit": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_bertahap_harga": {
+        "amount": 836,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_kpr_unit": {
+        "amount": 8,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_kpr_harga": {
+        "amount": 861,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_keterangan": {
+        "text": "-"
+      },
+      "t2_presales": {
+        "amount": 8,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_ready": {
+        "amount": 4,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_serah_terima": {
+        "amount": 11,
+        "unit": "bulan",
+        "period": null
+      },
+      "t2_batal_tunai": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_batal_bertahap": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_batal_kpr": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_eksp_harga_tanah": {
+        "amount": 1244,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t2_eksp_terjual": {
+        "amount": 13,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_eksp_tunai": {
+        "amount": 816,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_eksp_bertahap": {
+        "amount": 832,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_eksp_kpr": {
+        "amount": 857,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_eksp_keterangan": {
+        "text": "-"
+      },
+      "t3_proyek": {
+        "text": "Dumai Bay Garden"
+      },
+      "t3_tipe": {
+        "text": "Anggrek (besar)"
+      },
+      "t3_lb": {
+        "amount": 90,
+        "unit": "m²",
+        "period": null
+      },
+      "t3_lt": {
+        "amount": 180,
+        "unit": "m²",
+        "period": null
+      },
+      "t3_kt": {
+        "amount": 4,
+        "unit": "kamar",
+        "period": null
+      },
+      "t3_km": {
+        "amount": 3,
+        "unit": "kamar",
+        "period": null
+      },
+      "t3_harga_tanah": {
+        "amount": 1300,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t3_dibangun": {
+        "amount": 50,
+        "unit": "unit",
+        "period": null
+      },
+      "t3_tunai_unit": {
+        "amount": 3,
+        "unit": "unit",
+        "period": null
+      },
+      "t3_tunai_harga": {
+        "amount": 1150,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t3_bertahap_unit": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t3_bertahap_harga": {
+        "amount": 1173,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t3_kpr_unit": {
+        "amount": 8,
+        "unit": "unit",
+        "period": null
+      },
+      "t3_kpr_harga": {
+        "amount": 1208,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t3_keterangan": {
+        "text": "-"
+      },
+      "t3_presales": {
+        "amount": 8,
+        "unit": "unit",
+        "period": null
+      },
+      "t3_ready": {
+        "amount": 5,
+        "unit": "unit",
+        "period": null
+      },
+      "t3_serah_terima": {
+        "amount": 11,
+        "unit": "bulan",
+        "period": null
+      },
+      "t3_batal_tunai": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t3_batal_bertahap": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t3_batal_kpr": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t3_eksp_harga_tanah": {
+        "amount": 1294,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t3_eksp_terjual": {
+        "amount": 14,
+        "unit": "unit",
+        "period": null
+      },
+      "t3_eksp_tunai": {
+        "amount": 1144,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t3_eksp_bertahap": {
+        "amount": 1167,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t3_eksp_kpr": {
+        "amount": 1201,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t3_eksp_keterangan": {
+        "text": "-"
+      },
+      "rata_kenaikan": {
+        "choice": 0
+      },
+      "naik_real": {
+        "choices": [
+          1
+        ]
+      },
+      "naik_eksp": {
+        "choices": [
+          4
+        ]
+      },
+      "turun_real": {
+        "choices": [
+          0
+        ]
+      },
+      "turun_eksp": {
+        "choices": [
+          0
+        ]
+      },
+      "bahan_impor": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "jenis_impor": {
+        "text": "Keramik, kloset, besi baja ringan"
+      },
+      "sumbangan_impor": {
+        "choice": 0
+      },
+      "prospek": {
+        "choice": 1
+      },
+      "tipe_tertinggi": {
+        "choice": 1
+      },
+      "penghambat": {
+        "choices": [
+          2,
+          3
+        ]
+      },
+      "dana_laba": {
+        "amount": 22,
+        "unit": "%",
+        "period": null
+      },
+      "dana_modal": {
+        "amount": 15,
+        "unit": "%",
+        "period": null
+      },
+      "dana_jv": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_sendiri_lain": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_bank": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lknb": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_konsumen": {
+        "amount": 21,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 17,
+        "unit": "%",
+        "period": null
+      },
+      "tipe_dijual": {
+        "choices": [
+          1,
+          2
+        ]
+      },
+      "bayar_1_0": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_1_1": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_1_2": {
+        "amount": 59,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_1_3": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_2_0": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_2_1": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_2_2": {
+        "amount": 59,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_2_3": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "bunga_kpr": {
+        "choice": 3
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "shpr-primer",
+    "key": "r4",
+    "name": "Bu Juliana (PT Siak Hijau Lestari)",
+    "profile": "Manager marketing PT Siak Hijau Lestari (fiktif), pengembang Siak Green Village di Siak; teliti dan rinci",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama": {
+        "text": "PT Siak Hijau Lestari"
+      },
+      "alamat": {
+        "text": "Jl. Yos Sudarso No. 94, Siak, Riau 28151"
+      },
+      "modal_asing": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "tahun_berdiri": {
+        "amount": 2005,
+        "unit": "tahun",
+        "period": null
+      },
+      "pejabat": {
+        "text": "Juliana"
+      },
+      "jabatan": {
+        "text": "Manager Marketing"
+      },
+      "email_pejabat": {
+        "text": "marketing@siakhijaules.co.id"
+      },
+      "pic": {
+        "text": "Joni Saragih"
+      },
+      "jabatan_pic": {
+        "text": "Staf Administrasi Penjualan"
+      },
+      "email_pic": {
+        "text": "admin@siakhijaules.co.id"
+      },
+      "telepon": {
+        "text": "0761-838242"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "penjualan": {
+        "amount": 36860,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "jumlah_tipe": {
+        "choice": 1
+      },
+      "t1_proyek": {
+        "text": "Siak Green Village"
+      },
+      "t1_tipe": {
+        "text": "Seroja (menengah)"
+      },
+      "t1_lb": {
+        "amount": 40,
+        "unit": "m²",
+        "period": null
+      },
+      "t1_lt": {
+        "amount": 96,
+        "unit": "m²",
+        "period": null
+      },
+      "t1_kt": {
+        "amount": 2,
+        "unit": "kamar",
+        "period": null
+      },
+      "t1_km": {
+        "amount": 1,
+        "unit": "kamar",
+        "period": null
+      },
+      "t1_harga_tanah": {
+        "amount": 1350,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t1_dibangun": {
+        "amount": 30,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_tunai_unit": {
+        "amount": 1,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_tunai_harga": {
+        "amount": 395,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_bertahap_unit": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_bertahap_harga": {
+        "amount": 403,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_kpr_unit": {
+        "amount": 9,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_kpr_harga": {
+        "amount": 415,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_keterangan": {
+        "text": "Harga naik mengikuti bahan bangunan"
+      },
+      "t1_presales": {
+        "amount": 9,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_ready": {
+        "amount": 3,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_serah_terima": {
+        "amount": 12,
+        "unit": "bulan",
+        "period": null
+      },
+      "t1_batal_tunai": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_batal_bertahap": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_batal_kpr": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_eksp_harga_tanah": {
+        "amount": 1391,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t1_eksp_terjual": {
+        "amount": 13,
+        "unit": "unit",
+        "period": null
+      },
+      "t1_eksp_tunai": {
+        "amount": 407,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_eksp_bertahap": {
+        "amount": 415,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_eksp_kpr": {
+        "amount": 427,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t1_eksp_keterangan": {
+        "text": "-"
+      },
+      "t2_proyek": {
+        "text": "Siak Green Village"
+      },
+      "t2_tipe": {
+        "text": "Kenanga (menengah)"
+      },
+      "t2_lb": {
+        "amount": 60,
+        "unit": "m²",
+        "period": null
+      },
+      "t2_lt": {
+        "amount": 128,
+        "unit": "m²",
+        "period": null
+      },
+      "t2_kt": {
+        "amount": 3,
+        "unit": "kamar",
+        "period": null
+      },
+      "t2_km": {
+        "amount": 2,
+        "unit": "kamar",
+        "period": null
+      },
+      "t2_harga_tanah": {
+        "amount": 1400,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t2_dibangun": {
+        "amount": 40,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_tunai_unit": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_tunai_harga": {
+        "amount": 690,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_bertahap_unit": {
+        "amount": 2,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_bertahap_harga": {
+        "amount": 704,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_kpr_unit": {
+        "amount": 9,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_kpr_harga": {
+        "amount": 725,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_keterangan": {
+        "text": "Harga naik mengikuti bahan bangunan"
+      },
+      "t2_presales": {
+        "amount": 9,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_ready": {
+        "amount": 4,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_serah_terima": {
+        "amount": 12,
+        "unit": "bulan",
+        "period": null
+      },
+      "t2_batal_tunai": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_batal_bertahap": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_batal_kpr": {
+        "amount": 0,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_eksp_harga_tanah": {
+        "amount": 1442,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "t2_eksp_terjual": {
+        "amount": 14,
+        "unit": "unit",
+        "period": null
+      },
+      "t2_eksp_tunai": {
+        "amount": 711,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_eksp_bertahap": {
+        "amount": 725,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_eksp_kpr": {
+        "amount": 746,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "t2_eksp_keterangan": {
+        "text": "-"
+      },
+      "rata_kenaikan": {
+        "choice": 1
+      },
+      "naik_real": {
+        "choices": [
+          1
+        ]
+      },
+      "naik_eksp": {
+        "choices": [
+          4
+        ]
+      },
+      "turun_real": {
+        "choices": [
+          0
+        ]
+      },
+      "turun_eksp": {
+        "choices": [
+          0
+        ]
+      },
+      "bahan_impor": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      },
+      "jenis_impor": {
+        "text": "Keramik, kloset, besi baja ringan"
+      },
+      "sumbangan_impor": {
+        "choice": 0
+      },
+      "prospek": {
+        "choice": 1
+      },
+      "tipe_tertinggi": {
+        "choice": 1
+      },
+      "penghambat": {
+        "choices": [
+          4
+        ]
+      },
+      "dana_laba": {
+        "amount": 28,
+        "unit": "%",
+        "period": null
+      },
+      "dana_modal": {
+        "amount": 16,
+        "unit": "%",
+        "period": null
+      },
+      "dana_jv": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_sendiri_lain": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_bank": {
+        "amount": 24,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lknb": {
+        "amount": 0,
+        "unit": "%",
+        "period": null
+      },
+      "dana_konsumen": {
+        "amount": 27,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 5,
+        "unit": "%",
+        "period": null
+      },
+      "tipe_dijual": {
+        "choices": [
+          1
+        ]
+      },
+      "bayar_1_0": {
+        "amount": 14,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_1_1": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_1_2": {
+        "amount": 57,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_1_3": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "bunga_kpr": {
+        "choice": 2
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-apartemen",
+    "key": "r1",
+    "name": "Pak Syahrul (The Riau Residence)",
+    "profile": "Pengelola The Riau Residence (fiktif) di Pekanbaru, apartemen sewa; membawa laporan okupansi",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 0
+      },
+      "nama": {
+        "text": "The Riau Residence"
+      },
+      "alamat": {
+        "text": "Jl. Sultan Syarif Kasim No. 174, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Syahrul"
+      },
+      "cp2": {
+        "text": "Yusnita"
+      },
+      "telp1": {
+        "text": "0761-783510"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-8290-9640"
+      },
+      "hp2": {
+        "text": "0812-7209-3322"
+      },
+      "email1": {
+        "text": "sales@theriauresiden.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Residence Properti Riau"
+      },
+      "penggunaan": {
+        "choice": 1
+      },
+      "th_launching": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2011,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2010,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 23,
+        "unit": "lantai",
+        "period": null
+      },
+      "jumlah_unit": {
+        "amount": 309,
+        "unit": "unit",
+        "period": null
+      },
+      "baris": {
+        "choices": [
+          0,
+          2,
+          3
+        ]
+      },
+      "c_0_now_luas": {
+        "amount": 21,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 42,
+        "unit": "unit",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 28,
+        "unit": "unit",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 4,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_0_now_sc": {
+        "amount": 525,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_0_next_luas": {
+        "amount": 21,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 42,
+        "unit": "unit",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 29,
+        "unit": "unit",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 4,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_0_next_sc": {
+        "amount": 525,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_2_now_luas": {
+        "amount": 39,
+        "unit": "m²",
+        "period": null
+      },
+      "c_2_now_tersedia": {
+        "amount": 78,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_now_laku": {
+        "amount": 52,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_now_harga": {
+        "amount": 13,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_2_now_sc": {
+        "amount": 975,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_2_next_luas": {
+        "amount": 39,
+        "unit": "m²",
+        "period": null
+      },
+      "c_2_next_tersedia": {
+        "amount": 78,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_next_laku": {
+        "amount": 53,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_next_harga": {
+        "amount": 14,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_2_next_sc": {
+        "amount": 975,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_3_now_luas": {
+        "amount": 27,
+        "unit": "m²",
+        "period": null
+      },
+      "c_3_now_tersedia": {
+        "amount": 54,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_now_laku": {
+        "amount": 36,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_now_harga": {
+        "amount": 11,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_3_now_sc": {
+        "amount": 675,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_3_next_luas": {
+        "amount": 27,
+        "unit": "m²",
+        "period": null
+      },
+      "c_3_next_tersedia": {
+        "amount": 54,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_next_laku": {
+        "amount": 37,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_next_harga": {
+        "amount": 11,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_3_next_sc": {
+        "amount": 675,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "lokal": {
+        "amount": 71,
+        "unit": "%",
+        "period": null
+      },
+      "luar_kota": {
+        "amount": 21,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 0
+      },
+      "hunian_real_naik": {
+        "choices": [
+          2
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          5,
+          6
+        ]
+      },
+      "tarif_real": {
+        "choice": 0
+      },
+      "tarif_real_naik": {
+        "choices": [
+          4
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 0
+      },
+      "tarif_eksp_naik": {
+        "choices": [
+          1,
+          3
+        ]
+      },
+      "tipe_diminati": {
+        "choice": 1
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-apartemen",
+    "key": "r2",
+    "name": "Bu Rosmawati (Apartemen Sudirman Suites)",
+    "profile": "Pengelola Apartemen Sudirman Suites (fiktif) di Pekanbaru, apartemen jual; menjawab singkat",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 1
+      },
+      "nama": {
+        "text": "Apartemen Sudirman Suites"
+      },
+      "alamat": {
+        "text": "Jl. Nangka No. 157, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Rosmawati"
+      },
+      "cp2": {
+        "text": "Azwar"
+      },
+      "telp1": {
+        "text": "0761-642629"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7292-1525"
+      },
+      "hp2": {
+        "text": "0812-7833-4920"
+      },
+      "email1": {
+        "text": "sales@apartemensudir.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Suites Properti Riau"
+      },
+      "penggunaan": {
+        "choice": 1
+      },
+      "th_launching": {
+        "amount": 2009,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2009,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2017,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 21,
+        "unit": "lantai",
+        "period": null
+      },
+      "jumlah_unit": {
+        "amount": 300,
+        "unit": "unit",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 19,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "baris": {
+        "choices": [
+          2,
+          3
+        ]
+      },
+      "c_2_now_luas": {
+        "amount": 33,
+        "unit": "m²",
+        "period": null
+      },
+      "c_2_now_tersedia": {
+        "amount": 66,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_now_laku": {
+        "amount": 44,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_now_harga": {
+        "amount": 1346,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_2_now_sc": {
+        "amount": 825,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_2_next_luas": {
+        "amount": 33,
+        "unit": "m²",
+        "period": null
+      },
+      "c_2_next_tersedia": {
+        "amount": 66,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_next_laku": {
+        "amount": 45,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_next_harga": {
+        "amount": 1373,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_2_next_sc": {
+        "amount": 825,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_3_now_luas": {
+        "amount": 21,
+        "unit": "m²",
+        "period": null
+      },
+      "c_3_now_tersedia": {
+        "amount": 42,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_now_laku": {
+        "amount": 28,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_now_harga": {
+        "amount": 1033,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_3_now_sc": {
+        "amount": 525,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_3_next_luas": {
+        "amount": 21,
+        "unit": "m²",
+        "period": null
+      },
+      "c_3_next_tersedia": {
+        "amount": 42,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_next_laku": {
+        "amount": 29,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_next_harga": {
+        "amount": 1054,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_3_next_sc": {
+        "amount": 525,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "lokal": {
+        "amount": 60,
+        "unit": "%",
+        "period": null
+      },
+      "luar_kota": {
+        "amount": 30,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "bayar_kredit": {
+        "amount": 36,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_bertahap": {
+        "amount": 34,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_keras": {
+        "amount": 30,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 1
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          0,
+          5
+        ]
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 0
+      },
+      "tarif_eksp_naik": {
+        "choices": [
+          0,
+          4
+        ]
+      },
+      "tipe_diminati": {
+        "choice": 2
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-apartemen",
+    "key": "r3",
+    "name": "Pak Hendra (Bandar Serai Apartment)",
+    "profile": "Pengelola Bandar Serai Apartment (fiktif) di Pekanbaru, apartemen sewa; sibuk, menjawab lewat telepon",
+    "channel": "phone",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 0
+      },
+      "nama": {
+        "text": "Bandar Serai Apartment"
+      },
+      "alamat": {
+        "text": "Jl. Arifin Achmad No. 53, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Hendra Siregar"
+      },
+      "cp2": {
+        "text": "Lina Wati"
+      },
+      "telp1": {
+        "text": "0761-729850"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-6515-6538"
+      },
+      "hp2": {
+        "text": "0812-9907-2511"
+      },
+      "email1": {
+        "text": "sales@bandarseraiapa.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Apartment Properti Riau"
+      },
+      "penggunaan": {
+        "choice": 1
+      },
+      "th_launching": {
+        "amount": 2014,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2015,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2010,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 24,
+        "unit": "lantai",
+        "period": null
+      },
+      "jumlah_unit": {
+        "amount": 324,
+        "unit": "unit",
+        "period": null
+      },
+      "baris": {
+        "choices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "c_0_now_luas": {
+        "amount": 30,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 60,
+        "unit": "unit",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 40,
+        "unit": "unit",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 6,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_0_now_sc": {
+        "amount": 750,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_0_next_luas": {
+        "amount": 30,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 60,
+        "unit": "unit",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 40,
+        "unit": "unit",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 6,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_0_next_sc": {
+        "amount": 750,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_1_now_luas": {
+        "amount": 39,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_tersedia": {
+        "amount": 78,
+        "unit": "unit",
+        "period": null
+      },
+      "c_1_now_laku": {
+        "amount": 52,
+        "unit": "unit",
+        "period": null
+      },
+      "c_1_now_harga": {
+        "amount": 11,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_1_now_sc": {
+        "amount": 975,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_1_next_luas": {
+        "amount": 39,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_tersedia": {
+        "amount": 78,
+        "unit": "unit",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 52,
+        "unit": "unit",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 11,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_1_next_sc": {
+        "amount": 975,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_2_now_luas": {
+        "amount": 27,
+        "unit": "m²",
+        "period": null
+      },
+      "c_2_now_tersedia": {
+        "amount": 54,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_now_laku": {
+        "amount": 36,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_now_harga": {
+        "amount": 9,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_2_now_sc": {
+        "amount": 675,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_2_next_luas": {
+        "amount": 27,
+        "unit": "m²",
+        "period": null
+      },
+      "c_2_next_tersedia": {
+        "amount": 54,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_next_laku": {
+        "amount": 36,
+        "unit": "unit",
+        "period": null
+      },
+      "c_2_next_harga": {
+        "amount": 9,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_2_next_sc": {
+        "amount": 675,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "lokal": {
+        "amount": 60,
+        "unit": "%",
+        "period": null
+      },
+      "luar_kota": {
+        "amount": 27,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 13,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 2
+      },
+      "hunian_real_turun": {
+        "choices": [
+          1,
+          6
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "tipe_diminati": {
+        "choice": 0
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-apartemen",
+    "key": "r4",
+    "name": "Bu Siti (Dumai Harbour View)",
+    "profile": "Pengelola Dumai Harbour View (fiktif) di Dumai, apartemen jual; teliti dan rinci",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 1
+      },
+      "nama": {
+        "text": "Dumai Harbour View"
+      },
+      "alamat": {
+        "text": "Jl. HR Soebrantas No. 123, Dumai, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Dumai"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Siti Aisyah"
+      },
+      "cp2": {
+        "text": "Datuk Mansur"
+      },
+      "telp1": {
+        "text": "0761-769249"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7804-2037"
+      },
+      "hp2": {
+        "text": "0812-7652-3578"
+      },
+      "email1": {
+        "text": "sales@dumaiharbourvi.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT View Properti Riau"
+      },
+      "penggunaan": {
+        "choice": 1
+      },
+      "th_launching": {
+        "amount": 2007,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2010,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 16,
+        "unit": "lantai",
+        "period": null
+      },
+      "jumlah_unit": {
+        "amount": 330,
+        "unit": "unit",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "baris": {
+        "choices": [
+          3,
+          4,
+          5
+        ]
+      },
+      "c_3_now_luas": {
+        "amount": 30,
+        "unit": "m²",
+        "period": null
+      },
+      "c_3_now_tersedia": {
+        "amount": 60,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_now_laku": {
+        "amount": 40,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_now_harga": {
+        "amount": 1476,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_3_now_sc": {
+        "amount": 750,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_3_next_luas": {
+        "amount": 30,
+        "unit": "m²",
+        "period": null
+      },
+      "c_3_next_tersedia": {
+        "amount": 60,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_next_laku": {
+        "amount": 39,
+        "unit": "unit",
+        "period": null
+      },
+      "c_3_next_harga": {
+        "amount": 1446,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_3_next_sc": {
+        "amount": 750,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_4_now_luas": {
+        "amount": 39,
+        "unit": "m²",
+        "period": null
+      },
+      "c_4_now_tersedia": {
+        "amount": 78,
+        "unit": "unit",
+        "period": null
+      },
+      "c_4_now_laku": {
+        "amount": 52,
+        "unit": "unit",
+        "period": null
+      },
+      "c_4_now_harga": {
+        "amount": 2246,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_4_now_sc": {
+        "amount": 975,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_4_next_luas": {
+        "amount": 39,
+        "unit": "m²",
+        "period": null
+      },
+      "c_4_next_tersedia": {
+        "amount": 78,
+        "unit": "unit",
+        "period": null
+      },
+      "c_4_next_laku": {
+        "amount": 51,
+        "unit": "unit",
+        "period": null
+      },
+      "c_4_next_harga": {
+        "amount": 2201,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_4_next_sc": {
+        "amount": 975,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_5_now_luas": {
+        "amount": 27,
+        "unit": "m²",
+        "period": null
+      },
+      "c_5_now_tersedia": {
+        "amount": 54,
+        "unit": "unit",
+        "period": null
+      },
+      "c_5_now_laku": {
+        "amount": 36,
+        "unit": "unit",
+        "period": null
+      },
+      "c_5_now_harga": {
+        "amount": 1782,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_5_now_sc": {
+        "amount": 675,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "c_5_next_luas": {
+        "amount": 27,
+        "unit": "m²",
+        "period": null
+      },
+      "c_5_next_tersedia": {
+        "amount": 54,
+        "unit": "unit",
+        "period": null
+      },
+      "c_5_next_laku": {
+        "amount": 35,
+        "unit": "unit",
+        "period": null
+      },
+      "c_5_next_harga": {
+        "amount": 1746,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "c_5_next_sc": {
+        "amount": 675,
+        "unit": "Rp ribu/bulan",
+        "period": null
+      },
+      "lokal": {
+        "amount": 62,
+        "unit": "%",
+        "period": null
+      },
+      "luar_kota": {
+        "amount": 21,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 17,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "bayar_kredit": {
+        "amount": 32,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_bertahap": {
+        "amount": 36,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_keras": {
+        "amount": 32,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 0
+      },
+      "hunian_real_naik": {
+        "choices": [
+          6
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 2
+      },
+      "tarif_eksp_turun": {
+        "choices": [
+          1,
+          3
+        ]
+      },
+      "tipe_diminati": {
+        "choice": 3
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-perkantoran",
+    "key": "r1",
+    "name": "Pak Ilham (Menara Lancang Kuning)",
+    "profile": "Pengelola Menara Lancang Kuning (fiktif) di Pekanbaru, perkantoran sewa; membawa laporan okupansi",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 0
+      },
+      "nama": {
+        "text": "Menara Lancang Kuning"
+      },
+      "alamat": {
+        "text": "Jl. Nangka No. 72, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Ilham"
+      },
+      "cp2": {
+        "text": "Lina Wati"
+      },
+      "telp1": {
+        "text": "0761-507425"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-8971-2386"
+      },
+      "hp2": {
+        "text": "0812-7926-6209"
+      },
+      "email1": {
+        "text": "sales@menaralancangk.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Kuning Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2010,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2011,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2017,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 14,
+        "unit": "lantai",
+        "period": null
+      },
+      "termin": {
+        "choice": 3
+      },
+      "baris": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "c_0_now_total": {
+        "amount": 1680,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 1330,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 115,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_now_sc": {
+        "amount": 39,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_total": {
+        "amount": 1680,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 1360,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 118,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_sc": {
+        "amount": 39,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_now_total": {
+        "amount": 2400,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_laku": {
+        "amount": 1900,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_harga": {
+        "amount": 223,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_now_sc": {
+        "amount": 55,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_total": {
+        "amount": 2400,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 1940,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 227,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_sc": {
+        "amount": 55,
+        "unit": "Rp ribu/m²",
         "period": null
       },
       "hunian": {
@@ -586,60 +3157,178 @@
         "unit": "%",
         "period": null
       },
-      "termin": {
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "hunian_real": {
         "choice": 1
       },
-      "hunian_tren": {
+      "hunian_eksp": {
         "choice": 0
       },
-      "sewa_tren": {
+      "hunian_eksp_naik": {
+        "choices": [
+          5
+        ]
+      },
+      "tarif_real": {
         "choice": 0
       },
-      "penyebab_sewa": {
+      "tarif_real_naik": {
+        "choices": [
+          2,
+          3
+        ]
+      },
+      "tarif_eksp": {
         "choice": 0
       },
-      "eksp_sewa_nilai": {
-        "amount": 190,
-        "unit": "Rp ribu/m²/bln",
-        "period": null
-      },
-      "eksp_hunian": {
-        "choice": 0
+      "tarif_eksp_naik": {
+        "choices": [
+          0,
+          4
+        ]
       },
       "pertimbangan": {
-        "choice": 0
+        "choices": [
+          1,
+          3
+        ]
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
-    "survey_key": "ppkom",
+    "survey_key": "ppkom-perkantoran",
     "key": "r2",
-    "name": "Ibu Nadia",
-    "profile": "Leasing manager Graha Niaga (fiktif), berhati-hati soal data, sedang kehilangan penyewa",
+    "name": "Bu Juliana (Graha Sudirman Pekanbaru)",
+    "profile": "Pengelola Graha Sudirman Pekanbaru (fiktif) di Pekanbaru, perkantoran sewa; menjawab singkat",
     "channel": "face_to_face",
-    "difficulty": 2,
+    "difficulty": 1,
     "behavior": {
       "reserve": false,
-      "trainee": false,
-      "actor_card": true
+      "trainee": false
     },
     "answer_key": {
-      "luas_sewa": {
-        "amount": 1200,
+      "segmen": {
+        "choice": 0
+      },
+      "nama": {
+        "text": "Graha Sudirman Pekanbaru"
+      },
+      "alamat": {
+        "text": "Jl. Soekarno-Hatta No. 214, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Juliana"
+      },
+      "cp2": {
+        "text": "Datuk Mansur"
+      },
+      "telp1": {
+        "text": "0761-749249"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-8390-2260"
+      },
+      "hp2": {
+        "text": "0812-6840-8407"
+      },
+      "email1": {
+        "text": "sales@grahasudirmanp.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Pekanbaru Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2013,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2009,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 13,
+        "unit": "lantai",
+        "period": null
+      },
+      "termin": {
+        "choice": 3
+      },
+      "baris": {
+        "choices": [
+          1
+        ]
+      },
+      "c_1_now_total": {
+        "amount": 1920,
         "unit": "m²",
         "period": null
       },
-      "sewa": {
-        "amount": 145,
-        "unit": "Rp ribu/m²/bln",
+      "c_1_now_laku": {
+        "amount": 1520,
+        "unit": "m²",
         "period": null
       },
-      "service_charge": {
-        "amount": 85,
-        "unit": "Rp ribu/m²/bln",
+      "c_1_now_harga": {
+        "amount": 178,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_now_sc": {
+        "amount": 44,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_total": {
+        "amount": 1920,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 1550,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 182,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_sc": {
+        "amount": 44,
+        "unit": "Rp ribu/m²",
         "period": null
       },
       "hunian": {
@@ -647,169 +3336,4994 @@
         "unit": "%",
         "period": null
       },
-      "termin": {
-        "choice": 3
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
       },
-      "hunian_tren": {
-        "choice": 2
+      "bidang_b": {
+        "text": "Logistik, Singapura"
       },
-      "sewa_tren": {
-        "choice": 2
+      "bidang_c": {
+        "text": "-"
       },
-      "penyebab_sewa": {
-        "choice": 7
-      },
-      "eksp_sewa_nilai": {
-        "amount": 145,
-        "unit": "Rp ribu/m²/bln",
-        "period": null
-      },
-      "eksp_hunian": {
+      "hunian_real": {
         "choice": 1
       },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 0
+      },
+      "tarif_eksp_naik": {
+        "choices": [
+          3,
+          4
+        ]
+      },
       "pertimbangan": {
-        "choice": 5
+        "choices": [
+          3
+        ]
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
-    "survey_key": "ppkom",
+    "survey_key": "ppkom-perkantoran",
     "key": "r3",
-    "name": "Mas Dika",
-    "profile": "Marketing leasing Wisma Andalan (fiktif); mystery shopping, enumerator berperan calon penyewa",
+    "name": "Pak Syahrul (Riau Business Center)",
+    "profile": "Pengelola Riau Business Center (fiktif) di Pekanbaru, perkantoran jual; sibuk, menjawab lewat telepon",
     "channel": "phone",
     "difficulty": 3,
     "behavior": {
       "reserve": false,
-      "trainee": false,
-      "actor_card": true
+      "trainee": false
     },
     "answer_key": {
-      "luas_sewa": {
-        "amount": 1500,
+      "segmen": {
+        "choice": 1
+      },
+      "nama": {
+        "text": "Riau Business Center"
+      },
+      "alamat": {
+        "text": "Jl. Jenderal Sudirman No. 127, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Syahrul"
+      },
+      "cp2": {
+        "text": "Fitriani"
+      },
+      "telp1": {
+        "text": "0761-735580"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7278-8872"
+      },
+      "hp2": {
+        "text": "0812-6307-6242"
+      },
+      "email1": {
+        "text": "sales@riaubusinessce.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Center Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2013,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2008,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 14,
+        "unit": "lantai",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 26,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 24,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 5,
+        "unit": "%",
+        "period": null
+      },
+      "baris": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "c_0_now_total": {
+        "amount": 2400,
         "unit": "m²",
         "period": null
       },
-      "sewa": {
-        "amount": 200,
-        "unit": "Rp ribu/m²/bln",
+      "c_0_now_laku": {
+        "amount": 1900,
+        "unit": "m²",
         "period": null
       },
-      "service_charge": {
-        "amount": 90,
-        "unit": "Rp ribu/m²/bln",
+      "c_0_now_harga": {
+        "amount": 165,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_now_sc": {
+        "amount": 55,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_total": {
+        "amount": 2400,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 1900,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 165,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_sc": {
+        "amount": 55,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_now_total": {
+        "amount": 3120,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_laku": {
+        "amount": 2470,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_harga": {
+        "amount": 290,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_now_sc": {
+        "amount": 71,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_total": {
+        "amount": 3120,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 2470,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 290,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_sc": {
+        "amount": 71,
+        "unit": "Rp ribu/m²",
         "period": null
       },
       "hunian": {
-        "amount": 82,
+        "amount": 77,
+        "unit": "%",
+        "period": null
+      },
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "bayar_kredit": {
+        "amount": 46,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_bertahap": {
+        "amount": 38,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_keras": {
+        "amount": 16,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 2
+      },
+      "hunian_real_turun": {
+        "choices": [
+          4,
+          7
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "pertimbangan": {
+        "choices": [
+          0,
+          5
+        ]
+      },
+      "tujuan_pakai": {
+        "amount": 69,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_sewa": {
+        "amount": 31,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-perkantoran",
+    "key": "r4",
+    "name": "Bu Rosmawati (Wisma Dumai Niaga)",
+    "profile": "Pengelola Wisma Dumai Niaga (fiktif) di Dumai, perkantoran sewa; teliti dan rinci",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 0
+      },
+      "nama": {
+        "text": "Wisma Dumai Niaga"
+      },
+      "alamat": {
+        "text": "Jl. Sultan Syarif Kasim No. 2, Dumai, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Dumai"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Rosmawati"
+      },
+      "cp2": {
+        "text": "Tengku Fadli"
+      },
+      "telp1": {
+        "text": "0761-897741"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-9628-6623"
+      },
+      "hp2": {
+        "text": "0812-6443-8617"
+      },
+      "email1": {
+        "text": "sales@wismadumainiag.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Niaga Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2011,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2013,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2015,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 10,
+        "unit": "lantai",
+        "period": null
+      },
+      "termin": {
+        "choice": 3
+      },
+      "baris": {
+        "choices": [
+          1
+        ]
+      },
+      "c_1_now_total": {
+        "amount": 2640,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_laku": {
+        "amount": 2090,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_harga": {
+        "amount": 245,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_now_sc": {
+        "amount": 61,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_total": {
+        "amount": 2640,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 2050,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 240,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_sc": {
+        "amount": 61,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "hunian": {
+        "amount": 67,
+        "unit": "%",
+        "period": null
+      },
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 0
+      },
+      "hunian_real_naik": {
+        "choices": [
+          2
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 2
+      },
+      "hunian_eksp_turun": {
+        "choices": [
+          3,
+          6
+        ]
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "pertimbangan": {
+        "choices": [
+          3,
+          5
+        ]
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-retail",
+    "key": "r1",
+    "name": "Pak Darmawan (Mal Lancang Kuning Plaza)",
+    "profile": "Pengelola Mal Lancang Kuning Plaza (fiktif) di Pekanbaru, retail sewa; membawa laporan okupansi",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 0
+      },
+      "nama": {
+        "text": "Mal Lancang Kuning Plaza"
+      },
+      "alamat": {
+        "text": "Jl. Kaharuddin Nasution No. 75, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Darmawan"
+      },
+      "cp2": {
+        "text": "Erni Hasibuan"
+      },
+      "telp1": {
+        "text": "0761-565446"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-6222-2961"
+      },
+      "hp2": {
+        "text": "0812-9951-2158"
+      },
+      "email1": {
+        "text": "sales@mallancangkuni.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Plaza Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2008,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2015,
+        "unit": "tahun",
+        "period": null
+      },
+      "kios": {
+        "amount": 202,
+        "unit": "unit",
+        "period": null
+      },
+      "lantai": {
+        "amount": 5,
+        "unit": "lantai",
+        "period": null
+      },
+      "termin": {
+        "choice": 3
+      },
+      "baris": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "c_0_now_total": {
+        "amount": 3640,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 3010,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 217,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_now_sc": {
+        "amount": 59,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_total": {
+        "amount": 3640,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 3070,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 221,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_sc": {
+        "amount": 59,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_now_total": {
+        "amount": 5200,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_laku": {
+        "amount": 4300,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_harga": {
+        "amount": 419,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_now_sc": {
+        "amount": 85,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_total": {
+        "amount": 5200,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 4390,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 427,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_sc": {
+        "amount": 85,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "hunian": {
+        "amount": 89,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_fnb": {
+        "amount": 27,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_specialty": {
+        "amount": 24,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_department": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_hypermart": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_anchor": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_hiburan": {
+        "amount": 4,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_bioskop": {
+        "amount": 16,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 0
+      },
+      "hunian_real_naik": {
+        "choices": [
+          2,
+          7
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          3,
+          4
+        ]
+      },
+      "tarif_real": {
+        "choice": 0
+      },
+      "tarif_real_naik": {
+        "choices": [
+          1
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "pertimbangan": {
+        "choices": [
+          3,
+          5
+        ]
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-retail",
+    "key": "r2",
+    "name": "Bu Nurhayati (Pekanbaru Trade Center)",
+    "profile": "Pengelola Pekanbaru Trade Center (fiktif) di Pekanbaru, retail jual; menjawab singkat",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 1
+      },
+      "nama": {
+        "text": "Pekanbaru Trade Center"
+      },
+      "alamat": {
+        "text": "Jl. HR Soebrantas No. 49, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Nurhayati"
+      },
+      "cp2": {
+        "text": "Ahin"
+      },
+      "telp1": {
+        "text": "0761-686804"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7364-1595"
+      },
+      "hp2": {
+        "text": "0812-6973-6872"
+      },
+      "email1": {
+        "text": "sales@pekanbarutrade.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Center Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2007,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2009,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2014,
+        "unit": "tahun",
+        "period": null
+      },
+      "kios": {
+        "amount": 203,
+        "unit": "unit",
+        "period": null
+      },
+      "lantai": {
+        "amount": 4,
+        "unit": "lantai",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 19,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "baris": {
+        "choices": [
+          0
+        ]
+      },
+      "c_0_now_total": {
+        "amount": 6240,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 5160,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 372,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_now_sc": {
+        "amount": 102,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_total": {
+        "amount": 6240,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 5260,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 379,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_sc": {
+        "amount": 102,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "hunian": {
+        "amount": 73,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_fnb": {
+        "amount": 30,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_specialty": {
+        "amount": 28,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_department": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_hypermart": {
+        "amount": 7,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_anchor": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_hiburan": {
+        "amount": 4,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_bioskop": {
+        "amount": 14,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_kredit": {
+        "amount": 36,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_bertahap": {
+        "amount": 34,
+        "unit": "%",
+        "period": null
+      },
+      "bayar_keras": {
+        "amount": 30,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 1
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "pertimbangan": {
+        "choices": [
+          0,
+          4
+        ]
+      },
+      "tujuan_pakai": {
+        "amount": 53,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_sewa": {
+        "amount": 47,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-retail",
+    "key": "r3",
+    "name": "Pak Zulkifli (Dumai Grand Mall)",
+    "profile": "Pengelola Dumai Grand Mall (fiktif) di Dumai, retail sewa; sibuk, menjawab lewat telepon",
+    "channel": "phone",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 0
+      },
+      "nama": {
+        "text": "Dumai Grand Mall"
+      },
+      "alamat": {
+        "text": "Jl. Sultan Syarif Kasim No. 153, Dumai, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Dumai"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Zulkifli"
+      },
+      "cp2": {
+        "text": "Maryam"
+      },
+      "telp1": {
+        "text": "0761-590718"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7093-8649"
+      },
+      "hp2": {
+        "text": "0812-7454-5909"
+      },
+      "email1": {
+        "text": "sales@dumaigrandmall.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Mall Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2009,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2014,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2011,
+        "unit": "tahun",
+        "period": null
+      },
+      "kios": {
+        "amount": 212,
+        "unit": "unit",
+        "period": null
+      },
+      "lantai": {
+        "amount": 5,
+        "unit": "lantai",
+        "period": null
+      },
+      "termin": {
+        "choice": 3
+      },
+      "baris": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "c_0_now_total": {
+        "amount": 5200,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 4300,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 310,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_now_sc": {
+        "amount": 85,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_total": {
+        "amount": 5200,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 4300,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 310,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_sc": {
+        "amount": 85,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_now_total": {
+        "amount": 6760,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_laku": {
+        "amount": 5590,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_now_harga": {
+        "amount": 544,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_now_sc": {
+        "amount": 110,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_total": {
+        "amount": 6760,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 5590,
+        "unit": "m²",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 544,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_1_next_sc": {
+        "amount": 110,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "hunian": {
+        "amount": 88,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_fnb": {
+        "amount": 24,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_specialty": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_department": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_hypermart": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_anchor": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_hiburan": {
+        "amount": 5,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_bioskop": {
+        "amount": 20,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 2
+      },
+      "hunian_real_turun": {
+        "choices": [
+          1,
+          5
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 2
+      },
+      "tarif_real_turun": {
+        "choices": [
+          1,
+          3
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "pertimbangan": {
+        "choices": [
+          3,
+          5
+        ]
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-retail",
+    "key": "r4",
+    "name": "Bu Yusnita (Siak Square)",
+    "profile": "Pengelola Siak Square (fiktif) di Siak, retail sewa; teliti dan rinci",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 0
+      },
+      "nama": {
+        "text": "Siak Square"
+      },
+      "alamat": {
+        "text": "Jl. Soekarno-Hatta No. 138, Siak, Riau"
+      },
+      "kabkota": {
+        "text": "Kabupaten Siak"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Yusnita"
+      },
+      "cp2": {
+        "text": "Joni Saragih"
+      },
+      "telp1": {
+        "text": "0761-426073"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7724-8210"
+      },
+      "hp2": {
+        "text": "0812-8889-2401"
+      },
+      "email1": {
+        "text": "sales@siaksquare.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Square Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2010,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2014,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2011,
+        "unit": "tahun",
+        "period": null
+      },
+      "kios": {
+        "amount": 175,
+        "unit": "unit",
+        "period": null
+      },
+      "lantai": {
+        "amount": 3,
+        "unit": "lantai",
+        "period": null
+      },
+      "termin": {
+        "choice": 3
+      },
+      "baris": {
+        "choices": [
+          0
+        ]
+      },
+      "c_0_now_total": {
+        "amount": 4160,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 3440,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 248,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_now_sc": {
+        "amount": 68,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_total": {
+        "amount": 4160,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 3370,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 243,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_sc": {
+        "amount": 68,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "hunian": {
+        "amount": 76,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_fnb": {
+        "amount": 27,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_specialty": {
+        "amount": 29,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_department": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_hypermart": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_anchor": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_hiburan": {
+        "amount": 4,
+        "unit": "%",
+        "period": null
+      },
+      "tenant_bioskop": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 0
+      },
+      "hunian_real_naik": {
+        "choices": [
+          1
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 0
+      },
+      "tarif_real_naik": {
+        "choices": [
+          1,
+          3
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 2
+      },
+      "tarif_eksp_turun": {
+        "choices": [
+          1,
+          2
+        ]
+      },
+      "pertimbangan": {
+        "choices": [
+          0
+        ]
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-lahan-industri",
+    "key": "r1",
+    "name": "Datuk Mansur (Kawasan Industri Dumai)",
+    "profile": "Pengelola Kawasan Industri Dumai (fiktif) di Dumai, lahan industri jual; membawa laporan okupansi",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 1
+      },
+      "nama": {
+        "text": "Kawasan Industri Dumai"
+      },
+      "alamat": {
+        "text": "Jl. Jenderal Sudirman No. 181, Dumai, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Dumai"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Datuk Mansur"
+      },
+      "cp2": {
+        "text": "Juliana"
+      },
+      "telp1": {
+        "text": "0761-770742"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-9966-4085"
+      },
+      "hp2": {
+        "text": "0812-6587-1808"
+      },
+      "email1": {
+        "text": "sales@kawasanindustr.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Dumai Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2008,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2010,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2015,
+        "unit": "tahun",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 43,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 26,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 13,
+        "unit": "%",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 595000,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 8400,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 875,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 595000,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 8570,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 893,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 73,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 27,
+        "unit": "%",
+        "period": null
+      },
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 1
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "tarif_real": {
+        "choice": 0
+      },
+      "tarif_real_naik": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 0
+      },
+      "tarif_eksp_naik": {
+        "choices": [
+          0,
+          3
+        ]
+      },
+      "tujuan_pakai": {
+        "amount": 61,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_sewa": {
+        "amount": 39,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-lahan-industri",
+    "key": "r2",
+    "name": "Bu Fitriani (Kawasan Industri Tenayan)",
+    "profile": "Pengelola Kawasan Industri Tenayan (fiktif) di Pekanbaru, lahan industri sewa; menjawab singkat",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 0
+      },
+      "nama": {
+        "text": "Kawasan Industri Tenayan"
+      },
+      "alamat": {
+        "text": "Jl. Arifin Achmad No. 96, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Fitriani"
+      },
+      "cp2": {
+        "text": "Syahrul"
+      },
+      "telp1": {
+        "text": "0761-579215"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7665-5605"
+      },
+      "hp2": {
+        "text": "0812-6060-2131"
+      },
+      "email1": {
+        "text": "sales@kawasanindustr.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Tenayan Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2014,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2009,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2011,
+        "unit": "tahun",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 19,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 11,
         "unit": "%",
         "period": null
       },
       "termin": {
-        "choice": 1
-      },
-      "hunian_tren": {
-        "choice": 1
-      },
-      "sewa_tren": {
-        "choice": 0
-      },
-      "penyebab_sewa": {
-        "choice": 1
-      },
-      "eksp_sewa_nilai": {
-        "amount": 200,
-        "unit": "Rp ribu/m²/bln",
-        "period": null
-      },
-      "eksp_hunian": {
-        "choice": 1
-      },
-      "pertimbangan": {
         "choice": 3
-      }
-    },
-    "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
-    }
-  },
-  {
-    "survey_key": "ppkom",
-    "key": "r4",
-    "name": "Gedung kantor D",
-    "profile": "Non-CBD, Jakarta Barat",
-    "channel": "face_to_face",
-    "difficulty": 2,
-    "behavior": {
-      "reserve": true,
-      "trainee": false
-    },
-    "answer_key": {
-      "luas_sewa": {
-        "amount": 42000,
+      },
+      "c_0_now_tersedia": {
+        "amount": 1020000,
         "unit": "m²",
         "period": null
       },
-      "sewa": {
-        "amount": 185,
-        "unit": "Rp ribu/m²/bln",
+      "c_0_now_laku": {
+        "amount": 14400,
+        "unit": "m²",
         "period": null
       },
-      "service_charge": {
+      "c_0_now_harga": {
+        "amount": 1500,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 1020000,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 14690,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 1530,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 90,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 1
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          0,
+          3
+        ]
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 0
+      },
+      "tarif_eksp_naik": {
+        "choices": [
+          0,
+          3
+        ]
+      },
+      "tujuan_pakai": {
+        "amount": 53,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_sewa": {
+        "amount": 47,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-lahan-industri",
+    "key": "r3",
+    "name": "Tengku Fadli (Kawasan Industri Tanjung Buton)",
+    "profile": "Pengelola Kawasan Industri Tanjung Buton (fiktif) di Siak, lahan industri jual; sibuk, menjawab lewat telepon",
+    "channel": "phone",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 1
+      },
+      "nama": {
+        "text": "Kawasan Industri Tanjung Buton"
+      },
+      "alamat": {
+        "text": "Jl. Arifin Achmad No. 155, Siak, Riau"
+      },
+      "kabkota": {
+        "text": "Kabupaten Siak"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Tengku Fadli"
+      },
+      "cp2": {
+        "text": "Rosmawati"
+      },
+      "telp1": {
+        "text": "0761-431636"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-9970-3512"
+      },
+      "hp2": {
+        "text": "0812-7433-9149"
+      },
+      "email1": {
+        "text": "sales@kawasanindustr.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Buton Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2014,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2014,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2013,
+        "unit": "tahun",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 26,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 24,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 5,
+        "unit": "%",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 850000,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 12000,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 1250,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 850000,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 12000,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 1250,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 89,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 2
+      },
+      "hunian_real_turun": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 2
+      },
+      "tarif_real_turun": {
+        "choices": [
+          0,
+          3
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "tujuan_pakai": {
+        "amount": 69,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_sewa": {
+        "amount": 31,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-lahan-industri",
+    "key": "r4",
+    "name": "Bu Desi (Kawasan Industri Kampar)",
+    "profile": "Pengelola Kawasan Industri Kampar (fiktif) di Kampar, lahan industri sewa; teliti dan rinci",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "segmen": {
+        "choice": 0
+      },
+      "nama": {
+        "text": "Kawasan Industri Kampar"
+      },
+      "alamat": {
+        "text": "Jl. Yos Sudarso No. 74, Kampar, Riau"
+      },
+      "kabkota": {
+        "text": "Kabupaten Kampar"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Desi Ratnasari"
+      },
+      "cp2": {
+        "text": "Hendra Siregar"
+      },
+      "telp1": {
+        "text": "0761-615209"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-8389-9711"
+      },
+      "hp2": {
+        "text": "0812-7130-7016"
+      },
+      "email1": {
+        "text": "sales@kawasanindustr.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Kampar Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2008,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2015,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2010,
+        "unit": "tahun",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "termin": {
+        "choice": 3
+      },
+      "c_0_now_tersedia": {
+        "amount": 680000,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 9600,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 1000,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 680000,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 9410,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 980,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 90,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 0
+      },
+      "hunian_real_naik": {
+        "choices": [
+          2,
+          3
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 2
+      },
+      "hunian_eksp_turun": {
+        "choices": [
+          0
+        ]
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 2
+      },
+      "tarif_eksp_turun": {
+        "choices": [
+          2
+        ]
+      },
+      "tujuan_pakai": {
+        "amount": 51,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_sewa": {
+        "amount": 49,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-gudang",
+    "key": "r1",
+    "name": "Bu Yusnita (Pergudangan Lintas Timur)",
+    "profile": "Pengelola Pergudangan Lintas Timur (fiktif) di Pekanbaru, warehouse (pergudangan) ; membawa laporan okupansi",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Pergudangan Lintas Timur"
+      },
+      "alamat": {
+        "text": "Jl. Soekarno-Hatta No. 124, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Yusnita"
+      },
+      "cp2": {
+        "text": "Ilham"
+      },
+      "telp1": {
+        "text": "0761-720073"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-8945-4618"
+      },
+      "hp2": {
+        "text": "0812-6389-1195"
+      },
+      "email1": {
+        "text": "sales@pergudanganlin.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Timur Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2008,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2010,
+        "unit": "tahun",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 43,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 26,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 13,
+        "unit": "%",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 8.4,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 0.6,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 2940,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 8.4,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 0.6,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 2999,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 73,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 27,
+        "unit": "%",
+        "period": null
+      },
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 0
+      },
+      "hunian_real_naik": {
+        "choices": [
+          3
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          4
+        ]
+      },
+      "tarif_real": {
+        "choice": 0
+      },
+      "tarif_real_naik": {
+        "choices": [
+          3,
+          4
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 0
+      },
+      "tarif_eksp_naik": {
+        "choices": [
+          2
+        ]
+      },
+      "tujuan_pakai": {
+        "amount": 61,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_sewa": {
+        "amount": 39,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-gudang",
+    "key": "r2",
+    "name": "Pak Azwar (Kompleks Gudang Rumbai)",
+    "profile": "Pengelola Kompleks Gudang Rumbai (fiktif) di Pekanbaru, warehouse (pergudangan) ; menjawab singkat",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Kompleks Gudang Rumbai"
+      },
+      "alamat": {
+        "text": "Jl. Sultan Syarif Kasim No. 70, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Azwar"
+      },
+      "cp2": {
+        "text": "Juliana"
+      },
+      "telp1": {
+        "text": "0761-766880"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-6769-3606"
+      },
+      "hp2": {
+        "text": "0812-8447-4468"
+      },
+      "email1": {
+        "text": "sales@kompleksgudang.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Rumbai Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2008,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2013,
+        "unit": "tahun",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 19,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 14.4,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 1,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 5040,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 14.4,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 1,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 5141,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 90,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 1
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          1
+        ]
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "tujuan_pakai": {
+        "amount": 53,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_sewa": {
+        "amount": 47,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-gudang",
+    "key": "r3",
+    "name": "Bu Lina (Dumai Logistic Park)",
+    "profile": "Pengelola Dumai Logistic Park (fiktif) di Dumai, warehouse (pergudangan) ; sibuk, menjawab lewat telepon",
+    "channel": "phone",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Dumai Logistic Park"
+      },
+      "alamat": {
+        "text": "Jl. Yos Sudarso No. 205, Dumai, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Dumai"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Lina Wati"
+      },
+      "cp2": {
+        "text": "Syahrul"
+      },
+      "telp1": {
+        "text": "0761-817595"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-9408-7722"
+      },
+      "hp2": {
+        "text": "0812-6719-8015"
+      },
+      "email1": {
+        "text": "sales@dumailogisticp.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Park Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2008,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2015,
+        "unit": "tahun",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 26,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 24,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 5,
+        "unit": "%",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 12,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 0.8,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 4200,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 12,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 0.8,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 4200,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 89,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 2
+      },
+      "hunian_real_turun": {
+        "choices": [
+          1
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 2
+      },
+      "tarif_real_turun": {
+        "choices": [
+          1
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "tujuan_pakai": {
+        "amount": 69,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_sewa": {
+        "amount": 31,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-gudang",
+    "key": "r4",
+    "name": "Datuk Mansur (Pergudangan Kubang)",
+    "profile": "Pengelola Pergudangan Kubang (fiktif) di Kampar, warehouse (pergudangan) ; teliti dan rinci",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Pergudangan Kubang"
+      },
+      "alamat": {
+        "text": "Jl. Sultan Syarif Kasim No. 133, Kampar, Riau"
+      },
+      "kabkota": {
+        "text": "Kabupaten Kampar"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Datuk Mansur"
+      },
+      "cp2": {
+        "text": "Rosmawati"
+      },
+      "telp1": {
+        "text": "0761-835956"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-8346-7155"
+      },
+      "hp2": {
+        "text": "0812-8970-6167"
+      },
+      "email1": {
+        "text": "sales@pergudangankub.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "developer": {
+        "text": "PT Kubang Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2014,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2017,
+        "unit": "tahun",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "uang_muka": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 9.6,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 0.6,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 3360,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 9.6,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 0.6,
+        "unit": "Ha",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 3293,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 90,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "bidang_a": {
+        "text": "Perkebunan sawit, Malaysia"
+      },
+      "bidang_b": {
+        "text": "Logistik, Singapura"
+      },
+      "bidang_c": {
+        "text": "-"
+      },
+      "hunian_real": {
+        "choice": 0
+      },
+      "hunian_real_naik": {
+        "choices": [
+          1
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 0
+      },
+      "tarif_real_naik": {
+        "choices": [
+          0,
+          3
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "tujuan_pakai": {
+        "amount": 51,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_sewa": {
+        "amount": 49,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-convention-hall",
+    "key": "r1",
+    "name": "Pak Azwar (Gedung Serbaguna Bandar Serai)",
+    "profile": "Pengelola Gedung Serbaguna Bandar Serai (fiktif) di Pekanbaru, convention hall ; membawa laporan okupansi",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Gedung Serbaguna Bandar Serai"
+      },
+      "alamat": {
+        "text": "Jl. Nangka No. 93, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Azwar"
+      },
+      "cp2": {
+        "text": "Wan Normah"
+      },
+      "telp1": {
+        "text": "0761-444391"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-9071-9536"
+      },
+      "hp2": {
+        "text": "0812-9154-6861"
+      },
+      "email1": {
+        "text": "sales@gedungserbagun.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "jenis": {
+        "choice": 0
+      },
+      "developer": {
+        "text": "PT Serai Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2011,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2011,
+        "unit": "tahun",
+        "period": null
+      },
+      "kapasitas": {
+        "amount": 1590,
+        "unit": "orang",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 52,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 34,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 14,
+        "unit": "%",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 2240,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 1330,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 67,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 2240,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 1360,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 68,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 73,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 27,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "guna_wedding": {
+        "amount": 47,
+        "unit": "%",
+        "period": null
+      },
+      "guna_meeting": {
+        "amount": 18,
+        "unit": "%",
+        "period": null
+      },
+      "guna_conference": {
+        "amount": 16,
+        "unit": "%",
+        "period": null
+      },
+      "guna_pameran": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      },
+      "guna_lain": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 0
+      },
+      "hunian_real_naik": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          0
+        ]
+      },
+      "tarif_real": {
+        "choice": 0
+      },
+      "tarif_real_naik": {
+        "choices": [
+          0,
+          2
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 0
+      },
+      "tarif_eksp_naik": {
+        "choices": [
+          2
+        ]
+      },
+      "kinerja_real": {
+        "choice": 1
+      },
+      "kinerja_eksp": {
+        "choice": 1
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-convention-hall",
+    "key": "r2",
+    "name": "Bu Lina (Ballroom Hotel Pangeran Riau)",
+    "profile": "Pengelola Ballroom Hotel Pangeran Riau (fiktif) di Pekanbaru, convention hall ; menjawab singkat",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Ballroom Hotel Pangeran Riau"
+      },
+      "alamat": {
+        "text": "Jl. Soekarno-Hatta No. 74, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Lina Wati"
+      },
+      "cp2": {
+        "text": "Ilham"
+      },
+      "telp1": {
+        "text": "0761-664509"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-6017-1096"
+      },
+      "hp2": {
+        "text": "0812-7958-1591"
+      },
+      "email1": {
+        "text": "sales@ballroomhotelp.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "jenis": {
+        "choice": 1
+      },
+      "developer": {
+        "text": "PT Riau Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2009,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2010,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2017,
+        "unit": "tahun",
+        "period": null
+      },
+      "kapasitas": {
+        "amount": 1620,
+        "unit": "orang",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 55,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 34,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 3840,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 2280,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 114,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 3840,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 2330,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 116,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 90,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "guna_wedding": {
+        "amount": 43,
+        "unit": "%",
+        "period": null
+      },
+      "guna_meeting": {
+        "amount": 22,
+        "unit": "%",
+        "period": null
+      },
+      "guna_conference": {
+        "amount": 13,
+        "unit": "%",
+        "period": null
+      },
+      "guna_pameran": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "guna_lain": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 1
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 0
+      },
+      "tarif_eksp_naik": {
+        "choices": [
+          1
+        ]
+      },
+      "kinerja_real": {
+        "choice": 1
+      },
+      "kinerja_eksp": {
+        "choice": 1
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-convention-hall",
+    "key": "r3",
+    "name": "Datuk Mansur (Dumai Convention Center)",
+    "profile": "Pengelola Dumai Convention Center (fiktif) di Dumai, convention hall ; sibuk, menjawab lewat telepon",
+    "channel": "phone",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Dumai Convention Center"
+      },
+      "alamat": {
+        "text": "Jl. Arifin Achmad No. 17, Dumai, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Dumai"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Datuk Mansur"
+      },
+      "cp2": {
+        "text": "Juliana"
+      },
+      "telp1": {
+        "text": "0761-676363"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-8438-1946"
+      },
+      "hp2": {
+        "text": "0812-8295-9028"
+      },
+      "email1": {
+        "text": "sales@dumaiconventio.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "jenis": {
+        "choice": 0
+      },
+      "developer": {
+        "text": "PT Center Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2014,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2011,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2015,
+        "unit": "tahun",
+        "period": null
+      },
+      "kapasitas": {
+        "amount": 1530,
+        "unit": "orang",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 53,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 35,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 3200,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 1900,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
         "amount": 95,
-        "unit": "Rp ribu/m²/bln",
+        "unit": "Rp ribu/m²",
         "period": null
       },
-      "hunian": {
+      "c_0_next_tersedia": {
+        "amount": 3200,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 1900,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 95,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 89,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "guna_wedding": {
+        "amount": 45,
+        "unit": "%",
+        "period": null
+      },
+      "guna_meeting": {
+        "amount": 19,
+        "unit": "%",
+        "period": null
+      },
+      "guna_conference": {
+        "amount": 15,
+        "unit": "%",
+        "period": null
+      },
+      "guna_pameran": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "guna_lain": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 2
+      },
+      "hunian_real_turun": {
+        "choices": [
+          3
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "kinerja_real": {
+        "choice": 1
+      },
+      "kinerja_eksp": {
+        "choice": 1
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-convention-hall",
+    "key": "r4",
+    "name": "Bu Fitriani (Balai Pertemuan Siak Sri Indrapura)",
+    "profile": "Pengelola Balai Pertemuan Siak Sri Indrapura (fiktif) di Siak, convention hall ; teliti dan rinci",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Balai Pertemuan Siak Sri Indrapura"
+      },
+      "alamat": {
+        "text": "Jl. Jenderal Sudirman No. 176, Siak, Riau"
+      },
+      "kabkota": {
+        "text": "Kabupaten Siak"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Fitriani"
+      },
+      "cp2": {
+        "text": "Syahrul"
+      },
+      "telp1": {
+        "text": "0761-429320"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7733-9957"
+      },
+      "hp2": {
+        "text": "0812-8295-7957"
+      },
+      "email1": {
+        "text": "sales@balaipertemuan.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "jenis": {
+        "choice": 0
+      },
+      "developer": {
+        "text": "PT Indrapura Properti Riau"
+      },
+      "th_launching": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2015,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2015,
+        "unit": "tahun",
+        "period": null
+      },
+      "kapasitas": {
+        "amount": 1530,
+        "unit": "orang",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 55,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 34,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "c_0_now_tersedia": {
+        "amount": 2560,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 1520,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 76,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 2560,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 1490,
+        "unit": "m²",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 74,
+        "unit": "Rp ribu/m²",
+        "period": null
+      },
+      "domestik": {
+        "amount": 90,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "guna_wedding": {
+        "amount": 48,
+        "unit": "%",
+        "period": null
+      },
+      "guna_meeting": {
+        "amount": 16,
+        "unit": "%",
+        "period": null
+      },
+      "guna_conference": {
+        "amount": 16,
+        "unit": "%",
+        "period": null
+      },
+      "guna_pameran": {
+        "amount": 9,
+        "unit": "%",
+        "period": null
+      },
+      "guna_lain": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 1
+      },
+      "hunian_eksp": {
+        "choice": 2
+      },
+      "hunian_eksp_turun": {
+        "choices": [
+          0
+        ]
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 2
+      },
+      "tarif_eksp_turun": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "kinerja_real": {
+        "choice": 1
+      },
+      "kinerja_eksp": {
+        "choice": 1
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-hotel",
+    "key": "r1",
+    "name": "Bu Lina (Hotel Bandar Serai Pekanbaru)",
+    "profile": "Pengelola Hotel Bandar Serai Pekanbaru (fiktif) di Pekanbaru, hotel ; membawa laporan okupansi",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Hotel Bandar Serai Pekanbaru"
+      },
+      "alamat": {
+        "text": "Jl. Arifin Achmad No. 8, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Lina Wati"
+      },
+      "cp2": {
+        "text": "Syahrul"
+      },
+      "cp1_jabatan": {
+        "text": "Sales Manager"
+      },
+      "cp2_jabatan": {
+        "text": "Front Office Manager"
+      },
+      "telp1": {
+        "text": "0761-804493"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7781-2669"
+      },
+      "hp2": {
+        "text": "0812-6873-6163"
+      },
+      "email1": {
+        "text": "sales@hotelbandarser.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "kelas": {
+        "choice": 0
+      },
+      "developer": {
+        "text": "PT Pekanbaru Properti Riau"
+      },
+      "kategori": {
+        "choice": 1
+      },
+      "th_launching": {
+        "amount": 2009,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2013,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2011,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 11,
+        "unit": "lantai",
+        "period": null
+      },
+      "kamar": {
+        "amount": 132,
+        "unit": "kamar",
+        "period": null
+      },
+      "fasilitas": {
+        "choices": [
+          0,
+          2
+        ]
+      },
+      "meeting_buah": {
+        "amount": 5,
+        "unit": "buah",
+        "period": null
+      },
+      "meeting_kapasitas": {
+        "amount": 178,
+        "unit": "orang",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 52,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 34,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 14,
+        "unit": "%",
+        "period": null
+      },
+      "baris": {
+        "choices": [
+          0,
+          1,
+          3
+        ]
+      },
+      "c_0_now_tersedia": {
+        "amount": 42,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 28,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 455,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 42,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 29,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 464,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_1_now_tersedia": {
+        "amount": 60,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_now_laku": {
+        "amount": 40,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_now_harga": {
+        "amount": 878,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_1_next_tersedia": {
+        "amount": 60,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 41,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 895,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_3_now_tersedia": {
+        "amount": 54,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_now_laku": {
+        "amount": 36,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_now_harga": {
+        "amount": 1199,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_3_next_tersedia": {
+        "amount": 54,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_next_laku": {
+        "amount": 37,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_next_harga": {
+        "amount": 1223,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "domestik": {
+        "amount": 73,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 27,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "tamu_individu": {
+        "amount": 40,
+        "unit": "%",
+        "period": null
+      },
+      "tamu_keluarga": {
+        "amount": 24,
+        "unit": "%",
+        "period": null
+      },
+      "tamu_kelompok": {
+        "amount": 36,
+        "unit": "%",
+        "period": null
+      },
+      "lama_tinggal": {
+        "amount": 2,
+        "unit": "hari",
+        "period": null
+      },
+      "okupansi": {
         "amount": 74,
         "unit": "%",
         "period": null
       },
-      "termin": {
+      "hunian_real": {
         "choice": 0
       },
-      "hunian_tren": {
+      "hunian_real_naik": {
+        "choices": [
+          0,
+          2
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          0,
+          2
+        ]
+      },
+      "tarif_real": {
         "choice": 1
       },
-      "sewa_tren": {
-        "choice": 1
+      "tarif_eksp": {
+        "choice": 0
       },
-      "penyebab_sewa": {
-        "choice": 2
+      "tarif_eksp_naik": {
+        "choices": [
+          4
+        ]
       },
-      "eksp_sewa_nilai": {
-        "amount": 180,
-        "unit": "Rp ribu/m²/bln",
+      "tujuan_liburan": {
+        "amount": 31,
+        "unit": "%",
         "period": null
       },
-      "eksp_hunian": {
-        "choice": 0
+      "tujuan_bisnis": {
+        "amount": 26,
+        "unit": "%",
+        "period": null
       },
-      "pertimbangan": {
+      "tujuan_dinas_swasta": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_dinas_pemerintah": {
+        "amount": 22,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_transit": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "bintang_terbaik": {
         "choice": 0
       }
     },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   },
   {
-    "survey_key": "ppkom",
-    "key": "r5",
-    "name": "Gedung kantor E",
-    "profile": "CBD, Jakarta Pusat · Cadangan",
+    "survey_key": "ppkom-hotel",
+    "key": "r2",
+    "name": "Datuk Mansur (Hotel Pangeran Riau)",
+    "profile": "Pengelola Hotel Pangeran Riau (fiktif) di Pekanbaru, hotel ; menjawab singkat",
     "channel": "face_to_face",
     "difficulty": 1,
     "behavior": {
-      "reserve": true,
+      "reserve": false,
       "trainee": false
     },
-    "answer_key": {},
+    "answer_key": {
+      "nama": {
+        "text": "Hotel Pangeran Riau"
+      },
+      "alamat": {
+        "text": "Jl. Tuanku Tambusai No. 178, Pekanbaru, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Pekanbaru"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Datuk Mansur"
+      },
+      "cp2": {
+        "text": "Rosmawati"
+      },
+      "cp1_jabatan": {
+        "text": "Sales Manager"
+      },
+      "cp2_jabatan": {
+        "text": "Front Office Manager"
+      },
+      "telp1": {
+        "text": "0761-406786"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-6326-5834"
+      },
+      "hp2": {
+        "text": "0812-7776-1113"
+      },
+      "email1": {
+        "text": "sales@hotelpangeranr.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "kelas": {
+        "choice": 1
+      },
+      "developer": {
+        "text": "PT Riau Properti Riau"
+      },
+      "kategori": {
+        "choice": 0
+      },
+      "th_launching": {
+        "amount": 2007,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2008,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2012,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 11,
+        "unit": "lantai",
+        "period": null
+      },
+      "kamar": {
+        "amount": 174,
+        "unit": "kamar",
+        "period": null
+      },
+      "fasilitas": {
+        "choices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "meeting_buah": {
+        "amount": 4,
+        "unit": "buah",
+        "period": null
+      },
+      "meeting_kapasitas": {
+        "amount": 172,
+        "unit": "orang",
+        "period": null
+      },
+      "ballroom_buah": {
+        "amount": 1,
+        "unit": "buah",
+        "period": null
+      },
+      "ballroom_kapasitas": {
+        "amount": 904,
+        "unit": "orang",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 55,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 34,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "baris": {
+        "choices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "c_0_now_tersedia": {
+        "amount": 72,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 48,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 780,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 72,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 49,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 796,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_1_now_tersedia": {
+        "amount": 48,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_now_laku": {
+        "amount": 32,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_now_harga": {
+        "amount": 702,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_1_next_tersedia": {
+        "amount": 48,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 33,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 716,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_2_now_tersedia": {
+        "amount": 66,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_2_now_laku": {
+        "amount": 44,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_2_now_harga": {
+        "amount": 1216,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_2_next_tersedia": {
+        "amount": 66,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_2_next_laku": {
+        "amount": 45,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_2_next_harga": {
+        "amount": 1240,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_3_now_tersedia": {
+        "amount": 42,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_now_laku": {
+        "amount": 28,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_now_harga": {
+        "amount": 933,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_3_next_tersedia": {
+        "amount": 42,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_next_laku": {
+        "amount": 29,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_next_harga": {
+        "amount": 951,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_4_now_tersedia": {
+        "amount": 60,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_4_now_laku": {
+        "amount": 40,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_4_now_harga": {
+        "amount": 1560,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_4_next_tersedia": {
+        "amount": 60,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_4_next_laku": {
+        "amount": 41,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_4_next_harga": {
+        "amount": 1591,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "domestik": {
+        "amount": 90,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "tamu_individu": {
+        "amount": 44,
+        "unit": "%",
+        "period": null
+      },
+      "tamu_keluarga": {
+        "amount": 26,
+        "unit": "%",
+        "period": null
+      },
+      "tamu_kelompok": {
+        "amount": 30,
+        "unit": "%",
+        "period": null
+      },
+      "lama_tinggal": {
+        "amount": 2.4,
+        "unit": "hari",
+        "period": null
+      },
+      "okupansi": {
+        "amount": 66,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 1
+      },
+      "hunian_eksp": {
+        "choice": 0
+      },
+      "hunian_eksp_naik": {
+        "choices": [
+          1
+        ]
+      },
+      "tarif_real": {
+        "choice": 1
+      },
+      "tarif_eksp": {
+        "choice": 0
+      },
+      "tarif_eksp_naik": {
+        "choices": [
+          0,
+          4
+        ]
+      },
+      "tujuan_liburan": {
+        "amount": 34,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_bisnis": {
+        "amount": 28,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_dinas_swasta": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_dinas_pemerintah": {
+        "amount": 20,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_transit": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "bintang_terbaik": {
+        "choice": 0
+      }
+    },
     "clarifications": {
-      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-hotel",
+    "key": "r3",
+    "name": "Bu Fitriani (Hotel Dumai Pesisir)",
+    "profile": "Pengelola Hotel Dumai Pesisir (fiktif) di Dumai, hotel ; sibuk, menjawab lewat telepon",
+    "channel": "phone",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Hotel Dumai Pesisir"
+      },
+      "alamat": {
+        "text": "Jl. Kaharuddin Nasution No. 77, Dumai, Riau"
+      },
+      "kabkota": {
+        "text": "Kota Dumai"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Fitriani"
+      },
+      "cp2": {
+        "text": "Hendra Siregar"
+      },
+      "cp1_jabatan": {
+        "text": "Sales Manager"
+      },
+      "cp2_jabatan": {
+        "text": "Front Office Manager"
+      },
+      "telp1": {
+        "text": "0761-665323"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7143-1477"
+      },
+      "hp2": {
+        "text": "0812-9684-8936"
+      },
+      "email1": {
+        "text": "sales@hoteldumaipesi.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "kelas": {
+        "choice": 0
+      },
+      "developer": {
+        "text": "PT Pesisir Properti Riau"
+      },
+      "kategori": {
+        "choice": 1
+      },
+      "th_launching": {
+        "amount": 2013,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2008,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2013,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 12,
+        "unit": "lantai",
+        "period": null
+      },
+      "kamar": {
+        "amount": 128,
+        "unit": "kamar",
+        "period": null
+      },
+      "fasilitas": {
+        "choices": [
+          0
+        ]
+      },
+      "meeting_buah": {
+        "amount": 4,
+        "unit": "buah",
+        "period": null
+      },
+      "meeting_kapasitas": {
+        "amount": 162,
+        "unit": "orang",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 53,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 35,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "baris": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "c_0_now_tersedia": {
+        "amount": 60,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 40,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 650,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 60,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 40,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 650,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_1_now_tersedia": {
+        "amount": 78,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_now_laku": {
+        "amount": 52,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_now_harga": {
+        "amount": 1141,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_1_next_tersedia": {
+        "amount": 78,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 52,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 1141,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "domestik": {
+        "amount": 89,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "tamu_individu": {
+        "amount": 41,
+        "unit": "%",
+        "period": null
+      },
+      "tamu_keluarga": {
+        "amount": 28,
+        "unit": "%",
+        "period": null
+      },
+      "tamu_kelompok": {
+        "amount": 31,
+        "unit": "%",
+        "period": null
+      },
+      "lama_tinggal": {
+        "amount": 1.7,
+        "unit": "hari",
+        "period": null
+      },
+      "okupansi": {
+        "amount": 53,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 1
+      },
+      "hunian_eksp": {
+        "choice": 1
+      },
+      "tarif_real": {
+        "choice": 2
+      },
+      "tarif_real_turun": {
+        "choices": [
+          0
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 1
+      },
+      "tujuan_liburan": {
+        "amount": 32,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_bisnis": {
+        "amount": 24,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_dinas_swasta": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_dinas_pemerintah": {
+        "amount": 20,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_transit": {
+        "amount": 14,
+        "unit": "%",
+        "period": null
+      },
+      "bintang_terbaik": {
+        "choice": 0
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "ppkom-hotel",
+    "key": "r4",
+    "name": "Tengku Fadli (Hotel Siak Istana)",
+    "profile": "Pengelola Hotel Siak Istana (fiktif) di Siak, hotel ; teliti dan rinci",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama": {
+        "text": "Hotel Siak Istana"
+      },
+      "alamat": {
+        "text": "Jl. Jenderal Sudirman No. 208, Siak, Riau"
+      },
+      "kabkota": {
+        "text": "Kabupaten Siak"
+      },
+      "provinsi": {
+        "text": "Riau"
+      },
+      "cp1": {
+        "text": "Tengku Fadli"
+      },
+      "cp2": {
+        "text": "Siti Aisyah"
+      },
+      "cp1_jabatan": {
+        "text": "Sales Manager"
+      },
+      "cp2_jabatan": {
+        "text": "Front Office Manager"
+      },
+      "telp1": {
+        "text": "0761-774099"
+      },
+      "telp2": {
+        "text": "-"
+      },
+      "faks": {
+        "text": "-"
+      },
+      "hp1": {
+        "text": "0812-7307-2355"
+      },
+      "hp2": {
+        "text": "0812-9825-3924"
+      },
+      "email1": {
+        "text": "sales@hotelsiakistan.co.id"
+      },
+      "email2": {
+        "text": "-"
+      },
+      "kelas": {
+        "choice": 0
+      },
+      "developer": {
+        "text": "PT Istana Properti Riau"
+      },
+      "kategori": {
+        "choice": 1
+      },
+      "th_launching": {
+        "amount": 2013,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_bangun": {
+        "amount": 2008,
+        "unit": "tahun",
+        "period": null
+      },
+      "th_operasi": {
+        "amount": 2016,
+        "unit": "tahun",
+        "period": null
+      },
+      "lantai": {
+        "amount": 8,
+        "unit": "lantai",
+        "period": null
+      },
+      "kamar": {
+        "amount": 149,
+        "unit": "kamar",
+        "period": null
+      },
+      "fasilitas": {
+        "choices": [
+          0,
+          1
+        ]
+      },
+      "meeting_buah": {
+        "amount": 4,
+        "unit": "buah",
+        "period": null
+      },
+      "meeting_kapasitas": {
+        "amount": 166,
+        "unit": "orang",
+        "period": null
+      },
+      "ballroom_buah": {
+        "amount": 1,
+        "unit": "buah",
+        "period": null
+      },
+      "ballroom_kapasitas": {
+        "amount": 696,
+        "unit": "orang",
+        "period": null
+      },
+      "dana_sendiri": {
+        "amount": 55,
+        "unit": "%",
+        "period": null
+      },
+      "perbankan": {
+        "amount": 34,
+        "unit": "%",
+        "period": null
+      },
+      "dana_lain": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "baris": {
+        "choices": [
+          0,
+          1,
+          3
+        ]
+      },
+      "c_0_now_tersedia": {
+        "amount": 48,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_now_laku": {
+        "amount": 32,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_now_harga": {
+        "amount": 520,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_0_next_tersedia": {
+        "amount": 48,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_next_laku": {
+        "amount": 31,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_0_next_harga": {
+        "amount": 510,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_1_now_tersedia": {
+        "amount": 66,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_now_laku": {
+        "amount": 44,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_now_harga": {
+        "amount": 965,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_1_next_tersedia": {
+        "amount": 66,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_next_laku": {
+        "amount": 43,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_1_next_harga": {
+        "amount": 946,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_3_now_tersedia": {
+        "amount": 60,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_now_laku": {
+        "amount": 40,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_now_harga": {
+        "amount": 1332,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "c_3_next_tersedia": {
+        "amount": 60,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_next_laku": {
+        "amount": 39,
+        "unit": "kamar",
+        "period": null
+      },
+      "c_3_next_harga": {
+        "amount": 1306,
+        "unit": "Rp ribu/malam",
+        "period": null
+      },
+      "domestik": {
+        "amount": 90,
+        "unit": "%",
+        "period": null
+      },
+      "asing": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "negara_a": {
+        "text": "Malaysia"
+      },
+      "negara_b": {
+        "text": "Singapura"
+      },
+      "negara_c": {
+        "text": "-"
+      },
+      "tamu_individu": {
+        "amount": 49,
+        "unit": "%",
+        "period": null
+      },
+      "tamu_keluarga": {
+        "amount": 28,
+        "unit": "%",
+        "period": null
+      },
+      "tamu_kelompok": {
+        "amount": 23,
+        "unit": "%",
+        "period": null
+      },
+      "lama_tinggal": {
+        "amount": 1.9,
+        "unit": "hari",
+        "period": null
+      },
+      "okupansi": {
+        "amount": 63,
+        "unit": "%",
+        "period": null
+      },
+      "hunian_real": {
+        "choice": 0
+      },
+      "hunian_real_naik": {
+        "choices": [
+          0
+        ]
+      },
+      "hunian_eksp": {
+        "choice": 2
+      },
+      "hunian_eksp_turun": {
+        "choices": [
+          4,
+          5
+        ]
+      },
+      "tarif_real": {
+        "choice": 0
+      },
+      "tarif_real_naik": {
+        "choices": [
+          0,
+          3
+        ]
+      },
+      "tarif_eksp": {
+        "choice": 2
+      },
+      "tarif_eksp_turun": {
+        "choices": [
+          1,
+          2
+        ]
+      },
+      "tujuan_liburan": {
+        "amount": 36,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_bisnis": {
+        "amount": 29,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_dinas_swasta": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_dinas_pemerintah": {
+        "amount": 17,
+        "unit": "%",
+        "period": null
+      },
+      "tujuan_transit": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      },
+      "bintang_terbaik": {
+        "choice": 0
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
     }
   }
 ]

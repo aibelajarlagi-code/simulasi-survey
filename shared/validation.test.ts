@@ -22,22 +22,30 @@ import {
 type Seed = {
   survey_key: string;
   meta: InstrumentMeta;
-  questions: (QuestionRow & { prior_value: Record<string, number[]> })[];
+  questions: (QuestionRow & { prior_value: Record<string, number[]>; text_verbatim: string })[];
 };
 const ALL = [...pasar, ...usaha, ...properti] as unknown as Seed[];
 
 function setup(survey: string, persona = 'r1', peers: Record<string, number[]> = {}) {
   const ins = ALL.find((i) => i.survey_key === survey)!;
   const questions = ins.questions.map(toQuestion);
-  const history = Object.fromEntries(ins.questions.map((q) => [q.key, q.prior_value[persona] ?? []]));
+  // Personas only sell (or own) some rows; for engine tests a row the persona lacks borrows another persona's
+  // history, so every row can be checked against a previous value.
+  const history = Object.fromEntries(
+    ins.questions.map((q) => [
+      q.key,
+      q.prior_value[persona] ?? Object.values(q.prior_value).find((h) => h.length) ?? [],
+    ]),
+  );
   const ctx = buildContext({ questions, meta: ins.meta, history, peers });
   const q = (key: string) => questions.find((x) => x.key === key)!;
   const prior = (key: string) => history[key][history[key].length - 1];
   return { ctx, q, prior };
 }
 
-// Engine tests use a generated persona with full history; r1 and r2 follow the actor cards (keputusan 4 Nov).
 const TRAD = 'r4';
+/** A price about 22% above last period: past the event threshold (20%), as a rounded market price. */
+const jump = (p: number) => Math.round((p * 1.22) / 500) * 500;
 
 const codes = (issues: Issue[]) => issues.map((i) => i.code);
 
@@ -56,8 +64,9 @@ describe('parseAmount', () => {
 describe('harga (PIHPS Tradisional)', () => {
   it('lonjakan di luar pola fluktuasi wajib alasan, tanpa tiga konfirmasi (khusus properti)', () => {
     const { ctx, q, prior } = setup('pihps-trad', TRAD);
-    expect(prior('cabai_rawit')).toBe(37000);
-    const issues = checkAll(ctx, { cabai_rawit: { amount: 45000, unit: 'kg', period: 'hari ini' } }).cabai_rawit;
+    const issues = checkAll(ctx, {
+      cabai_rawit: { amount: jump(prior('cabai_rawit')), unit: 'kg', period: 'hari ini' },
+    }).cabai_rawit;
     expect(codes(issues)).toContain('change');
     expect(needsReason(issues)).toBe(true);
     expect(needsConfirm(q('cabai_rawit'), issues)).toBe(false);
@@ -115,7 +124,8 @@ describe('harga (PIHPS Tradisional)', () => {
   });
 
   it('berbeda jauh dari median responden lain ditandai', () => {
-    const { ctx, prior } = setup('pihps-trad', TRAD, { telur: [29000, 29500, 30000] });
+    const p = setup('pihps-trad', TRAD).prior('telur');
+    const { ctx, prior } = setup('pihps-trad', TRAD, { telur: [p * 0.98, p, p * 1.02] });
     const res = checkAll(ctx, { telur: { amount: prior('telur') * 1.45, unit: 'kg', period: 'hari ini' } });
     expect(codes(res.telur)).toContain('peer');
   });
@@ -123,8 +133,12 @@ describe('harga (PIHPS Tradisional)', () => {
 
 describe('aturan khusus survei', () => {
   it('SPH: setiap perubahan harga wajib alasan, tanpa tiga konfirmasi bila di bawah ambang', () => {
-    const { ctx, q, prior } = setup('sph');
-    const res = checkAll(ctx, { gula: { amount: prior('gula') + 100, unit: 'kg', period: 'minggu ini' } }).gula;
+    const { ctx, q, prior } = setup('sph', 'r2');
+    // Rows are asked only for the commodity groups the trader sells (komoditas 30 = gula pasir).
+    const res = checkAll(ctx, {
+      komoditas: { choices: [30] },
+      gula: { amount: prior('gula') + 100, unit: 'kg', period: 'minggu ini' },
+    }).gula;
     expect(codes(res)).toEqual(['any']);
     expect(needsReason(res)).toBe(true);
     expect(needsConfirm(q('gula'), res)).toBe(false);
@@ -132,8 +146,9 @@ describe('aturan khusus survei', () => {
 
   it('SHPR Primer: ambang TOR naik >12% atau turun >1% qtq', () => {
     const { ctx, prior } = setup('shpr-primer');
-    const p = prior('harga_kecil');
-    const at = (x: number) => codes(checkAll(ctx, { harga_kecil: { amount: x, period: 'triwulan ini' } }).harga_kecil);
+    const p = prior('t1_tunai_harga');
+    const at = (x: number) =>
+      codes(checkAll(ctx, { t1_tunai_harga: { amount: x, period: 'triwulan ini' } }).t1_tunai_harga);
     expect(at(p * 0.98)).toContain('tor');
     expect(at(p * 1.05)).not.toContain('tor');
     expect(at(p * 1.15)).toContain('tor');
@@ -141,22 +156,24 @@ describe('aturan khusus survei', () => {
 
   it('properti: harga di luar ambang wajib tiga konfirmasi (diskon, bonus, spesifikasi)', () => {
     for (const [survey, key] of [
-      ['shpr-primer', 'harga_kecil'],
-      ['shpr-sekunder', 'harga_transaksi'],
-      ['ppkom', 'sewa'],
+      ['shpr-primer', 't1_kpr_harga'],
+      ['ppkom-perkantoran', 'c_1_now_harga'],
+      ['ppkom-hotel', 'c_0_now_harga'],
     ] as const) {
       const { ctx, q, prior } = setup(survey);
-      const issues = checkAll(ctx, { [key]: { amount: prior(key) * 1.2, period: ctx.currentPeriod } })[key];
+      // PPKom tables are asked only for the rows (floors, room types) the property has.
+      const rows = { baris: { choices: [0, 1] } };
+      const issues = checkAll(ctx, { ...rows, [key]: { amount: prior(key) * 1.2, period: ctx.currentPeriod } })[key];
       expect(needsConfirm(q(key), issues), survey).toBe(true);
-      const calm = checkAll(ctx, { [key]: { amount: prior(key), period: ctx.currentPeriod } })[key];
+      const calm = checkAll(ctx, { ...rows, [key]: { amount: prior(key), period: ctx.currentPeriod } })[key];
       expect(needsConfirm(q(key), calm), survey).toBe(false);
     }
     // Other property numbers (units sold) are not prices: no confirmations.
     const { ctx, q, prior } = setup('shpr-primer');
     const sold = checkAll(ctx, {
-      unit_terjual: { amount: prior('unit_terjual') * 3, period: ctx.currentPeriod },
-    }).unit_terjual;
-    expect(needsConfirm(q('unit_terjual'), sold)).toBe(false);
+      t1_kpr_unit: { amount: prior('t1_kpr_unit') * 3, period: ctx.currentPeriod },
+    }).t1_kpr_unit;
+    expect(needsConfirm(q('t1_kpr_unit'), sold)).toBe(false);
   });
 
   it('SK: proporsi wajib berjumlah 100%, dan bukan survei panel', () => {
@@ -199,11 +216,9 @@ describe('aturan khusus survei', () => {
     expect(per('omzet_jan', 'Oktober 2026')).toEqual([]);
     expect(per('omzet_feb', 'November 2026')).toEqual([]);
     expect(per('omzet_feb', 'Oktober 2026')[0].params).toEqual({ got: 'Oktober 2026', want: 'November 2026' });
-    const q = ctx.questions.find((x) => x.key === 'eksp_harga_12')!;
-    expect(checkRefMonth(q, { choice: 0, month: 'November 2027' })[0].params).toEqual({
-      got: 'November 2027',
-      want: 'Oktober 2027',
-    });
+    // The 2026 questionnaire names the comparison months in the question itself.
+    const spe = ALL.find((i) => i.survey_key === 'spe')!;
+    expect(spe.questions.find((x) => x.key === 'eksp_harga_12')!.text_verbatim).toContain('Oktober 2027');
   });
 
   it('perbandingan antarresponden hanya untuk harga barang, dan rentang pasokan memuat angka kartu', () => {
@@ -244,7 +259,7 @@ describe('aturan khusus survei', () => {
   });
 
   it('SKDU: pertanyaan tersembunyi tidak wajib dan tidak diperiksa', () => {
-    const { ctx } = setup('skdu');
+    const { ctx } = setup('skdu-industri');
     const opts = { needsEvidence: false, hasEvidence: false };
     expect(problems(ctx, { rencana_naik: { choice: 0 } }, opts).missing).not.toContain('rencana_naik_pct');
     expect(problems(ctx, { rencana_naik: { choice: 1 } }, opts).missing).toContain('rencana_naik_pct');
@@ -262,12 +277,14 @@ describe('aturan khusus survei', () => {
 describe('problems', () => {
   it('menghitung yang belum lengkap, termasuk bukti rekaman untuk telepon/online', () => {
     const { ctx } = setup('pihps-trad', TRAD);
+    const { prior } = setup('pihps-trad', TRAD);
     const p = problems(
       ctx,
-      { cabai_rawit: { amount: 45000, unit: 'kg', period: 'hari ini' } },
+      { cabai_rawit: { amount: jump(prior('cabai_rawit')), unit: 'kg', period: 'hari ini' } },
       { needsEvidence: true, hasEvidence: false },
     );
-    expect(p.missing).toHaveLength(20);
+    expect(p.missing).toHaveLength(ctx.questions.length - 1);
+    expect(p.missing).toContain('nama_pasar');
     expect(p.reason).toEqual(['cabai_rawit']);
     expect(p.confirm).toEqual([]);
     expect(p.evidence).toBe(true);
@@ -277,7 +294,10 @@ describe('problems', () => {
     const { ctx, prior } = setup('pihps-trad', TRAD);
     const answers: Answers = {};
     for (const q of ctx.questions) {
-      if (q.answerType === 'text') continue;
+      if (q.answerType === 'text') {
+        answers[q.key] = { text: 'Pasar Cik Puan' };
+        continue;
+      }
       answers[q.key] = {
         amount: prior(q.key) + (q.key === 'gula' ? 100 : 0),
         unit: q.unitRule.std,
@@ -286,7 +306,7 @@ describe('problems', () => {
       };
     }
     answers.cabai_rawit = {
-      amount: 45000,
+      amount: jump(prior('cabai_rawit')),
       unit: 'kg',
       period: 'hari ini',
       reason: 'Pasokan berkurang',

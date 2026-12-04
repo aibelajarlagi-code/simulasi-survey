@@ -42,11 +42,11 @@ describe('Beranda Tim', () => {
       rounds: 3,
       myRole: 'respondent',
       enumerator: { name: 'Bunga H.' },
-      respondent: { name: 'Cahyo O.', persona: 'Pedagang C' },
+      respondent: { name: 'Cahyo O.', persona: 'Bu Lina' },
       observers: [{ name: 'Andi A.' }],
       interview: null,
     });
-    expect(res.myPersonas).toEqual({ 1: 'Pedagang C', 2: 'Bu Sari' });
+    expect(res.myPersonas).toEqual({ 1: 'Bu Lina', 2: 'Bu Yusnita' });
     expect(res.members.map((m: { seat: number }) => m.seat)).toEqual([1, 2, 3]);
     const roles = [];
     for (const n of [1, 2]) roles.push((await api('/home', { token: await joinAs(TEAM_A, n) })).json.round.myRole);

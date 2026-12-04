@@ -1,6 +1,6 @@
 // Wawancara per ronde. Kriteria: enumerator ronde itu menyelesaikan wawancaranya, versi `entry` tercatat.
 // Persona tim 1 (seed): kursi 1 r1/r4, kursi 2 r2/r3, kursi 3 r3/r1. Sesi 2 ronde 2: kursi 2 mewawancarai
-// kursi 3 yang memerankan r1 (Bu Sari).
+// kursi 3 yang memerankan r1 (Bu Yusnita).
 import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
 import { api, calmAnswers, joinAs, staff, TEAM_A, TEAM_B } from './helpers';
@@ -81,7 +81,7 @@ describe('memulai wawancara', () => {
       canStart: true,
       enumerator: { name: 'Andi A.' },
       respondent: { name: 'Bunga H.' },
-      persona: { name: 'Pak Joko' },
+      persona: { name: 'Pak Azwar' },
     });
     expect(slots.filter((x) => x.canStart)).toHaveLength(1);
     const other = await api('/interviews', { token: await joinAs(TEAM_A, 2) });
@@ -100,7 +100,7 @@ describe('memulai wawancara', () => {
     expect(again.json.id).toBe(first.id);
     const iv = await load(first.token, first.id);
     expect(iv.interview).toMatchObject({ session: 1, round: 1, respondent: 'Bunga H.' });
-    expect(iv.persona.name).toBe('Pak Joko');
+    expect(iv.persona.name).toBe('Pak Azwar');
   });
 
   it('ronde berikutnya: wawancara lama tetap bisa diselesaikan; triad istirahat di ronde 4', async () => {
@@ -127,13 +127,14 @@ describe('isi wawancara', () => {
     await setPhase('session2', 2);
     const { token, id } = await start(TEAM_A, 2);
     const iv = await load(token, id);
-    expect(iv.questions).toHaveLength(21);
-    expect(iv.questions[0]).toMatchObject({
+    expect(iv.questions).toHaveLength(24);
+    // The identity items (market, trader, address) come first, then the commodity rows.
+    expect(iv.questions[3]).toMatchObject({
       key: 'beras_medium',
       answerType: 'price',
       text: expect.stringContaining('beras kualitas medium I'),
     });
-    expect(iv.questions.find((q: Q) => q.key === 'cabai_rawit').history.at(-1)).toBe(46000);
+    expect(iv.questions.find((q: Q) => q.key === 'cabai_rawit').history.at(-1)).toBe(35500);
     expect(iv.instrument).toMatchObject({ currentPeriod: 'hari ini', priceThreshold: 0.2 });
     expect(iv.interview.canEdit).toBe(true);
     expect((await load(await joinAs(TEAM_A, 3), id)).interview.canEdit).toBe(false);
@@ -164,7 +165,7 @@ describe('mengirim wawancara', () => {
     const { token, id } = await start(TEAM_A, 2);
     const res = await api(`/interviews/${id}/submit`, { token, method: 'POST' });
     expect(res.status).toBe(400);
-    expect(res.json.problems.missing).toHaveLength(21);
+    expect(res.json.problems.missing).toHaveLength(24);
   });
 
   it('wawancara selesai dan setiap jawaban tercatat sebagai versi entry', async () => {
@@ -180,7 +181,7 @@ describe('mengirim wawancara', () => {
     expect(res.status, res.text).toBe(200);
 
     const records = await recordsOf(id);
-    expect(records).toHaveLength(21);
+    expect(records).toHaveLength(24);
     for (const r of records)
       expect(r).toMatchObject({
         version_no: 1,
@@ -194,7 +195,7 @@ describe('mengirim wawancara', () => {
     expect((await api(`/interviews/${id}/draft`, { token, method: 'PUT', body: {} })).status).toBe(409);
     expect((await api(`/interviews/${id}/submit`, { token, method: 'POST' })).status).toBe(409);
     const home = await api('/home', { token });
-    expect(home.json.activity.map((a: { text: string }) => a.text)).toContain('menyelesaikan wawancara Bu Sari');
+    expect(home.json.activity.map((a: { text: string }) => a.text)).toContain('menyelesaikan wawancara Bu Yusnita');
   });
 
   it('skip logic: jawaban pada cabang yang tidak dilalui tidak tercatat', async () => {
@@ -272,7 +273,8 @@ describe('mengirim wawancara', () => {
     }
     await setPhase('session2', 2);
     const { token, id } = await start(TEAM_A, 2);
-    expect((await load(token, id)).peers.telur).toHaveLength(1);
+    // r3 (session 2 round 1) and r1 (round 2) both sell cabai rawit.
+    expect((await load(token, id)).peers.cabai_rawit).toHaveLength(1);
   });
 });
 

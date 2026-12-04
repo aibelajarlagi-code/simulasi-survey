@@ -22,10 +22,10 @@ describe('seed', () => {
     for (const r of results) expect(r.roles).toBe('enumerator,enumerator,enumerator');
   });
 
-  it('memuat 10 instrumen dengan pertanyaan, persona, dan riwayat periode lalu', async () => {
-    expect(await count('SELECT COUNT(*) AS n FROM instruments')).toBe(10);
-    expect(await count('SELECT COUNT(DISTINCT instrument_id) AS n FROM questions')).toBe(10);
-    expect(await count('SELECT COUNT(DISTINCT instrument_id) AS n FROM personas')).toBe(10);
+  it('memuat 24 instrumen dengan pertanyaan, persona, dan riwayat periode lalu', async () => {
+    expect(await count('SELECT COUNT(*) AS n FROM instruments')).toBe(24);
+    expect(await count('SELECT COUNT(DISTINCT instrument_id) AS n FROM questions')).toBe(24);
+    expect(await count('SELECT COUNT(DISTINCT instrument_id) AS n FROM personas')).toBe(24);
     const q = await env.DB.prepare(
       "SELECT prior_value, answer_type FROM questions WHERE id = 'q_pihps-trad_cabai_rawit'",
     ).first<{ prior_value: string; answer_type: string }>();

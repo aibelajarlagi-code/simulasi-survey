@@ -38,9 +38,9 @@ describe('cadangan kertas', () => {
     const pihps = res.json.surveys.find((s: { key: string }) => s.key === 'pihps-trad');
     expect(pihps.teams).toEqual(['Tim 1']);
     expect(pihps.questions[0]).toHaveProperty('text');
-    // Pak Joko sells rice (Bu Sari does not), so the first question has an answer and a previous value.
-    const joko = pihps.personas.find((p: { name: string }) => p.name === 'Pak Joko');
-    expect(joko.answerKey).toHaveProperty(pihps.questions[0].key);
-    expect(joko.prior[pihps.questions[0].key]).toEqual(expect.any(Number));
+    // Pak Azwar sells rice (Bu Yusnita does not), so the rice row has an answer and a previous value.
+    const azwar = pihps.personas.find((p: { name: string }) => p.name === 'Pak Azwar');
+    expect(azwar.answerKey).toHaveProperty('beras_medium');
+    expect(azwar.prior.beras_medium).toEqual(expect.any(Number));
   });
 });

@@ -53,9 +53,11 @@ export function calmAnswers(questions: SeedQuestion[], period: string) {
   const answers: Record<string, Record<string, unknown>> = {};
   for (const q of questions) {
     const prev = q.history[q.history.length - 1];
-    if (q.answerType === 'text') continue;
+    // Identity and other free text: any non-empty text.
+    if (q.answerType === 'text') answers[q.key] = { text: 'Isian latihan' };
+    else if (q.answerType === 'multi_choice') answers[q.key] = { choices: [0] };
     // SK: the comparison month must be picked (any month passes the enumerator-side check).
-    if (q.answerType === 'choice' || q.answerType === 'scale5')
+    else if (q.answerType === 'choice' || q.answerType === 'scale5')
       answers[q.key] = { choice: prev ?? 0, ...(q.validation?.askMonth ? { month: 'Mei 2026' } : {}) };
     // Without history (a commodity the actor does not sell): "tidak tersedia".
     else if (prev == null) answers[q.key] = { na: true };
