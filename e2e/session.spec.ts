@@ -1,5 +1,5 @@
 // E2E: satu triad masuk, menjalani tiga ronde Sesi 1 dengan peran bergiliran, dan hasilnya tampil di panel.
-// Responden membuka panduan persona; di Sesi 2 layar panduannya mengikuti pertanyaan yang dibuka enumerator.
+// Observer mengisi form observasi; responden membuka panduan persona; di Sesi 2 layar panduannya mengikuti pertanyaan yang dibuka enumerator.
 // Jawaban wawancara diisi lewat API simpan-draf (sama seperti simpan otomatis aplikasi); semua langkah lain lewat layar.
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { id } from '../src/i18n/id';
@@ -115,6 +115,11 @@ test('satu triad: tiga ronde Sesi 1 bergiliran, lalu panduan responden mengikuti
     await expect(respondent.getByTestId('guide-answer')).not.toBeEmpty();
     await observer.goto('/beranda');
     await expect(observer.getByText(`${id.home.yourRole}: ${id.roundRoles.observer}`)).toBeVisible();
+    // The observer's sheet, opened before the enumerator starts; saved automatically.
+    await observer.getByRole('button', { name: id.observation.open }).click();
+    await expect(observer.getByText(id.observation.ivStatus.not_started)).toBeVisible();
+    await observer.getByText(id.observation.marks.ya, { exact: true }).first().click();
+    await expect(observer.getByText(id.observation.saved).first()).toBeVisible();
 
     await enumerator.goto('/beranda');
     await expect(enumerator.getByText(`${id.home.yourRole}: ${id.roundRoles.enumerator}`)).toBeVisible();
