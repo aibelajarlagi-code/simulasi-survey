@@ -13,14 +13,10 @@ const facts: ScoreFacts = {
     { id: 'p3', teamId: 't2', name: 'Cahyo', partner: 'BPS', role: 'enumerator' },
   ],
   answers: [
-    // Andi: 1/2 on paper, 2/2 in the app.
-    { teamId: 't1', enumeratorId: 'p1', session: 1, correct: true },
-    { teamId: 't1', enumeratorId: 'p1', session: 1, correct: false },
-    { teamId: 't1', enumeratorId: 'p1', session: 2, correct: true },
-    { teamId: 't1', enumeratorId: 'p1', session: 2, correct: true },
-    // Cahyo: 2/2 in session 1.
-    { teamId: 't2', enumeratorId: 'p3', session: 1, correct: true },
-    { teamId: 't2', enumeratorId: 'p3', session: 1, correct: true },
+    // Andi: 1/2 on paper, 2/2 in the app. Cahyo: 2/2 in session 1.
+    { teamId: 't1', enumeratorId: 'p1', session: 1, correct: 1, total: 2 },
+    { teamId: 't1', enumeratorId: 'p1', session: 2, correct: 2, total: 2 },
+    { teamId: 't2', enumeratorId: 'p3', session: 1, correct: 2, total: 2 },
   ],
   observations: [
     { teamId: 't1', enumeratorId: 'p1', session: 1, avg: 0.5 },

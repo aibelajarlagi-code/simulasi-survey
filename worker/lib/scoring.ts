@@ -1,6 +1,5 @@
 // Penilaian. Data dimuat sekali per permintaan lalu dihitung oleh fungsi murni di bawah,
 // sehingga rumus bisa diuji tanpa database.
-import { toQuestion, type QuestionRow } from '../../shared/instrument';
 import { isChoice, isEmpty, normalize, type Answer, type Question } from '../../shared/validation';
 
 export const COMPONENTS = ['accuracy', 'probing'] as const;
@@ -46,8 +45,8 @@ export function isCorrect(q: Question, key: Answer, a: Answer | undefined, curre
 export interface ScoreFacts {
   teams: { id: string; code: string; name: string; survey: string }[];
   participants: { id: string; teamId: string; name: string; partner: string | null; role: string }[];
-  /** One row per keyed question in a submitted interview. */
-  answers: { teamId: string; enumeratorId: string; session: number; correct: boolean }[];
+  /** One row per submitted interview: keyed answers that were right, and keyed answers scored. */
+  answers: { teamId: string; enumeratorId: string; session: number; correct: number; total: number }[];
   /** Share (0-1) of applicable indicators marked Ya in one observation. */
   observations: { teamId: string; enumeratorId: string; session: number; avg: number }[];
 }
@@ -107,13 +106,33 @@ export interface Award {
   winners: { id: string; name: string; partner: string | null; team: string }[];
 }
 
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+
+/** Right and scored answers of one interview: every keyed question except free text. Stored when it is sent. */
+export function tally(
+  qs: Question[],
+  key: Record<string, Answer | undefined>,
+  recorded: Record<string, Answer | undefined>,
+  period: string,
+) {
+  let correct = 0;
+  let total = 0;
+  for (const [k, want] of Object.entries(key)) {
+    const q = qs.find((x) => x.key === k);
+    if (!q || !want || q.answerType === 'text') continue;
+    total++;
+    if (isCorrect(q, want, recorded[k], period)) correct++;
+  }
+  return { correct, total };
+}
+
 function scoresOf(f: ScoreFacts, enumeratorId: string, session?: number): Scores {
   const own = f.answers.filter((a) => a.enumeratorId === enumeratorId && (session == null || a.session === session));
   const obs = f.observations.filter(
     (o) => o.enumeratorId === enumeratorId && (session == null || o.session === session),
   );
   return {
-    accuracy: ratio(own.filter((a) => a.correct).length, own.length),
+    accuracy: ratio(sum(own.map((a) => a.correct)), sum(own.map((a) => a.total))),
     probing: avg(obs.map((o) => o.avg)),
   };
 }
@@ -164,8 +183,8 @@ export function computeScores(f: ScoreFacts, weights: Weights) {
       sessions: { 1: scoresOf(f, p.id, 1), 2: scoresOf(f, p.id, 2) },
       total: weightedTotal(scores, weights),
       detail: {
-        answers: own.length,
-        correct: own.filter((a) => a.correct).length,
+        answers: sum(own.map((a) => a.total)),
+        correct: sum(own.map((a) => a.correct)),
         observations: f.observations.filter((o) => o.enumeratorId === p.id).length,
       },
     };
@@ -202,15 +221,18 @@ interface Row {
   [k: string]: unknown;
 }
 
-/** Loads everything the formulas need for an event, or for one team when `teamId` is given. One batch of reads. */
+/**
+ * Loads what the formulas need for an event, or for one team when `teamId` is given. One batch of light reads:
+ * per-interview and per-sheet scores are stored when the data comes in (tally, observationShare), so this stays
+ * well under the free plan's CPU limit with a full event.
+ */
 export async function loadScoreFacts(db: D1Database, eventId: string, teamId: string | null = null) {
   const scope = 't.event_id = ? AND (? IS NULL OR t.id = ?)';
   const b = <T extends D1PreparedStatement>(s: T) => s.bind(eventId, teamId, teamId);
   const res = await db.batch([
     b(
       db.prepare(
-        `SELECT t.id, t.code, t.name, i.title AS survey, i.meta FROM teams t
-         JOIN clusters c ON c.id = t.cluster_id LEFT JOIN instruments i ON i.id = t.instrument_id
+        `SELECT t.id, t.code, t.name, i.title AS survey FROM teams t LEFT JOIN instruments i ON i.id = t.instrument_id
          WHERE ${scope} ORDER BY CAST(SUBSTR(t.name, 5) AS INTEGER)`,
       ),
     ),
@@ -222,70 +244,20 @@ export async function loadScoreFacts(db: D1Database, eventId: string, teamId: st
     ),
     b(
       db.prepare(
-        `SELECT i.id, i.team_id, i.enumerator_id, i.session, pe.instrument_id, pe.answer_key FROM interviews i
-         JOIN teams t ON t.id = i.team_id JOIN personas pe ON pe.id = i.persona_id
-         WHERE ${scope} AND i.status = 'submitted'`,
+        `SELECT i.team_id, i.enumerator_id, i.session, i.score_correct, i.score_answers FROM interviews i
+         JOIN teams t ON t.id = i.team_id WHERE ${scope} AND i.status = 'submitted' AND i.score_answers IS NOT NULL`,
       ),
     ),
     b(
       db.prepare(
-        `SELECT r.interview_id, q.key, v.value FROM records r JOIN interviews i ON i.id = r.interview_id
-         JOIN teams t ON t.id = i.team_id JOIN questions q ON q.id = r.question_id
-         JOIN record_versions v ON v.id = r.current_version_id
-         WHERE ${scope} AND i.status = 'submitted'`,
-      ),
-    ),
-    b(
-      db.prepare(
-        `SELECT q.* FROM questions q WHERE q.instrument_id IN
-         (SELECT pe.instrument_id FROM interviews i JOIN teams t ON t.id = i.team_id JOIN personas pe ON pe.id = i.persona_id WHERE ${scope})`,
-      ),
-    ),
-    b(
-      db.prepare(
-        `SELECT i.team_id, i.enumerator_id, i.session, o.indicator_scores FROM observations o
+        `SELECT i.team_id, i.enumerator_id, i.session, o.share FROM observations o
          JOIN interviews i ON i.id = o.interview_id JOIN teams t ON t.id = i.team_id
-         WHERE ${scope} AND i.status != 'draft'`,
+         WHERE ${scope} AND i.status != 'draft' AND o.share IS NOT NULL`,
       ),
     ),
     db.prepare('SELECT settings FROM events WHERE id = ?').bind(eventId),
   ]);
-  const [teamRows, people, ivs, recs, qrows, obs, ev] = res.map((r) => r.results as Row[]);
-
-  const periodOf = new Map<string, string>();
-  for (const t of teamRows)
-    periodOf.set(
-      t.id as string,
-      (JSON.parse((t.meta as string) ?? '{}') as { current_label?: string }).current_label ?? '',
-    );
-
-  const questions = new Map<string, Question>();
-  for (const q of qrows) questions.set(`${q.instrument_id}:${q.key}`, toQuestion(q as unknown as QuestionRow));
-
-  const recordsOf = new Map<string, Map<string, Answer>>();
-  for (const r of recs) {
-    const id = r.interview_id as string;
-    if (!recordsOf.has(id)) recordsOf.set(id, new Map());
-    recordsOf.get(id)!.set(r.key as string, JSON.parse(r.value as string) as Answer);
-  }
-
-  const answers: ScoreFacts['answers'] = [];
-  for (const iv of ivs) {
-    const key = JSON.parse(iv.answer_key as string) as Record<string, Answer>;
-    const values = recordsOf.get(iv.id as string) ?? new Map<string, Answer>();
-    const period = periodOf.get(iv.team_id as string) ?? '';
-    for (const [qKey, k] of Object.entries(key)) {
-      const q = questions.get(`${iv.instrument_id}:${qKey}`);
-      if (!q || q.answerType === 'text') continue;
-      answers.push({
-        teamId: iv.team_id as string,
-        enumeratorId: iv.enumerator_id as string,
-        session: iv.session as number,
-        correct: isCorrect(q, k, values.get(qKey), period),
-      });
-    }
-  }
-
+  const [teamRows, people, ivs, obs, ev] = res.map((r) => r.results as Row[]);
   const facts: ScoreFacts = {
     teams: teamRows.map((t) => ({
       id: t.id as string,
@@ -300,20 +272,19 @@ export async function loadScoreFacts(db: D1Database, eventId: string, teamId: st
       partner: (p.partner_name as string | null) ?? null,
       role: p.role as string,
     })),
-    answers,
-    observations: obs.flatMap((o) => {
-      const a = observationShare(o.indicator_scores as string);
-      return a == null
-        ? []
-        : [
-            {
-              teamId: o.team_id as string,
-              enumeratorId: o.enumerator_id as string,
-              session: o.session as number,
-              avg: a,
-            },
-          ];
-    }),
+    answers: ivs.map((i) => ({
+      teamId: i.team_id as string,
+      enumeratorId: i.enumerator_id as string,
+      session: i.session as number,
+      correct: i.score_correct as number,
+      total: i.score_answers as number,
+    })),
+    observations: obs.map((o) => ({
+      teamId: o.team_id as string,
+      enumeratorId: o.enumerator_id as string,
+      session: o.session as number,
+      avg: o.share as number,
+    })),
   };
   const settings = JSON.parse((ev[0]?.settings as string) ?? '{}') as { scoring_weights?: Weights };
   return { facts, weights: settings.scoring_weights ?? {} };

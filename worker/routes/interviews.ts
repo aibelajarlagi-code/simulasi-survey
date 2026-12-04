@@ -14,6 +14,7 @@ import {
   isShown,
 } from '../../shared/validation';
 import { assertTeamAccess, viewedTeam } from '../lib/access';
+import { tally } from '../lib/scoring';
 import { loadGroup, schedule, slotOf } from '../lib/rounds';
 import { assertInterviewsOpen, interviewsOpen } from '../lib/stages';
 import type { AppEnv, Phase } from '../lib/types';
@@ -418,6 +419,7 @@ interviews.post('/interviews/:id/submit', async (c) => {
 
   const db = c.env.DB;
   const statements: D1PreparedStatement[] = [];
+  const recorded: Answers = {};
   qs.forEach((q, i) => {
     const a = answers[q.key];
     // Questions skipped by the skip logic are not recorded, even if answered before the path changed.
@@ -425,6 +427,7 @@ interviews.post('/interviews/:id/submit', async (c) => {
     const value: Answer = { ...a };
     delete value.raw;
     if (needsReason(issues[q.key])) value.confirmed_anomaly = true;
+    recorded[q.key] = value;
     const recordId = crypto.randomUUID();
     const versionId = crypto.randomUUID();
     statements.push(
@@ -445,12 +448,19 @@ interviews.post('/interviews/:id/submit', async (c) => {
         .bind(crypto.randomUUID(), iv.id, draft.evidenceNote || 'Rekaman ditandai tersedia oleh enumerator'),
     );
   }
+  // The score of this interview, stored now so the dashboard only adds numbers. The key never leaves the server.
+  const key = await db
+    .prepare('SELECT answer_key FROM personas WHERE id = ?')
+    .bind(iv.persona_id)
+    .first<{ answer_key: string }>();
+  const score = tally(qs, JSON.parse(key!.answer_key) as Answers, recorded, ctx.currentPeriod);
   statements.push(
     db
       .prepare(
-        "UPDATE interviews SET status = 'submitted', submitted_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), quality_flags = ? WHERE id = ? AND status = 'in_progress'",
+        `UPDATE interviews SET status = 'submitted', submitted_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), quality_flags = ?,
+           score_correct = ?, score_answers = ? WHERE id = ? AND status = 'in_progress'`,
       )
-      .bind(JSON.stringify(draft.flags ?? []), iv.id),
+      .bind(JSON.stringify(draft.flags ?? []), score.correct, score.total, iv.id),
     activity(c, iv.team_id, `menyelesaikan wawancara ${persona.name}`),
   );
   await db.batch(statements);

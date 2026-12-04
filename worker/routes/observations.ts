@@ -5,6 +5,7 @@ import { Hono, type Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { assertTeamAccess, requireRole, viewedTeam } from '../lib/access';
 import { loadGroup, schedule, slotInterview, type GroupState, type Slot } from '../lib/rounds';
+import { observationShare } from '../lib/scoring';
 import type { AppEnv } from '../lib/types';
 
 const observations = new Hono<AppEnv>();
@@ -68,10 +69,11 @@ async function saveSheet(db: D1Database, interviewId: string, observerId: string
   const count = (v: unknown) => (Number.isInteger(v) && (v as number) >= 0 ? Math.min(v as number, 99) : 0);
   await db
     .prepare(
-      `INSERT INTO observations (id, interview_id, observer_id, indicator_scores, leading_questions, neutral_probes, notes)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO observations (id, interview_id, observer_id, indicator_scores, leading_questions, neutral_probes, notes, share)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (interview_id, observer_id) DO UPDATE SET indicator_scores = excluded.indicator_scores,
-         leading_questions = excluded.leading_questions, neutral_probes = excluded.neutral_probes, notes = excluded.notes`,
+         leading_questions = excluded.leading_questions, neutral_probes = excluded.neutral_probes, notes = excluded.notes,
+         share = excluded.share`,
     )
     .bind(
       crypto.randomUUID(),
@@ -81,6 +83,8 @@ async function saveSheet(db: D1Database, interviewId: string, observerId: string
       count(body.leading),
       count(body.neutral),
       typeof body.notes === 'string' ? body.notes.slice(0, 2000) : null,
+      // Stored for the score dashboard (see loadScoreFacts).
+      observationShare(JSON.stringify(stored)),
     )
     .run();
 }
