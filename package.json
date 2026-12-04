@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "npm run build && vite preview",
     "test": "vitest run",
+    "check:cpu": "vitest run --config scripts/cpu/vitest.config.ts --silent=false",
     "test:watch": "vitest",
     "lint": "eslint .",
     "format": "prettier --write .",
