@@ -12,7 +12,6 @@ import {
   needsReason,
   needsSameAs,
   normalize,
-  paperMissing,
   parseAmount,
   problems,
   visibleQuestions,
@@ -242,23 +241,6 @@ describe('aturan khusus survei', () => {
       'eksp_jual_3_pct',
       'eksp_jual_3_naik',
     ]);
-  });
-
-  it('mode kertas: setiap pertanyaan di jalur ini diketik atau ditandai kosong; anomali tidak menghalangi', () => {
-    const { ctx } = setup('spe');
-    const answers: Answers = {};
-    // Answers that open follow-up questions are filled until the path is complete.
-    for (let round = 0; round < 5; round++)
-      for (const q of visibleQuestions(ctx.questions, answers))
-        answers[q.key] ??= q.answerType === 'choice' || q.answerType === 'scale5' ? { choice: 0 } : { amount: 1 };
-    expect(paperMissing(ctx.questions, answers)).toEqual([]);
-    const first = visibleQuestions(ctx.questions, answers)[0];
-    delete answers[first.key];
-    expect(paperMissing(ctx.questions, answers)).toContain(first.key);
-    answers[first.key] = { blank: true };
-    expect(paperMissing(ctx.questions, answers)).not.toContain(first.key);
-    // A blank answer is still empty for QC.
-    expect(codes(checkAll(ctx, answers)[first.key])).toEqual(['missing']);
   });
 
   it('SKDU: pertanyaan tersembunyi tidak wajib dan tidak diperiksa', () => {

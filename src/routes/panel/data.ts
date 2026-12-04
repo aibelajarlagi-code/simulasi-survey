@@ -4,7 +4,6 @@ import type { RosterIssue } from '../../../shared/roster';
 import { id } from '../../i18n/id';
 import { api } from '../../lib/api';
 import { POLL_MS } from '../../lib/session';
-import type { StageKey, StageStatus } from '../../lib/types';
 
 export interface SetupData {
   event: { name: string; eventDate: string; phase: string; joinCode: string; weights: Record<string, number> };
@@ -29,15 +28,10 @@ export interface MonitorTeam {
   instrument: string | null;
   members: number;
   joined: number;
-  stages: { key: StageKey; status: StageStatus }[];
-  holders: Record<string, number>;
+  inProgress: number;
+  submitted: number;
   records: number;
-  openQueries: number;
-  dispatches: number;
-  decided: number;
-  findingsSubmitted: boolean;
-  revealed: boolean;
-  auditOpen: boolean;
+  observations: number;
   lastActivity: string | null;
 }
 
@@ -49,14 +43,8 @@ export const useMonitor = () =>
     refetchIntervalInBackground: false,
   });
 
-/** The stage a team is busy with: the last open stage that is not done, else the last done. */
-export function currentStage(t: MonitorTeam): StageKey | null {
-  const open = t.stages.filter((s) => s.status !== 'locked');
-  return (open.find((s) => s.status === 'running') ?? open[open.length - 1])?.key ?? null;
-}
-
 export function issueText(i: RosterIssue): string {
   const t = id.panel.issues[i.code];
-  const msg = typeof t === 'function' ? t({ ...i.params, role: id.roles[String(i.params?.role)] ?? '' }) : t;
+  const msg = typeof t === 'function' ? t(i.params ?? {}) : t;
   return i.line ? `${id.panel.line(i.line)}: ${msg}` : msg;
 }

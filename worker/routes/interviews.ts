@@ -208,9 +208,7 @@ interviews.get('/interviews', async (c) => {
             }
           : null,
         canStart:
-          open &&
-          me.role === 'enumerator' &&
-          (!iv || (iv.enumerator_id === me.id && iv.status === 'in_progress')),
+          open && me.role === 'enumerator' && (!iv || (iv.enumerator_id === me.id && iv.status === 'in_progress')),
       };
     }),
   });

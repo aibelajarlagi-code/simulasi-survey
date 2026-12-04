@@ -1,17 +1,9 @@
-// Wawancara satu pertanyaan per layar (SPEC 5.3). Simpan otomatis ke server (tertunda 2 detik) dan
+// Wawancara satu pertanyaan per layar. Simpan otomatis ke server (tertunda 2 detik) dan
 // cadangan di perangkat bila koneksi putus; validasi langsung memakai mesin yang sama dengan server.
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import {
-  checkAll,
-  isEmpty,
-  paperMissing,
-  problems,
-  visibleQuestions,
-  type Answer,
-  type Answers,
-} from '../../shared/validation';
+import { checkAll, isEmpty, problems, visibleQuestions, type Answer, type Answers } from '../../shared/validation';
 import { AnswerBadge, QuestionCard } from '../components/interview';
 import { Button, Card, ErrorText, Pill } from '../components/ui';
 import { id } from '../i18n/id';
@@ -62,9 +54,6 @@ export default function Interview() {
   });
   if (query.isPending) return <p className="text-muted">{id.status.checking}</p>;
   if (query.isError) return <ErrorText>{query.error.message}</ErrorText>;
-  const iv = query.data.interview;
-  if (iv.mode === 'paper' && iv.status === 'in_progress' && !iv.canEdit)
-    return <PaperHandover key={interviewId} data={query.data} />;
   return <Runner key={interviewId} data={query.data} />;
 }
 
@@ -77,7 +66,6 @@ function PersonaCard({ data }: { data: InterviewResponse }) {
       <div className="flex items-start justify-between gap-2">
         <span className="font-semibold">{data.persona.name}</span>
         <div className="flex gap-1.5">
-          {data.interview.mode === 'paper' && <Pill tone="run">{id.paper.mode.paper}</Pill>}
           <Pill tone={data.interview.status === 'submitted' ? 'ok' : 'run'}>
             {id.interviews.status[data.interview.status]}
           </Pill>
@@ -88,8 +76,8 @@ function PersonaCard({ data }: { data: InterviewResponse }) {
         {data.interview.enumerator ? ` · ${data.interview.enumerator.name}` : ''}
       </span>
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-        <Pill tone="ok">{id.plan.channels[data.interview.channel]}</Pill>
-        <span>{id.plan.difficulty(data.persona.difficulty)}</span>
+        <Pill tone="ok">{id.interviews.channels[data.interview.channel]}</Pill>
+        <span>{id.interviews.difficulty(data.persona.difficulty)}</span>
         {data.interview.startedAt && <span>{id.interview.started(time(data.interview.startedAt))}</span>}
       </div>
       {id.interview.channelHint[data.interview.channel] && (
@@ -100,122 +88,6 @@ function PersonaCard({ data }: { data: InterviewResponse }) {
   );
 }
 
-/** Paper mode, enumerator side: interview on the sheet, then hand it to data entry. */
-function PaperHandover({ data }: { data: InterviewResponse }) {
-  const navigate = useNavigate();
-  const client = useQueryClient();
-  const iv = data.interview;
-  const [flags, setFlags] = useState<string[]>(data.draft.flags);
-  const [evidence, setEvidence] = useState(data.draft.evidence);
-  const [evidenceNote, setEvidenceNote] = useState(data.draft.evidenceNote);
-  const [checked, setChecked] = useState(false);
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  const needsEvidence = iv.channel !== 'face_to_face';
-
-  async function handOver() {
-    setBusy(true);
-    setError('');
-    try {
-      await api(`/interviews/${iv.id}/paper-handoff`, { body: { checked, flags, evidence, evidenceNote } });
-      await Promise.all(
-        ['interview', 'interviews', 'home', 'pipeline'].map((k) => client.invalidateQueries({ queryKey: [k] })),
-      );
-      navigate('/wawancara');
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message : id.errors.generic);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-3 pb-6">
-      <Link to="/wawancara" className="inline-flex min-h-10 items-center text-sm font-medium text-primary">
-        ‹ {id.interview.back}
-      </Link>
-      <PersonaCard data={data} />
-      <Card>
-        <h2 className="font-semibold">{id.paper.handTitle}</h2>
-        {iv.paperHandedAt ? (
-          <p className="text-sm">{id.paper.handed(time(iv.paperHandedAt))}</p>
-        ) : (
-          <p className="text-sm text-muted">{id.paper.handLead}</p>
-        )}
-      </Card>
-      {iv.canHandPaper && (
-        <>
-          <Card>
-            <h2 className="font-semibold">{id.interview.quality}</h2>
-            <p className="text-sm text-muted">{id.interview.qualityHint}</p>
-            <div className="flex flex-wrap gap-2">
-              {FLAGS.map((f) => {
-                const on = flags.includes(f);
-                return (
-                  <label key={f} className="relative">
-                    <input
-                      type="checkbox"
-                      className="peer absolute inset-0 opacity-0"
-                      checked={on}
-                      onChange={() => setFlags(on ? flags.filter((x) => x !== f) : [...flags, f])}
-                    />
-                    <span className="flex min-h-10 cursor-pointer items-center rounded-full border border-[#e0a35c] bg-accent-soft px-3 text-sm peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink">
-                      {id.interview.flags[f]}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          </Card>
-          {needsEvidence && (
-            <Card>
-              <h2 className="font-semibold">{id.interview.evidence}</h2>
-              <p className="text-sm text-muted">{id.interview.evidenceHint}</p>
-              <label className="flex items-start gap-3 text-sm">
-                <input
-                  type="checkbox"
-                  className="mt-0.5 size-5 accent-primary"
-                  checked={evidence}
-                  onChange={(e) => setEvidence(e.target.checked)}
-                />
-                {id.interview.evidenceCheck}
-              </label>
-              <label htmlFor="paper-evidence-note" className="text-sm font-medium text-muted">
-                {id.interview.evidenceNote}
-              </label>
-              <input
-                id="paper-evidence-note"
-                className="h-11 rounded-lg border border-[#b9c4da] px-3"
-                value={evidenceNote}
-                onChange={(e) => setEvidenceNote(e.target.value)}
-              />
-            </Card>
-          )}
-          <Card>
-            <label className="flex items-start gap-3 text-sm">
-              <input
-                type="checkbox"
-                className="mt-0.5 size-5 accent-primary"
-                checked={checked}
-                onChange={(e) => setChecked(e.target.checked)}
-              />
-              {id.paper.handCheck}
-            </label>
-            <Button
-              className="self-start"
-              disabled={!checked || (needsEvidence && !evidence) || busy}
-              onClick={handOver}
-            >
-              {id.paper.handBtn}
-            </Button>
-            <ErrorText>{error}</ErrorText>
-          </Card>
-        </>
-      )}
-    </div>
-  );
-}
-
 function Runner({ data }: { data: InterviewResponse }) {
   const navigate = useNavigate();
   const client = useQueryClient();
@@ -223,9 +95,6 @@ function Runner({ data }: { data: InterviewResponse }) {
   const editable = data.interview.canEdit;
   const n = data.questions.length;
   const ctx = useMemo(() => contextFor(data), [data]);
-  // Data entry typing a paper sheet: every question on one page, numbered as on the printed sheet.
-  const typing = data.interview.mode === 'paper' && editable;
-  const back = typing ? '/input' : '/wawancara';
 
   // An unsynced backup on this device wins over the server copy (it is newer by construction).
   const [local, setLocal] = useState<Local>(
@@ -349,11 +218,11 @@ function Runner({ data }: { data: InterviewResponse }) {
     update({ answers: { ...local.answers, [key]: { ...local.answers[key], ...patch } } });
 
   async function submit() {
-    if (typing ? missingOnSheet.length : probs.count) {
+    if (probs.count) {
       setSubmitError(id.interview.notReady);
       return;
     }
-    if (!window.confirm(typing ? id.paper.submitAsk : id.interview.submitAsk)) return;
+    if (!window.confirm(id.interview.submitAsk)) return;
     setSubmitError('');
     dirty.current = true;
     if (!(await flush())) {
@@ -363,10 +232,8 @@ function Runner({ data }: { data: InterviewResponse }) {
     try {
       await api(`/interviews/${ivId}/submit`, { method: 'POST' });
       writeBackup(ivId, null);
-      await Promise.all(
-        ['interview', 'interviews', 'home', 'pipeline'].map((k) => client.invalidateQueries({ queryKey: [k] })),
-      );
-      navigate(back);
+      await Promise.all(['interview', 'interviews', 'home'].map((k) => client.invalidateQueries({ queryKey: [k] })));
+      navigate('/wawancara');
     } catch (e) {
       setSubmitError(e instanceof ApiError ? e.message : id.errors.generic);
     }
@@ -385,7 +252,6 @@ function Runner({ data }: { data: InterviewResponse }) {
     bad: 'border-[#d9822b] bg-[#fcd2b0] text-[#6b2600]',
     empty: 'border-[#b9c4da] bg-white',
   };
-  const missingOnSheet = typing ? paperMissing(data.questions, local.answers) : [];
   const problemList = [
     probs.missing.length && id.interview.problems.missing(probs.missing.length),
     probs.blocked.length && id.interview.problems.blocked(probs.blocked.length),
@@ -395,58 +261,6 @@ function Runner({ data }: { data: InterviewResponse }) {
     probs.evidence && id.interview.problems.evidence,
   ].filter(Boolean);
   const q = index < m ? shown[index] : null;
-  const saveText = (
-    <>
-      {editable && saveState === 'saving' && id.interview.saving}
-      {editable && saveState === 'server' && id.interview.savedServer}
-      {editable && saveState === 'local' && id.interview.savedLocal}
-    </>
-  );
-
-  if (typing) {
-    return (
-      <div className="mx-auto flex max-w-3xl flex-col gap-3 pb-6">
-        <Link to={back} className="inline-flex min-h-10 items-center text-sm font-medium text-primary">
-          ‹ {id.pipeline.inputTitle}
-        </Link>
-        <PersonaCard data={data} />
-        <Card>
-          <h1 className="font-semibold">{id.paper.entryTitle}</h1>
-          <p className="text-sm text-muted">{id.paper.entryHint}</p>
-        </Card>
-        {shown.map((x) => (
-          <QuestionCard
-            key={x.key}
-            q={x}
-            index={data.questions.indexOf(x)}
-            total={data.questions.length}
-            data={data}
-            answer={local.answers[x.key]}
-            issues={issues[x.key]}
-            editable
-            paper
-            photos={[]}
-            onPhotos={() => undefined}
-            onChange={(patch) => setAnswer(x.key, patch)}
-          />
-        ))}
-        {missingOnSheet.length > 0 && (
-          <p className="rounded-lg border border-[#e0a35c] bg-[#fdf6ec] px-3 py-2 text-sm text-warn-fg">
-            {id.paper.missing(missingOnSheet.length)}
-          </p>
-        )}
-        <ErrorText>{submitError && submitError !== id.interview.notReady ? submitError : ''}</ErrorText>
-        <div className="sticky bottom-[calc(72px+env(safe-area-inset-bottom))] z-10 flex items-center justify-between gap-3 rounded-xl border border-line bg-white p-3 shadow-[0_-4px_16px_rgba(29,52,95,0.08)] lg:bottom-4">
-          <span role="status" className="flex-1 text-xs text-muted">
-            {saveText}
-          </span>
-          <Button onClick={submit} aria-disabled={missingOnSheet.length > 0}>
-            {id.paper.submit}
-          </Button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-3 pb-6">

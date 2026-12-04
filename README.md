@@ -1,6 +1,6 @@
 # Survey Enumerator
 
-Aplikasi simulasi survei untuk pelatihan enumerator: peserta mewawancarai aktor responden dan mencatat jawaban di HP. Dibuat dari Survey Floor (pelatihan Capacity Building Surveyor KPw BI DKI Jakarta, 6 November 2026) dan sedang dipangkas ke bagian enumerator saja. Rencana, status, dan keputusan: `NOTES.md`. Dokumen asal Survey Floor: `docs/asal-survey-floor/`.
+Aplikasi simulasi survei untuk pelatihan enumerator: peserta mewawancarai aktor responden dan mencatat jawaban di HP. Dibuat dari Survey Floor (pelatihan Capacity Building Surveyor KPw BI DKI Jakarta, 6 November 2026) dan sudah dipangkas ke bagian enumerator saja; format triad sedang dibangun. Rencana, status, dan keputusan: `NOTES.md`. Dokumen asal Survey Floor: `docs/asal-survey-floor/`.
 
 ## Isi repo
 
@@ -9,7 +9,7 @@ Aplikasi simulasi survei untuk pelatihan enumerator: peserta mewawancarai aktor 
 | `src/` | Tampilan React + TypeScript + Tailwind (teks di `src/i18n/id.ts`) |
 | `worker/` | API Cloudflare Worker (Hono) di `/api/*`, aturan akses di `worker/lib/access.ts` |
 | `migrations/` | Skema database D1 |
-| `seed/` | Data dummy: instrumen, persona, aturan injeksi, kartu inject, tim dan peserta |
+| `seed/` | Data dummy: instrumen, persona, tim (triad) dan peserta |
 | `scripts/` | Pembuat SQL seed dan reset database lokal |
 | `mockup/` | Prototipe HTML untuk proposal beserta screenshot (`mockup/mockup-screens/`) |
 
@@ -28,6 +28,7 @@ Kode demo lokal: event `SF0611`, tim misalnya `PSR1KQ`, PIN fasilitator `0611`.
 
 ```bash
 npm test            # tes API (runtime Workers + D1) dan UI
+npm run test:e2e    # tes ujung-ke-ujung di Chrome (mereset data lokal)
 npm run typecheck
 npm run lint
 ```

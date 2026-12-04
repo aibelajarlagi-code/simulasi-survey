@@ -1,7 +1,6 @@
 // Bentuk respons API yang dipakai tampilan.
-export type Role = 'pm_supervisor' | 'enumerator' | 'data_entry' | 'qc_officer' | 'facilitator' | 'observer';
-export type StageKey = 'rencana' | 'wawancara' | 'input' | 'qc' | 'keputusan' | 'audit';
-export type StageStatus = 'done' | 'running' | 'waiting' | 'locked';
+export type Role = 'enumerator' | 'facilitator' | 'observer';
+export type StageKey = 'wawancara';
 
 export interface Me {
   id: string;
@@ -14,8 +13,6 @@ export interface Me {
 export interface MeResponse {
   me: Me;
   event: { name: string; event_date: string; phase: string };
-  /** Other accounts of the same person: another role or another team (keputusan 4 Nov). */
-  alternates?: { id: string; role: Role; team: { code: string; name: string; survey?: string | null } }[];
 }
 
 export interface Member {
@@ -30,7 +27,7 @@ export interface HomeResponse {
   event: { name: string; phase: string };
   team: { code: string; name: string; cluster: string; instrument: string | null; period: string | null };
   members: Member[];
-  stages: { key: StageKey; status: StageStatus }[];
+  interviews: { open: boolean; inProgress: number; submitted: number };
   activity: { at: string; actor: string | null; text: string }[];
 }
 

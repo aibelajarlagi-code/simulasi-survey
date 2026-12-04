@@ -1,13 +1,12 @@
-// Dasbor skor fasilitator (SPEC 7): per tim, per individu menurut peran, per mitra, dan Data Quality Award.
+// Dasbor skor fasilitator: per tim, per individu, per lembaga, dan penghargaan.
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Link, Navigate } from 'react-router';
-import { ModeComparison, type ModeStats } from '../components/ModeComparison';
 import { Button, Card, ErrorText } from '../components/ui';
 import { id } from '../i18n/id';
 import { api, downloadFile } from '../lib/api';
 import { POLL_MS, useMe } from '../lib/session';
 
-const COMPONENTS = ['accuracy', 'qc_catch', 'probing', 'decisions', 'audit', 'commitment'] as const;
+const COMPONENTS = ['accuracy', 'probing'] as const;
 type Comp = (typeof COMPONENTS)[number];
 
 interface ScoresResponse {
@@ -18,7 +17,7 @@ interface ScoresResponse {
     cluster: string;
     scores: Record<Comp, number | null>;
     total: number | null;
-    detail: { answers: number; correct: number; caught: number; catchable: number };
+    detail: { answers: number; correct: number };
   }[];
   individuals: {
     id: string;
@@ -31,7 +30,6 @@ interface ScoresResponse {
   }[];
   partners: { name: string; people: number; total: number | null }[];
   awards: { key: string; component: Comp; value: number | null; teams: string[] }[];
-  modes: { all: ModeStats[]; teams: { code: string; modes: ModeStats[] }[] };
 }
 
 const pct = (v: number | null | undefined) => (v == null ? '—' : `${Math.round(v * 100)}`);
@@ -69,7 +67,7 @@ export default function Scores() {
             <Card className="p-0">
               <h2 className="px-4 pt-4 font-semibold">{id.scores.ranking}</h2>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[720px] border-collapse">
+                <table className="w-full min-w-[480px] border-collapse">
                   <thead>
                     <tr className="border-b border-line">
                       <th className={th}>#</th>
@@ -89,8 +87,7 @@ export default function Scores() {
                         <td className={td}>
                           <b className="font-medium">{t.name}</b>
                           <span className="block text-xs text-muted">
-                            {t.cluster} ·{' '}
-                            {id.scores.detail(t.detail.correct, t.detail.answers, t.detail.caught, t.detail.catchable)}
+                            {t.cluster} · {id.scores.detail(t.detail.correct, t.detail.answers)}
                           </span>
                         </td>
                         {COMPONENTS.map((k) => (
@@ -108,36 +105,11 @@ export default function Scores() {
 
             <Card className="p-0">
               <div className="px-4 pt-4">
-                <h2 className="font-semibold">{id.paper.compareTitle}</h2>
-                <p className="text-sm text-muted">{id.paper.compareLead}</p>
-              </div>
-              <ModeComparison modes={d.modes.all} />
-              <div className="px-4 pb-4">
-                <h3 className="mt-2 text-sm font-semibold text-muted">{id.paper.perTeam}</h3>
-                <ul className="mt-1 grid gap-x-6 text-sm sm:grid-cols-2">
-                  {d.modes.teams
-                    .filter((t) => t.modes.some((m) => m.interviews > 0))
-                    .map((t) => (
-                      <li key={t.code} className="flex justify-between gap-2 border-b border-line py-1.5">
-                        <span>{teamName(t.code)}</span>
-                        <span className="text-muted">
-                          {t.modes
-                            .map((m) => `${id.paper.mode[m.mode]} ${m.interviews ? pct(m.accuracyFinal) : '—'}`)
-                            .join(' · ')}
-                        </span>
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            </Card>
-
-            <Card className="p-0">
-              <div className="px-4 pt-4">
                 <h2 className="font-semibold">{id.scores.individuals}</h2>
                 <p className="text-sm text-muted">{id.scores.individualsHint}</p>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[720px] border-collapse">
+                <table className="w-full min-w-[480px] border-collapse">
                   <thead>
                     <tr className="border-b border-line">
                       <th className={th}>{id.scores.team}</th>
@@ -215,7 +187,7 @@ export default function Scores() {
                   [
                     ['teams', id.scores.csvTeams, 'skor-tim.csv'],
                     ['individuals', id.scores.csvPeople, 'skor-individu.csv'],
-                    ['partners', id.scores.csvPartners, 'skor-mitra.csv'],
+                    ['partners', id.scores.csvPartners, 'skor-lembaga.csv'],
                   ] as const
                 ).map(([kind, label, file]) => (
                   <Button

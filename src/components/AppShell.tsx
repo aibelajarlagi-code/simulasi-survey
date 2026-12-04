@@ -1,24 +1,18 @@
 // Kerangka aplikasi setelah masuk: header, navigasi per peran (tab bawah di HP, sidebar di desktop), menu.
-import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 import { id } from '../i18n/id';
-import { api, getViewTeam, setToken, setViewTeam } from '../lib/api';
-import { useHome, useLogout, useMe } from '../lib/session';
+import { getViewTeam } from '../lib/api';
+import { useHome, useLogout } from '../lib/session';
 import { ROLE_TABS, STAGE_KEYS } from '../lib/stages';
-import { isStaffRole, type Me, type StageKey, type StageStatus } from '../lib/types';
+import { isStaffRole, type Me } from '../lib/types';
 import ConnectionBanner from './ConnectionBanner';
 import { Logo } from './ui';
 
 const ICONS: Record<string, string> = {
   beranda: 'M3 11 12 4l9 7M5 10v10h14V10',
   tim: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-  rencana: 'M5 4h14v17H5zM9 4h6v3H9zM9 12h6M9 16h4',
   wawancara: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
-  input: 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M8 14h8',
-  qc: 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM8.5 12l2.5 2.5 4.5-5',
-  keputusan: 'M5 21V4h11l-2 4 2 4H5',
-  audit: 'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',
   menu: 'M4 7h16M4 12h16M4 17h16',
   observasi: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   keluar: 'M10 5H5v14h5M14 8l4 4-4 4M18 12H9',
@@ -49,59 +43,9 @@ const tabClass = ({ isActive }: { isActive: boolean }) =>
 const sideClass = ({ isActive }: { isActive: boolean }) =>
   `flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm ${isActive ? 'bg-active font-medium' : 'hover:bg-[#f4f6fa]'}`;
 
-/** Role chip; a menu when the same person holds another role or team. */
-function RoleSwitch({ me }: { me: Me }) {
-  const alternates = useMe().data?.alternates ?? [];
-  const client = useQueryClient();
-  const navigate = useNavigate();
-  const [busy, setBusy] = useState(false);
-  const chip = 'flex-none rounded-full bg-accent px-3 py-1.5 text-sm font-medium';
-  if (!alternates.length) return <span className={chip}>{id.roles[me.role]}</span>;
-  async function go(participantId: string) {
-    if (!participantId) return;
-    setBusy(true);
-    try {
-      const res = await api<{ token: string }>('/switch', { body: { participantId } });
-      setToken(res.token);
-      setViewTeam(null);
-      client.clear();
-      navigate('/beranda', { replace: true });
-    } catch {
-      window.alert(id.errors.generic);
-    } finally {
-      setBusy(false);
-    }
-  }
-  // A native select laid over the chip: the phone's own picker, sized by the chip rather than the longest option.
-  return (
-    <span className="relative flex-none">
-      <select
-        aria-label={`${id.roles[me.role]}. ${id.app.switchRole}`}
-        className="peer absolute inset-0 z-10 size-full cursor-pointer rounded-full opacity-0"
-        value=""
-        disabled={busy}
-        onChange={(e) => go(e.target.value)}
-      >
-        <option value="" disabled>
-          {id.roles[me.role]}
-        </option>
-        {alternates.map((a) => (
-          <option key={a.id} value={a.id}>
-            {id.app.switchTo(id.roles[a.role], a.team.name, a.team.survey)}
-          </option>
-        ))}
-      </select>
-      <span
-        aria-hidden="true"
-        className={`${chip} flex min-h-11 items-center gap-1.5 peer-focus-visible:ring-2 peer-focus-visible:ring-ink`}
-      >
-        {id.roles[me.role]}
-        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" />
-        </svg>
-      </span>
-    </span>
-  );
+/** The signed-in role. */
+function RoleChip({ me }: { me: Me }) {
+  return <span className="flex-none rounded-full bg-accent px-3 py-1.5 text-sm font-medium">{id.roles[me.role]}</span>;
 }
 
 export default function AppShell({ me, children }: { me: Me; children: ReactNode }) {
@@ -112,8 +56,9 @@ export default function AppShell({ me, children }: { me: Me; children: ReactNode
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const status = (k: StageKey): StageStatus | undefined => home.data?.stages.find((s) => s.key === k)?.status;
-  const tabs = ROLE_TABS[me.role];
+  // Interviews are the only stage; they are locked until the facilitator opens them.
+  const locked = home.data ? !home.data.interviews.open : false;
+  const tabs = ROLE_TABS[me.role] ?? [];
 
   useEffect(() => {
     if (menuOpen) closeRef.current?.focus();
@@ -129,13 +74,13 @@ export default function AppShell({ me, children }: { me: Me; children: ReactNode
     STAGE_KEYS.map((k, i) => (
       <NavLink key={k} to={`/${k}`} className={cls} onClick={onClick}>
         <span
-          className={`flex size-6.5 flex-none items-center justify-center rounded-full border-2 text-xs ${status(k) === 'locked' ? 'border-dashed border-[#9aa7c2] text-muted' : 'border-primary'}`}
+          className={`flex size-6.5 flex-none items-center justify-center rounded-full border-2 text-xs ${locked ? 'border-dashed border-[#9aa7c2] text-muted' : 'border-primary'}`}
         >
           {i + 1}
         </span>
-        <span className={status(k) === 'locked' ? 'text-muted' : ''}>
+        <span className={locked ? 'text-muted' : ''}>
           {id.stages[k].label}
-          {status(k) === 'locked' && <span className="sr-only"> ({id.stageStatus.locked})</span>}
+          {locked && <span className="sr-only"> ({id.stage.lockedTitle})</span>}
         </span>
       </NavLink>
     ));
@@ -157,7 +102,7 @@ export default function AppShell({ me, children }: { me: Me; children: ReactNode
             </span>
           </div>
         </div>
-        <RoleSwitch me={me} />
+        <RoleChip me={me} />
       </header>
       <ConnectionBanner />
 

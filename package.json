@@ -19,7 +19,6 @@
     "cf-typegen": "wrangler types worker/worker-configuration.d.ts",
     "deploy": "npm run build && wrangler deploy",
     "test:e2e": "playwright test",
-    "test:load": "node scripts/load-test.mjs",
     "seed:check": "node scripts/check-seed.mjs"
   },
   "dependencies": {

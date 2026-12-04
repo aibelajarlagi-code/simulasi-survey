@@ -85,7 +85,7 @@ export interface Answer {
   /** Month named as the comparison point ("Mei 2026"), for questions with `validation.askMonth`. */
   month?: string;
   na?: boolean;
-  /** Paper mode: the sheet was left blank or cannot be read (typed by data entry). */
+  /** Left blank or unreadable (kept for answers recorded on paper). */
   blank?: boolean;
   choice?: number | null;
   text?: string;
@@ -387,16 +387,6 @@ export const needsConfirm = (q: Question, issues: Issue[]) =>
   q.validation.confirm === true && issues.some((i) => ['change', 'tor', 'sticky'].includes(i.code));
 
 export const needsSameAs = (issues: Issue[]) => issues.some((i) => i.code === 'same');
-
-/**
- * Paper mode: data entry types what is on the sheet, anomalies and all. Every question asked on this
- * path must be either typed or marked blank; the rest is for QC to catch.
- */
-export function paperMissing(questions: Question[], answers: Answers): string[] {
-  return visibleQuestions(questions, answers)
-    .filter((q) => isRequired(q) && isEmpty(q, answers[q.key]) && !answers[q.key]?.blank)
-    .map((q) => q.key);
-}
 
 export interface Problems {
   missing: string[];

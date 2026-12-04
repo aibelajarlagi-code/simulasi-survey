@@ -3,7 +3,7 @@
 //   node scripts/check-seed.mjs
 // KESALAHAN membuat simulasi rusak (kunci jawaban hilang, kartu/aturan menunjuk survei yang tidak ada) dan
 // mengakhiri skrip dengan kode 1. PERINGATAN menyimpang dari SPEC tetapi aplikasi tetap berjalan.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = join(import.meta.dirname, '..', 'seed');
@@ -86,9 +86,7 @@ for (const t of event.teams) {
   if (t.members.length !== 3) warnings.push(`${t.name}: ${t.members.length} anggota (triad: 3).`);
 }
 
-console.log(
-  `Konten seed: ${surveys.size} survei, ${clusters.length} klaster, ${event.teams.length} tim.`,
-);
+console.log(`Konten seed: ${surveys.size} survei, ${clusters.length} klaster, ${event.teams.length} tim.`);
 for (const w of warnings) console.log('PERINGATAN ' + w);
 for (const e of errors) console.log('KESALAHAN ' + e);
 console.log(errors.length ? `\n${errors.length} kesalahan harus diperbaiki.` : '\nTidak ada kesalahan.');

@@ -28,7 +28,14 @@ async function recordsOf(id: string) {
      WHERE r.interview_id = ? ORDER BY q.ord, v.version_no`,
   )
     .bind(id)
-    .all<{ question_key: string; version_no: number; change_type: string; actor_role: string; actor_id: string; value: string }>();
+    .all<{
+      question_key: string;
+      version_no: number;
+      change_type: string;
+      actor_role: string;
+      actor_id: string;
+      value: string;
+    }>();
   return results;
 }
 
@@ -303,7 +310,11 @@ describe('observasi', () => {
 
     // Rangkuman per enumerator untuk debriefing: gabungan semua observer, hanya untuk fasilitator.
     const fac = await staff('facilitator');
-    await api(`/observations/${id}`, { token: fac, method: 'PUT', body: { scores: { netral: 'tidak', periode: 'ya' } } });
+    await api(`/observations/${id}`, {
+      token: fac,
+      method: 'PUT',
+      body: { scores: { netral: 'tidak', periode: 'ya' } },
+    });
     const sum = await api('/facilitator/observations/summary', { token: fac });
     expect(sum.status).toBe(200);
     expect(sum.json.people).toHaveLength(1);

@@ -1,4 +1,4 @@
-// Fase 8: panel fasilitator, layar proyektor, kartu kode tim.
+// Panel fasilitator, mode latihan, kartu kode tim.
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -6,8 +6,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { id } from '../i18n/id';
 import { setToken, setViewTeam } from '../lib/api';
-
-const STAGES = ['rencana', 'wawancara', 'input', 'qc', 'keputusan', 'audit'];
 
 let role: string;
 let calls: { method: string; path: string; body: unknown }[];
@@ -41,30 +39,25 @@ beforeEach(() => {
               clusterKey: 'pasar_harga',
               surveyKey: 'sph',
               interviews: 0,
-              members: [{ name: 'Andi A.', partner: 'Mitra A', role: 'pm_supervisor', joined: true }],
+              members: [{ name: 'Andi A.', partner: 'Lembaga A', role: 'enumerator', joined: true }],
             },
           ],
         });
       if (path === '/facilitator/monitor')
         return json({
-          phase: 'audit',
+          phase: 'interview',
           teams: [
             {
               code: 'PSR1KQ',
               name: 'Tim 1',
               cluster: 'Pasar dan Harga',
               instrument: 'SPH',
-              members: 5,
-              joined: 4,
-              stages: STAGES.map((key) => ({ key, status: key === 'audit' ? 'running' : 'done' })),
-              holders: { pm_supervisor: 2 },
+              members: 3,
+              joined: 3,
+              inProgress: 1,
+              submitted: 2,
               records: 20,
-              openQueries: 1,
-              dispatches: 2,
-              decided: 1,
-              findingsSubmitted: true,
-              revealed: false,
-              auditOpen: true,
+              observations: 1,
               lastActivity: null,
             },
           ],
@@ -74,7 +67,7 @@ beforeEach(() => {
           event: { phase: 'setup' },
           team: { code: 'PSR1KQ', name: 'Tim 1', cluster: 'Pasar', instrument: 'SPH', period: null },
           members: [],
-          stages: STAGES.map((key) => ({ key, status: 'locked' })),
+          interviews: { open: false, inProgress: 0, submitted: 0 },
           activity: [],
         });
       return json({});
@@ -96,18 +89,16 @@ function renderAt(path: string) {
 }
 
 describe('Panel fasilitator', () => {
-  it('terbuka tanpa memilih tim; pantauan menampilkan tahap, query, dan tombol Ungkap', async () => {
+  it('terbuka tanpa memilih tim; pantauan menampilkan wawancara dan observasi tiap tim', async () => {
     renderAt('/fasilitator');
     expect(await screen.findByRole('heading', { name: id.panel.title })).toBeTruthy();
-    expect(await screen.findByText(id.panel.queriesOpen(1))).toBeTruthy();
-    expect(screen.getByText(id.panel.findingsSent)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: id.panel.reveal }));
-    await waitFor(() => expect(calls.some((c) => c.path === '/facilitator/teams/PSR1KQ/reveal')).toBe(true));
+    expect(await screen.findByText(id.panel.observations(1))).toBeTruthy();
+    expect(screen.getByText(id.home.inProgress(1))).toBeTruthy();
+    expect(screen.getByText(id.panel.joined(3, 3))).toBeTruthy();
   });
 
   it('kontrol fase menampilkan konsekuensi dan memindahkan fase', async () => {
     renderAt('/fasilitator?bagian=fase');
-    // Three event phases only (keputusan 5 Nov): stages open per team.
     expect(await screen.findByText(id.panel.phaseInfo.interview)).toBeTruthy();
     // Once the current phase (setup) is known, it has no button of its own.
     await waitFor(() => expect(screen.getAllByRole('button', { name: id.panel.setPhase })).toHaveLength(2));
@@ -121,17 +112,10 @@ describe('Panel fasilitator', () => {
   it('pratinjau impor CSV membagi tim sebelum dikirim', async () => {
     renderAt('/fasilitator?bagian=setup');
     const input = (await screen.findByLabelText(id.panel.chooseFile)) as HTMLInputElement;
-    const rows = [
-      'nama,mitra,peran',
-      'A,M1,Supervisor',
-      'B,M2,Enumerator',
-      'C,M3,Enumerator',
-      'D,M4,Data entry',
-      'E,M5,QC',
-    ];
+    const rows = ['nama,lembaga', 'A,L1', 'B,L2', 'C,L3'];
     const file = new File([rows.join('\n')], 'peserta.csv', { type: 'text/csv' });
     fireEvent.change(input, { target: { files: [file] } });
-    expect(await screen.findByText(id.panel.preview(5, 1))).toBeTruthy();
+    expect(await screen.findByText(id.panel.preview(3, 1))).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: id.panel.import }));
     await waitFor(() => expect(calls.some((c) => c.path === '/facilitator/roster')).toBe(true));
   });
@@ -152,7 +136,7 @@ describe('Panel fasilitator', () => {
   });
 
   it('peserta tidak bisa membuka panel', async () => {
-    role = 'pm_supervisor';
+    role = 'enumerator';
     renderAt('/fasilitator');
     expect(await screen.findByText(id.home.title)).toBeTruthy();
   });

@@ -5,16 +5,12 @@ import { id } from './i18n/id';
 import { ApiError, getToken, getViewTeam, setToken } from './lib/api';
 import { useMe } from './lib/session';
 import { isStaffRole } from './lib/types';
-import Audit from './routes/Audit';
-import Decisions from './routes/Decisions';
 import Home from './routes/Home';
 import Interview from './routes/Interview';
 import Interviews from './routes/Interviews';
 import Join from './routes/Join';
 import Observation from './routes/Observation';
-import { InputPage, QCPage } from './routes/Pipeline';
 import Panel from './routes/panel/Panel';
-import Plan from './routes/Plan';
 import PrintPack from './routes/PrintPack';
 import Projector from './routes/Projector';
 import Scores from './routes/Scores';
@@ -75,14 +71,9 @@ export default function App() {
       <Route element={<RequireSession />}>
         <Route path="/beranda" element={<Home />} />
         <Route path="/staf/tim" element={<TeamPicker />} />
-        <Route path="/rencana" element={<Plan />} />
         <Route path="/wawancara" element={<Interviews />} />
         <Route path="/wawancara/:interviewId" element={<Interview />} />
         <Route path="/observasi" element={<Observation />} />
-        <Route path="/input" element={<InputPage />} />
-        <Route path="/qc" element={<QCPage />} />
-        <Route path="/keputusan" element={<Decisions />} />
-        <Route path="/audit" element={<Audit />} />
         <Route path="/skor" element={<Scores />} />
         <Route path="/fasilitator" element={<Panel />} />
         <Route path="/fasilitator/kartu" element={<TeamCards />} />

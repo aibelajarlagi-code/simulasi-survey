@@ -1,19 +1,17 @@
-// Panel Fasilitator (SPEC 5.8). Bagian dipilih lewat ?bagian= agar bisa ditautkan.
+// Panel Fasilitator. Bagian dipilih lewat ?bagian= agar bisa ditautkan.
 import { Link, Navigate, useSearchParams } from 'react-router';
 import { id } from '../../i18n/id';
 import { useMe } from '../../lib/session';
-import { Cards, Injections, Monitor, PhaseControl, Practice } from './Sections';
+import { Monitor, PhaseControl, Practice } from './Sections';
 import Setup from './Setup';
 
-const TABS = ['pantauan', 'fase', 'setup', 'injeksi', 'kartu', 'latihan'] as const;
+const TABS = ['pantauan', 'fase', 'setup', 'latihan'] as const;
 type Tab = (typeof TABS)[number];
 
 const BODY: Record<Tab, () => React.JSX.Element> = {
   pantauan: Monitor,
   fase: PhaseControl,
   setup: Setup,
-  injeksi: Injections,
-  kartu: Cards,
   latihan: Practice,
 };
 

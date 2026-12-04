@@ -123,7 +123,7 @@ function RosterImport({ phase }: { phase: string }) {
               <li key={i} className="rounded-lg bg-[#f4f6fa] px-3 py-2">
                 <b className="font-medium">Tim {i + 1}</b>
                 <span className="block text-xs text-muted">
-                  {t.map((m) => `${m.name} (${id.roles[m.role]}${m.partner ? `, ${m.partner}` : ''})`).join(' · ')}
+                  {t.map((m) => `${m.name}${m.partner ? ` (${m.partner})` : ''}`).join(' · ')}
                 </span>
               </li>
             ))}

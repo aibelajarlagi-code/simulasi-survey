@@ -116,7 +116,7 @@ beforeEach(() => {
           event: { phase: 'interview' },
           team: { code: 'PSR1KQ', name: 'Tim 1', cluster: 'Pasar', instrument: 'PIHPS', period: null },
           members: [],
-          stages: [],
+          interviews: { open: true, inProgress: 0, submitted: 0 },
           activity: [],
         });
       if (path === '/interviews/iv1' && method === 'GET') return json(iv);

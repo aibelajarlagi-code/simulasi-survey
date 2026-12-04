@@ -1,4 +1,4 @@
-// Cadangan kertas (SPEC 9): kartu persona, lembar catatan, dan checklist untuk dicetak bila aplikasi bermasalah.
+// Cetak kertas: kartu persona, lembar catatan (Sesi 1), dan lembar observer.
 import { useQuery } from '@tanstack/react-query';
 import { Navigate, useSearchParams } from 'react-router';
 import { Button, ErrorText } from '../components/ui';
@@ -51,12 +51,11 @@ interface PrintSurvey {
 
 interface PrintData {
   event: { name: string; joinCode: string };
-  checklist: { id: string; role: string; text: string }[];
   witness: { id: string; text: string; group?: string }[];
   surveys: PrintSurvey[];
 }
 
-const KINDS = ['persona', 'lembar', 'checklist'] as const;
+const KINDS = ['persona', 'lembar', 'observer'] as const;
 const CHOICE = ['choice', 'scale5', 'multi_choice'];
 const box = '☐';
 
@@ -93,13 +92,13 @@ function PersonaCards({ s }: { s: PrintSurvey }) {
             </span>
           </div>
           <span className="text-sm">
-            {s.title} · {id.plan.channels[p.channel] ?? p.channel} · {id.printPack.difficulty(p.difficulty)}
+            {s.title} · {id.interviews.channels[p.channel] ?? p.channel} · {id.printPack.difficulty(p.difficulty)}
           </span>
           {p.profile && <span className="text-sm text-muted">{p.profile}</span>}
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-ink text-left">
-                <th className="py-1 pr-2 font-medium">{id.audit.question}</th>
+                <th className="py-1 pr-2 font-medium">{id.printPack.question}</th>
                 <th className="py-1 pr-2 font-medium">{id.printPack.answers}</th>
                 <th className="py-1 font-medium">{id.printPack.prev(s.prevLabel)}</th>
               </tr>
@@ -213,26 +212,10 @@ function NoteSheet({ s, eventName }: { s: PrintSurvey; eventName: string }) {
   );
 }
 
-function ChecklistSheet({ d }: { d: PrintData }) {
-  const roles = ['pm_supervisor', 'enumerator', 'data_entry', 'qc_officer'];
+function ObserverSheet({ d }: { d: PrintData }) {
   return (
     <section className="flex flex-col gap-4 bg-white p-4 print:p-0">
-      <b className="text-lg font-semibold">{id.printPack.checklistTitle}</b>
-      {roles.map((r) => (
-        <div key={r} className="break-inside-avoid text-sm">
-          <b className="font-medium">{id.roles[r]}</b>
-          <ul>
-            {d.checklist
-              .filter((c) => c.role === r)
-              .map((c) => (
-                <li key={c.id}>
-                  {box} {c.text}
-                </li>
-              ))}
-          </ul>
-        </div>
-      ))}
-      <b className="break-before-page pt-2 text-lg font-semibold">{id.printPack.witnessTitle}</b>
+      <b className="text-lg font-semibold">{id.printPack.witnessTitle}</b>
       <span className="border-b border-ink pb-1 text-sm">{id.printPack.interview}:</span>
       {[...new Set(d.witness.map((w) => w.group ?? ''))].map((g) => (
         <div key={g} className="flex flex-col gap-1">
@@ -301,7 +284,7 @@ export default function PrintPack() {
               ))}
             </select>
           </label>
-          {kind !== 'checklist' && (
+          {kind !== 'observer' && (
             <label className="flex flex-col gap-1 text-sm font-medium text-muted">
               {id.printPack.survey}
               <select
@@ -330,7 +313,7 @@ export default function PrintPack() {
         </div>
       )}
       {d && kind === 'lembar' && surveys.map((s) => <NoteSheet key={s.key} s={s} eventName={d.event.name} />)}
-      {d && kind === 'checklist' && <ChecklistSheet d={d} />}
+      {d && kind === 'observer' && <ObserverSheet d={d} />}
     </div>
   );
 }

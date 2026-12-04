@@ -1,4 +1,4 @@
-// Fase 2: masuk, sesi di perangkat, navigasi per peran, Beranda Tim.
+// Masuk, sesi di perangkat, navigasi, Beranda Tim.
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -8,11 +8,9 @@ import { id } from './i18n/id';
 import { getToken, getViewTeam, setToken, setViewTeam } from './lib/api';
 
 const MEMBERS = [
-  { id: 'pt_1', displayName: 'Andi K.', partnerName: 'Mitra A', role: 'pm_supervisor' },
-  { id: 'pt_2', displayName: 'Bunga H.', partnerName: 'Mitra B', role: 'enumerator' },
-  { id: 'pt_3', displayName: 'Cahyo O.', partnerName: 'Mitra C', role: 'enumerator' },
-  { id: 'pt_4', displayName: 'Dewi V.', partnerName: 'Mitra D', role: 'data_entry' },
-  { id: 'pt_5', displayName: 'Eko C.', partnerName: 'Mitra E', role: 'qc_officer' },
+  { id: 'pt_1', displayName: 'Andi K.', partnerName: 'Lembaga A', role: 'enumerator' },
+  { id: 'pt_2', displayName: 'Bunga H.', partnerName: 'Lembaga B', role: 'enumerator' },
+  { id: 'pt_3', displayName: 'Cahyo O.', partnerName: 'Lembaga C', role: 'enumerator' },
 ];
 const TEAM = {
   code: 'PSR1KQ',
@@ -21,14 +19,12 @@ const TEAM = {
   instrument: 'PIHPS Pasar Tradisional',
   period: 'Kamis, 6 November 2026',
 };
-const STAGES = ['rencana', 'wawancara', 'input', 'qc', 'keputusan', 'audit'];
-
-function home(phase: string, open: string[]) {
+function home(phase: string) {
   return {
     event: { name: 'Event', phase },
     team: TEAM,
     members: MEMBERS.map((m) => ({ ...m, isMe: m.id === 'pt_2' })),
-    stages: STAGES.map((key) => ({ key, status: open.includes(key) ? 'running' : 'locked' })),
+    interviews: { open: phase === 'interview', inProgress: 1, submitted: 2 },
     activity: [{ at: '2026-11-06T02:00:00Z', actor: 'Bunga H.', text: 'bergabung ke tim' }],
   };
 }
@@ -61,7 +57,7 @@ beforeEach(() => {
         : [404, { error: 'Kode event atau kode tim tidak dikenal.' }],
     'POST /api/join': () => [200, { token: 'tok-enum' }],
     'GET /api/me': () => [200, me('enumerator')],
-    'GET /api/home': () => [200, home('interview', ['rencana', 'wawancara'])],
+    'GET /api/home': () => [200, home('interview')],
     'POST /api/logout': () => [200, { ok: true }],
   };
   vi.stubGlobal(
@@ -98,7 +94,7 @@ describe('masuk peserta', () => {
     fireEvent.click(screen.getByRole('button', { name: id.join.find }));
 
     const bunga = await screen.findByRole('radio', { name: /Bunga H\./ });
-    expect(screen.getAllByRole('radio')).toHaveLength(5);
+    expect(screen.getAllByRole('radio')).toHaveLength(3);
     expect(screen.getByRole('button', { name: id.join.submit })).toBeDisabled();
     fireEvent.click(bunga);
     fireEvent.click(screen.getByRole('button', { name: id.join.submit }));
@@ -133,29 +129,28 @@ describe('masuk peserta', () => {
 describe('Beranda Tim dan navigasi', () => {
   beforeEach(() => setToken('tok-enum'));
 
-  it('menampilkan fase, enam tahap dengan status, anggota, dan aktivitas', async () => {
+  it('menampilkan fase, kartu wawancara, anggota, dan aktivitas', async () => {
     renderAt('/beranda');
     expect(await screen.findByText(id.home.phaseNow)).toBeInTheDocument();
-    const stages = screen.getAllByRole('listitem').filter((li) => li.querySelector('a'));
-    expect(stages).toHaveLength(6);
-    expect(within(stages[1]).getByText(id.stageStatus.running)).toBeInTheDocument();
-    expect(within(stages[5]).getByText(id.stageStatus.locked)).toBeInTheDocument();
+    const card = screen.getByRole('link', { name: new RegExp(id.stages.wawancara.desc) });
+    expect(within(card).getByText(id.home.interviewsOpen)).toBeInTheDocument();
+    expect(within(card).getByText(id.home.submitted(2))).toBeInTheDocument();
     expect(screen.getByText(`(${id.home.you})`)).toBeInTheDocument();
     expect(screen.getByText('bergabung ke tim', { exact: false })).toBeInTheDocument();
   });
 
-  it('tab bawah enumerator berisi Wawancara, bukan Input atau QC', async () => {
+  it('tab bawah enumerator berisi Wawancara', async () => {
     renderAt('/beranda');
     const nav = await screen.findByRole('navigation', { name: id.nav.menu });
     expect(within(nav).getByRole('link', { name: id.stages.wawancara.short })).toBeInTheDocument();
-    expect(within(nav).queryByRole('link', { name: id.stages.input.short })).toBeNull();
-    expect(within(nav).queryByRole('link', { name: id.stages.qc.short })).toBeNull();
   });
 
-  it('tahap yang belum dibuka menampilkan Terkunci beserta fasenya', async () => {
-    renderAt('/qc');
+  it('wawancara yang belum dibuka menampilkan Terkunci beserta fasenya', async () => {
+    routes['GET /api/home'] = () => [200, home('setup')];
+    routes['GET /api/interviews'] = () => [200, { open: false, respondents: [] }];
+    renderAt('/wawancara');
     expect(await screen.findByRole('heading', { name: id.stage.lockedTitle })).toBeInTheDocument();
-    expect(screen.getByText(id.stage.locked.input)).toBeInTheDocument();
+    expect(screen.getByText(id.stage.locked.wawancara)).toBeInTheDocument();
   });
 
   it('Keluar menghapus sesi di perangkat', async () => {

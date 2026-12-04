@@ -30,12 +30,7 @@ export interface InterviewResponse {
     startedAt: string | null;
     submittedAt: string | null;
     enumerator: { id: string; name: string } | null;
-    /** Paper: data entry types the sheet the enumerator handed over (keputusan 4 Nov). */
-    mode: 'app' | 'paper';
-    holder: string;
-    paperHandedAt: string | null;
     canEdit: boolean;
-    canHandPaper: boolean;
   };
   persona: { key: string; name: string; profile: string; difficulty: number };
   instrument: {

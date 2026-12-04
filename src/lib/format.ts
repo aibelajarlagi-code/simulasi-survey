@@ -27,7 +27,7 @@ export function fmtBase(q: Question, n: number | null | undefined): string {
 /** An answer as entered (original unit and period). */
 export function fmtAnswer(q: Question, a: Answer | undefined, notAvailable: string): string {
   if (!a) return '—';
-  if (a.blank) return id.paper.blankShort;
+  if (a.blank) return id.interview.blankShort;
   if (a.na) return notAvailable;
   if (q.answerType === 'text') return a.text?.trim() || '—';
   if (isChoice(q)) {

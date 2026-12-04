@@ -1,9 +1,8 @@
-// Beranda Tim (SPEC 5.1): tahap dengan status, anggota dan perannya, aktivitas terbaru.
+// Beranda tim: kartu wawancara, anggota triad, aktivitas terbaru.
 import { Link } from 'react-router';
 import { Button, Card, ErrorText, Pill } from '../components/ui';
 import { id } from '../i18n/id';
 import { useHome } from '../lib/session';
-import { STATUS_TONE } from '../lib/stages';
 
 function time(at: string) {
   const d = new Date(at);
@@ -39,25 +38,21 @@ export default function Home() {
           <span className="text-xs text-muted">{id.home.phaseNow}</span>
           <span className="font-semibold">{id.phases[h.event.phase]}</span>
         </Card>
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {h.stages.map((s) => {
-            const st = id.stages[s.key];
-            const locked = s.status === 'locked';
-            return (
-              <li key={s.key}>
-                <Link
-                  to={`/${s.key}`}
-                  className={`flex h-full flex-col gap-2 rounded-xl p-4 ${locked ? 'border border-dashed border-[#9aa7c2] bg-[#f4f6fa]' : s.status === 'running' ? 'border-2 border-primary bg-white' : 'border border-line bg-white hover:border-primary'}`}
-                >
-                  <span className="text-xs text-muted">{st.session}</span>
-                  <span className={`font-semibold ${locked ? 'text-muted' : ''}`}>{st.label}</span>
-                  <span className="text-sm text-muted">{st.desc}</span>
-                  <Pill tone={STATUS_TONE[s.status]}>{id.stageStatus[s.status]}</Pill>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <Link
+          to="/wawancara"
+          className={`flex flex-col gap-2 rounded-xl p-4 ${h.interviews.open ? 'border-2 border-primary bg-white' : 'border border-dashed border-[#9aa7c2] bg-[#f4f6fa]'}`}
+        >
+          <span className="text-xs text-muted">{id.stages.wawancara.session}</span>
+          <span className={`font-semibold ${h.interviews.open ? '' : 'text-muted'}`}>{id.stages.wawancara.label}</span>
+          <span className="text-sm text-muted">{id.stages.wawancara.desc}</span>
+          <span className="flex flex-wrap gap-2">
+            <Pill tone={h.interviews.open ? 'run' : 'wait'}>
+              {h.interviews.open ? id.home.interviewsOpen : id.stage.lockedTitle}
+            </Pill>
+            <Pill tone="run">{id.home.inProgress(h.interviews.inProgress)}</Pill>
+            <Pill tone="ok">{id.home.submitted(h.interviews.submitted)}</Pill>
+          </span>
+        </Link>
       </section>
 
       <aside className="flex flex-col gap-4 lg:w-80 lg:flex-none">

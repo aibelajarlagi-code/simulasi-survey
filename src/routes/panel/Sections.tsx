@@ -1,14 +1,13 @@
-// Bagian panel fasilitator: kontrol fase, pantauan, injeksi, kartu inject, mode latihan (SPEC 5.8).
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+// Bagian panel fasilitator: kontrol fase, pantauan, mode latihan.
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Button, Card, ErrorText, Pill } from '../../components/ui';
 import { id } from '../../i18n/id';
 import { api, downloadFile, setViewTeam } from '../../lib/api';
 import { time } from '../../lib/format';
-import { POLL_MS } from '../../lib/session';
-import { EVENT_PHASES, phaseStep, STATUS_TONE } from '../../lib/stages';
-import { currentStage, useMonitor, useSetup } from './data';
+import { EVENT_PHASES, phaseStep } from '../../lib/stages';
+import { useMonitor, useSetup } from './data';
 
 export function PhaseControl() {
   const client = useQueryClient();
@@ -67,20 +66,11 @@ export function Monitor() {
   const q = useMonitor();
   const client = useQueryClient();
   const navigate = useNavigate();
-  const reveal = useMutation({
-    mutationFn: (code: string) => api(`/facilitator/teams/${code}/reveal`, { method: 'POST' }),
-    onSuccess: () => client.invalidateQueries(),
-  });
-  const openAudit = useMutation({
-    mutationFn: (code: string) => api(`/facilitator/teams/${code}/audit`, { method: 'POST' }),
-    onSuccess: () => client.invalidateQueries(),
-  });
   const open = (code: string) => {
     setViewTeam(code);
     client.removeQueries({ queryKey: ['home'] });
     navigate('/beranda');
   };
-  const running = !!q.data && phaseStep(q.data.phase) === 1;
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -91,244 +81,34 @@ export function Monitor() {
           {id.panel.projector}
         </Link>
       </div>
-      <ErrorText>{q.error?.message || reveal.error?.message || openAudit.error?.message}</ErrorText>
+      <ErrorText>{q.error?.message}</ErrorText>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {q.data?.teams.map((t) => {
-          const stage = currentStage(t);
-          const status = t.stages.find((s) => s.key === stage)?.status;
-          return (
-            <Card key={t.code}>
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex flex-col">
-                  <b className="font-semibold">{t.name}</b>
-                  <span className="text-xs text-muted">
-                    {t.cluster}
-                    {t.instrument ? ` · ${t.instrument}` : ''}
-                  </span>
-                </div>
-                {stage && status && <Pill tone={STATUS_TONE[status]}>{id.stages[stage].short}</Pill>}
-              </div>
-              <ul className="flex flex-col gap-0.5 text-sm">
-                <li>{id.panel.joined(t.joined, t.members)}</li>
-                <li>
-                  {id.panel.records(t.records)} ·{' '}
-                  <span className={t.openQueries ? 'font-medium text-warn-fg' : ''}>
-                    {id.panel.queriesOpen(t.openQueries)}
-                  </span>
-                </li>
-                <li className="text-xs text-muted">
-                  {Object.entries(t.holders)
-                    .map(([h, n]) => `${id.pipeline.holder[h] ?? h}: ${n}`)
-                    .join(' · ') || '—'}
-                </li>
-                {t.dispatches > 0 && <li>{id.panel.decided(t.decided, t.dispatches)}</li>}
-                {t.lastActivity && (
-                  <li className="text-xs text-muted">{id.panel.lastActivity(time(t.lastActivity))}</li>
-                )}
-              </ul>
-              <div className="flex flex-wrap items-center gap-2">
-                {t.findingsSubmitted && <Pill tone="ok">{id.panel.findingsSent}</Pill>}
-                {t.revealed ? (
-                  <Pill tone="warn">{id.panel.revealed}</Pill>
-                ) : t.auditOpen ? (
-                  <Button
-                    variant="outline"
-                    disabled={reveal.isPending}
-                    onClick={() => window.confirm(id.panel.revealConfirm(t.name)) && reveal.mutate(t.code)}
-                  >
-                    {id.panel.reveal}
-                  </Button>
-                ) : (
-                  running && (
-                    <Button
-                      variant="outline"
-                      disabled={openAudit.isPending}
-                      onClick={() => window.confirm(id.panel.openAuditConfirm(t.name)) && openAudit.mutate(t.code)}
-                    >
-                      {id.panel.openAudit}
-                    </Button>
-                  )
-                )}
-                <Button variant="outline" onClick={() => open(t.code)}>
-                  {id.panel.openTeam}
-                </Button>
-              </div>
-            </Card>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-interface InjectionTeam {
-  code: string;
-  name: string;
-  cluster: string;
-  instrument: string | null;
-  rules: {
-    id: string;
-    trigger: string;
-    type: string;
-    question: string;
-    n: number;
-    status: string;
-    firedAt: string | null;
-  }[];
-}
-
-export function Injections() {
-  const client = useQueryClient();
-  const q = useQuery({
-    queryKey: ['panelInjections'],
-    queryFn: () => api<{ teams: InjectionTeam[]; balanced: boolean }>('/facilitator/injections'),
-  });
-  const refresh = () => client.invalidateQueries({ queryKey: ['panelInjections'] });
-  const prepare = useMutation({
-    mutationFn: () => api('/facilitator/injections/prepare', { method: 'POST' }),
-    onSuccess: refresh,
-  });
-  const fire = useMutation({
-    mutationFn: (ruleId: string) => api(`/facilitator/rules/${ruleId}/fire`, { method: 'POST' }),
-    onSettled: refresh,
-  });
-  return (
-    <div className="flex flex-col gap-4">
-      <Card>
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <p className="max-w-xl text-sm text-muted">{id.panel.prepareHint}</p>
-          {q.data && (
-            <Pill tone={q.data.balanced ? 'ok' : 'warn'}>
-              {q.data.balanced ? id.panel.balanced : id.panel.unbalanced}
-            </Pill>
-          )}
-        </div>
-        <Button className="self-start" disabled={prepare.isPending} onClick={() => prepare.mutate()}>
-          {id.panel.prepare}
-        </Button>
-        <ErrorText>{q.error?.message || prepare.error?.message || fire.error?.message}</ErrorText>
-      </Card>
-      <div className="grid gap-3 lg:grid-cols-2">
         {q.data?.teams.map((t) => (
           <Card key={t.code}>
-            <div className="flex flex-col">
-              <b className="font-semibold">{t.name}</b>
-              <span className="text-xs text-muted">
-                {t.cluster}
-                {t.instrument ? ` · ${t.instrument}` : ''}
-              </span>
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex flex-col">
+                <b className="font-semibold">{t.name}</b>
+                <span className="text-xs text-muted">
+                  {t.cluster}
+                  {t.instrument ? ` · ${t.instrument}` : ''}
+                </span>
+              </div>
+              {t.inProgress > 0 && <Pill tone="run">{id.home.inProgress(t.inProgress)}</Pill>}
             </div>
-            {!t.rules.length ? (
-              <p className="text-sm text-muted">{id.panel.noRules}</p>
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {t.rules.map((r) => (
-                  <li key={r.id} className="flex flex-col gap-1 border-t border-line pt-2 first:border-t-0 first:pt-0">
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="text-sm font-medium">{id.audit.mutations[r.type] ?? r.type}</span>
-                      <Pill tone={r.status === 'scheduled' ? 'wait' : 'warn'}>{id.panel.ruleStatus[r.status]}</Pill>
-                    </div>
-                    <span className="text-xs text-muted">
-                      {r.question} · {id.pipeline.triggers[r.trigger]} · {id.panel.nth(r.n)}
-                      {r.firedAt ? ` · ${time(r.firedAt)}` : ''}
-                    </span>
-                    {r.status === 'scheduled' && (
-                      <Button
-                        variant="outline"
-                        className="self-start"
-                        disabled={fire.isPending}
-                        onClick={() => window.confirm(id.panel.fireConfirm) && fire.mutate(r.id)}
-                      >
-                        {id.panel.fire}
-                      </Button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ul className="flex flex-col gap-0.5 text-sm">
+              <li>{id.panel.joined(t.joined, t.members)}</li>
+              <li>
+                {id.home.submitted(t.submitted)} · {id.panel.records(t.records)}
+              </li>
+              <li>{id.panel.observations(t.observations)}</li>
+              {t.lastActivity && <li className="text-xs text-muted">{id.panel.lastActivity(time(t.lastActivity))}</li>}
+            </ul>
+            <Button variant="outline" className="self-start" onClick={() => open(t.code)}>
+              {id.panel.openTeam}
+            </Button>
           </Card>
         ))}
       </div>
-    </div>
-  );
-}
-
-interface CardDispatch {
-  id: string;
-  decision_choice: number | null;
-  decision_note: string | null;
-  rating: number | null;
-  code: string;
-  name: string;
-}
-
-export function Cards() {
-  const client = useQueryClient();
-  const q = useQuery({
-    queryKey: ['facCards'],
-    queryFn: () =>
-      api<{ cards: { id: string; key: string; title: string; choices: string[]; dispatches: CardDispatch[] }[] }>(
-        '/facilitator/cards',
-      ),
-    refetchInterval: POLL_MS,
-    refetchIntervalInBackground: false,
-  });
-  const refresh = () => client.invalidateQueries({ queryKey: ['facCards'] });
-  const send = useMutation({
-    mutationFn: (key: string) => api(`/facilitator/cards/${key}/send`, { body: { teams: 'all' } }),
-    onSuccess: refresh,
-  });
-  const rate = useMutation({
-    mutationFn: ({ dispatch, rating }: { dispatch: string; rating: number }) =>
-      api(`/facilitator/dispatches/${dispatch}/rating`, { method: 'PUT', body: { rating } }),
-    onSuccess: refresh,
-  });
-  return (
-    <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted">{id.panel.cardsLead}</p>
-      <ErrorText>{q.error?.message || send.error?.message || rate.error?.message}</ErrorText>
-      {q.data?.cards.map((k) => (
-        <Card key={k.key}>
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <h2 className="font-semibold">{k.title}</h2>
-            <Button variant="outline" disabled={send.isPending} onClick={() => send.mutate(k.key)}>
-              {id.decisions.sendAll} ({k.dispatches.length})
-            </Button>
-          </div>
-          {k.dispatches.length > 0 && (
-            <ul className="flex flex-col gap-2">
-              {k.dispatches.map((d) => (
-                <li key={d.id} className="flex flex-col gap-1 border-t border-line pt-2 first:border-t-0 first:pt-0">
-                  <b className="text-sm font-medium">{d.name}</b>
-                  {d.decision_choice == null ? (
-                    <span className="text-sm text-muted">{id.panel.notDecided}</span>
-                  ) : (
-                    <>
-                      <span className="text-sm">
-                        {k.choices[d.decision_choice]}
-                        {d.decision_note ? ` · ${d.decision_note}` : ''}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm">{id.decisions.rate}:</span>
-                        {[1, 2, 3, 4].map((v) => (
-                          <Button
-                            key={v}
-                            variant={d.rating === v ? 'primary' : 'outline'}
-                            className="min-w-11"
-                            onClick={() => rate.mutate({ dispatch: d.id, rating: v })}
-                          >
-                            {v}
-                          </Button>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-      ))}
     </div>
   );
 }

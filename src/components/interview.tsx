@@ -64,7 +64,7 @@ export function Sparkline({ values, current }: { values: number[]; current: numb
 
 export function AnswerBadge({ q, a, issues }: { q: InterviewQuestion; a: Answer | undefined; issues: Issue[] }) {
   if (q.answerType === 'text') return null;
-  if (a?.blank) return <Pill tone="warn">{id.paper.blankShort}</Pill>;
+  if (a?.blank) return <Pill tone="warn">{id.interview.blankShort}</Pill>;
   if (isEmpty(q, a)) return <Pill tone="wait">{id.interview.badges.empty}</Pill>;
   if (blocking(issues)) return <Pill tone="warn">{id.interview.badges.fix}</Pill>;
   if (needsReason(issues))
@@ -129,13 +129,11 @@ function Feedback(props: {
   data: InterviewResponse;
   editable: boolean;
   onChange: (patch: Partial<Answer>) => void;
-  paper?: boolean;
 }) {
   const { q, a, issues, data, editable, onChange } = props;
   const prevLabel = data.instrument.prevLabel;
   if (q.answerType === 'text') return null;
-  // No respondent to lead when typing a paper sheet.
-  if (isEmpty(q, a)) return props.paper ? null : <p className="text-sm text-muted">{id.interview.compareLater}</p>;
+  if (isEmpty(q, a)) return <p className="text-sm text-muted">{id.interview.compareLater}</p>;
   const n = normalize(q, a);
   const prev = q.history.length ? q.history[q.history.length - 1] : null;
   const peers = data.peers[q.key] ?? [];
@@ -397,13 +395,8 @@ export function QuestionCard(props: {
   photos: string[];
   onPhotos: (ids: string[]) => void;
   onChange: (patch: Partial<Answer>) => void;
-  /** Data entry typing a paper sheet: no read-aloud badge, probes or photos; a "blank on the sheet" box. */
-  paper?: boolean;
 }) {
-  const { q, data, answer: a, onChange, paper } = props;
-  const blank = !!a?.blank;
-  // Inputs are locked while the sheet is marked blank.
-  const editable = props.editable && !blank;
+  const { q, data, answer: a, onChange, editable } = props;
   const n = props.total;
   const [text, setText] = useState(() => (a?.amount != null ? String(a.amount).replace('.', ',') : (a?.raw ?? '')));
   const fieldId = `ans-${q.key}`;
@@ -428,38 +421,13 @@ export function QuestionCard(props: {
       aria-labelledby={`label-${q.key}`}
     >
       <div className="flex items-center justify-between gap-2">
-        {paper ? (
-          <span />
-        ) : (
-          <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-white">
-            {id.interview.readAsIs}
-          </span>
-        )}
+        <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-white">{id.interview.readAsIs}</span>
         <AnswerBadge q={q} a={a} issues={props.issues} />
       </div>
       <span id={`label-${q.key}`} className="text-sm font-medium text-muted">
         {id.interview.position(props.index + 1, n)} · {q.label}
       </span>
-      <p className={paper ? 'text-base leading-snug font-medium' : 'text-xl leading-snug font-medium'}>{q.text}</p>
-      {paper && (
-        <label className="flex min-h-8 items-center gap-2 text-sm text-warn-fg">
-          <input
-            type="checkbox"
-            className="size-5 accent-primary"
-            checked={blank}
-            disabled={!props.editable}
-            onChange={(e) => {
-              setText('');
-              onChange(
-                e.target.checked
-                  ? { blank: true, amount: null, raw: undefined, choice: null, text: undefined, na: false }
-                  : { blank: false },
-              );
-            }}
-          />
-          {id.paper.blank}
-        </label>
-      )}
+      <p className="text-xl leading-snug font-medium">{q.text}</p>
 
       {numeric && (
         <>
@@ -600,7 +568,6 @@ export function QuestionCard(props: {
         data={data}
         editable={editable}
         onChange={onChange}
-        paper={paper}
       />
 
       {q.answerType !== 'text' && (
@@ -618,18 +585,14 @@ export function QuestionCard(props: {
           />
         </div>
       )}
-      {!paper && (
-        <>
-          <PhotoField
-            q={q}
-            interviewId={data.interview.id}
-            photos={props.photos}
-            editable={editable}
-            onChange={props.onPhotos}
-          />
-          <ProbeDrawer q={q} data={data} />
-        </>
-      )}
+      <PhotoField
+        q={q}
+        interviewId={data.interview.id}
+        photos={props.photos}
+        editable={editable}
+        onChange={props.onPhotos}
+      />
+      <ProbeDrawer q={q} data={data} />
     </section>
   );
 }

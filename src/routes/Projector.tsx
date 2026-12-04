@@ -1,12 +1,11 @@
-// Layar proyektor sederhana (SPEC 5.8): progres semua tim, atau pengumuman Data Quality Award.
+// Layar proyektor sederhana: progres semua tim, atau pengumuman penghargaan.
 import { useQuery } from '@tanstack/react-query';
 import { Link, Navigate, useSearchParams } from 'react-router';
 import { Logo } from '../components/ui';
 import { id } from '../i18n/id';
 import { api } from '../lib/api';
 import { POLL_MS, useMe } from '../lib/session';
-import { STAGE_KEYS } from '../lib/stages';
-import { currentStage, useMonitor } from './panel/data';
+import { useMonitor } from './panel/data';
 
 interface Awards {
   teams: { code: string; name: string }[];
@@ -46,23 +45,16 @@ function MonitorView() {
     <>
       <p className="text-2xl">{q.data ? id.phases[q.data.phase] : ''}</p>
       <div className="grid flex-1 grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-5">
-        {q.data?.teams.map((t) => {
-          const stage = currentStage(t);
-          const done = t.stages.filter((s) => s.status === 'done').length;
-          return (
-            <section key={t.code} className="flex flex-col gap-2 rounded-xl bg-white p-4 text-ink">
-              <b className="text-2xl font-semibold">{t.name}</b>
-              <span className="text-lg">{stage ? id.stages[stage].short : '—'}</span>
-              <div className="h-3 rounded-full bg-[#e8ecf4]" role="img" aria-label={`${done}/${STAGE_KEYS.length}`}>
-                <div className="h-3 rounded-full bg-accent" style={{ width: `${(done / STAGE_KEYS.length) * 100}%` }} />
-              </div>
-              <span className="text-base text-muted">
-                {id.panel.records(t.records)}
-                {t.openQueries ? ` · ${id.panel.queriesOpen(t.openQueries)}` : ''}
-              </span>
-            </section>
-          );
-        })}
+        {q.data?.teams.map((t) => (
+          <section key={t.code} className="flex flex-col gap-2 rounded-xl bg-white p-4 text-ink">
+            <b className="text-2xl font-semibold">{t.name}</b>
+            <span className="text-lg">{id.home.submitted(t.submitted)}</span>
+            <span className="text-base text-muted">
+              {t.inProgress ? `${id.home.inProgress(t.inProgress)} · ` : ''}
+              {id.panel.records(t.records)}
+            </span>
+          </section>
+        ))}
       </div>
     </>
   );
