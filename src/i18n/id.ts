@@ -404,6 +404,14 @@ export const id = {
     open: 'Isi form observasi',
     peerLead:
       'Amati wawancara di kelompok Anda. Tandai Ya, Tidak, atau Tidak berlaku untuk setiap indikator; isian tersimpan otomatis dan bisa dilengkapi setelah ronde selesai. Enumerator baru melihatnya saat Umpan balik.',
+    nextTitle: 'Selesai mengamati ronde ini?',
+    nextHint: (n: number) =>
+      `Setelah wawancara selesai dan form ini tersimpan, tekan tombol di bawah agar kelompok Anda pindah ke ronde ${n}. Form ini masih bisa dilengkapi sesudahnya.`,
+    nextSaveFirst: 'Simpan form observasi dulu, lalu kelompok bisa lanjut ke ronde berikutnya.',
+    next: (n: number) => `Lanjut ke ronde ${n}`,
+    nextConfirm: (n: number) =>
+      `Wawancara ronde ini sudah selesai? Kelompok Anda akan pindah ke ronde ${n} dan peran bergiliran.`,
+    lastRound: 'Ini ronde terakhir di sesi ini. Tunggu fasilitator membuka tahap berikutnya.',
     peerNone: 'Anda belum menjadi observer di ronde yang sudah berjalan. Lihat peran Anda di Beranda.',
     peerWho: (enumerator: string, respondent: string, persona: string) =>
       `${enumerator} mewawancarai ${respondent} (${persona}).`,
@@ -513,11 +521,14 @@ export const id = {
       feedback: 'Wawancara dikunci. Kunci jawaban dan catatan observer dibuka (Tahap 5).',
       closed: 'Semua isian dikunci, skor final.',
     } as Record<string, string>,
-    roundControl: 'Ronde',
+    roundControl: 'Ronde semua kelompok',
     roundHint: (max: number) =>
-      max > 3 ? 'Tim berempat memakai ronde 4; triad istirahat di ronde itu.' : 'Setiap triad punya 3 ronde per sesi.',
+      `Biasanya tidak perlu: observer tiap kelompok yang melanjutkan ronde setelah form observasinya tersimpan. Tombol ini memindahkan semua kelompok sekaligus${max > 3 ? '; kelompok berempat memakai ronde 4, triad istirahat di ronde itu' : ''}.`,
     prevRound: 'Ronde sebelumnya',
     nextRound: 'Ronde berikutnya',
+    teamRound: (round: number, size: number) => `Ronde ${round} dari ${Math.max(3, size)}`,
+    teamPrev: 'Mundur satu ronde',
+    teamNext: 'Maju satu ronde',
     setPhase: 'Pindah ke fase ini',
     phaseConfirm: (name: string) => `Pindahkan seluruh event ke fase "${name}"?`,
     // Pantauan

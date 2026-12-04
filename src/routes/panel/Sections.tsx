@@ -86,6 +86,39 @@ export function PhaseControl() {
   );
 }
 
+/** Facilitator override for one group's round (the group's observer normally moves it on). */
+function TeamRound({ code, round, max }: { code: string; round: number; max: number }) {
+  const client = useQueryClient();
+  const set = useMutation({
+    mutationFn: (to: number) => api(`/facilitator/teams/${code}/round`, { body: { round: to } }),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['panelMonitor'] }),
+  });
+  const btn =
+    'flex size-11 items-center justify-center rounded-full border border-[#b9c4da] text-lg disabled:opacity-40';
+  return (
+    <span className="flex gap-1">
+      <button
+        type="button"
+        className={btn}
+        aria-label={id.panel.teamPrev}
+        disabled={round <= 1 || set.isPending}
+        onClick={() => set.mutate(round - 1)}
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        className={btn}
+        aria-label={id.panel.teamNext}
+        disabled={round >= max || set.isPending}
+        onClick={() => set.mutate(round + 1)}
+      >
+        ›
+      </button>
+    </span>
+  );
+}
+
 export function Monitor() {
   const q = useMonitor();
   const client = useQueryClient();
@@ -99,12 +132,7 @@ export function Monitor() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted">
-          {id.panel.phaseNow}:{' '}
-          <b className="text-ink">
-            {q.data
-              ? `${id.phases[q.data.phase]}${isSessionPhase(q.data.phase) ? ` · ${id.roundOf(q.data.round, q.data.maxRound)}` : ''}`
-              : '…'}
-          </b>
+          {id.panel.phaseNow}: <b className="text-ink">{q.data ? id.phases[q.data.phase] : '…'}</b>
         </p>
         <Link to="/proyektor" className="min-h-11 py-2 text-sm text-primary underline">
           {id.panel.projector}
@@ -125,6 +153,12 @@ export function Monitor() {
               {t.inProgress > 0 && <Pill tone="run">{id.home.inProgress(t.inProgress)}</Pill>}
             </div>
             <ul className="flex flex-col gap-0.5 text-sm">
+              {q.data && isSessionPhase(q.data.phase) && (
+                <li className="flex flex-wrap items-center gap-2">
+                  <b>{id.panel.teamRound(t.round, t.members)}</b>
+                  <TeamRound code={t.code} round={t.round} max={Math.max(3, t.members)} />
+                </li>
+              )}
               <li>{id.panel.joined(t.joined, t.members)}</li>
               <li>
                 {id.home.submitted(t.submitted)} · {id.panel.records(t.records)}

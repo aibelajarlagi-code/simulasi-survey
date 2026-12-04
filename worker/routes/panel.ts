@@ -236,7 +236,7 @@ panel.get('/monitor', async (c) => {
   const scope = (sql: string) => db.prepare(sql).bind(ev.id);
   const [teams, people, ivs, records, observations, last] = await db.batch([
     scope(
-      `SELECT t.id, t.code, t.name, c.name AS cluster, i.title AS instrument
+      `SELECT t.id, t.code, t.name, t.round, c.name AS cluster, i.title AS instrument
        FROM teams t JOIN clusters c ON c.id = t.cluster_id LEFT JOIN instruments i ON i.id = t.instrument_id
        WHERE t.event_id = ? ORDER BY ${TEAM_ORDER}`,
     ),
@@ -270,10 +270,18 @@ panel.get('/monitor', async (c) => {
     round: ev.round,
     maxRound: await maxRound(db, ev.id),
     teams: (
-      teams.results as { id: string; code: string; name: string; cluster: string; instrument: string | null }[]
+      teams.results as {
+        id: string;
+        code: string;
+        name: string;
+        round: number;
+        cluster: string;
+        instrument: string | null;
+      }[]
     ).map((t) => ({
       code: t.code,
       name: t.name,
+      round: t.round,
       cluster: t.cluster,
       instrument: t.instrument,
       members: joined.get(t.id)?.n ?? 0,

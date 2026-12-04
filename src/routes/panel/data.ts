@@ -44,6 +44,7 @@ export const useSetup = () =>
 export interface MonitorTeam {
   code: string;
   name: string;
+  round: number;
   cluster: string;
   instrument: string | null;
   members: number;

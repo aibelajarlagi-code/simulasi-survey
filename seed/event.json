@@ -2,7 +2,7 @@
   "event": {
     "key": "sf2026",
     "name": "Pelatihan Enumerator KPw BI Provinsi Riau",
-    "event_date": "2026-12-04",
+    "event_date": "2026-12-07",
     "join_code": "SF0611",
     "settings": {
       "price_anomaly_threshold": 0.2,
@@ -50,44 +50,19 @@
           "text": "Verifikasi: mengulang jawaban responden (angka, satuan, periode)"
         },
         {
-          "id": "harga_dibayar",
-          "group": "Ketepatan Angka",
-          "text": "Menanyakan harga yang benar-benar dibayar (bukan tawaran)"
-        },
-        {
           "id": "satuan",
           "group": "Ketepatan Angka",
-          "text": "Menanyakan satuan dan ukuran atau isi"
+          "text": "Memastikan satuan angka (mis. kg atau liter, juta atau miliar rupiah, persen)"
         },
         {
           "id": "periode",
           "group": "Ketepatan Angka",
-          "text": "Menanyakan periode: 'sama dengan kapan?'; pasokan: Kamis sampai Rabu"
+          "text": "Memastikan periode yang ditanyakan (mis. hari ini, minggu ini, bulan lalu, triwulan ini)"
         },
         {
-          "id": "diskon",
+          "id": "wajar",
           "group": "Ketepatan Angka",
-          "text": "Menanyakan diskon, bonus, dan spesifikasi (merek)"
-        },
-        {
-          "id": "alasan",
-          "group": "Ketepatan Angka",
-          "text": "Menanyakan alasan perubahan (tidak disodorkan)"
-        },
-        {
-          "id": "porsi_pasar",
-          "group": "Ketepatan Angka",
-          "text": "Pasokan: menanyakan porsi pasar utama"
-        },
-        {
-          "id": "kosongkan",
-          "group": "Ketepatan Angka",
-          "text": "Mengosongkan komoditas yang tidak dijual (bukan 0)"
-        },
-        {
-          "id": "pergantian",
-          "group": "Ketepatan Angka",
-          "text": "Pergantian pedagang: catat paralel, lapor, tidak menimpa"
+          "text": "Menanyakan ulang bila angka jauh berbeda dari periode lalu atau tidak wajar"
         }
       ]
     }

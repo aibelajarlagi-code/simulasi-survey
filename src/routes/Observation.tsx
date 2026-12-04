@@ -2,7 +2,7 @@
 // per bagian, dijawab Ya / Tidak / Tidak berlaku dengan catatan per indikator, ditambah hitungan dan catatan umum.
 // 6 Nov: tersimpan otomatis, dengan cadangan di perangkat selama koneksi putus.
 // Tahap 4: peserta yang jadi observer di ronde itu memakai form yang sama untuk enumerator di kelompoknya.
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Button, Card, ErrorText, Pill } from '../components/ui';
@@ -91,6 +91,8 @@ interface PeerSlot {
 interface PeerResponse {
   session: 1 | 2;
   round: number;
+  /** Rounds per session in this group (its size). */
+  rounds: number;
   indicators: ObservationsResponse['indicators'];
   slots: PeerSlot[];
 }
@@ -185,9 +187,42 @@ function PeerObservation({ observerId }: { observerId: string }) {
               );
             }}
           />
+          {current.current && (
+            <NextRound round={current.round} last={current.round >= query.data.rounds} saved={!!current.observation} />
+          )}
         </>
       )}
     </div>
+  );
+}
+
+/** The observer moves their group to the next round once their sheet is saved. */
+function NextRound({ round, last, saved }: { round: number; last: boolean; saved: boolean }) {
+  const client = useQueryClient();
+  const next = useMutation({
+    mutationFn: () => api<{ round: number }>('/round/next', { body: { from: round } }),
+    onSuccess: () => client.invalidateQueries(),
+  });
+  return (
+    <Card className="border-2 border-primary">
+      <h2 className="font-semibold">{id.observation.nextTitle}</h2>
+      {last ? (
+        <p className="text-sm text-muted">{id.observation.lastRound}</p>
+      ) : (
+        <>
+          <p className="text-sm text-muted">
+            {saved ? id.observation.nextHint(round + 1) : id.observation.nextSaveFirst}
+          </p>
+          <Button
+            disabled={!saved || next.isPending}
+            onClick={() => window.confirm(id.observation.nextConfirm(round + 1)) && next.mutate()}
+          >
+            {id.observation.next(round + 1)}
+          </Button>
+        </>
+      )}
+      <ErrorText>{next.error?.message}</ErrorText>
+    </Card>
   );
 }
 

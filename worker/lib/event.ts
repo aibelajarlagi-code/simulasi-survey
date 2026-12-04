@@ -21,6 +21,7 @@ export function resetStatements(db: D1Database, eventId: string): D1PreparedStat
     del(`DELETE FROM interviews WHERE team_id IN (${TEAM})`),
     del(`DELETE FROM activity WHERE team_id IN (${TEAM})`),
     del("UPDATE events SET phase = 'setup', round = 1 WHERE id = ?"),
+    del('UPDATE teams SET round = 1 WHERE event_id = ?'),
   ];
 }
 const PREFIX: Record<string, string> = { pasar_harga: 'PSR', usaha_konsumen: 'UKN', properti: 'PRP' };

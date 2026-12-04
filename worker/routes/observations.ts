@@ -1,6 +1,6 @@
 // Form observasi wawancara (SPEC 5.8). Diisi staf observer/fasilitator (/observations) atau peserta yang jadi observer
-// di ronde itu (/observe, Tahap 4). Keputusan 5 Nov: 15 indikator lembar
-// observer (Sikap dan Probing, Ketepatan Angka), dijawab Ya / Tidak / Tidak berlaku dengan catatan per indikator.
+// di ronde itu (/observe, Tahap 4). Indikator lembar
+// observer (Sikap dan Probing, Ketepatan Angka; 10 indikator sejak 6 Des), dijawab Ya / Tidak / Tidak berlaku dengan catatan per indikator.
 import { Hono, type Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { assertTeamAccess, requireRole, viewedTeam } from '../lib/access';
@@ -13,6 +13,7 @@ observations.use('/observations/*', requireRole('observer', 'facilitator'));
 observations.use('/observations', requireRole('observer', 'facilitator'));
 observations.use('/observe/*', requireRole('enumerator'));
 observations.use('/observe', requireRole('enumerator'));
+observations.use('/round/next', requireRole('enumerator'));
 
 interface Indicator {
   id: string;
@@ -204,6 +205,7 @@ observations.get('/observe', async (c) => {
   return c.json({
     session: group.session,
     round: group.round,
+    rounds: group.members.length,
     indicators,
     slots: observedSlots(group, me.id).map((s) => {
       const iv = ivs.results.find((r) => r.session === s.session && r.round === s.round);
@@ -228,6 +230,40 @@ observations.get('/observe', async (c) => {
       };
     }),
   });
+});
+
+/**
+ * An observer of the current round moves their group on once their own sheet is saved. Only from the round shown
+ * on their screen (`from`), so two observers tapping at once move the group one round, not two.
+ */
+observations.post('/round/next', async (c) => {
+  const me = c.get('me');
+  const group = await peerGroup(c);
+  const db = c.env.DB;
+  const { from } = (await c.req.json().catch(() => ({}))) as { from?: unknown };
+  const slot = schedule(group).find((s) => s.session === group.session && s.round === group.round);
+  if (!slot?.observers.some((o) => o.id === me.id))
+    throw new HTTPException(403, { message: 'Hanya observer ronde ini yang bisa melanjutkan ke ronde berikutnya.' });
+  if (group.round >= group.members.length)
+    throw new HTTPException(409, { message: 'Ini ronde terakhir. Tunggu fasilitator membuka tahap berikutnya.' });
+  const saved = await db
+    .prepare(
+      `SELECT 1 FROM observations o JOIN interviews i ON i.id = o.interview_id
+       WHERE i.team_id = ? AND i.session = ? AND i.round = ? AND o.observer_id = ?`,
+    )
+    .bind(me.teamId, slot.session, slot.round, me.id)
+    .first();
+  if (!saved) throw new HTTPException(409, { message: 'Simpan form observasi ronde ini dulu.' });
+  const res = await db
+    .prepare('UPDATE teams SET round = round + 1 WHERE id = ? AND round = ?')
+    .bind(me.teamId, Number(from ?? group.round))
+    .run();
+  if (res.meta.changes)
+    await db
+      .prepare('INSERT INTO activity (id, team_id, actor_id, text) VALUES (?, ?, ?, ?)')
+      .bind(crypto.randomUUID(), me.teamId, me.id, `melanjutkan ke ronde ${group.round + 1}`)
+      .run();
+  return c.json({ round: res.meta.changes ? group.round + 1 : group.round });
 });
 
 observations.put('/observe/:session/:round', async (c) => {

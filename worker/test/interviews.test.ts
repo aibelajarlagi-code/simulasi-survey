@@ -318,19 +318,19 @@ describe('foto bukti', () => {
 });
 
 describe('observasi', () => {
-  it('observer menandai 15 indikator Ya / Tidak / Tidak berlaku dengan catatan; peserta tidak bisa', async () => {
+  it('observer menandai 10 indikator Ya / Tidak / Tidak berlaku dengan catatan; peserta tidak bisa', async () => {
     await setPhase('session2', 2);
     const { id } = await start(TEAM_A, 2);
     const obs = await staff('observer');
     const list = await api(`/observations?code=${TEAM_A}`, { token: obs });
-    expect(list.json.indicators).toHaveLength(15);
+    expect(list.json.indicators).toHaveLength(10);
     expect(new Set(list.json.indicators.map((i: { group: string }) => i.group))).toEqual(
       new Set(['Sikap dan Probing', 'Ketepatan Angka']),
     );
     expect(list.json.interviews.map((i: { id: string }) => i.id)).toEqual([id]);
 
     const body = {
-      scores: { netral: 'ya', periode: 'tidak', porsi_pasar: 'na' },
+      scores: { netral: 'ya', periode: 'tidak', wajar: 'na' },
       itemNotes: { periode: 'Tidak menanyakan sama dengan kapan.' },
       leading: 1,
       neutral: 4,
@@ -340,7 +340,7 @@ describe('observasi', () => {
     await api(`/observations/${id}`, { token: obs, method: 'PUT', body: { ...body, leading: 2 } });
     const again = await api(`/observations?code=${TEAM_A}`, { token: obs });
     expect(again.json.interviews[0].observation).toMatchObject({
-      scores: { netral: 'ya', periode: 'tidak', porsi_pasar: 'na' },
+      scores: { netral: 'ya', periode: 'tidak', wajar: 'na' },
       itemNotes: { periode: 'Tidak menanyakan sama dengan kapan.' },
       leading: 2,
       neutral: 4,

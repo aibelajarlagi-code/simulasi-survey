@@ -22,7 +22,7 @@ export const sessionOf = (phase: Phase): 1 | 2 | null => (phase === 'session1' ?
 
 export async function loadGroup(db: D1Database, teamId: string): Promise<GroupState> {
   const [ev, people] = await db.batch([
-    db.prepare('SELECT e.phase, e.round FROM teams t JOIN events e ON e.id = t.event_id WHERE t.id = ?').bind(teamId),
+    db.prepare('SELECT e.phase, t.round FROM teams t JOIN events e ON e.id = t.event_id WHERE t.id = ?').bind(teamId),
     db
       .prepare(
         `SELECT u.id, u.display_name, u.partner_name, u.seat,

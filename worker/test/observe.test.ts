@@ -106,3 +106,40 @@ describe('form observasi oleh peserta', () => {
     expect(summary.text).toContain('Menyela jawaban');
   });
 });
+
+describe('ronde dilanjutkan observer kelompok', () => {
+  it('observer melanjutkan setelah formnya tersimpan; kelompok lain tidak ikut pindah', async () => {
+    await setPhase('session1');
+    const observer = await joinAs(TEAM_A, 3);
+    const enumerator = await joinAs(TEAM_A, 1);
+    // Only the observer of the current round, and only after saving the sheet.
+    expect((await api('/round/next', { token: enumerator, body: { from: 1 } })).status).toBe(403);
+    const early = await api('/round/next', { token: observer, body: { from: 1 } });
+    expect(early.status).toBe(409);
+    expect(early.json.error).toMatch(/Simpan form observasi/);
+    await api('/observe/1/1', { token: observer, method: 'PUT', body: sheet });
+    const next = await api('/round/next', { token: observer, body: { from: 1 } });
+    expect(next.json).toEqual({ round: 2 });
+    // A second tap from the old screen does not skip a round.
+    expect((await api('/round/next', { token: observer, body: { from: 1 } })).status).toBe(403);
+    const rounds = await env.DB.prepare('SELECT code, round FROM teams ORDER BY code').all<{ code: string; round: number }>();
+    expect(rounds.results.find((t) => t.code === TEAM_A)?.round).toBe(2);
+    expect(rounds.results.filter((t) => t.code !== TEAM_A).every((t) => t.round === 1)).toBe(true);
+    // Round 2: seat 2 interviews seat 3, seat 1 observes; the home screen shows the new roles.
+    expect((await api('/home', { token: enumerator })).json.round.round).toBe(2);
+  });
+
+  it('di ronde terakhir tidak bisa lanjut; fasilitator bisa mengatur ronde satu kelompok', async () => {
+    await setPhase('session1', 3);
+    const observer = await joinAs(TEAM_A, 2);
+    await api('/observe/1/3', { token: observer, method: 'PUT', body: sheet });
+    const last = await api('/round/next', { token: observer, body: { from: 3 } });
+    expect(last.status).toBe(409);
+    expect(last.json.error).toMatch(/ronde terakhir/);
+    const fac = await staff('facilitator');
+    expect((await api(`/facilitator/teams/${TEAM_A}/round`, { token: fac, body: { round: 1 } })).json).toEqual({ round: 1 });
+    expect((await api(`/facilitator/teams/${TEAM_A}/round`, { token: fac, body: { round: 9 } })).status).toBe(400);
+    const monitor = await api('/facilitator/monitor', { token: fac });
+    expect(monitor.json.teams.find((t: { code: string }) => t.code === TEAM_A).round).toBe(1);
+  });
+});
