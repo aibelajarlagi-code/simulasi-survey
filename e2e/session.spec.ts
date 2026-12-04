@@ -172,7 +172,7 @@ test('satu triad: tiga ronde Sesi 1 bergiliran, lalu panduan responden mengikuti
   await fac.goto('/fasilitator');
   await expect(fac.getByText(id.home.submitted(3)).first()).toBeVisible();
   await fac.goto('/skor');
-  await expect(fac.getByRole('heading', { name: id.scores.ranking })).toBeVisible();
+  await expect(fac.getByRole('heading', { name: id.scores.individuals })).toBeVisible();
   await expect(fac.getByText(id.scores.awardNames.most_accurate)).toBeVisible();
 
   // Umpan balik: the enumerator compares the session 1 interview with the key and reads the observer's sheet.
@@ -180,7 +180,7 @@ test('satu triad: tiga ronde Sesi 1 bergiliran, lalu panduan responden mengikuti
   await enumerator.goto('/beranda');
   await enumerator.getByRole('link', { name: id.feedback.open }).click();
   await expect(enumerator.getByRole('heading', { name: id.feedback.title })).toBeVisible();
-  await expect(enumerator.getByText(id.feedback.compare)).toBeVisible();
+  await expect(enumerator.getByText(id.scores.mine)).toBeVisible();
   await expect(enumerator.getByText(MEMBERS[2]).first()).toBeVisible();
   await expect(enumerator.getByText(id.feedback.notSent)).toBeVisible();
 });
