@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import {
   blocking,
   isChoice,
+  isOther,
   isEmpty,
   isNumeric,
   median,
@@ -546,6 +547,51 @@ export function QuestionCard(props: {
             </label>
           ))}
         </fieldset>
+      )}
+
+      {q.answerType === 'multi_choice' && (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="text-sm font-medium text-muted">{id.interview.multiPick}</legend>
+          {q.options.map((o, i) => {
+            const picked = a?.choices ?? [];
+            return (
+              <label key={o} className="relative">
+                <input
+                  type="checkbox"
+                  className="peer sr-only"
+                  checked={picked.includes(i)}
+                  disabled={!editable}
+                  onChange={(e) => {
+                    const next = e.target.checked ? [...picked, i] : picked.filter((v) => v !== i);
+                    onChange({ choices: [...new Set(next)].sort((x, y) => x - y), na: false });
+                  }}
+                />
+                <span className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#b9c4da] px-4 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink peer-disabled:cursor-default">
+                  <span aria-hidden="true">{picked.includes(i) ? '☑' : '☐'}</span>
+                  {o}
+                </span>
+              </label>
+            );
+          })}
+        </fieldset>
+      )}
+
+      {(q.answerType === 'multi_choice'
+        ? (a?.choices ?? []).some((i) => isOther(q.options[i]))
+        : isChoice(q) && a?.choice != null && isOther(q.options[a.choice])) && (
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={`other-${q.key}`} className="text-sm font-medium text-muted">
+            {id.interview.otherSpecify}
+          </label>
+          <input
+            id={`other-${q.key}`}
+            autoComplete="off"
+            className={`${inputCls} h-12`}
+            disabled={!editable}
+            value={a?.text ?? ''}
+            onChange={(e) => onChange({ text: e.target.value || undefined })}
+          />
+        </div>
       )}
 
       {q.answerType === 'text' && (

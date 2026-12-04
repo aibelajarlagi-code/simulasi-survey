@@ -55,7 +55,8 @@ export interface Question {
   showIf?: ShowIf | null;
 }
 
-/** Shown when any listed earlier question has one of the listed choices (and is itself shown). */
+/** Shown when any listed earlier question has one of the listed choices (and is itself shown). For a multiple-choice
+ * question, any ticked option in the list counts. */
 export interface ShowIf {
   any: { q: string; in: number[] }[];
 }
@@ -67,8 +68,9 @@ export function isShown(questions: Question[], key: string, answers: Answers, se
   if (seen.has(key)) return false;
   seen.add(key);
   return q.showIf.any.some((c) => {
-    const choice = answers[c.q]?.choice;
-    return choice != null && c.in.includes(choice) && isShown(questions, c.q, answers, seen);
+    const a = answers[c.q];
+    const picked = a?.choices ?? (a?.choice != null ? [a.choice] : []);
+    return picked.some((v) => c.in.includes(v)) && isShown(questions, c.q, answers, seen);
   });
 }
 
@@ -88,6 +90,9 @@ export interface Answer {
   /** Left blank or unreadable (kept for answers recorded on paper). */
   blank?: boolean;
   choice?: number | null;
+  /** Ticked options of a multiple-choice question ("jawaban boleh lebih dari 1"), in option order. */
+  choices?: number[];
+  /** Free text; for choice questions, what the respondent named under "Lainnya, sebutkan". */
   text?: string;
   discount_included?: boolean | null;
   bonus_included?: boolean | null;
@@ -152,6 +157,9 @@ const CHOICE: AnswerType[] = ['choice', 'scale5'];
 
 export const isNumeric = (q: Question) => NUMERIC.includes(q.answerType);
 export const isChoice = (q: Question) => CHOICE.includes(q.answerType);
+/** Option that asks the respondent to name it ("Lainnya, sebutkan"). */
+export const isOther = (option: string | undefined) => !!option && /^lain/i.test(option.trim());
+
 export const isRequired = (q: Question) => q.validation.required ?? q.answerType !== 'text';
 
 export function isEmpty(q: Question, a: Answer | undefined): boolean {
@@ -159,12 +167,14 @@ export function isEmpty(q: Question, a: Answer | undefined): boolean {
   if (a.na) return false;
   if (q.answerType === 'text') return !a.text?.trim();
   if (isChoice(q)) return a.choice == null;
+  if (q.answerType === 'multi_choice') return !a.choices?.length;
   return a.amount == null && !a.raw?.trim();
 }
 
 /** Value in the question's base unit (e.g. per ons -> per kg); null when empty or N/A; NaN when unreadable. */
 export function normalize(q: Question, a: Answer | undefined): number | null {
   if (!a || a.na || isEmpty(q, a)) return null;
+  if (q.answerType === 'multi_choice') return null;
   if (isChoice(q)) return a.choice ?? null;
   if (a.amount == null) return NaN;
   const factor = q.unitRule.convert?.[a.unit ?? q.unitRule.std ?? ''] ?? 1;
@@ -316,7 +326,9 @@ function checkNumeric(ctx: Context, q: Question, a: Answer): Issue[] {
 }
 
 export function checkAnswer(ctx: Context, q: Question, a: Answer | undefined): Issue[] {
-  if (q.answerType === 'text' || q.answerType === 'multi_choice') return [];
+  if (q.answerType === 'text') return [];
+  if (q.answerType === 'multi_choice')
+    return isEmpty(q, a) && isRequired(q) ? [{ level: 'missing', code: 'missing' }] : [];
   if (isEmpty(q, a)) return isRequired(q) ? [{ level: 'missing', code: 'missing' }] : [];
   if (a!.na && q.validation.noNa) return [{ level: 'error', code: 'no_na', block: true }];
   if (a!.na) {

@@ -353,6 +353,10 @@ export function cleanAnswer(a: Answer): Answer {
   if (a.na) out.na = true;
   if (a.blank) out.blank = true;
   if ('choice' in a) out.choice = num(a.choice);
+  if (Array.isArray(a.choices))
+    out.choices = [...new Set(a.choices.filter((v): v is number => Number.isInteger(v) && v >= 0))]
+      .sort((x, y) => x - y)
+      .slice(0, 40);
   if (a.text) out.text = s(a.text, 2000);
   for (const k of ['discount_included', 'bonus_included', 'same_size'] as const) if (k in a) out[k] = bool(a[k]);
   if (a.reason) out.reason = s(a.reason, 200);

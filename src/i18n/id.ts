@@ -188,6 +188,8 @@ export const id = {
     notAvailable: 'Tidak tersedia',
     notAvailableHint: 'isian dikosongkan, bukan 0',
     dontKnow: 'Responden tidak tahu',
+    multiPick: 'Jawaban boleh lebih dari satu',
+    otherSpecify: 'Sebutkan (Lainnya)',
     month: 'Bulan pembanding yang disebutkan ke responden',
     monthPick: 'Pilih bulan',
     monthHint: 'Sebutkan nama bulan dan tahunnya saat bertanya, bukan hanya "… bulan yang lalu/akan datang".',

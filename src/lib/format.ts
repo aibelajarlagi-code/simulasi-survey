@@ -30,8 +30,13 @@ export function fmtAnswer(q: Question, a: Answer | undefined, notAvailable: stri
   if (a.blank) return id.interview.blankShort;
   if (a.na) return notAvailable;
   if (q.answerType === 'text') return a.text?.trim() || '—';
+  if (q.answerType === 'multi_choice') {
+    const v = (a.choices ?? []).map((i) => q.options[i] ?? '—').join('; ') || '—';
+    return a.text?.trim() ? `${v} (${a.text.trim()})` : v;
+  }
   if (isChoice(q)) {
-    const v = a.choice != null ? (q.options[a.choice] ?? '—') : '—';
+    let v = a.choice != null ? (q.options[a.choice] ?? '—') : '—';
+    if (a.text?.trim()) v = `${v} (${a.text.trim()})`;
     return a.month ? `${v} (dibanding ${a.month})` : v;
   }
   if (a.amount == null) return a.raw || '—';

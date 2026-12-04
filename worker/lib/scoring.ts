@@ -30,6 +30,11 @@ export function isCorrect(q: Question, key: Answer, a: Answer | undefined, curre
   if (key.na) return !!a.na || isEmpty(q, a);
   if (a.na || isEmpty(q, a)) return false;
   if (isChoice(q)) return a.choice === key.choice;
+  if (q.answerType === 'multi_choice') {
+    const want = [...new Set(key.choices ?? [])].sort((x, y) => x - y);
+    const got = [...new Set(a.choices ?? [])].sort((x, y) => x - y);
+    return want.length === got.length && want.every((v, i) => v === got[i]);
+  }
   if (a.period && a.period !== (q.validation.period ?? currentPeriod) && a.period !== key.period) return false;
   const n = normalize(q, a);
   const k = normalize(q, key);

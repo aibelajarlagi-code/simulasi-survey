@@ -24,6 +24,7 @@ interface KeyValue {
   unit?: string;
   period?: string | null;
   choice?: number | null;
+  choices?: number[];
   text?: string;
   na?: boolean;
 }
@@ -62,7 +63,9 @@ const box = '☐';
 function answerText(q: PrintQuestion, v: KeyValue | undefined): string {
   if (!v) return '—';
   if (v.na) return id.printPack.notAvailable;
-  if (v.text != null) return v.text;
+  if (q.answerType === 'multi_choice')
+    return [(v.choices ?? []).map((i) => q.options[i] ?? '—').join('; ') || '—', v.text].filter(Boolean).join(' · ');
+  if (v.text != null && v.choice == null) return v.text;
   if (CHOICE.includes(q.answerType)) return v.choice != null ? (q.options[v.choice] ?? '—') : '—';
   if (v.amount == null) return '—';
   const n =
