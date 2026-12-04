@@ -12,9 +12,9 @@
     {
       "binding": "DB",
       "database_name": "survey-enumerator",
-      // Database baru, terpisah dari Survey Floor. Isi setelah `npx wrangler d1 create survey-enumerator`
-      // (lihat README). Jangan memakai database_id Survey Floor: deploy dari folder ini akan menimpa datanya.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Database sendiri (dibuat 6 Des 2026 dengan `npx wrangler d1 create survey-enumerator`),
+      // terpisah dari Survey Floor. Jangan pernah menggantinya dengan database_id Survey Floor.
+      "database_id": "7b9755de-4207-403a-b0aa-047a03f3e8c5",
       "migrations_dir": "migrations",
     },
   ],

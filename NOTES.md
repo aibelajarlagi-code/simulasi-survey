@@ -86,6 +86,7 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 
 ## Deploy
 - Belum pernah dideploy. Langkah membuat Worker dan database sendiri ada di README.
+- 6 Des 2026: database D1 `survey-enumerator` dibuat (region APAC) dan `database_id`-nya diisi di `wrangler.jsonc`. PIN fasilitator dan SESSION_SECRET produksi dibuat acak dan disimpan di `.wrangler/produksi.txt` (diabaikan git). Uji coba deploy (dry run) lolos. Belum ada yang ditulis ke database online.
 
 ## Log sesi
 - 6 Des: periode simulasi digeser ke Desember 2026 (konten dibangun ulang, tes validasi SK/SPE disesuaikan). Tes: 170 unit/API/UI lulus, 1 E2E lulus, typecheck dan lint bersih.
