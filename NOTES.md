@@ -47,7 +47,7 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 5. Indikator form observasi: sama dengan Survey Floor atau disesuaikan untuk observer sesama peserta?
 6. Format panduan persona per pertanyaan: siapa yang menulis dan isinya apa (jawaban + catatan cara memerankan)?
 7. Nama aplikasi dan kode event (sementara: "Survey Enumerator", kode event seed masih `SF0611`).
-8. Bila jumlah peserta tidak habis dibagi 3: triad berdua, atau berempat dengan dua observer?
+8. Kelompok berempat: 4 ronde (semua sempat jadi enumerator) atau tetap 3 ronde (satu orang tidak jadi enumerator)?
 
 ## Keputusan yang sudah diambil
 - 4 Des 2026: peserta tetap dikelompokkan per lembaga survei dan survei yang disimulasikan, hanya untuk analisis di belakang layar (tidak ada diskusi tim).
@@ -58,6 +58,7 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 - 4 Des 2026: lembaga, survei, triad, dan persona ditentukan lewat impor CSV oleh fasilitator; rotasi peran dihitung aplikasi.
 - 4 Des 2026: satu survei per triad.
 - 4 Des 2026: kunci jawaban dan umpan balik dibuka sekaligus di fase Umpan balik, bukan setelah tiap wawancara.
+- 4 Des 2026: bila peserta tidak habis dibagi 3, sisanya masuk kelompok berempat dengan dua observer (tidak ada kelompok berdua).
 
 ## Deploy
 - Belum pernah dideploy. Langkah membuat Worker dan database sendiri ada di README.
