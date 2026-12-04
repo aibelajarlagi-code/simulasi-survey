@@ -9,6 +9,9 @@ const APP_VERSION = new Date().toISOString();
 
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
+  // Dev only: miniflare occasionally reports 'fetch failed' for one proxied API request; the client retries it,
+  // so the full-screen error overlay would only block the page. Errors still show in the terminal.
+  server: { hmr: { overlay: false } },
   plugins: [
     react(),
     tailwindcss(),

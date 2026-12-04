@@ -1,14 +1,20 @@
 // Sesi di perangkat: siapa yang masuk, dan data Beranda tim yang sedang dilihat.
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
-import { api, getToken, getViewTeam, setToken, setViewTeam } from './api';
+import { api, getToken, getViewTeam, retryTransient, setToken, setViewTeam } from './api';
 import type { HomeResponse, MeResponse } from './types';
 
 /** Polling interval while the screen is visible; paused in the background to stay within the free tier. */
 export const POLL_MS = 30_000;
 
 export function useMe() {
-  return useQuery({ queryKey: ['me'], queryFn: () => api<MeResponse>('/me'), enabled: !!getToken(), retry: false });
+  return useQuery({
+    queryKey: ['me'],
+    queryFn: () => api<MeResponse>('/me'),
+    enabled: !!getToken(),
+    // A brief server hiccup right after navigating (seen on the dev server) must not blank the app.
+    retry: retryTransient,
+  });
 }
 
 export function useHome(enabled = true) {

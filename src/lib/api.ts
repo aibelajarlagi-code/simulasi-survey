@@ -45,6 +45,13 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Query retry policy for screens whose errors carry meaning (401 signs out, 409 explains why a screen is closed):
+ * only a lost connection or a server hiccup (5xx) is retried, at most twice.
+ */
+export const retryTransient = (failures: number, err: Error) =>
+  failures < 2 && (!(err instanceof ApiError) || err.status === 0 || err.status >= 500);
+
 export async function api<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const token = getToken();
   let res: Response;
