@@ -49,6 +49,11 @@ const FAMILIES = [
     'Identitas dan kategori pedagang besar, lalu semua 21 baris komoditas (harga grosir).',
   ],
   [
+    'pihps-produsen',
+    'TOR PIHPS Harga Produsen 2025 (KPw BI Riau), Lampiran 1.',
+    'Identitas produsen, lalu 20 baris komoditas (bawang putih tidak dipantau di tingkat produsen). Dicacah bulanan tanggal 15-20; komoditas yang tidak diproduksi diisi "tidak tersedia".',
+  ],
+  [
     'pihps-pasokan',
     'TOR PIHPS Pasokan, Lampiran 1.',
     'Pasokan = barang masuk dari Kamis minggu lalu sampai Rabu. Pertanyaan penyebab naik/turunnya pasokan ditambahkan karena TOR mewajibkan penggalian informasinya.',

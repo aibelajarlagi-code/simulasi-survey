@@ -1352,6 +1352,374 @@
     }
   },
   {
+    "survey_key": "pihps-produsen",
+    "key": "r1",
+    "name": "Pak Joni",
+    "profile": "Penggilingan beras di Kampar; ramai pembeli, menjawab sambil melayani",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true
+    },
+    "answer_key": {
+      "nama_kota": {
+        "text": "Kampar"
+      },
+      "nama_produsen": {
+        "text": "Joni Saragih"
+      },
+      "alamat": {
+        "text": "Jl. Nangka No. 59, Dumai, Riau"
+      },
+      "beras_medium": {
+        "amount": 11400,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_medium2": {
+        "amount": 12500,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_premium": {
+        "amount": 12200,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_super2": {
+        "amount": 13100,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_bawah1": {
+        "amount": 10600,
+        "unit": "kg",
+        "period": null
+      },
+      "beras_bawah2": {
+        "amount": 10900,
+        "unit": "kg",
+        "period": null
+      },
+      "daging_sapi1": {
+        "na": true
+      },
+      "daging_sapi2": {
+        "na": true
+      },
+      "daging_ayam": {
+        "na": true
+      },
+      "telur": {
+        "na": true
+      },
+      "bawang_merah": {
+        "na": true
+      },
+      "cabai_merah_besar": {
+        "na": true
+      },
+      "cabai_merah": {
+        "na": true
+      },
+      "cabai_rawit_hijau": {
+        "na": true
+      },
+      "cabai_rawit": {
+        "na": true
+      },
+      "minyak": {
+        "na": true
+      },
+      "minyak_kemasan1": {
+        "na": true
+      },
+      "minyak_kemasan2": {
+        "na": true
+      },
+      "gula": {
+        "na": true
+      },
+      "gula_premium": {
+        "na": true
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "pihps-produsen",
+    "key": "r2",
+    "name": "Bu Wan",
+    "profile": "Peternak ayam petelur di Siak; santai dan senang bercerita tentang pasokan",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama_kota": {
+        "text": "Siak"
+      },
+      "nama_produsen": {
+        "text": "Wan Normah"
+      },
+      "alamat": {
+        "text": "Jl. Riau No. 110, Bengkalis, Riau"
+      },
+      "beras_medium": {
+        "na": true
+      },
+      "beras_medium2": {
+        "na": true
+      },
+      "beras_premium": {
+        "na": true
+      },
+      "beras_super2": {
+        "na": true
+      },
+      "beras_bawah1": {
+        "na": true
+      },
+      "beras_bawah2": {
+        "na": true
+      },
+      "daging_sapi1": {
+        "na": true
+      },
+      "daging_sapi2": {
+        "na": true
+      },
+      "daging_ayam": {
+        "na": true
+      },
+      "telur": {
+        "amount": 24000,
+        "unit": "kg",
+        "period": null
+      },
+      "bawang_merah": {
+        "na": true
+      },
+      "cabai_merah_besar": {
+        "na": true
+      },
+      "cabai_merah": {
+        "na": true
+      },
+      "cabai_rawit_hijau": {
+        "na": true
+      },
+      "cabai_rawit": {
+        "na": true
+      },
+      "minyak": {
+        "na": true
+      },
+      "minyak_kemasan1": {
+        "na": true
+      },
+      "minyak_kemasan2": {
+        "na": true
+      },
+      "gula": {
+        "na": true
+      },
+      "gula_premium": {
+        "na": true
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "pihps-produsen",
+    "key": "r3",
+    "name": "Pak Ilham",
+    "profile": "Petani cabai (anggota gapoktan) di Pekanbaru; curiga pada petugas, menjawab singkat",
+    "channel": "face_to_face",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama_kota": {
+        "text": "Pekanbaru"
+      },
+      "nama_produsen": {
+        "text": "Ilham"
+      },
+      "alamat": {
+        "text": "Jl. Riau No. 63, Dumai, Riau"
+      },
+      "beras_medium": {
+        "na": true
+      },
+      "beras_medium2": {
+        "na": true
+      },
+      "beras_premium": {
+        "na": true
+      },
+      "beras_super2": {
+        "na": true
+      },
+      "beras_bawah1": {
+        "na": true
+      },
+      "beras_bawah2": {
+        "na": true
+      },
+      "daging_sapi1": {
+        "na": true
+      },
+      "daging_sapi2": {
+        "na": true
+      },
+      "daging_ayam": {
+        "na": true
+      },
+      "telur": {
+        "na": true
+      },
+      "bawang_merah": {
+        "na": true
+      },
+      "cabai_merah_besar": {
+        "amount": 34500,
+        "unit": "kg",
+        "period": null
+      },
+      "cabai_merah": {
+        "amount": 29500,
+        "unit": "kg",
+        "period": null
+      },
+      "cabai_rawit_hijau": {
+        "amount": 31500,
+        "unit": "kg",
+        "period": null
+      },
+      "cabai_rawit": {
+        "amount": 32500,
+        "unit": "kg",
+        "period": null
+      },
+      "minyak": {
+        "na": true
+      },
+      "minyak_kemasan1": {
+        "na": true
+      },
+      "minyak_kemasan2": {
+        "na": true
+      },
+      "gula": {
+        "na": true
+      },
+      "gula_premium": {
+        "na": true
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
+    "survey_key": "pihps-produsen",
+    "key": "r4",
+    "name": "Bu Juliana",
+    "profile": "Rumah potong hewan ayam di Dumai; teliti, membuka buku catatan harga",
+    "channel": "phone",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false
+    },
+    "answer_key": {
+      "nama_kota": {
+        "text": "Dumai"
+      },
+      "nama_produsen": {
+        "text": "Juliana"
+      },
+      "alamat": {
+        "text": "Jl. Soekarno-Hatta No. 32, Indragiri Hulu, Riau"
+      },
+      "beras_medium": {
+        "na": true
+      },
+      "beras_medium2": {
+        "na": true
+      },
+      "beras_premium": {
+        "na": true
+      },
+      "beras_super2": {
+        "na": true
+      },
+      "beras_bawah1": {
+        "na": true
+      },
+      "beras_bawah2": {
+        "na": true
+      },
+      "daging_sapi1": {
+        "na": true
+      },
+      "daging_sapi2": {
+        "na": true
+      },
+      "daging_ayam": {
+        "amount": 23500,
+        "unit": "kg",
+        "period": null
+      },
+      "telur": {
+        "na": true
+      },
+      "bawang_merah": {
+        "na": true
+      },
+      "cabai_merah_besar": {
+        "na": true
+      },
+      "cabai_merah": {
+        "na": true
+      },
+      "cabai_rawit_hijau": {
+        "na": true
+      },
+      "cabai_rawit": {
+        "na": true
+      },
+      "minyak": {
+        "na": true
+      },
+      "minyak_kemasan1": {
+        "na": true
+      },
+      "minyak_kemasan2": {
+        "na": true
+      },
+      "gula": {
+        "na": true
+      },
+      "gula_premium": {
+        "na": true
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi jawabannya berlaku untuk periode survei ini."
+    }
+  },
+  {
     "survey_key": "sph",
     "key": "r1",
     "name": "Pak Yusuf",

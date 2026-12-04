@@ -140,6 +140,40 @@ const PIHPS_PASOKAN = [
 ];
 for (const q of PIHPS_PASOKAN) if (q.type === 'number') q.validation.na = 'Tidak tersedia';
 
+// ---------- PIHPS Produsen ----------
+
+/** TOR PIHPS Produsen 2025 (KPw BI Riau), Lampiran 1. Bawang putih tidak dipantau di tingkat produsen (99% impor). */
+const PRODUSEN_ROWS = PIHPS_ROWS.filter(([k]) => k !== 'bawang_putih');
+const PRODUSEN_KIND = [
+  'Penggilingan beras',
+  'Peternak ayam petelur',
+  'Petani cabai (anggota gapoktan)',
+  'Rumah potong hewan ayam',
+];
+const PRODUSEN_MAKES = [
+  GROUPS.beras,
+  ['telur'],
+  ['cabai_merah_besar', 'cabai_merah', 'cabai_rawit_hijau', 'cabai_rawit'],
+  ['daging_ayam'],
+];
+
+const PIHPS_PRODUSEN = [
+  text('nama_kota', 'Kota/kabupaten', 'Kota/kabupaten', { section: 'Identitas' }),
+  text('nama_produsen', 'Nama produsen', 'Nama produsen (perusahaan, petani, atau gapoktan)'),
+  text('alamat', 'Alamat produsen', 'Alamat produsen'),
+  ...PRODUSEN_ROWS.map(([key, label, base, kind, unit]) =>
+    price(
+      key,
+      label,
+      `Berapa harga jual ${lower(label)} dari tempat produksi bulan ini?`,
+      Math.round(base * 0.8),
+      kind,
+      unit === UNIT_LITER ? UNIT_LITER : UNIT_KG,
+      { composed: true },
+    ),
+  ),
+];
+
 // ---------- SPH ----------
 
 const u = (name) => (name === 'kg' ? UNIT_KG : name === 'liter' ? UNIT_LITER : unitOf(name));
@@ -420,6 +454,62 @@ export const PASAR_SURVEYS = [
     title: 'PIHPS Data Pasokan',
     questions: PIHPS_PASOKAN,
     personas: pasarPersonas('pihps-pasokan', 'Distributor', SELLS),
+  },
+  {
+    survey_key: 'pihps-produsen',
+    title: 'PIHPS Harga Produsen',
+    meta: {
+      group: 'PIHPS',
+      freq: 'Bulanan',
+      period: 'November 2026',
+      prev_label: 'bulan lalu',
+      current_label: 'bulan ini',
+      periods: ['bulan ini', 'bulan lalu'],
+      respondent_type: 'Produsen: penggilingan beras, petani/gapoktan, peternak, rumah potong hewan, atau pabrik',
+      objective:
+        'Memperoleh harga jual di tingkat produsen (sudah termasuk pajak) pada tanggal 15-20 bulan ini untuk melengkapi harga eceran dan pedagang besar PIHPS.',
+      reasons: [
+        'Panen raya atau produksi melimpah',
+        'Gagal panen, cuaca, atau penyakit ternak',
+        'Biaya produksi (pakan, pupuk, BBM) berubah',
+        'Permintaan dari pedagang meningkat',
+        'Kualitas atau varian berbeda dari biasanya',
+        'Responden salah sebut, sudah dikoreksi',
+        'Lainnya (tulis di catatan)',
+      ],
+      pitfalls: [
+        'Harga jual produsen, bukan harga eceran di pasar',
+        'Beras hasil penggilingan, bukan gabah (GKG)',
+        'Komoditas yang tidak diproduksi diisi "tidak tersedia", bukan diganti komoditas lain',
+      ],
+      risks: [
+        'Harga disebut per karung atau per peti',
+        'Harga beda menurut pembeli (tengkulak atau pabrik)',
+        'Produksi musiman',
+      ],
+      checklist: [['Enumerator', 'Memastikan harga yang dicatat adalah harga jual produsen yang sudah termasuk pajak']],
+      groups: [],
+      panel: true,
+      reason_any_change: false,
+    },
+    questions: PIHPS_PRODUSEN,
+    personas: [0, 1, 2, 3].map((i) => {
+      const pk = `r${i + 1}`;
+      const o = riauPerson(`pihps-produsen/${pk}`);
+      const kota = ['Kampar', 'Siak', 'Pekanbaru', 'Dumai'][i];
+      const own = new Set(PRODUSEN_MAKES[i]);
+      return {
+        key: pk,
+        name: o.panggilan,
+        profile: `${PRODUSEN_KIND[i]} di ${kota}; ${SIKAP[i]}`,
+        channel: CHANNEL[i],
+        difficulty: [2, 1, 3, 2][i],
+        scenario: { real: [0, 1, 2, 1][i], eksp: 1 },
+        anomalies: i === 2 ? ['cabai_merah'] : [],
+        identity: { nama_kota: kota, nama_produsen: o.nama, alamat: o.alamat },
+        answers: Object.fromEntries(PRODUSEN_ROWS.filter(([k]) => !own.has(k)).map(([k]) => [k, { na: true }])),
+      };
+    }),
   },
   {
     survey_key: 'sph',

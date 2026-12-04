@@ -17,6 +17,7 @@ Semua angka jawaban, persona, dan riwayat periode lalu adalah data dummy.
 | PIHPS Pasar Tradisional | 24 | - |
 | PIHPS Pedagang Besar | 25 | - |
 | PIHPS Data Pasokan | 24 | - |
+| PIHPS Harga Produsen | 23 | - |
 | Survei Pemantauan Harga | 157 | 153 |
 | Survei Penjualan Eceran | 195 | 176 |
 | Survei Konsumen | 47 | 17 |
@@ -153,7 +154,43 @@ Pasokan = barang masuk dari Kamis minggu lalu sampai Rabu. Pertanyaan penyebab n
 
 ---
 
-## 4. Survei Pemantauan Harga
+## 4. PIHPS Harga Produsen
+
+**Sumber:** TOR PIHPS Harga Produsen 2025 (KPw BI Riau), Lampiran 1.
+
+**Responden:** Produsen: penggilingan beras, petani/gapoktan, peternak, rumah potong hewan, atau pabrik · **Frekuensi:** Bulanan · **Periode:** bulan ini (dibandingkan bulan lalu)
+
+Identitas produsen, lalu 20 baris komoditas (bawang putih tidak dipantau di tingkat produsen). Dicacah bulanan tanggal 15-20; komoditas yang tidak diproduksi diisi "tidak tersedia".
+
+| No | Pertanyaan | Jawaban | Pilihan / satuan |
+| --- | --- | --- | --- |
+| 1 | Kota/kabupaten | Teks |  |
+| 2 | Nama produsen (perusahaan, petani, atau gapoktan) | Teks |  |
+| 3 | Alamat produsen | Teks |  |
+| 4 | *(disusun)* Berapa harga jual beras kualitas medium I dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 5 | *(disusun)* Berapa harga jual beras kualitas medium II dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 6 | *(disusun)* Berapa harga jual beras kualitas super I dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 7 | *(disusun)* Berapa harga jual beras kualitas super II dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 8 | *(disusun)* Berapa harga jual beras kualitas bawah I dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 9 | *(disusun)* Berapa harga jual beras kualitas bawah II dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 10 | *(disusun)* Berapa harga jual daging sapi kualitas 1 (has dalam) dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 11 | *(disusun)* Berapa harga jual daging sapi kualitas 2 (has luar) dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 12 | *(disusun)* Berapa harga jual daging ayam ras segar tanpa jeroan dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 13 | *(disusun)* Berapa harga jual telur ayam ras segar dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 14 | *(disusun)* Berapa harga jual bawang merah lokal ukuran sedang dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 15 | *(disusun)* Berapa harga jual cabai merah besar segar dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 16 | *(disusun)* Berapa harga jual cabai merah keriting segar dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 17 | *(disusun)* Berapa harga jual cabai rawit hijau segar dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 18 | *(disusun)* Berapa harga jual cabai rawit merah segar dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 19 | *(disusun)* Berapa harga jual minyak goreng curah dari tempat produksi bulan ini? | Harga | per liter |
+| 20 | *(disusun)* Berapa harga jual minyak goreng kemasan bermerk 1 dari tempat produksi bulan ini? | Harga | per liter |
+| 21 | *(disusun)* Berapa harga jual minyak goreng kemasan bermerk 2 dari tempat produksi bulan ini? | Harga | per liter |
+| 22 | *(disusun)* Berapa harga jual gula pasir lokal dari tempat produksi bulan ini? | Harga | per kg / per ons |
+| 23 | *(disusun)* Berapa harga jual gula pasir kualitas premium dari tempat produksi bulan ini? | Harga | per kg / per ons |
+
+---
+
+## 5. Survei Pemantauan Harga
 
 **Sumber:** TOR SPH 2026, Lampiran 2 Formulir I.
 
@@ -323,7 +360,7 @@ Seluruh 58 kelompok komoditas. Pertanyaan pembuka menanyakan kelompok yang dijua
 
 ---
 
-## 5. Survei Penjualan Eceran
+## 6. Survei Penjualan Eceran
 
 **Sumber:** Kuesioner SPE 2026.
 
@@ -531,7 +568,7 @@ Seluruh pertanyaan. Bulan pada kuesioner (Januari/Februari 2026) disesuaikan ke 
 
 ---
 
-## 6. Survei Konsumen
+## 7. Survei Konsumen
 
 **Sumber:** Kuesioner SK 2026 (Oktober).
 
@@ -591,7 +628,7 @@ Seluruh pertanyaan bagian A, B, dan C. Porsi C5 harus berjumlah 100%.
 
 ---
 
-## 7. SKDU Pertanian, Peternakan, Kehutanan & Perikanan
+## 8. SKDU Pertanian, Peternakan, Kehutanan & Perikanan
 
 **Sumber:** Kuesioner SKDU TW I-2026 per sektor.
 
@@ -686,7 +723,7 @@ Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penj
 
 ---
 
-## 8. SKDU Pertambangan & Penggalian
+## 9. SKDU Pertambangan & Penggalian
 
 **Sumber:** Kuesioner SKDU TW I-2026 per sektor.
 
@@ -782,7 +819,7 @@ Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penj
 
 ---
 
-## 9. SKDU Industri Pengolahan
+## 10. SKDU Industri Pengolahan
 
 **Sumber:** Kuesioner SKDU TW I-2026 per sektor.
 
@@ -882,7 +919,7 @@ Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penj
 
 ---
 
-## 10. SKDU Listrik, Gas dan Air Bersih
+## 11. SKDU Listrik, Gas dan Air Bersih
 
 **Sumber:** Kuesioner SKDU TW I-2026 per sektor.
 
@@ -979,7 +1016,7 @@ Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penj
 
 ---
 
-## 11. SKDU Bangunan
+## 12. SKDU Bangunan
 
 **Sumber:** Kuesioner SKDU TW I-2026 per sektor.
 
@@ -1067,7 +1104,7 @@ Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penj
 
 ---
 
-## 12. SKDU Perdagangan Besar & Eceran dan Reparasi Mobil & Motor
+## 13. SKDU Perdagangan Besar & Eceran dan Reparasi Mobil & Motor
 
 **Sumber:** Kuesioner SKDU TW I-2026 per sektor.
 
@@ -1161,7 +1198,7 @@ Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penj
 
 ---
 
-## 13. SKDU Hotel, Restoran, Transportasi-Komunikasi dan Jasa
+## 14. SKDU Hotel, Restoran, Transportasi-Komunikasi dan Jasa
 
 **Sumber:** Kuesioner SKDU TW I-2026 per sektor.
 
@@ -1243,7 +1280,7 @@ Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penj
 
 ---
 
-## 14. SKDU Administrasi Pemerintahan
+## 15. SKDU Administrasi Pemerintahan
 
 **Sumber:** Kuesioner SKDU TW I-2026 per sektor.
 
@@ -1315,7 +1352,7 @@ Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penj
 
 ---
 
-## 15. SKDU Real Estate dan Jasa Perusahaan
+## 16. SKDU Real Estate dan Jasa Perusahaan
 
 **Sumber:** Kuesioner SKDU TW I-2026 per sektor.
 
@@ -1397,7 +1434,7 @@ Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penj
 
 ---
 
-## 16. SKDU Bank dan Lembaga Keuangan
+## 17. SKDU Bank dan Lembaga Keuangan
 
 **Sumber:** Kuesioner SKDU TW I-2026 per sektor.
 
@@ -1479,7 +1516,7 @@ Seluruh pertanyaan sektor ini. Bagian XI (aset) hanya ditanyakan bila total penj
 
 ---
 
-## 17. SHPR Primer
+## 18. SHPR Primer
 
 **Sumber:** Kuesioner SHPR Primer 2026.
 
@@ -1620,7 +1657,7 @@ Tabel rincian diisi per tipe unit (1 sampai 3 tipe, sesuai jawaban pembuka). Bag
 
 ---
 
-## 18. PPKom Apartemen
+## 19. PPKom Apartemen
 
 **Sumber:** Kuesioner PPKom 2026 per jenis properti.
 
@@ -1741,7 +1778,7 @@ Tabel C.1 hanya diisi untuk baris (tipe unit, lantai, tipe kamar) yang dimiliki 
 
 ---
 
-## 19. PPKom Perkantoran
+## 20. PPKom Perkantoran
 
 **Sumber:** Kuesioner PPKom 2026 per jenis properti.
 
@@ -1817,7 +1854,7 @@ Tabel C.1 hanya diisi untuk baris (tipe unit, lantai, tipe kamar) yang dimiliki 
 
 ---
 
-## 20. PPKom Retail
+## 21. PPKom Retail
 
 **Sumber:** Kuesioner PPKom 2026 per jenis properti.
 
@@ -1898,7 +1935,7 @@ Tabel C.1 hanya diisi untuk baris (tipe unit, lantai, tipe kamar) yang dimiliki 
 
 ---
 
-## 21. PPKom Lahan Industri
+## 22. PPKom Lahan Industri
 
 **Sumber:** Kuesioner PPKom 2026 per jenis properti.
 
@@ -1959,7 +1996,7 @@ Tabel C.1 hanya diisi untuk baris (tipe unit, lantai, tipe kamar) yang dimiliki 
 
 ---
 
-## 22. PPKom Warehouse (Pergudangan)
+## 23. PPKom Warehouse (Pergudangan)
 
 **Sumber:** Kuesioner PPKom 2026 per jenis properti.
 
@@ -2018,7 +2055,7 @@ Tabel C.1 hanya diisi untuk baris (tipe unit, lantai, tipe kamar) yang dimiliki 
 
 ---
 
-## 23. PPKom Convention Hall
+## 24. PPKom Convention Hall
 
 **Sumber:** Kuesioner PPKom 2026 per jenis properti.
 
@@ -2083,7 +2120,7 @@ Tabel C.1 hanya diisi untuk baris (tipe unit, lantai, tipe kamar) yang dimiliki 
 
 ---
 
-## 24. PPKom Hotel
+## 25. PPKom Hotel
 
 **Sumber:** Kuesioner PPKom 2026 per jenis properti.
 

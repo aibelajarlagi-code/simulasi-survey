@@ -42,13 +42,16 @@ function goodsPrice(s, q) {
   const item = low(q.label);
   const per = UNIT[q.unit_rule.std] ?? 'per satuan';
   const grosir = s.survey_key === 'pihps-pb';
-  const when = s.survey_key === 'pihps-trad' ? 'hari ini' : 'minggu ini';
+  const produsen = s.survey_key === 'pihps-produsen';
+  const when = s.survey_key === 'pihps-trad' ? 'hari ini' : produsen ? 'bulan ini' : 'minggu ini';
   return {
     neutral: [
       `Berapa harga jual ${item} ${per} ${when}?`,
-      grosir
-        ? 'Ini harga jual ke pedagang eceran (harga grosir), bukan harga beli dari pemasok?'
-        : 'Ini harga jual ke pembeli, bukan harga beli dari pemasok atau harga grosir?',
+      produsen
+        ? 'Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?'
+        : grosir
+          ? 'Ini harga jual ke pedagang eceran (harga grosir), bukan harga beli dari pemasok?'
+          : 'Ini harga jual ke pembeli, bukan harga beli dari pemasok atau harga grosir?',
       'Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?',
     ],
     avoid: [`Harga ${item} masih sama dengan ${s.meta.prev_label}, ya?`, `Pakai harga ${s.meta.prev_label} saja, ya?`],

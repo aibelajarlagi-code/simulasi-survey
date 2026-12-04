@@ -5730,6 +5730,1428 @@
     ]
   },
   {
+    "survey_key": "pihps-produsen",
+    "title": "PIHPS Harga Produsen",
+    "meta": {
+      "group": "PIHPS",
+      "freq": "Bulanan",
+      "period": "November 2026",
+      "prev_label": "bulan lalu",
+      "current_label": "bulan ini",
+      "periods": [
+        "bulan ini",
+        "bulan lalu"
+      ],
+      "respondent_type": "Produsen: penggilingan beras, petani/gapoktan, peternak, rumah potong hewan, atau pabrik",
+      "objective": "Memperoleh harga jual di tingkat produsen (sudah termasuk pajak) pada tanggal 15-20 bulan ini untuk melengkapi harga eceran dan pedagang besar PIHPS.",
+      "reasons": [
+        "Panen raya atau produksi melimpah",
+        "Gagal panen, cuaca, atau penyakit ternak",
+        "Biaya produksi (pakan, pupuk, BBM) berubah",
+        "Permintaan dari pedagang meningkat",
+        "Kualitas atau varian berbeda dari biasanya",
+        "Responden salah sebut, sudah dikoreksi",
+        "Lainnya (tulis di catatan)"
+      ],
+      "pitfalls": [
+        "Harga jual produsen, bukan harga eceran di pasar",
+        "Beras hasil penggilingan, bukan gabah (GKG)",
+        "Komoditas yang tidak diproduksi diisi \"tidak tersedia\", bukan diganti komoditas lain"
+      ],
+      "risks": [
+        "Harga disebut per karung atau per peti",
+        "Harga beda menurut pembeli (tengkulak atau pabrik)",
+        "Produksi musiman"
+      ],
+      "checklist": [
+        [
+          "Enumerator",
+          "Memastikan harga yang dicatat adalah harga jual produsen yang sudah termasuk pajak"
+        ]
+      ],
+      "groups": [],
+      "panel": true,
+      "reason_any_change": false
+    },
+    "questions": [
+      {
+        "ord": 1,
+        "key": "nama_kota",
+        "label": "Kota/kabupaten",
+        "text_verbatim": "Kota/kabupaten",
+        "answer_type": "text",
+        "unit_options": [],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Boleh diulang supaya saya catat dengan benar?"
+          ],
+          "avoid": [
+            "Sama seperti yang lama, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "required": true
+        },
+        "section": "Identitas"
+      },
+      {
+        "ord": 2,
+        "key": "nama_produsen",
+        "label": "Nama produsen",
+        "text_verbatim": "Nama produsen (perusahaan, petani, atau gapoktan)",
+        "answer_type": "text",
+        "unit_options": [],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Boleh diulang supaya saya catat dengan benar?"
+          ],
+          "avoid": [
+            "Sama seperti yang lama, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "required": true
+        }
+      },
+      {
+        "ord": 3,
+        "key": "alamat",
+        "label": "Alamat produsen",
+        "text_verbatim": "Alamat produsen",
+        "answer_type": "text",
+        "unit_options": [],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Boleh diulang supaya saya catat dengan benar?"
+          ],
+          "avoid": [
+            "Sama seperti yang lama, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "required": true
+        }
+      },
+      {
+        "ord": 4,
+        "key": "beras_medium",
+        "label": "Beras kualitas medium I",
+        "text_verbatim": "Berapa harga jual beras kualitas medium I dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r1": [
+            11100,
+            11100,
+            11100,
+            11100,
+            11100,
+            11200,
+            11300,
+            11300,
+            11300,
+            11300
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual beras kualitas medium I per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga beras kualitas medium I masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 2200,
+          "max": 43200,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 5,
+        "key": "beras_medium2",
+        "label": "Beras kualitas medium II",
+        "text_verbatim": "Berapa harga jual beras kualitas medium II dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r1": [
+            12600,
+            12700,
+            12600,
+            12600,
+            12600,
+            12600,
+            12500,
+            12400,
+            12500,
+            12500
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual beras kualitas medium II per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga beras kualitas medium II masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 2100,
+          "max": 41600,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 6,
+        "key": "beras_premium",
+        "label": "Beras kualitas super I",
+        "text_verbatim": "Berapa harga jual beras kualitas super I dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r1": [
+            11600,
+            11700,
+            11700,
+            11700,
+            11700,
+            11800,
+            11900,
+            12000,
+            12100,
+            12100
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual beras kualitas super I per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga beras kualitas super I masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 2500,
+          "max": 49600,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 7,
+        "key": "beras_super2",
+        "label": "Beras kualitas super II",
+        "text_verbatim": "Berapa harga jual beras kualitas super II dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r1": [
+            13100,
+            13000,
+            12900,
+            12900,
+            12900,
+            12900,
+            13000,
+            13000,
+            12900,
+            13000
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual beras kualitas super II per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga beras kualitas super II masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 2400,
+          "max": 48000,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 8,
+        "key": "beras_bawah1",
+        "label": "Beras kualitas bawah I",
+        "text_verbatim": "Berapa harga jual beras kualitas bawah I dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r1": [
+            10400,
+            10500,
+            10600,
+            10600,
+            10600,
+            10600,
+            10500,
+            10500,
+            10500,
+            10500
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual beras kualitas bawah I per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga beras kualitas bawah I masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 1900,
+          "max": 38400,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 9,
+        "key": "beras_bawah2",
+        "label": "Beras kualitas bawah II",
+        "text_verbatim": "Berapa harga jual beras kualitas bawah II dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r1": [
+            10700,
+            10700,
+            10700,
+            10700,
+            10700,
+            10800,
+            10800,
+            10800,
+            10800,
+            10800
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual beras kualitas bawah II per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga beras kualitas bawah II masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 1800,
+          "max": 36800,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 10,
+        "key": "daging_sapi1",
+        "label": "Daging sapi kualitas 1 (has dalam)",
+        "text_verbatim": "Berapa harga jual daging sapi kualitas 1 (has dalam) dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual daging sapi kualitas 1 (has dalam) per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga daging sapi kualitas 1 (has dalam) masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 23000,
+          "max": 464000,
+          "round": 1000,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 11,
+        "key": "daging_sapi2",
+        "label": "Daging sapi kualitas 2 (has luar)",
+        "text_verbatim": "Berapa harga jual daging sapi kualitas 2 (has luar) dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual daging sapi kualitas 2 (has luar) per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga daging sapi kualitas 2 (has luar) masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 22000,
+          "max": 432000,
+          "round": 1000,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 12,
+        "key": "daging_ayam",
+        "label": "Daging ayam ras segar tanpa jeroan",
+        "text_verbatim": "Berapa harga jual daging ayam ras segar tanpa jeroan dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r4": [
+            24500,
+            24500,
+            24500,
+            24500,
+            24000,
+            24000,
+            24500,
+            24000,
+            24000,
+            24000
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual daging ayam ras segar tanpa jeroan per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga daging ayam ras segar tanpa jeroan masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.08,
+          "alert": 0.2,
+          "min": 5500,
+          "max": 109000,
+          "round": 500,
+          "vol": 0.02,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 13,
+        "key": "telur",
+        "label": "Telur ayam ras segar",
+        "text_verbatim": "Berapa harga jual telur ayam ras segar dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r2": [
+            24500,
+            24500,
+            24500,
+            24500,
+            24500,
+            24500,
+            24500,
+            25000,
+            24500,
+            24000
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual telur ayam ras segar per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga telur ayam ras segar masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.08,
+          "alert": 0.2,
+          "min": 4500,
+          "max": 89500,
+          "round": 500,
+          "vol": 0.02,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 14,
+        "key": "bawang_merah",
+        "label": "Bawang merah lokal ukuran sedang",
+        "text_verbatim": "Berapa harga jual bawang merah lokal ukuran sedang dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual bawang merah lokal ukuran sedang per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga bawang merah lokal ukuran sedang masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.08,
+          "alert": 0.2,
+          "min": 6000,
+          "max": 121500,
+          "round": 500,
+          "vol": 0.02,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 15,
+        "key": "cabai_merah_besar",
+        "label": "Cabai merah besar segar",
+        "text_verbatim": "Berapa harga jual cabai merah besar segar dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r3": [
+            38000,
+            36000,
+            36000,
+            35000,
+            36000,
+            37500,
+            37000,
+            35500,
+            35500,
+            35000
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual cabai merah besar segar per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga cabai merah besar segar masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.12,
+          "alert": 0.3,
+          "min": 6500,
+          "max": 134500,
+          "round": 500,
+          "vol": 0.06,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 16,
+        "key": "cabai_merah",
+        "label": "Cabai merah keriting segar",
+        "text_verbatim": "Berapa harga jual cabai merah keriting segar dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r3": [
+            43000,
+            43500,
+            44000,
+            44500,
+            43000,
+            43000,
+            41000,
+            41000,
+            42500,
+            40500
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual cabai merah keriting segar per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga cabai merah keriting segar masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.12,
+          "alert": 0.3,
+          "min": 7500,
+          "max": 147000,
+          "round": 500,
+          "vol": 0.06,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 17,
+        "key": "cabai_rawit_hijau",
+        "label": "Cabai rawit hijau segar",
+        "text_verbatim": "Berapa harga jual cabai rawit hijau segar dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r3": [
+            31000,
+            30500,
+            30500,
+            30000,
+            30500,
+            31500,
+            32500,
+            31000,
+            32000,
+            32000
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual cabai rawit hijau segar per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga cabai rawit hijau segar masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.12,
+          "alert": 0.3,
+          "min": 6000,
+          "max": 115000,
+          "round": 500,
+          "vol": 0.06,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 18,
+        "key": "cabai_rawit",
+        "label": "Cabai rawit merah segar",
+        "text_verbatim": "Berapa harga jual cabai rawit merah segar dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {
+          "r3": [
+            28500,
+            29000,
+            29000,
+            29500,
+            30000,
+            31500,
+            32500,
+            34000,
+            32500,
+            33000
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual cabai rawit merah segar per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga cabai rawit merah segar masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.12,
+          "alert": 0.3,
+          "min": 7000,
+          "max": 141000,
+          "round": 500,
+          "vol": 0.06,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 19,
+        "key": "minyak",
+        "label": "Minyak goreng curah",
+        "text_verbatim": "Berapa harga jual minyak goreng curah dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "liter"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual minyak goreng curah per liter bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga minyak goreng curah masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per liter, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "liter",
+          "convert": {
+            "liter": 1
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 2700,
+          "max": 54400,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 20,
+        "key": "minyak_kemasan1",
+        "label": "Minyak goreng kemasan bermerk 1",
+        "text_verbatim": "Berapa harga jual minyak goreng kemasan bermerk 1 dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "liter"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual minyak goreng kemasan bermerk 1 per liter bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga minyak goreng kemasan bermerk 1 masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per liter, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "liter",
+          "convert": {
+            "liter": 1
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 3200,
+          "max": 64000,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 21,
+        "key": "minyak_kemasan2",
+        "label": "Minyak goreng kemasan bermerk 2",
+        "text_verbatim": "Berapa harga jual minyak goreng kemasan bermerk 2 dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "liter"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual minyak goreng kemasan bermerk 2 per liter bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga minyak goreng kemasan bermerk 2 masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per liter, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "liter",
+          "convert": {
+            "liter": 1
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 3000,
+          "max": 60800,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 22,
+        "key": "gula",
+        "label": "Gula pasir lokal",
+        "text_verbatim": "Berapa harga jual gula pasir lokal dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual gula pasir lokal per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga gula pasir lokal masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 2900,
+          "max": 57600,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 23,
+        "key": "gula_premium",
+        "label": "Gula pasir kualitas premium",
+        "text_verbatim": "Berapa harga jual gula pasir kualitas premium dari tempat produksi bulan ini?",
+        "answer_type": "price",
+        "unit_options": [
+          "kg",
+          "ons"
+        ],
+        "options": [],
+        "reference_period": "bulan ini",
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga jual gula pasir kualitas premium per kg bulan ini?",
+            "Ini harga jual dari tempat produksi (sudah termasuk pajak), bukan harga eceran di pasar?",
+            "Jenis, kualitas, dan ukurannya sama dengan yang biasa dilaporkan?"
+          ],
+          "avoid": [
+            "Harga gula pasir kualitas premium masih sama dengan bulan lalu, ya?",
+            "Pakai harga bulan lalu saja, ya?"
+          ],
+          "same": "Apakah jenis, kualitas, dan ukurannya sama dengan sebelumnya?",
+          "na": [
+            "Sejak kapan tidak menjual komoditas ini?",
+            "Apakah tersedia dengan kualitas atau merek lain?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu harga per kg, bukan per ons, per butir, atau per karung?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {
+          "std": "kg",
+          "convert": {
+            "kg": 1,
+            "ons": 10
+          }
+        },
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": true,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 3100,
+          "max": 62400,
+          "round": 100,
+          "vol": 0.008,
+          "na": "Tidak tersedia",
+          "required": true
+        },
+        "composed": true
+      }
+    ]
+  },
+  {
     "survey_key": "sph",
     "title": "Survei Pemantauan Harga",
     "meta": {
