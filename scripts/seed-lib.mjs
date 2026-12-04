@@ -10,21 +10,10 @@ const CLUSTERS = ['pasar_harga', 'usaha_konsumen', 'properti'];
 
 // Hapus anak sebelum induk agar foreign key tetap valid.
 const TABLES = [
-  'qc_slips',
-  'handoffs',
   'interview_photos',
-  'plan_checks',
   'activity',
-  'field_plans',
-  'commitments',
-  'audit_findings',
   'evidence',
   'observations',
-  'injection_rules',
-  'inject_dispatches',
-  'inject_cards',
-  'queries',
-  'photos',
   'record_versions',
   'records',
   'interviews',
@@ -34,7 +23,6 @@ const TABLES = [
   'teams',
   'instruments',
   'clusters',
-  'qc_rules',
   'login_attempts',
   'events',
 ];
@@ -117,18 +105,6 @@ export async function buildSeedStatements({ pin }) {
         clarifications: json(p.clarifications),
       });
     }
-    read(`injection_rules/${c}.json`).forEach((r, i) => {
-      add('injection_rules', {
-        id: `ir_${c}_${i + 1}`,
-        event_id: eventId,
-        cluster_id: 'cl_' + c,
-        team_id: null,
-        trigger: r.trigger,
-        mutation: json(r.mutation),
-        target: json(r.target),
-        status: 'scheduled',
-      });
-    });
   }
 
   for (const t of ev.teams) {
@@ -153,20 +129,6 @@ export async function buildSeedStatements({ pin }) {
       }),
     );
   }
-  for (const card of read('inject_cards.json')) {
-    add('inject_cards', {
-      id: 'card_' + card.key,
-      event_id: eventId,
-      key: card.key,
-      title: card.title,
-      body: card.body,
-      target_role: card.target_role,
-      choices: json(card.choices),
-    });
-  }
-  read('qc_rules.json').forEach((r, i) =>
-    add('qc_rules', { id: `qcr_${i + 1}`, survey_key: r.survey_key, rule_type: r.rule_type, params: json(r.params) }),
-  );
   return st;
 }
 

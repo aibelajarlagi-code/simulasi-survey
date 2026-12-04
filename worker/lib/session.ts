@@ -1,5 +1,5 @@
 // Token sesi bertanda tangan HMAC-SHA256. Disimpan di perangkat peserta (pengganti Supabase Auth anonim).
-export type Role = 'pm_supervisor' | 'enumerator' | 'data_entry' | 'qc_officer' | 'facilitator' | 'observer';
+export type Role = 'enumerator' | 'facilitator' | 'observer';
 
 export interface Claims {
   /** Sesi perangkat; harus sama dengan participants.auth_uid agar masih berlaku. */

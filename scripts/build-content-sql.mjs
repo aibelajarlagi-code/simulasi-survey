@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Menulis .wrangler/content.sql: mengganti pertanyaan dan persona di database yang sudah berjalan dengan isi seed/
-// terbaru, tanpa menyentuh event, PIN, tim, dan peserta. Pekerjaan tim (wawancara, data, temuan, aturan injeksi
-// tim) ikut dihapus seperti Mode latihan, karena jawaban lama menunjuk ke pertanyaan lama. Fase acara tidak diubah.
+// terbaru, tanpa menyentuh event, PIN, tim, dan peserta. Pekerjaan tim (wawancara, data, observasi) ikut dihapus seperti
+// Mode latihan, karena jawaban lama menunjuk ke pertanyaan lama. Fase acara tidak diubah.
 //
 //   node scripts/build-content-sql.mjs
 //   npx wrangler d1 execute DB --local --file=.wrangler/content.sql      (lokal)
@@ -17,24 +17,13 @@ const INS = `SELECT i.id FROM instruments i JOIN clusters c ON c.id = i.cluster_
 
 // Same order as worker/lib/event.ts resetStatements: children before parents.
 const reset = [
-  `DELETE FROM qc_slips WHERE interview_id IN (${IV})`,
-  `DELETE FROM handoffs WHERE interview_id IN (${IV})`,
   `DELETE FROM interview_photos WHERE interview_id IN (${IV})`,
   `DELETE FROM evidence WHERE interview_id IN (${IV})`,
   `DELETE FROM observations WHERE interview_id IN (${IV})`,
-  `DELETE FROM audit_findings WHERE team_id IN (${TEAM})`,
-  `DELETE FROM injection_rules WHERE team_id IN (${TEAM})`,
-  `DELETE FROM queries WHERE record_id IN (${REC})`,
-  `DELETE FROM photos WHERE record_id IN (${REC})`,
   `DELETE FROM record_versions WHERE record_id IN (${REC})`,
   `DELETE FROM records WHERE interview_id IN (${IV})`,
   `DELETE FROM interviews WHERE team_id IN (${TEAM})`,
-  `DELETE FROM plan_checks WHERE team_id IN (${TEAM})`,
   `DELETE FROM activity WHERE team_id IN (${TEAM})`,
-  `DELETE FROM field_plans WHERE team_id IN (${TEAM})`,
-  `DELETE FROM commitments WHERE team_id IN (${TEAM})`,
-  `DELETE FROM inject_dispatches WHERE team_id IN (${TEAM})`,
-  `UPDATE teams SET revealed_at = NULL, findings_submitted_at = NULL, audit_opened_at = NULL WHERE event_id = '${EVENT}'`,
   `DELETE FROM questions WHERE instrument_id IN (${INS})`,
   `DELETE FROM personas WHERE instrument_id IN (${INS})`,
 ].map((sql) => ({ sql, params: [] }));

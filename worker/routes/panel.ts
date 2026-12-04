@@ -1,17 +1,12 @@
-// Panel fasilitator (SPEC 5.8): setup, pantauan, injeksi, mode latihan, dan ekspor. Hanya peran facilitator.
+// Panel fasilitator: setup, pantauan, mode latihan, cetak, dan ekspor. Hanya peran facilitator.
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { assignTeams, isBlocking, readRoster } from '../../shared/roster';
-import type { Answer } from '../../shared/validation';
 import { requireRole } from '../lib/access';
 import { csvResponse } from '../lib/csv';
 import { resetStatements, rosterStatements } from '../lib/event';
-import { addVersion } from '../lib/handoff';
-import { ensureTeamRules, planInjections, type Mutation, type TeamTarget } from '../lib/injection';
 import { COMPONENTS, computeScores, loadScoreFacts } from '../lib/scoring';
-import { stageStatuses, type TeamProgress } from '../lib/stages';
 import type { AppEnv, Phase } from '../lib/types';
-import { instrumentFor, loadInterview } from './interviews';
 
 const panel = new Hono<AppEnv>();
 panel.use('*', requireRole('facilitator'));
@@ -175,9 +170,6 @@ panel.put('/teams/:code', async (c) => {
   if (!ins) throw new HTTPException(400, { message: 'Survei tidak dikenal.' });
   await db.batch([
     db.prepare('UPDATE teams SET instrument_id = ?, cluster_id = ? WHERE id = ?').bind(ins.id, ins.cluster_id, team.id),
-    // Rules were built for the old survey; they are rebuilt on the next prepare or handoff.
-    db.prepare("DELETE FROM injection_rules WHERE team_id = ? AND status = 'scheduled'").bind(team.id),
-    db.prepare('DELETE FROM field_plans WHERE team_id = ?').bind(team.id),
   ]);
   return c.json({ saved: true });
 });
@@ -199,10 +191,9 @@ panel.get('/monitor', async (c) => {
   const db = c.env.DB;
   const ev = await eventRow(db, c.get('me').eventId);
   const scope = (sql: string) => db.prepare(sql).bind(ev.id);
-  const [teams, people, plans, holders, dispatch, commits, records, queries, last] = await db.batch([
+  const [teams, people, ivs, records, observations, last] = await db.batch([
     scope(
-      `SELECT t.id, t.code, t.name, t.revealed_at, t.findings_submitted_at, t.audit_opened_at, c.name AS cluster,
-         i.title AS instrument
+      `SELECT t.id, t.code, t.name, c.name AS cluster, i.title AS instrument
        FROM teams t JOIN clusters c ON c.id = t.cluster_id LEFT JOIN instruments i ON i.id = t.instrument_id
        WHERE t.event_id = ? ORDER BY ${TEAM_ORDER}`,
     ),
@@ -210,23 +201,13 @@ panel.get('/monitor', async (c) => {
       'SELECT team_id, COUNT(*) AS n, COUNT(auth_uid) AS joined FROM participants WHERE event_id = ? AND team_id IS NOT NULL GROUP BY team_id',
     ),
     scope(
-      'SELECT p.team_id FROM field_plans p JOIN teams t ON t.id = p.team_id WHERE t.event_id = ? AND p.confirmed_at IS NOT NULL',
-    ),
-    scope(
-      'SELECT i.team_id, i.holder, COUNT(*) AS n FROM interviews i JOIN teams t ON t.id = i.team_id WHERE t.event_id = ? GROUP BY i.team_id, i.holder',
-    ),
-    scope(
-      'SELECT d.team_id, COUNT(*) AS n, COUNT(d.decision_choice) AS decided FROM inject_dispatches d JOIN teams t ON t.id = d.team_id WHERE t.event_id = ? GROUP BY d.team_id',
-    ),
-    scope(
-      'SELECT m.team_id, COUNT(*) AS n FROM commitments m JOIN teams t ON t.id = m.team_id WHERE t.event_id = ? GROUP BY m.team_id',
+      'SELECT i.team_id, i.status, COUNT(*) AS n FROM interviews i JOIN teams t ON t.id = i.team_id WHERE t.event_id = ? GROUP BY i.team_id, i.status',
     ),
     scope(
       'SELECT i.team_id, COUNT(*) AS n FROM records r JOIN interviews i ON i.id = r.interview_id JOIN teams t ON t.id = i.team_id WHERE t.event_id = ? GROUP BY i.team_id',
     ),
     scope(
-      `SELECT i.team_id, COUNT(*) AS n FROM queries q JOIN records r ON r.id = q.record_id JOIN interviews i ON i.id = r.interview_id
-       JOIN teams t ON t.id = i.team_id WHERE t.event_id = ? AND q.status = 'open' GROUP BY i.team_id`,
+      'SELECT i.team_id, COUNT(*) AS n FROM observations o JOIN interviews i ON i.id = o.interview_id JOIN teams t ON t.id = i.team_id WHERE t.event_id = ? GROUP BY i.team_id',
     ),
     scope(
       'SELECT a.team_id, MAX(a.created_at) AS at FROM activity a JOIN teams t ON t.id = a.team_id WHERE t.event_id = ? GROUP BY a.team_id',
@@ -235,235 +216,37 @@ panel.get('/monitor', async (c) => {
   type Count = { team_id: string; n: number };
   const map = (r: D1Result) => new Map((r.results as Count[]).map((x) => [x.team_id, x.n]));
   const joined = new Map((people.results as (Count & { joined: number })[]).map((x) => [x.team_id, x]));
-  const confirmed = new Set((plans.results as { team_id: string }[]).map((x) => x.team_id));
-  const dispatches = new Map((dispatch.results as (Count & { decided: number })[]).map((x) => [x.team_id, x]));
-  const commitCount = map(commits);
   const recordCount = map(records);
-  const openQueries = map(queries);
+  const obsCount = map(observations);
   const lastAt = new Map((last.results as { team_id: string; at: string }[]).map((x) => [x.team_id, x.at]));
-  const holdRows = holders.results as { team_id: string; holder: string; n: number }[];
+  const ivRows = ivs.results as { team_id: string; status: string; n: number }[];
+  const ivCount = (teamId: string, status: string) =>
+    ivRows.find((r) => r.team_id === teamId && r.status === status)?.n ?? 0;
   return c.json({
     phase: ev.phase,
     teams: (
-      teams.results as {
-        id: string;
-        code: string;
-        name: string;
-        revealed_at: string | null;
-        findings_submitted_at: string | null;
-        audit_opened_at: string | null;
-        cluster: string;
-        instrument: string | null;
-      }[]
-    ).map((t) => {
-      const held = Object.fromEntries(holdRows.filter((h) => h.team_id === t.id).map((h) => [h.holder, h.n]));
-      const d = dispatches.get(t.id);
-      const progress: TeamProgress = {
-        planConfirmed: confirmed.has(t.id),
-        holders: held,
-        dispatches: d?.n ?? 0,
-        decided: d?.decided ?? 0,
-        revealed: !!t.revealed_at,
-        commitments: commitCount.get(t.id) ?? 0,
-      };
-      return {
-        code: t.code,
-        name: t.name,
-        cluster: t.cluster,
-        instrument: t.instrument,
-        members: joined.get(t.id)?.n ?? 0,
-        joined: joined.get(t.id)?.joined ?? 0,
-        stages: stageStatuses(
-          {
-            phase: ev.phase,
-            planConfirmed: progress.planConfirmed,
-            hasInterviews: Object.values(held).some((n) => n > 0),
-            auditOpen: !!t.audit_opened_at,
-          },
-          progress,
-        ),
-        auditOpen: !!t.audit_opened_at,
-        holders: held,
-        records: recordCount.get(t.id) ?? 0,
-        openQueries: openQueries.get(t.id) ?? 0,
-        dispatches: progress.dispatches,
-        decided: progress.decided,
-        findingsSubmitted: !!t.findings_submitted_at,
-        revealed: !!t.revealed_at,
-        lastActivity: lastAt.get(t.id) ?? null,
-      };
-    }),
-  });
-});
-
-// ---------- Injeksi ----------
-
-interface RuleRow {
-  id: string;
-  team_id: string;
-  trigger: string;
-  mutation: string;
-  target: string;
-  status: string;
-  fired_at: string | null;
-}
-
-panel.get('/injections', async (c) => {
-  const db = c.env.DB;
-  const eventId = c.get('me').eventId;
-  const [teams, rules, labels] = await db.batch([
-    db
-      .prepare(
-        `SELECT t.id, t.code, t.name, c.name AS cluster, i.survey_key, i.title AS instrument FROM teams t
-         JOIN clusters c ON c.id = t.cluster_id LEFT JOIN instruments i ON i.id = t.instrument_id
-         WHERE t.event_id = ? ORDER BY ${TEAM_ORDER}`,
-      )
-      .bind(eventId),
-    db
-      .prepare(
-        'SELECT r.id, r.team_id, r.trigger, r.mutation, r.target, r.status, r.fired_at FROM injection_rules r JOIN teams t ON t.id = r.team_id WHERE t.event_id = ? ORDER BY r.id',
-      )
-      .bind(eventId),
-    db
-      .prepare(
-        'SELECT q.instrument_id, q.key, q.label FROM questions q JOIN instruments i ON i.id = q.instrument_id JOIN clusters c ON c.id = i.cluster_id WHERE c.event_id = ?',
-      )
-      .bind(eventId),
-  ]);
-  const label = new Map(
-    (labels.results as { instrument_id: string; key: string; label: string }[]).map((q) => [
-      `${q.instrument_id}:${q.key}`,
-      q.label,
-    ]),
-  );
-  const all = rules.results as unknown as RuleRow[];
-  const out = (
-    teams.results as {
-      id: string;
-      code: string;
-      name: string;
-      cluster: string;
-      survey_key: string;
-      instrument: string;
-    }[]
-  ).map((t) => {
-    const rs = all
-      .filter((r) => r.team_id === t.id)
-      .map((r) => {
-        const target = JSON.parse(r.target) as TeamTarget;
-        return {
-          id: r.id,
-          trigger: r.trigger,
-          type: (JSON.parse(r.mutation) as Mutation).type,
-          question: label.get(`ins_${t.survey_key}:${target.question_key}`) ?? target.question_key,
-          n: target.n,
-          status: r.status,
-          firedAt: r.fired_at,
-        };
-      });
-    return {
+      teams.results as { id: string; code: string; name: string; cluster: string; instrument: string | null }[]
+    ).map((t) => ({
       code: t.code,
       name: t.name,
       cluster: t.cluster,
-      surveyKey: t.survey_key,
       instrument: t.instrument,
-      rules: rs,
-      // Same signature = same number and kind of errors per handoff (SPEC 6 point 5).
-      signature: rs
-        .map((r) => `${r.trigger}:${r.type}`)
-        .sort()
-        .join('|'),
-    };
+      members: joined.get(t.id)?.n ?? 0,
+      joined: joined.get(t.id)?.joined ?? 0,
+      inProgress: ivCount(t.id, 'in_progress'),
+      submitted: ivCount(t.id, 'submitted'),
+      records: recordCount.get(t.id) ?? 0,
+      observations: obsCount.get(t.id) ?? 0,
+      lastActivity: lastAt.get(t.id) ?? null,
+    })),
   });
-  // Balanced when teams on the same survey share a signature and every team has its rules.
-  const bySurvey = new Map<string, Set<string>>();
-  for (const t of out) bySurvey.set(t.surveyKey, (bySurvey.get(t.surveyKey) ?? new Set()).add(t.signature));
-  const counts = new Set(out.map((t) => t.rules.length));
-  return c.json({
-    teams: out,
-    balanced:
-      out.every((t) => t.rules.length > 0) && counts.size === 1 && [...bySurvey.values()].every((s) => s.size === 1),
-  });
-});
-
-/** Builds every team's rules from the templates now, so they can be checked before the session. */
-panel.post('/injections/prepare', async (c) => {
-  const { results } = await c.env.DB.prepare('SELECT id FROM teams WHERE event_id = ?')
-    .bind(c.get('me').eventId)
-    .all<{ id: string }>();
-  for (const t of results) await ensureTeamRules(c.env.DB, t.id);
-  return c.json({ prepared: results.length });
-});
-
-/**
- * Manual fire (SPEC 5.8): applies a scheduled rule now to the team's latest interview that has passed
- * the rule's handoff. The change is disguised as coming from that handoff, like an automatic one.
- */
-panel.post('/rules/:id/fire', async (c) => {
-  const db = c.env.DB;
-  const rule = await db
-    .prepare(
-      'SELECT r.id, r.team_id, r.trigger, r.status FROM injection_rules r JOIN teams t ON t.id = r.team_id WHERE r.id = ? AND t.event_id = ?',
-    )
-    .bind(c.req.param('id'), c.get('me').eventId)
-    .first<{ id: string; team_id: string; trigger: string; status: string }>();
-  if (!rule) throw new HTTPException(404, { message: 'Aturan tidak ditemukan.' });
-  if (rule.status !== 'scheduled') throw new HTTPException(409, { message: 'Aturan ini sudah terpicu.' });
-  const h = await db
-    .prepare(
-      `SELECT h.interview_id, h.actor_id FROM handoffs h JOIN interviews i ON i.id = h.interview_id
-       WHERE i.team_id = ? AND h.trigger = ? ORDER BY h.created_at DESC LIMIT 1`,
-    )
-    .bind(rule.team_id, rule.trigger)
-    .first<{ interview_id: string; actor_id: string }>();
-  if (!h)
-    throw new HTTPException(409, { message: 'Belum ada wawancara tim ini yang melewati titik serah terima itu.' });
-  const iv = await loadInterview(c, h.interview_id);
-  const { qs } = await instrumentFor(c, iv);
-  const { results } = await db
-    .prepare(
-      `SELECT r.id, q.key, v.value FROM records r JOIN questions q ON q.id = r.question_id
-       JOIN record_versions v ON v.id = r.current_version_id WHERE r.interview_id = ?`,
-    )
-    .bind(iv.id)
-    .all<{ id: string; key: string; value: string }>();
-  const { injections, release } = await planInjections(db, {
-    teamId: rule.team_id,
-    interviewId: iv.id,
-    trigger: rule.trigger as Parameters<typeof planInjections>[1]['trigger'],
-    records: results.map((r) => ({ id: r.id, key: r.key, value: JSON.parse(r.value) as Answer })),
-    questions: qs,
-    onlyRuleId: rule.id,
-  });
-  if (!injections.size)
-    throw new HTTPException(409, { message: 'Mutasi tidak bisa diterapkan pada jawaban wawancara terakhir.' });
-  try {
-    await db.batch(
-      [...injections].flatMap(([recordId, inj]) =>
-        addVersion(db, {
-          recordId,
-          value: inj.value,
-          actorId: null,
-          actorRole: 'system',
-          changeType: 'injected',
-          note: inj.note,
-          isInjected: true,
-          handoffActorId: h.actor_id,
-        }),
-      ),
-    );
-  } catch (err) {
-    await release();
-    throw err;
-  }
-  return c.json({ fired: true, records: injections.size });
 });
 
 // ---------- Cetak ----------
 
 /**
- * Content for the paper backup (SPEC 9): persona cards with answer keys for the person playing the
- * respondent, blank note sheets per survey, and the prevention checklist. Facilitator only.
+ * Content for the paper backup: persona cards with answer keys for the person playing the respondent,
+ * blank note sheets per survey, and the observation sheet. Facilitator only.
  */
 panel.get('/print', async (c) => {
   const db = c.env.DB;
@@ -490,14 +273,13 @@ panel.get('/print', async (c) => {
     db.prepare(`SELECT t.name, t.instrument_id FROM teams t WHERE t.event_id = ? ORDER BY ${TEAM_ORDER}`).bind(eventId),
   ]);
   const ev = await eventRow(db, eventId);
-  const settings = JSON.parse(ev.settings) as { checklist?: unknown[]; witness_indicators?: unknown[] };
+  const settings = JSON.parse(ev.settings) as { witness_indicators?: unknown[] };
   type Row = Record<string, string | number | null>;
   const qs = questions.results as Row[];
   const ps = personas.results as Row[];
   const ts = teams.results as Row[];
   return c.json({
     event: { name: ev.name, joinCode: ev.join_code },
-    checklist: settings.checklist ?? [],
     witness: settings.witness_indicators ?? [],
     surveys: (instruments.results as Row[]).map((i) => {
       const meta = JSON.parse(i.meta as string) as { current_label?: string; prev_label?: string; period?: string };
@@ -574,17 +356,7 @@ panel.get('/scores.csv', async (c) => {
     );
   return csvResponse(
     'skor-tim.csv',
-    [
-      'tim',
-      'kode',
-      'klaster',
-      ...COMPONENTS,
-      'total',
-      'jawaban_benar',
-      'jawaban',
-      'injeksi_tertangkap',
-      'injeksi_bisa_ditangkap',
-    ],
+    ['tim', 'kode', 'klaster', ...COMPONENTS, 'total', 'jawaban_benar', 'jawaban'],
     s.teams.map((t) => [
       t.name,
       t.code,
@@ -593,16 +365,13 @@ panel.get('/scores.csv', async (c) => {
       pct(t.total),
       t.detail.correct,
       t.detail.answers,
-      t.detail.caught,
-      t.detail.catchable,
     ]),
   );
 });
 
-/** SPEC 9: the whole event's data as CSV, one row per record version. Raw values stay as JSON. */
 /**
- * Rangkuman observasi per enumerator untuk debriefing (permintaan 6 Nov). Menggabungkan lembar observasi dari
- * semua observer dan fasilitator. Satu orang dengan dua akun (mitra multi-survei) dirangkum sebagai satu orang.
+ * Rangkuman observasi per enumerator untuk debriefing. Menggabungkan lembar observasi dari semua observer.
+ * Nama dan mitra yang sama dirangkum sebagai satu orang.
  */
 panel.get('/observations/summary', async (c) => {
   const db = c.env.DB;
@@ -710,10 +479,11 @@ panel.get('/observations/summary', async (c) => {
   });
 });
 
+/** The whole event's data as CSV, one row per record version. Raw values stay as JSON. */
 panel.get('/export.csv', async (c) => {
   const { results } = await c.env.DB.prepare(
-    `SELECT t.name AS team, t.code, i.id AS interview_id, i.mode, p.name AS persona, e.display_name AS enumerator, q.label,
-       v.version_no, v.change_type, v.actor_role, a.display_name AS actor, v.value, v.is_injected, v.note, v.created_at
+    `SELECT t.name AS team, t.code, i.id AS interview_id, p.name AS persona, e.display_name AS enumerator, q.label,
+       v.version_no, v.change_type, v.actor_role, a.display_name AS actor, v.value, v.note, v.created_at
      FROM record_versions v JOIN records r ON r.id = v.record_id JOIN interviews i ON i.id = r.interview_id
      JOIN teams t ON t.id = i.team_id JOIN personas p ON p.id = i.persona_id JOIN questions q ON q.id = r.question_id
      LEFT JOIN participants e ON e.id = i.enumerator_id LEFT JOIN participants a ON a.id = v.actor_id
@@ -727,7 +497,6 @@ panel.get('/export.csv', async (c) => {
       'tim',
       'kode_tim',
       'wawancara',
-      'mode',
       'responden',
       'enumerator',
       'pertanyaan',
@@ -736,7 +505,6 @@ panel.get('/export.csv', async (c) => {
       'peran',
       'oleh',
       'nilai',
-      'disuntikkan',
       'catatan',
       'waktu',
     ],
@@ -744,7 +512,6 @@ panel.get('/export.csv', async (c) => {
       r.team,
       r.code,
       r.interview_id,
-      r.mode === 'paper' ? 'kertas' : 'aplikasi',
       r.persona,
       r.enumerator,
       r.label,
@@ -753,7 +520,6 @@ panel.get('/export.csv', async (c) => {
       r.actor_role,
       r.actor,
       r.value,
-      r.is_injected,
       r.note,
       r.created_at,
     ]),

@@ -1,61 +1,37 @@
-// Fase 2: Beranda Tim, daftar tim untuk staf, dan keluar.
+// Beranda peserta, daftar tim untuk staf, dan keluar.
 import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
-import { api, joinAs, staff, TEAM_A, TEAM_B } from './helpers';
+import { api, joinAs, staff, submittedInterview, TEAM_A, TEAM_B } from './helpers';
 import { setEventPhase } from './phase';
 
 const setPhase = (phase: string) => setEventPhase(env.DB, phase);
-const statusOf = (stages: { key: string; status: string }[]) =>
-  Object.fromEntries(stages.map((s) => [s.key, s.status]));
 
 describe('Beranda Tim', () => {
-  it('menampilkan tim, instrumen, lima anggota, dan menandai diri sendiri', async () => {
+  it('menampilkan tim, instrumen, tiga anggota, dan menandai diri sendiri', async () => {
     const res = await api('/home', { token: await joinAs(TEAM_A, 2) });
     expect(res.status).toBe(200);
     expect(res.json.team).toMatchObject({ code: TEAM_A, name: 'Tim 1', instrument: 'PIHPS Pasar Tradisional' });
-    expect(res.json.members).toHaveLength(5);
+    expect(res.json.members).toHaveLength(3);
     expect(res.json.members.filter((m: { isMe: boolean }) => m.isMe).map((m: { id: string }) => m.id)).toEqual([
       `pt_${TEAM_A}_2`,
     ]);
   });
 
-  it('semua tahap terkunci pada fase setup', async () => {
-    const res = await api('/home', { token: await joinAs(TEAM_A, 1) });
-    expect(new Set(res.json.stages.map((s: { status: string }) => s.status))).toEqual(new Set(['locked']));
+  it('wawancara tertutup pada fase setup dan terbuka pada fase wawancara', async () => {
+    const token = await joinAs(TEAM_A, 1);
+    expect((await api('/home', { token })).json.interviews).toEqual({ open: false, inProgress: 0, submitted: 0 });
+    await setPhase('interview');
+    expect((await api('/home', { token })).json.interviews.open).toBe(true);
+    await setPhase('closed');
+    expect((await api('/home', { token })).json.interviews.open).toBe(false);
   });
 
-  it('tahap terbuka per tim: rencana saat acara berjalan, lalu sesudah konfirmasi, audit saat data final', async () => {
-    const token = await joinAs(TEAM_A, 1);
-    await env.DB.prepare("UPDATE events SET phase = 'interview'").run();
-    expect(statusOf((await api('/home', { token })).json.stages)).toEqual({
-      rencana: 'running',
-      wawancara: 'locked',
-      input: 'locked',
-      qc: 'locked',
-      keputusan: 'locked',
-      audit: 'locked',
-    });
-    await env.DB.prepare("INSERT INTO field_plans (team_id, confirmed_at) VALUES ('tm_PSR1KQ', 'now')").run();
-    expect(statusOf((await api('/home', { token })).json.stages)).toEqual({
-      rencana: 'done',
-      wawancara: 'running',
-      input: 'waiting',
-      qc: 'waiting',
-      keputusan: 'waiting',
-      audit: 'locked',
-    });
-    // Another team's progress does not open anything for this team.
-    const other = await joinAs(TEAM_B, 1);
-    expect(statusOf((await api('/home', { token: other })).json.stages).wawancara).toBe('locked');
-    await env.DB.prepare("UPDATE teams SET audit_opened_at = 'now' WHERE id = 'tm_PSR1KQ'").run();
-    expect(statusOf((await api('/home', { token })).json.stages).audit).toBe('running');
-  });
-
-  it('rencana yang dikonfirmasi berstatus selesai', async () => {
-    const token = await joinAs(TEAM_A, 1);
-    await setPhase('preparation');
-    await env.DB.prepare("INSERT INTO field_plans (team_id, confirmed_at) VALUES ('tm_PSR1KQ', 'now')").run();
-    expect(statusOf((await api('/home', { token })).json.stages).rencana).toBe('done');
+  it('menghitung wawancara yang berjalan dan yang sudah dikirim', async () => {
+    await setPhase('interview');
+    await submittedInterview(TEAM_A, 1, 'r1');
+    await api('/interviews', { token: await joinAs(TEAM_A, 2), body: { personaKey: 'r2' } });
+    const res = await api('/home', { token: await joinAs(TEAM_A, 3) });
+    expect(res.json.interviews).toEqual({ open: true, inProgress: 1, submitted: 1 });
   });
 
   it('mencatat aktivitas saat anggota bergabung', async () => {
@@ -94,7 +70,7 @@ describe('daftar tim dan keluar', () => {
   });
 
   it('keluar membatalkan sesi di perangkat ini', async () => {
-    const token = await joinAs(TEAM_A, 4);
+    const token = await joinAs(TEAM_A, 3);
     expect((await api('/logout', { token, method: 'POST' })).status).toBe(200);
     expect((await api('/home', { token })).status).toBe(401);
   });

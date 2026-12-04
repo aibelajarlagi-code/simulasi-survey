@@ -1,4 +1,4 @@
-// Fase 4: wawancara. Kriteria: enumerator menyelesaikan satu wawancara, versi `entry` tercatat.
+// Wawancara. Kriteria: enumerator menyelesaikan satu wawancara, versi `entry` tercatat.
 import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
 import { api, calmAnswers, joinAs, staff, TEAM_A, TEAM_B } from './helpers';
@@ -20,41 +20,49 @@ async function start(team: string, member: number, personaKey: string) {
   return { token, id: res.json?.id as string, status: res.status };
 }
 
+/** Recorded answers of an interview, one row per record version. */
+async function recordsOf(id: string) {
+  const { results } = await env.DB.prepare(
+    `SELECT q.key AS question_key, v.version_no, v.change_type, v.actor_role, v.actor_id, v.value FROM records r
+     JOIN questions q ON q.id = r.question_id JOIN record_versions v ON v.record_id = r.id
+     WHERE r.interview_id = ? ORDER BY q.ord, v.version_no`,
+  )
+    .bind(id)
+    .all<{ question_key: string; version_no: number; change_type: string; actor_role: string; actor_id: string; value: string }>();
+  return results;
+}
+
 async function load(token: string, id: string) {
   return (await api(`/interviews/${id}`, { token })).json;
 }
 
 describe('memulai wawancara', () => {
-  it('ditolak sebelum fase wawancara dibuka', async () => {
-    await setPhase('preparation');
+  it('ditolak sebelum fase wawancara dibuka dan setelah acara ditutup', async () => {
+    expect((await start(TEAM_A, 2, 'r1')).status).toBe(409);
+    await setPhase('closed');
     expect((await start(TEAM_A, 2, 'r1')).status).toBe(409);
   });
 
   it('daftar menampilkan responden kartu aktor (Bu Sari, Pak Joko) dan siapa yang bisa memulai', async () => {
     await setPhase('interview');
     const res = await api('/interviews', { token: await joinAs(TEAM_A, 2) });
+    expect(res.json.open).toBe(true);
     expect(res.json.respondents.map((r: { name: string }) => r.name)).toEqual(['Bu Sari', 'Pak Joko']);
     expect(res.json.respondents.every((r: { canStart: boolean }) => r.canStart)).toBe(true);
-    const sup = await api('/interviews', { token: await joinAs(TEAM_A, 1) });
-    expect(sup.json.respondents.some((r: { canStart: boolean }) => r.canStart)).toBe(false);
+    const obs = await api(`/interviews?code=${TEAM_A}`, { token: await staff('observer') });
+    expect(obs.json.respondents.some((r: { canStart: boolean }) => r.canStart)).toBe(false);
   });
 
-  it('hanya enumerator; mengikuti penugasan di rencana; tidak bisa merebut responden enumerator lain', async () => {
+  it('hanya enumerator; tidak bisa merebut responden enumerator lain', async () => {
     await setPhase('interview');
-    expect((await start(TEAM_A, 1, 'r1')).status).toBe(403);
-    await env.DB.prepare(
-      "INSERT INTO field_plans (team_id, data) VALUES ('tm_PSR1KQ', ?) ON CONFLICT (team_id) DO UPDATE SET data = excluded.data",
-    )
-      .bind(JSON.stringify({ assignments: { r1: `pt_${TEAM_A}_3` } }))
-      .run();
-    expect((await start(TEAM_A, 2, 'r1')).status).toBe(403);
+    expect((await api('/interviews', { token: await staff('observer'), body: { personaKey: 'r1' } })).status).toBe(403);
     const first = await start(TEAM_A, 3, 'r1');
     expect(first.status).toBe(201);
     const again = await api('/interviews', { token: first.token, body: { personaKey: 'r1' } });
     expect(again.json.id).toBe(first.id);
-    const r2 = await start(TEAM_A, 2, 'r2');
-    expect((await api('/interviews', { token: await joinAs(TEAM_A, 3), body: { personaKey: 'r2' } })).status).toBe(409);
-    expect(r2.status).toBe(201);
+    expect((await start(TEAM_A, 2, 'r1')).status).toBe(409);
+    const list = await api('/interviews', { token: await joinAs(TEAM_A, 2) });
+    expect(list.json.respondents.find((r: { key: string }) => r.key === 'r1').canStart).toBe(false);
   });
 
   it('responden cadangan dan responden dari instrumen lain ditolak', async () => {
@@ -78,7 +86,7 @@ describe('isi wawancara', () => {
     expect(iv.questions.find((q: Q) => q.key === 'cabai_rawit').history.at(-1)).toBe(46000);
     expect(iv.instrument).toMatchObject({ currentPeriod: 'hari ini', priceThreshold: 0.2 });
     expect(iv.interview.canEdit).toBe(true);
-    expect((await load(await joinAs(TEAM_A, 5), id)).interview.canEdit).toBe(false);
+    expect((await load(await joinAs(TEAM_A, 3), id)).interview.canEdit).toBe(false);
     expect((await api(`/interviews/${id}`, { token: await joinAs(TEAM_B, 1) })).status).toBe(404);
   });
 
@@ -109,7 +117,7 @@ describe('mengirim wawancara', () => {
     expect(res.json.problems.missing).toHaveLength(21);
   });
 
-  it('kriteria Fase 4: wawancara selesai dan setiap jawaban tercatat sebagai versi entry', async () => {
+  it('wawancara selesai dan setiap jawaban tercatat sebagai versi entry', async () => {
     await setPhase('interview');
     const { token, id } = await start(TEAM_A, 2, 'r1');
     const iv = await load(token, id);
@@ -121,17 +129,15 @@ describe('mengirim wawancara', () => {
     const res = await api(`/interviews/${id}/submit`, { token, method: 'POST' });
     expect(res.status, res.text).toBe(200);
 
-    const records = await api(`/interviews/${id}/records`, { token: await joinAs(TEAM_A, 5) });
-    expect(records.json.records).toHaveLength(21);
-    for (const r of records.json.records) {
-      expect(r.versions).toHaveLength(1);
-      expect(r.versions[0]).toMatchObject({
-        versionNo: 1,
-        changeType: 'entry',
-        actorRole: 'enumerator',
-        actorId: `pt_${TEAM_A}_2`,
+    const records = await recordsOf(id);
+    expect(records).toHaveLength(21);
+    for (const r of records)
+      expect(r).toMatchObject({
+        version_no: 1,
+        change_type: 'entry',
+        actor_role: 'enumerator',
+        actor_id: `pt_${TEAM_A}_2`,
       });
-    }
     const after = await load(token, id);
     expect(after.interview).toMatchObject({ status: 'submitted', canEdit: false });
     expect(after.qualityFlags).toEqual(['sinyal_buruk']);
@@ -155,9 +161,7 @@ describe('mengirim wawancara', () => {
     await api(`/interviews/${id}/draft`, { token, method: 'PUT', body: { answers, evidence: true } });
     const res = await api(`/interviews/${id}/submit`, { token, method: 'POST' });
     expect(res.status, res.text).toBe(200);
-    const keys = (await api(`/interviews/${id}/records`, { token })).json.records.map(
-      (r: { question_key: string }) => r.question_key,
-    );
+    const keys = (await recordsOf(id)).map((r) => r.question_key);
     expect(keys).toContain('eksp_jual_3_naik');
     expect(keys).toContain('eksp_jual_3_pct');
     expect(keys).not.toContain('eksp_jual_3_tetap');
@@ -177,10 +181,8 @@ describe('mengirim wawancara', () => {
     answers.cabai_rawit = { ...answers.cabai_rawit, reason: 'Pasokan berkurang' };
     await api(`/interviews/${id}/draft`, { token, method: 'PUT', body: { answers } });
     expect((await api(`/interviews/${id}/submit`, { token, method: 'POST' })).status).toBe(200);
-    const rec = (await api(`/interviews/${id}/records`, { token })).json.records.find(
-      (r: { question_key: string }) => r.question_key === 'cabai_rawit',
-    );
-    expect(rec.versions[0].value).toMatchObject({
+    const rec = (await recordsOf(id)).find((r) => r.question_key === 'cabai_rawit')!;
+    expect(JSON.parse(rec.value)).toMatchObject({
       amount: 60000,
       reason: 'Pasokan berkurang',
       confirmed_anomaly: true,
@@ -235,7 +237,7 @@ describe('foto bukti', () => {
     });
     expect(up.status).toBe(201);
     expect((await load(token, id)).photos).toEqual([{ id: up.json.id, questionKey: 'gula' }]);
-    const seen = await api(`/photos/${up.json.id}`, { token: await joinAs(TEAM_A, 5) });
+    const seen = await api(`/photos/${up.json.id}`, { token: await joinAs(TEAM_A, 3) });
     expect(seen.status).toBe(200);
     expect(seen.type).toBe('image/png');
     expect((await api(`/photos/${up.json.id}`, { token: await joinAs(TEAM_B, 1) })).status).toBe(404);

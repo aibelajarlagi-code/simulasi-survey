@@ -12,12 +12,9 @@ import {
   type Answer,
   type Answers,
   isShown,
-  paperMissing,
 } from '../../shared/validation';
 import { assertTeamAccess, viewedTeam } from '../lib/access';
-import { handoffStatements, TRIGGERS } from '../lib/handoff';
-import { planInjections } from '../lib/injection';
-import { assertStageOpen, canWork, loadGate } from '../lib/stages';
+import { assertInterviewsOpen, interviewsOpen, phaseOfTeam } from '../lib/stages';
 import type { AppEnv, Phase } from '../lib/types';
 
 const interviews = new Hono<AppEnv>();
@@ -41,9 +38,6 @@ export interface InterviewRow {
   persona_id: string;
   channel: string;
   status: string;
-  holder: string;
-  mode: 'app' | 'paper';
-  paper_handed_at: string | null;
   quality_flags: string;
   started_at: string | null;
   submitted_at: string | null;
@@ -65,11 +59,6 @@ export async function phaseOf(c: Context<AppEnv>): Promise<Phase> {
   return ev!.phase;
 }
 
-/** Interviews open for the caller's team once its plan is confirmed (keputusan 5 Nov, tahap per tim). */
-async function assertInterviewStageOpen(c: Context<AppEnv>) {
-  await assertStageOpen(c.env.DB, c.get('me').teamId, 'wawancara');
-}
-
 export async function loadInterview(c: Context<AppEnv>, id: string): Promise<InterviewRow> {
   const iv = await c.env.DB.prepare('SELECT * FROM interviews WHERE id = ?').bind(id).first<InterviewRow>();
   if (!iv) throw new HTTPException(404, { message: 'Data tidak ditemukan.' });
@@ -77,35 +66,19 @@ export async function loadInterview(c: Context<AppEnv>, id: string): Promise<Int
   return iv;
 }
 
-/** Who fills in the answers while the interview is open: the enumerator, or data entry typing a paper sheet. */
-export function canFill(me: { id: string; role: string; teamId: string | null }, iv: InterviewRow): boolean {
-  if (iv.status !== 'in_progress') return false;
-  if (iv.mode === 'paper') return me.role === 'data_entry' && me.teamId === iv.team_id && iv.holder === 'data_entry';
-  return iv.enumerator_id === me.id;
+/** Only the enumerator who started the interview fills it in, while it is open. */
+export function canFill(me: { id: string }, iv: InterviewRow): boolean {
+  return iv.status === 'in_progress' && iv.enumerator_id === me.id;
 }
 
 /** The interview the caller may fill in right now (see canFill). */
 async function loadOwnDraft(c: Context<AppEnv>, id: string): Promise<InterviewRow> {
   const iv = await loadInterview(c, id);
   if (iv.status !== 'in_progress') throw new HTTPException(409, { message: 'Wawancara ini sudah dikirim.' });
-  if (!canFill(c.get('me'), iv)) {
-    throw new HTTPException(403, {
-      message:
-        iv.mode === 'paper'
-          ? iv.holder === 'enumerator'
-            ? 'Lembar kertas ini belum diserahkan enumerator.'
-            : 'Lembar kertas diketik oleh data entry tim.'
-          : 'Wawancara ini dipegang enumerator lain.',
-    });
-  }
-  await assertInterviewStageOpen(c);
+  if (!canFill(c.get('me'), iv)) throw new HTTPException(403, { message: 'Wawancara ini dipegang enumerator lain.' });
+  await assertInterviewsOpen(c.env.DB, c.get('me').teamId);
   return iv;
 }
-
-const modeOf = (plan: { data?: string } | undefined | null, personaKey: string): 'app' | 'paper' =>
-  plan?.data && (JSON.parse(plan.data) as { modes?: Record<string, string> }).modes?.[personaKey] === 'paper'
-    ? 'paper'
-    : 'app';
 
 /** Questions, persona history, and team peers for one interview: everything the validation engine needs. */
 export async function instrumentFor(c: Context<AppEnv>, iv: InterviewRow) {
@@ -172,7 +145,7 @@ interviews.get('/interviews', async (c) => {
   const me = c.get('me');
   const teamId = await viewedTeam(c);
   const db = c.env.DB;
-  const [personas, ivs, plan] = await db.batch([
+  const [personas, ivs] = await db.batch([
     db
       .prepare(
         `SELECT p.id, p.key, p.name, p.profile, p.channel, p.difficulty FROM personas p JOIN teams t ON t.instrument_id = p.instrument_id
@@ -181,35 +154,17 @@ interviews.get('/interviews', async (c) => {
       .bind(teamId),
     db
       .prepare(
-        `SELECT i.id, i.persona_id, i.status, i.holder, i.mode, i.started_at, i.submitted_at, i.enumerator_id, i.draft, u.display_name AS enumerator,
+        `SELECT i.id, i.persona_id, i.status, i.started_at, i.submitted_at, i.enumerator_id, i.draft, u.display_name AS enumerator,
            (SELECT COUNT(*) FROM records r WHERE r.interview_id = i.id) AS records
          FROM interviews i LEFT JOIN participants u ON u.id = i.enumerator_id WHERE i.team_id = ?`,
       )
       .bind(teamId),
-    db.prepare('SELECT data FROM field_plans WHERE team_id = ?').bind(teamId),
   ]);
-  const planRow = plan.results[0] as { data?: string } | undefined;
-  const assignments =
-    (planRow?.data ? (JSON.parse(planRow.data) as { assignments?: Record<string, string> }).assignments : undefined) ??
-    {};
-  const names = new Map(
-    (
-      await db
-        .prepare("SELECT id, display_name FROM participants WHERE team_id = ? AND role = 'enumerator'")
-        .bind(teamId)
-        .all<{
-          id: string;
-          display_name: string;
-        }>()
-    ).results.map((r) => [r.id, r.display_name]),
-  );
-  const open = canWork('wawancara', await loadGate(db, teamId));
+  const open = interviewsOpen(await phaseOfTeam(db, teamId));
   type IvRow = {
     id: string;
     persona_id: string;
     status: string;
-    holder: string;
-    mode: 'app' | 'paper';
     started_at: string | null;
     submitted_at: string | null;
     enumerator_id: string;
@@ -231,7 +186,6 @@ interviews.get('/interviews', async (c) => {
       }[]
     ).map((p) => {
       const iv = byPersona.get(p.id);
-      const assigned = assignments[p.key] ?? null;
       const answered = iv
         ? iv.status === 'submitted'
           ? iv.records
@@ -243,20 +197,11 @@ interviews.get('/interviews', async (c) => {
         profile: p.profile,
         channel: p.channel,
         difficulty: p.difficulty,
-        assignedTo: assigned ? { id: assigned, name: names.get(assigned) ?? null } : null,
-        mode: iv?.mode ?? modeOf(planRow, p.key),
         interview: iv
           ? {
               id: iv.id,
               status: iv.status,
-              holder: iv.holder,
-              mode: iv.mode,
               enumerator: iv.enumerator,
-              canHandoff:
-                me.role === 'enumerator' &&
-                iv.enumerator_id === me.id &&
-                iv.status === 'submitted' &&
-                iv.holder === 'enumerator',
               startedAt: iv.started_at,
               submittedAt: iv.submitted_at,
               answered,
@@ -265,7 +210,7 @@ interviews.get('/interviews', async (c) => {
         canStart:
           open &&
           me.role === 'enumerator' &&
-          (!iv ? !assigned || assigned === me.id : iv.enumerator_id === me.id && iv.status === 'in_progress'),
+          (!iv || (iv.enumerator_id === me.id && iv.status === 'in_progress')),
       };
     }),
   });
@@ -274,7 +219,7 @@ interviews.get('/interviews', async (c) => {
 interviews.post('/interviews', async (c) => {
   const me = c.get('me');
   if (me.role !== 'enumerator') throw new HTTPException(403, { message: 'Hanya enumerator yang memulai wawancara.' });
-  await assertInterviewStageOpen(c);
+  await assertInterviewsOpen(c.env.DB, me.teamId);
   const { personaKey } = (await c.req.json().catch(() => ({}))) as { personaKey?: string };
   const db = c.env.DB;
   const persona = await db
@@ -285,16 +230,6 @@ interviews.post('/interviews', async (c) => {
     .bind(me.teamId, String(personaKey ?? ''))
     .first<{ id: string; key: string; name: string; channel: string; reserve: number }>();
   if (!persona || persona.reserve) throw new HTTPException(404, { message: 'Responden tidak ada di daftar tim.' });
-  const plan = await db
-    .prepare('SELECT data FROM field_plans WHERE team_id = ?')
-    .bind(me.teamId)
-    .first<{ data: string }>();
-  const assigned = plan
-    ? (JSON.parse(plan.data) as { assignments?: Record<string, string> }).assignments?.[persona.key]
-    : undefined;
-  const mode = modeOf(plan, persona.key);
-  if (assigned && assigned !== me.id)
-    throw new HTTPException(403, { message: 'Responden ini ditugaskan ke enumerator lain.' });
 
   const existing = await db
     .prepare('SELECT id, enumerator_id FROM interviews WHERE team_id = ? AND persona_id = ?')
@@ -309,11 +244,11 @@ interviews.post('/interviews', async (c) => {
   await db.batch([
     db
       .prepare(
-        `INSERT INTO interviews (id, team_id, enumerator_id, persona_id, channel, status, holder, mode, started_at)
-         VALUES (?, ?, ?, ?, ?, 'in_progress', 'enumerator', ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
+        `INSERT INTO interviews (id, team_id, enumerator_id, persona_id, channel, status, started_at)
+         VALUES (?, ?, ?, ?, ?, 'in_progress', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
       )
-      .bind(id, me.teamId, me.id, persona.id, persona.channel, mode),
-    activity(c, me.teamId!, `mulai mewawancarai ${persona.name}${mode === 'paper' ? ' dengan kertas' : ''}`),
+      .bind(id, me.teamId, me.id, persona.id, persona.channel),
+    activity(c, me.teamId!, `mulai mewawancarai ${persona.name}`),
   ]);
   return c.json({ id }, 201);
 });
@@ -353,12 +288,7 @@ interviews.get('/interviews/:id', async (c) => {
       startedAt: iv.started_at,
       submittedAt: iv.submitted_at,
       enumerator: enu ? { id: enu.id, name: enu.display_name } : null,
-      mode: iv.mode,
-      holder: iv.holder,
-      paperHandedAt: iv.paper_handed_at,
       canEdit: canFill(me, iv),
-      canHandPaper:
-        iv.mode === 'paper' && iv.status === 'in_progress' && iv.holder === 'enumerator' && iv.enumerator_id === me.id,
     },
     persona: {
       key: ins.persona.key,
@@ -381,7 +311,7 @@ interviews.get('/interviews/:id', async (c) => {
     },
     questions: ins.rows.map((r, i) => ({
       ...ins.qs[i],
-      // The right comparison month is checked on the QC side only; the enumerator must work it out.
+      // The right comparison month is part of the answer key; the enumerator must work it out.
       validation: { ...ins.qs[i].validation, refMonth: undefined },
       text: r.text_verbatim,
       referencePeriod: r.reference_period,
@@ -434,13 +364,11 @@ interviews.put('/interviews/:id/draft', async (c) => {
     if (!keys.has(k) || !v || typeof v !== 'object') continue;
     answers[k] = cleanAnswer(v);
   }
-  // On paper, the quality flags and recording belong to the enumerator's handover, not to the typist.
-  const kept = iv.mode === 'paper' ? (JSON.parse(iv.draft) as Draft) : body;
   const draft: Draft = {
     answers,
-    flags: (kept.flags ?? []).filter((f): f is string => (QUALITY_FLAGS as readonly string[]).includes(f)),
-    evidence: !!kept.evidence,
-    evidenceNote: typeof kept.evidenceNote === 'string' ? kept.evidenceNote.slice(0, 500) : '',
+    flags: (body.flags ?? []).filter((f): f is string => (QUALITY_FLAGS as readonly string[]).includes(f)),
+    evidence: !!body.evidence,
+    evidenceNote: typeof body.evidenceNote === 'string' ? body.evidenceNote.slice(0, 500) : '',
     index: Number.isInteger(body.index) ? body.index : 0,
   };
   const json = JSON.stringify(draft);
@@ -457,56 +385,34 @@ interviews.post('/interviews/:id/submit', async (c) => {
   const answers = draft.answers ?? {};
   const issues = checkAll(ctx, answers);
   const needsEvidence = iv.channel !== 'face_to_face';
-  const paper = iv.mode === 'paper';
-  if (paper) {
-    const missing = paperMissing(qs, answers);
-    if (missing.length) {
-      return c.json({ error: 'Ketik semua jawaban di lembar, atau tandai yang kosong/tidak terbaca.', missing }, 400);
-    }
-  } else {
-    const p = problems(ctx, answers, { needsEvidence, hasEvidence: !!draft.evidence }, issues);
-    if (p.count) {
-      return c.json({ error: 'Wawancara belum lengkap. Periksa pertanyaan yang ditandai.', problems: p }, 400);
-    }
+  const p = problems(ctx, answers, { needsEvidence, hasEvidence: !!draft.evidence }, issues);
+  if (p.count) {
+    return c.json({ error: 'Wawancara belum lengkap. Periksa pertanyaan yang ditandai.', problems: p }, 400);
   }
 
   const db = c.env.DB;
-  const recordStatements: D1PreparedStatement[] = [];
   const statements: D1PreparedStatement[] = [];
-  const created: { id: string; key: string; value: Answer }[] = [];
   qs.forEach((q, i) => {
     const a = answers[q.key];
     // Questions skipped by the skip logic are not recorded, even if answered before the path changed.
-    if (!a || !isShown(qs, q.key, answers)) return;
-    // A blank or unreadable answer on paper is recorded as such, for QC to query.
-    if (isEmpty(q, a) && !(paper && a.blank)) return;
-    const value: Answer = a.blank ? { blank: true, ...(a.note ? { note: a.note } : {}) } : { ...a };
+    if (!a || !isShown(qs, q.key, answers) || isEmpty(q, a)) return;
+    const value: Answer = { ...a };
     delete value.raw;
-    if (!a.blank && needsReason(issues[q.key])) value.confirmed_anomaly = true;
+    if (needsReason(issues[q.key])) value.confirmed_anomaly = true;
     const recordId = crypto.randomUUID();
     const versionId = crypto.randomUUID();
-    created.push({ id: recordId, key: q.key, value });
-    recordStatements.push(
+    statements.push(
       db
-        .prepare(
-          "INSERT INTO records (id, interview_id, question_id, current_version_id, state) VALUES (?, ?, ?, ?, 'entered')",
-        )
+        .prepare('INSERT INTO records (id, interview_id, question_id, current_version_id) VALUES (?, ?, ?, ?)')
         .bind(recordId, iv.id, rows[i].id, versionId),
       db
         .prepare(
-          "INSERT INTO record_versions (id, record_id, version_no, value, actor_id, actor_role, change_type, note) VALUES (?, ?, 1, ?, ?, ?, 'entry', ?)",
+          "INSERT INTO record_versions (id, record_id, version_no, value, actor_id, actor_role, change_type) VALUES (?, ?, 1, ?, ?, 'enumerator', 'entry')",
         )
-        .bind(
-          versionId,
-          recordId,
-          JSON.stringify(value),
-          me.id,
-          paper ? 'data_entry' : 'enumerator',
-          paper ? 'Diketik dari lembar kertas' : null,
-        ),
+        .bind(versionId, recordId, JSON.stringify(value), me.id),
     );
   });
-  if (needsEvidence && (!paper || draft.evidence)) {
+  if (needsEvidence) {
     statements.push(
       db
         .prepare("INSERT INTO evidence (id, interview_id, kind, note) VALUES (?, ?, 'recording', ?)")
@@ -519,77 +425,10 @@ interviews.post('/interviews/:id/submit', async (c) => {
         "UPDATE interviews SET status = 'submitted', submitted_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), quality_flags = ? WHERE id = ? AND status = 'in_progress'",
       )
       .bind(JSON.stringify(draft.flags ?? []), iv.id),
-    activity(
-      c,
-      iv.team_id,
-      paper ? `selesai mengetik lembar kertas ${persona.name}` : `menyelesaikan wawancara ${persona.name}`,
-    ),
+    activity(c, iv.team_id, `menyelesaikan wawancara ${persona.name}`),
   );
-  if (!paper) {
-    await db.batch([...recordStatements, ...statements]);
-    return c.json({ submitted: true });
-  }
-  // Paper: the sheet reaches the system only now, so the enumerator -> data entry handoff (and its
-  // scheduled injections) happens when the typing is done. The data then stays with data entry to review.
-  // Records go in first: a fired rule points at the record it changed.
-  await db.batch(recordStatements);
-  const { injections, release } = await planInjections(db, {
-    teamId: iv.team_id,
-    interviewId: iv.id,
-    trigger: TRIGGERS.enumerator,
-    records: created,
-    questions: qs,
-  });
-  try {
-    await db.batch([
-      ...statements,
-      ...handoffStatements(db, {
-        interviewId: iv.id,
-        from: 'enumerator',
-        actorId: iv.enumerator_id!,
-        records: created,
-        injections,
-        paper: { typistId: me.id },
-      }),
-    ]);
-  } catch (err) {
-    // Undo the typed records so the sheet can be submitted again.
-    await release();
-    await db.prepare('DELETE FROM records WHERE interview_id = ?').bind(iv.id).run();
-    throw err;
-  }
+  await db.batch(statements);
   return c.json({ submitted: true });
-});
-
-/** Paper mode: the enumerator hands the filled-in sheet to data entry (with the SPEC 5.4 tick). */
-interviews.post('/interviews/:id/paper-handoff', async (c) => {
-  const me = c.get('me');
-  const iv = await loadInterview(c, c.req.param('id'));
-  if (iv.mode !== 'paper') throw new HTTPException(409, { message: 'Wawancara ini memakai aplikasi.' });
-  if (iv.enumerator_id !== me.id)
-    throw new HTTPException(403, { message: 'Hanya enumerator pewawancara yang menyerahkan.' });
-  if (iv.status !== 'in_progress' || iv.holder !== 'enumerator')
-    throw new HTTPException(409, { message: 'Lembar ini sudah diserahkan.' });
-  await assertInterviewStageOpen(c);
-  const body = (await c.req.json().catch(() => ({}))) as Draft & { checked?: unknown };
-  if (body.checked !== true)
-    throw new HTTPException(400, { message: 'Centang "lembar sudah saya periksa" sebelum menyerahkan.' });
-  if (iv.channel !== 'face_to_face' && !body.evidence)
-    throw new HTTPException(400, { message: 'Tandai rekaman/bukti wawancara jarak jauh sebelum menyerahkan.' });
-  const draft: Draft = {
-    ...(JSON.parse(iv.draft) as Draft),
-    flags: (body.flags ?? []).filter((f): f is string => (QUALITY_FLAGS as readonly string[]).includes(f)),
-    evidence: !!body.evidence,
-    evidenceNote: typeof body.evidenceNote === 'string' ? body.evidenceNote.slice(0, 500) : '',
-  };
-  await c.env.DB.batch([
-    c.env.DB.prepare(
-      `UPDATE interviews SET holder = 'data_entry', paper_handed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), draft = ?
-       WHERE id = ? AND holder = 'enumerator' AND status = 'in_progress'`,
-    ).bind(JSON.stringify(draft), iv.id),
-    activity(c, iv.team_id, 'menyerahkan lembar kertas ke data entry'),
-  ]);
-  return c.json({ handedOver: true });
 });
 
 interviews.post('/interviews/:id/photos', async (c) => {

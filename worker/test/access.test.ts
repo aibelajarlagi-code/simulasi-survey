@@ -1,7 +1,7 @@
-// Pengganti tes RLS (SPEC 10 poin 2): batas data antartim dan kerahasiaan injeksi sebelum Ungkap.
+// Pengganti tes RLS: batas data antartim, kerahasiaan kunci jawaban, dan kontrol fasilitator.
 import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
-import { api, EVENT, interviewWithInjection, joinAs, staff, TEAM_A, TEAM_B } from './helpers';
+import { api, EVENT, joinAs, staff, submittedInterview, TEAM_A, TEAM_B } from './helpers';
 import { setEventPhase } from './phase';
 
 describe('join dan sesi', () => {
@@ -10,17 +10,10 @@ describe('join dan sesi', () => {
     expect((await api('/join/lookup', { body: { joinCode: EVENT, teamCode: 'XXXXXX' } })).status).toBe(404);
   });
 
-  it('menampilkan lima anggota tim untuk dipilih', async () => {
+  it('menampilkan tiga anggota tim untuk dipilih, semuanya enumerator', async () => {
     const res = await api('/join/lookup', { body: { joinCode: EVENT.toLowerCase(), teamCode: TEAM_A.toLowerCase() } });
     expect(res.status).toBe(200);
-    expect(res.json.members).toHaveLength(5);
-    expect(res.json.members.map((m: { role: string }) => m.role)).toEqual([
-      'pm_supervisor',
-      'enumerator',
-      'enumerator',
-      'data_entry',
-      'qc_officer',
-    ]);
+    expect(res.json.members.map((m: { role: string }) => m.role)).toEqual(['enumerator', 'enumerator', 'enumerator']);
   });
 
   it('tidak bisa masuk sebagai anggota tim lain', async () => {
@@ -48,19 +41,12 @@ describe('join dan sesi', () => {
 });
 
 describe('batas data antartim', () => {
-  it('peserta tim A tidak bisa membaca record tim B', async () => {
-    const { interviewId } = await interviewWithInjection(TEAM_B);
-    const tokenA = await joinAs(TEAM_A, 5);
-    const res = await api(`/interviews/${interviewId}/records`, { token: tokenA });
-    expect(res.status).toBe(404);
-    expect(res.text).not.toContain('14500');
-  });
-
-  it('peserta tim B bisa membaca record timnya sendiri', async () => {
-    const { interviewId } = await interviewWithInjection(TEAM_B);
-    const res = await api(`/interviews/${interviewId}/records`, { token: await joinAs(TEAM_B, 5) });
-    expect(res.status).toBe(200);
-    expect(res.json.records).toHaveLength(1);
+  it('peserta tim A tidak bisa membaca wawancara tim B; anggota tim B bisa', async () => {
+    await setEventPhase(env.DB, 'interview');
+    const { id } = await submittedInterview(TEAM_B, 1, 'r1');
+    const other = await api(`/interviews/${id}`, { token: await joinAs(TEAM_A, 1) });
+    expect(other.status).toBe(404);
+    expect((await api(`/interviews/${id}`, { token: await joinAs(TEAM_B, 2) })).status).toBe(200);
   });
 
   it('peserta hanya mendapat timnya sendiri dari /team, walau meminta kode tim lain', async () => {
@@ -70,104 +56,39 @@ describe('batas data antartim', () => {
   });
 
   it('observer dan fasilitator bisa melihat tim mana pun', async () => {
-    const { interviewId } = await interviewWithInjection(TEAM_B);
-    expect((await api(`/interviews/${interviewId}/records`, { token: await staff('observer') })).status).toBe(200);
+    await setEventPhase(env.DB, 'interview');
+    const { id } = await submittedInterview(TEAM_B, 1, 'r1');
+    expect((await api(`/interviews/${id}`, { token: await staff('observer') })).status).toBe(200);
     expect((await api(`/team?code=${TEAM_B}`, { token: await staff('facilitator') })).json.team.code).toBe(TEAM_B);
   });
 });
 
-describe('kerahasiaan injeksi sebelum Ungkap', () => {
-  async function versionsAs(token: string, interviewId: string) {
-    const res = await api(`/interviews/${interviewId}/records`, { token });
+describe('kerahasiaan kunci jawaban', () => {
+  it('layar wawancara tidak memuat kunci jawaban persona', async () => {
+    await setEventPhase(env.DB, 'interview');
+    const token = await joinAs(TEAM_A, 1);
+    const start = await api('/interviews', { token, body: { personaKey: 'r1' } });
+    const res = await api(`/interviews/${start.json.id}`, { token });
     expect(res.status).toBe(200);
-    return { res, versions: res.json.records[0].versions };
-  }
-
-  it('sebelum fase audit, versi injeksi tampil sebagai serah terima biasa tanpa penanda', async () => {
-    const { interviewId } = await interviewWithInjection(TEAM_A);
-    const { res, versions } = await versionsAs(await joinAs(TEAM_A, 5), interviewId);
-    expect(res.text).not.toMatch(/is_?injected|"injected"|system|unit_swap/i);
-    expect(versions[1]).toMatchObject({
-      changeType: 'handoff',
-      actorRole: 'data_entry',
-      actorId: `pt_${TEAM_A}_4`,
-      note: null,
-    });
-    expect(versions[1].value).toEqual({ amount: 14500, unit: 'ons' });
-  });
-
-  it('pada fase audit tetapi sebelum Ungkap, penanda tetap tersembunyi', async () => {
-    const { interviewId } = await interviewWithInjection(TEAM_A);
-    await setEventPhase(env.DB, 'audit');
-    const { res } = await versionsAs(await joinAs(TEAM_A, 1), interviewId);
-    expect(res.text).not.toMatch(/is_?injected|"injected"|system/i);
-    expect(res.json.revealed).toBe(false);
-  });
-
-  it('setelah fasilitator menekan Ungkap, tim melihat versi injeksi', async () => {
-    const { interviewId } = await interviewWithInjection(TEAM_A);
-    const fac = await staff('facilitator');
-    // Ungkap needs the team's audit open (tahap per tim, keputusan 5 Nov).
-    expect((await api(`/facilitator/teams/${TEAM_A}/reveal`, { token: fac, method: 'POST' })).status).toBe(409);
-    expect((await api(`/facilitator/teams/${TEAM_A}/audit`, { token: fac, method: 'POST' })).status).toBe(200);
-    expect((await api(`/facilitator/teams/${TEAM_A}/reveal`, { token: fac, method: 'POST' })).status).toBe(200);
-    const { res, versions } = await versionsAs(await joinAs(TEAM_A, 1), interviewId);
-    expect(res.json.revealed).toBe(true);
-    expect(versions[1]).toMatchObject({ changeType: 'injected', actorRole: 'system', isInjected: true });
-  });
-
-  it('Ungkap untuk tim A tidak membuka injeksi tim B', async () => {
-    const { interviewId } = await interviewWithInjection(TEAM_B);
-    const fac = await staff('facilitator');
-    await api(`/facilitator/teams/${TEAM_A}/audit`, { token: fac, method: 'POST' });
-    await api(`/facilitator/teams/${TEAM_A}/reveal`, { token: fac, method: 'POST' });
-    const { res } = await versionsAs(await joinAs(TEAM_B, 1), interviewId);
-    expect(res.json.revealed).toBe(false);
-    expect(res.text).not.toMatch(/"injected"/);
-  });
-
-  it('observer juga tidak melihat penanda sebelum Ungkap', async () => {
-    const { interviewId } = await interviewWithInjection(TEAM_A);
-    const { res } = await versionsAs(await staff('observer'), interviewId);
-    expect(res.text).not.toMatch(/is_?injected|"injected"/i);
-  });
-
-  it('peserta tidak bisa membaca injection_rules sebelum Ungkap; fasilitator bisa', async () => {
-    await interviewWithInjection(TEAM_A);
-    expect((await api('/injection-rules', { token: await joinAs(TEAM_A, 1) })).status).toBe(403);
-    const fac = await api('/injection-rules', { token: await staff('facilitator') });
-    expect(fac.status).toBe(200);
-    expect(fac.json.rules.length).toBeGreaterThan(20);
-  });
-
-  it('setelah Ungkap, tim hanya melihat aturan injeksi yang terpicu untuk timnya', async () => {
-    await interviewWithInjection(TEAM_A);
-    await interviewWithInjection(TEAM_B);
-    const fac = await staff('facilitator');
-    await api(`/facilitator/teams/${TEAM_A}/audit`, { token: fac, method: 'POST' });
-    await api(`/facilitator/teams/${TEAM_A}/reveal`, { token: fac, method: 'POST' });
-    const res = await api('/injection-rules', { token: await joinAs(TEAM_A, 1) });
-    expect(res.status).toBe(200);
-    expect(res.json.rules.map((r: { id: string }) => r.id)).toEqual([`ir_fired_${TEAM_A}`]);
+    expect(res.text).not.toMatch(/answer_?key|clarifications/i);
   });
 });
 
 describe('kontrol fasilitator', () => {
-  it('peserta tidak bisa mengubah fase atau menekan Ungkap', async () => {
+  it('peserta tidak bisa mengubah fase', async () => {
     const token = await joinAs(TEAM_A, 1);
-    expect((await api('/facilitator/phase', { token, body: { phase: 'audit' } })).status).toBe(403);
-    expect((await api(`/facilitator/teams/${TEAM_A}/reveal`, { token, method: 'POST' })).status).toBe(403);
+    expect((await api('/facilitator/phase', { token, body: { phase: 'interview' } })).status).toBe(403);
   });
 
   it('observer tidak bisa memakai kontrol fasilitator', async () => {
-    expect((await api('/facilitator/phase', { token: await staff('observer'), body: { phase: 'qc' } })).status).toBe(
-      403,
-    );
+    const token = await staff('observer');
+    expect((await api('/facilitator/phase', { token, body: { phase: 'interview' } })).status).toBe(403);
   });
 
-  it('Ungkap ditolak sebelum fase audit', async () => {
-    const res = await api(`/facilitator/teams/${TEAM_A}/reveal`, { token: await staff('facilitator'), method: 'POST' });
-    expect(res.status).toBe(409);
+  it('fase yang tidak dikenal ditolak', async () => {
+    const token = await staff('facilitator');
+    expect((await api('/facilitator/phase', { token, body: { phase: 'audit' } })).status).toBe(400);
+    expect((await api('/facilitator/phase', { token, body: { phase: 'interview' } })).status).toBe(200);
   });
 
   it('PIN salah ditolak dan dibatasi lima percobaan per sepuluh menit', async () => {
@@ -179,10 +100,10 @@ describe('kontrol fasilitator', () => {
 });
 
 describe('satu IP untuk semua peserta (Wi-Fi hotel)', () => {
-  it('70 peserta dan 8 staf bisa masuk; hanya percobaan salah yang dibatasi', async () => {
+  it('semua peserta dan 8 staf bisa masuk; hanya percobaan salah yang dibatasi', async () => {
     const codes = (await env.DB.prepare('SELECT code FROM teams ORDER BY name').all<{ code: string }>()).results;
     for (const { code } of codes)
-      for (let n = 1; n <= 5; n++) {
+      for (let n = 1; n <= 3; n++) {
         expect((await api('/join/lookup', { body: { joinCode: EVENT, teamCode: code } })).status).toBe(200);
         await joinAs(code, n);
       }

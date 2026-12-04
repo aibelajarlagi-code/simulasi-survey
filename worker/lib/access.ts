@@ -1,4 +1,4 @@
-// Aturan akses (pengganti RLS Supabase). Setiap rute yang membaca data tim wajib lewat fungsi di sini.
+// Aturan akses. Setiap rute yang membaca data tim wajib lewat fungsi di sini.
 import type { Context, MiddlewareHandler } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { verifySession, type Role } from './session';
@@ -56,20 +56,6 @@ export async function assertTeamAccess(c: Context<AppEnv>, teamId: string): Prom
   }
   // 404, not 403: do not confirm that another team's data exists.
   throw new HTTPException(404, { message: 'Data tidak ditemukan.' });
-}
-
-/**
- * Injected changes become visible to a team only after its audit is open AND the facilitator has pressed Ungkap
- * for that team (SPEC 1 prinsip 3, SPEC 3, SPEC 5.7; audit per tim sejak keputusan 5 Nov).
- * Facilitators always see them.
- */
-export async function injectionsVisible(c: Context<AppEnv>, teamId: string): Promise<boolean> {
-  const me = c.get('me');
-  if (me.role === 'facilitator') return true;
-  const row = await c.env.DB.prepare('SELECT t.audit_opened_at, t.revealed_at FROM teams t WHERE t.id = ?')
-    .bind(teamId)
-    .first<{ audit_opened_at: string | null; revealed_at: string | null }>();
-  return !!row && !!row.audit_opened_at && !!row.revealed_at;
 }
 
 /**

@@ -8,42 +8,11 @@
       "price_anomaly_threshold": 0.2,
       "scoring_weights": {
         "accuracy": 1,
-        "qc_catch": 1,
-        "probing": 1,
-        "decisions": 1,
-        "audit": 1,
-        "commitment": 1
+        "probing": 1
       },
       "features": {
         "ai_respondent": false
       },
-      "checklist": [
-        {
-          "id": "dasar-1",
-          "role": "enumerator",
-          "text": "Membaca pertanyaan apa adanya, tanpa mengarahkan"
-        },
-        {
-          "id": "dasar-2",
-          "role": "enumerator",
-          "text": "Menanyakan satuan dan periode referensi"
-        },
-        {
-          "id": "dasar-3",
-          "role": "data_entry",
-          "text": "Input apa adanya, periksa ulang angka"
-        },
-        {
-          "id": "dasar-4",
-          "role": "qc_officer",
-          "text": "Cek kelengkapan, satuan, dan outlier"
-        },
-        {
-          "id": "dasar-5",
-          "role": "pm_supervisor",
-          "text": "Cek kesiapan tim dan daftar responden sebelum ke lapangan"
-        }
-      ],
       "witness_indicators": [
         {
           "id": "sapa",
@@ -147,7 +116,7 @@
         {
           "name": "Andi A.",
           "partner": "Mitra A",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Bunga H.",
@@ -158,16 +127,6 @@
           "name": "Cahyo O.",
           "partner": "Mitra C",
           "role": "enumerator"
-        },
-        {
-          "name": "Dewi V.",
-          "partner": "Mitra D",
-          "role": "data_entry"
-        },
-        {
-          "name": "Eko C.",
-          "partner": "Mitra E",
-          "role": "qc_officer"
         }
       ]
     },
@@ -180,7 +139,7 @@
         {
           "name": "Fitri J.",
           "partner": "Mitra B",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Gilang Q.",
@@ -191,16 +150,6 @@
           "name": "Hana X.",
           "partner": "Mitra D",
           "role": "enumerator"
-        },
-        {
-          "name": "Irfan E.",
-          "partner": "Mitra E",
-          "role": "data_entry"
-        },
-        {
-          "name": "Joko L.",
-          "partner": "Mitra F",
-          "role": "qc_officer"
         }
       ]
     },
@@ -213,7 +162,7 @@
         {
           "name": "Kartika S.",
           "partner": "Mitra C",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Lukman Z.",
@@ -224,16 +173,6 @@
           "name": "Maya G.",
           "partner": "Mitra E",
           "role": "enumerator"
-        },
-        {
-          "name": "Nanda N.",
-          "partner": "Mitra F",
-          "role": "data_entry"
-        },
-        {
-          "name": "Oki U.",
-          "partner": "Mitra A",
-          "role": "qc_officer"
         }
       ]
     },
@@ -246,7 +185,7 @@
         {
           "name": "Putri B.",
           "partner": "Mitra D",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Rizal I.",
@@ -257,16 +196,6 @@
           "name": "Sari P.",
           "partner": "Mitra F",
           "role": "enumerator"
-        },
-        {
-          "name": "Taufik W.",
-          "partner": "Mitra A",
-          "role": "data_entry"
-        },
-        {
-          "name": "Umi D.",
-          "partner": "Mitra B",
-          "role": "qc_officer"
         }
       ]
     },
@@ -279,7 +208,7 @@
         {
           "name": "Vina K.",
           "partner": "Mitra E",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Wahyu R.",
@@ -290,16 +219,6 @@
           "name": "Yuni Y.",
           "partner": "Mitra A",
           "role": "enumerator"
-        },
-        {
-          "name": "Zaki F.",
-          "partner": "Mitra B",
-          "role": "data_entry"
-        },
-        {
-          "name": "Agus M.",
-          "partner": "Mitra C",
-          "role": "qc_officer"
         }
       ]
     },
@@ -312,7 +231,7 @@
         {
           "name": "Bella T.",
           "partner": "Mitra F",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Citra A.",
@@ -323,16 +242,6 @@
           "name": "Dimas H.",
           "partner": "Mitra B",
           "role": "enumerator"
-        },
-        {
-          "name": "Elsa O.",
-          "partner": "Mitra C",
-          "role": "data_entry"
-        },
-        {
-          "name": "Fajar V.",
-          "partner": "Mitra D",
-          "role": "qc_officer"
         }
       ]
     },
@@ -345,7 +254,7 @@
         {
           "name": "Gita C.",
           "partner": "Mitra A",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Hendra J.",
@@ -356,16 +265,6 @@
           "name": "Indah Q.",
           "partner": "Mitra C",
           "role": "enumerator"
-        },
-        {
-          "name": "Jefri X.",
-          "partner": "Mitra D",
-          "role": "data_entry"
-        },
-        {
-          "name": "Kiki E.",
-          "partner": "Mitra E",
-          "role": "qc_officer"
         }
       ]
     },
@@ -378,7 +277,7 @@
         {
           "name": "Andi L.",
           "partner": "Mitra B",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Bunga S.",
@@ -389,16 +288,6 @@
           "name": "Cahyo Z.",
           "partner": "Mitra D",
           "role": "enumerator"
-        },
-        {
-          "name": "Dewi G.",
-          "partner": "Mitra E",
-          "role": "data_entry"
-        },
-        {
-          "name": "Eko N.",
-          "partner": "Mitra F",
-          "role": "qc_officer"
         }
       ]
     },
@@ -411,7 +300,7 @@
         {
           "name": "Fitri U.",
           "partner": "Mitra C",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Gilang B.",
@@ -422,16 +311,6 @@
           "name": "Hana I.",
           "partner": "Mitra E",
           "role": "enumerator"
-        },
-        {
-          "name": "Irfan P.",
-          "partner": "Mitra F",
-          "role": "data_entry"
-        },
-        {
-          "name": "Joko W.",
-          "partner": "Mitra A",
-          "role": "qc_officer"
         }
       ]
     },
@@ -444,7 +323,7 @@
         {
           "name": "Kartika D.",
           "partner": "Mitra D",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Lukman K.",
@@ -455,16 +334,6 @@
           "name": "Maya R.",
           "partner": "Mitra F",
           "role": "enumerator"
-        },
-        {
-          "name": "Nanda Y.",
-          "partner": "Mitra A",
-          "role": "data_entry"
-        },
-        {
-          "name": "Oki F.",
-          "partner": "Mitra B",
-          "role": "qc_officer"
         }
       ]
     },
@@ -477,7 +346,7 @@
         {
           "name": "Putri M.",
           "partner": "Mitra E",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Rizal T.",
@@ -488,16 +357,6 @@
           "name": "Sari A.",
           "partner": "Mitra A",
           "role": "enumerator"
-        },
-        {
-          "name": "Taufik H.",
-          "partner": "Mitra B",
-          "role": "data_entry"
-        },
-        {
-          "name": "Umi O.",
-          "partner": "Mitra C",
-          "role": "qc_officer"
         }
       ]
     },
@@ -510,7 +369,7 @@
         {
           "name": "Vina V.",
           "partner": "Mitra F",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Wahyu C.",
@@ -521,16 +380,6 @@
           "name": "Yuni J.",
           "partner": "Mitra B",
           "role": "enumerator"
-        },
-        {
-          "name": "Zaki Q.",
-          "partner": "Mitra C",
-          "role": "data_entry"
-        },
-        {
-          "name": "Agus X.",
-          "partner": "Mitra D",
-          "role": "qc_officer"
         }
       ]
     },
@@ -543,7 +392,7 @@
         {
           "name": "Bella E.",
           "partner": "Mitra A",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Citra L.",
@@ -554,16 +403,6 @@
           "name": "Dimas S.",
           "partner": "Mitra C",
           "role": "enumerator"
-        },
-        {
-          "name": "Elsa Z.",
-          "partner": "Mitra D",
-          "role": "data_entry"
-        },
-        {
-          "name": "Fajar G.",
-          "partner": "Mitra E",
-          "role": "qc_officer"
         }
       ]
     },
@@ -576,7 +415,7 @@
         {
           "name": "Gita N.",
           "partner": "Mitra B",
-          "role": "pm_supervisor"
+          "role": "enumerator"
         },
         {
           "name": "Hendra U.",
@@ -587,16 +426,6 @@
           "name": "Indah B.",
           "partner": "Mitra D",
           "role": "enumerator"
-        },
-        {
-          "name": "Jefri I.",
-          "partner": "Mitra E",
-          "role": "data_entry"
-        },
-        {
-          "name": "Kiki P.",
-          "partner": "Mitra F",
-          "role": "qc_officer"
         }
       ]
     }

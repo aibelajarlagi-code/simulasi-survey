@@ -15,7 +15,7 @@ export interface Me {
 
 export type AppEnv = { Bindings: Bindings; Variables: { me: Me } };
 
-export const PHASES = ['setup', 'preparation', 'interview', 'qc', 'audit', 'closed'] as const;
+export const PHASES = ['setup', 'interview', 'closed'] as const;
 export type Phase = (typeof PHASES)[number];
 
 export const STAFF_ROLES: Role[] = ['facilitator', 'observer'];

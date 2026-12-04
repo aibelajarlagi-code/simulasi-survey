@@ -83,28 +83,11 @@ for (const c of clusters) {
 
 for (const t of event.teams) {
   if (!surveys.has(t.survey_key)) errors.push(`${t.name}: survei "${t.survey_key}" tidak ada di instruments/.`);
-  if (t.members.length !== 5) warnings.push(`${t.name}: ${t.members.length} anggota (SPEC 5.8: 5).`);
+  if (t.members.length !== 3) warnings.push(`${t.name}: ${t.members.length} anggota (triad: 3).`);
 }
-
-for (const f of readdirSync(join(root, 'injection_rules'))) {
-  for (const r of read(`injection_rules/${f}`)) {
-    const sk = r.target?.survey_key;
-    if (sk && !surveys.has(sk)) errors.push(`injection_rules/${f} ${r.id}: survei "${sk}" tidak ada.`);
-  }
-}
-const perSurvey = new Map();
-for (const f of readdirSync(join(root, 'injection_rules')))
-  for (const r of read(`injection_rules/${f}`))
-    perSurvey.set(r.target?.survey_key, (perSurvey.get(r.target?.survey_key) ?? 0) + 1);
-for (const t of event.teams)
-  if ((perSurvey.get(t.survey_key) ?? 0) === 0)
-    errors.push(`${t.name}: tidak ada templat injeksi untuk "${t.survey_key}".`);
-
-const cards = read('inject_cards.json');
-for (const k of cards) if (!(k.choices ?? []).length) errors.push(`Kartu "${k.key}": tanpa pilihan keputusan.`);
 
 console.log(
-  `Konten seed: ${surveys.size} survei, ${clusters.length} klaster, ${event.teams.length} tim, ${cards.length} kartu inject.`,
+  `Konten seed: ${surveys.size} survei, ${clusters.length} klaster, ${event.teams.length} tim.`,
 );
 for (const w of warnings) console.log('PERINGATAN ' + w);
 for (const e of errors) console.log('KESALAHAN ' + e);
