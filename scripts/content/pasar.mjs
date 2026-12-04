@@ -461,7 +461,7 @@ export const PASAR_SURVEYS = [
     meta: {
       group: 'PIHPS',
       freq: 'Bulanan',
-      period: 'November 2026',
+      period: 'Desember 2026',
       prev_label: 'bulan lalu',
       current_label: 'bulan ini',
       periods: ['bulan ini', 'bulan lalu'],

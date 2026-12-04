@@ -1,6 +1,6 @@
-// SPE (kuesioner Januari 2026; bulan disesuaikan ke periode simulasi Oktober 2026) dan Survei Konsumen (kuesioner Okt 2026): seluruh pertanyaan.
+// SPE (kuesioner Januari 2026; bulan disesuaikan ke periode simulasi November 2026) dan Survei Konsumen (kuesioner Okt 2026): seluruh pertanyaan.
 // SPE: rincian penjualan ±39 jenis barang hanya untuk kelompok barang yang dijual responden.
-// SK: periode survei November 2026; pertanyaan "… bulan yang lalu/akan datang" menanyakan bulan pembanding.
+// SK: periode survei Desember 2026; pertanyaan "… bulan yang lalu/akan datang" menanyakan bulan pembanding.
 import { choice, multi, NAIK_TETAP_TURUN, number, percent, riauPerson, showIf, text } from './lib.mjs';
 
 // ---------- SPE ----------
@@ -182,8 +182,8 @@ const SPE = [
   text('npwp', '8. NPWP (opsional)', 'No. NPWP (opsional)', { required: false }),
   number(
     'omzet_jan',
-    'Total omset penjualan Oktober 2026',
-    'Berapakah Total Omset Penjualan Perusahaan Saudara? (Oktober 2026, juta Rupiah)',
+    'Total omset penjualan November 2026',
+    'Berapakah Total Omset Penjualan Perusahaan Saudara? (November 2026, juta Rupiah)',
     1200,
     'Rp juta',
     OMZET,
@@ -191,8 +191,8 @@ const SPE = [
   ),
   number(
     'omzet_feb',
-    'Total omset penjualan November 2026 (perkiraan)',
-    'Berapakah Total Omset Penjualan Perusahaan Saudara? (November 2026, angka perkiraan, juta Rupiah)',
+    'Total omset penjualan Desember 2026 (perkiraan)',
+    'Berapakah Total Omset Penjualan Perusahaan Saudara? (Desember 2026, angka perkiraan, juta Rupiah)',
     1180,
     'Rp juta',
     OMZET,
@@ -210,8 +210,8 @@ const SPE = [
     return [
       number(
         `${key}_jan`,
-        `${label}: Oktober 2026`,
-        `Perincian total penjualan ${label.toLowerCase()} Oktober 2026 (juta Rupiah)`,
+        `${label}: November 2026`,
+        `Perincian total penjualan ${label.toLowerCase()} November 2026 (juta Rupiah)`,
         base,
         'Rp juta',
         OMZET,
@@ -219,16 +219,16 @@ const SPE = [
       ),
       choice(
         `${key}_alasan_jan`,
-        `${label}: alasan Oktober`,
-        `Alasan kenaikan/penurunan penjualan ${label.toLowerCase()} Oktober 2026`,
+        `${label}: alasan November`,
+        `Alasan kenaikan/penurunan penjualan ${label.toLowerCase()} November 2026`,
         ALASAN_BARIS,
         false,
         { composed: true, showIf: when, gen: alasanGen('real') },
       ),
       number(
         `${key}_feb`,
-        `${label}: November 2026 (perkiraan)`,
-        `Perincian total penjualan ${label.toLowerCase()} November 2026 (angka perkiraan, juta Rupiah)`,
+        `${label}: Desember 2026 (perkiraan)`,
+        `Perincian total penjualan ${label.toLowerCase()} Desember 2026 (angka perkiraan, juta Rupiah)`,
         base,
         'Rp juta',
         OMZET,
@@ -236,8 +236,8 @@ const SPE = [
       ),
       choice(
         `${key}_alasan_feb`,
-        `${label}: alasan November`,
-        `Alasan kenaikan/penurunan penjualan ${label.toLowerCase()} November 2026 (perkiraan)`,
+        `${label}: alasan Desember`,
+        `Alasan kenaikan/penurunan penjualan ${label.toLowerCase()} Desember 2026 (perkiraan)`,
         ALASAN_BARIS,
         false,
         { composed: true, showIf: when, gen: alasanGen('eksp') },
@@ -247,35 +247,35 @@ const SPE = [
   ...speBlock(
     'eksp_jual_3',
     1,
-    'Bagaimana ekspektasi Saudara mengenai rata-rata Total Penjualan Saudara dalam 3 bulan mendatang (bulan Januari 2027 dibandingkan dengan bulan Oktober 2026)?',
+    'Bagaimana ekspektasi Saudara mengenai rata-rata Total Penjualan Saudara dalam 3 bulan mendatang (bulan Februari 2027 dibandingkan dengan bulan November 2026)?',
     '3 bulan',
     'jual',
   ),
   ...speBlock(
     'eksp_jual_6',
     2,
-    'Bagaimana ekspektasi Saudara mengenai rata-rata Total Penjualan Saudara dalam 6 bulan mendatang (bulan April 2027 dibandingkan dengan bulan Oktober 2026)?',
+    'Bagaimana ekspektasi Saudara mengenai rata-rata Total Penjualan Saudara dalam 6 bulan mendatang (bulan Mei 2027 dibandingkan dengan bulan November 2026)?',
     '6 bulan',
     'jual',
   ),
   ...speBlock(
     'eksp_harga_3',
     4,
-    'Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK) dalam 3 bulan mendatang (bulan Januari 2027 dibandingkan dengan bulan Oktober 2026)?',
+    'Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK) dalam 3 bulan mendatang (bulan Februari 2027 dibandingkan dengan bulan November 2026)?',
     '3 bulan',
     'harga',
   ),
   ...speBlock(
     'eksp_harga_6',
     5,
-    'Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK) dalam 6 bulan mendatang (bulan April 2027 dibandingkan dengan bulan Oktober 2026)?',
+    'Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK) dalam 6 bulan mendatang (bulan Mei 2027 dibandingkan dengan bulan November 2026)?',
     '6 bulan',
     'harga',
   ),
   ...speBlock(
     'eksp_harga_12',
     6,
-    'Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK) dalam 12 bulan mendatang (bulan Oktober 2027 dibandingkan dengan bulan Oktober 2026)?',
+    'Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK) dalam 12 bulan mendatang (bulan November 2027 dibandingkan dengan bulan November 2026)?',
     '12 bulan',
     'harga',
   ),
@@ -289,8 +289,8 @@ const SPE = [
     ),
   ),
 ];
-// Omzet November dan perincian November adalah angka perkiraan untuk periode November.
-for (const q of SPE) if (q.key.endsWith('_feb') && q.type === 'number') q.validation.period = 'November 2026';
+// Omzet Desember dan perincian Desember adalah angka perkiraan untuk periode Desember.
+for (const q of SPE) if (q.key.endsWith('_feb') && q.type === 'number') q.validation.period = 'Desember 2026';
 for (const q of SPE) if (q.type === 'number') q.validation.na = 'Tidak menjual';
 
 const SPE_FIRMS = [
@@ -390,7 +390,7 @@ const SKALA = (naik, turun) => [
   `${turun} cukup banyak`,
 ];
 const LAINNYA = 'Lainnya, sebutkan';
-const SK_REF = { saat6: 'Mei 2026', depan6: 'Mei 2027', saat3: 'Agustus 2026', depan3: 'Februari 2027' };
+const SK_REF = { saat6: 'Juni 2026', depan6: 'Juni 2027', saat3: 'September 2026', depan3: 'Maret 2027' };
 
 function skItem(key, no, label, txt, options, naik, turun, ref) {
   const out = [
@@ -687,7 +687,7 @@ const SK = [
   multi(
     'rencana_wisata',
     'B10. Rencana berwisata 3 bulan mendatang',
-    'Apakah Bapak/Ibu atau anggota rumah tangga lain berencana untuk berwisata dalam 3 bulan yang akan datang (yaitu sampai dengan bulan Februari 2027)? Rencana berwisata yang dimaksud adalah rencana yang benar-benar akan dilaksanakan, bukan sekedar harapan atau keinginan. (Jawaban dapat lebih dari satu)',
+    'Apakah Bapak/Ibu atau anggota rumah tangga lain berencana untuk berwisata dalam 3 bulan yang akan datang (yaitu sampai dengan bulan Maret 2027)? Rencana berwisata yang dimaksud adalah rencana yang benar-benar akan dilaksanakan, bukan sekedar harapan atau keinginan. (Jawaban dapat lebih dari satu)',
     [
       'Berwisata di dalam kota/provinsi',
       'Berwisata di luar kota/provinsi',

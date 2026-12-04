@@ -201,24 +201,24 @@ describe('aturan khusus survei', () => {
     const res = checkAll(ctx, { penghasilan: { choice: 1 }, prop_konsumsi: { na: true } });
     expect(res.penghasilan.some((i) => i.code === 'month' && i.block)).toBe(true);
     expect(res.prop_konsumsi.some((i) => i.code === 'no_na' && i.block)).toBe(true);
-    expect(codes(checkAll(ctx, { penghasilan: { choice: 1, month: 'Juni 2026' } }).penghasilan)).toEqual([]);
-    expect(checkRefMonth(q, { choice: 1, month: 'Juni 2026' })).toEqual([
-      { level: 'alert', code: 'month_wrong', params: { got: 'Juni 2026', want: 'Mei 2026' } },
+    expect(codes(checkAll(ctx, { penghasilan: { choice: 1, month: 'Juli 2026' } }).penghasilan)).toEqual([]);
+    expect(checkRefMonth(q, { choice: 1, month: 'Juli 2026' })).toEqual([
+      { level: 'alert', code: 'month_wrong', params: { got: 'Juli 2026', want: 'Juni 2026' } },
     ]);
-    expect(checkRefMonth(q, { choice: 1, month: 'Mei 2026' })).toEqual([]);
+    expect(checkRefMonth(q, { choice: 1, month: 'Juni 2026' })).toEqual([]);
     expect(MONTH_OPTIONS.length).toBeGreaterThanOrEqual(24);
   });
 
-  it('SPE (lag): realisasi Oktober, perkiraan November, dan bulan pembanding ekspektasi', () => {
+  it('SPE (lag): realisasi November, perkiraan Desember, dan bulan pembanding ekspektasi', () => {
     const { ctx } = setup('spe');
     const per = (k: string, period: string) =>
       checkAll(ctx, { [k]: { amount: 5000, unit: 'Rp juta', period } })[k].filter((i) => i.code === 'period');
-    expect(per('omzet_jan', 'Oktober 2026')).toEqual([]);
-    expect(per('omzet_feb', 'November 2026')).toEqual([]);
-    expect(per('omzet_feb', 'Oktober 2026')[0].params).toEqual({ got: 'Oktober 2026', want: 'November 2026' });
+    expect(per('omzet_jan', 'November 2026')).toEqual([]);
+    expect(per('omzet_feb', 'Desember 2026')).toEqual([]);
+    expect(per('omzet_feb', 'November 2026')[0].params).toEqual({ got: 'November 2026', want: 'Desember 2026' });
     // The 2026 questionnaire names the comparison months in the question itself.
     const spe = ALL.find((i) => i.survey_key === 'spe')!;
-    expect(spe.questions.find((x) => x.key === 'eksp_harga_12')!.text_verbatim).toContain('Oktober 2027');
+    expect(spe.questions.find((x) => x.key === 'eksp_harga_12')!.text_verbatim).toContain('November 2027');
   });
 
   it('perbandingan antarresponden hanya untuk harga barang, dan rentang pasokan memuat angka kartu', () => {

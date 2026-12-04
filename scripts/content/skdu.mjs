@@ -1,10 +1,10 @@
-// SKDU Triwulan I-2026: 10 kuesioner sektor (keputusan 4 Des: tiap sektor survei sendiri, seluruh pertanyaan).
+// SKDU Triwulan IV-2026: 10 kuesioner sektor (keputusan 4 Des: tiap sektor survei sendiri, seluruh pertanyaan).
 // Bagian yang sama di semua sektor (identitas, IV, V, VI, IX, X, XI) ditulis sekali; bagian II dan III per sektor.
 // Teks pertanyaan mengikuti kuesioner BI; persona, perusahaan, dan angka rekaan berlatar Riau.
 import { choice, multi, NAIK_TETAP_TURUN, number, percent, riauPerson, showIf, text } from './lib.mjs';
 
-const TW = 'Triwulan I-2026 dibandingkan Triwulan IV-2025';
-const TW_EKSP = 'Perkiraan Triwulan II-2026 dibandingkan Triwulan I-2026';
+const TW = 'Triwulan IV-2026 dibandingkan Triwulan III-2026';
+const TW_EKSP = 'Perkiraan Triwulan I-2027 dibandingkan Triwulan IV-2026';
 const BAIK = ['Lebih Baik', 'Tetap', 'Lebih Buruk'];
 const NORMAL = ['Di atas Normal', 'Normal', 'Di bawah Normal'];
 const JADWAL = ['Lebih Cepat', 'Normal', 'Lebih Lambat'];
@@ -351,7 +351,7 @@ function bagianAkhir(s) {
     choice(
       'yoy_usaha',
       `IV.1 ${usaha} (yoy)`,
-      `${usaha} (Triwulan I-2026 dibandingkan Triwulan I-2025)`,
+      `${usaha} (Triwulan IV-2026 dibandingkan Triwulan IV-2025)`,
       NAIK_TETAP_TURUN,
       true,
       { gen: 'real', section: 'IV' },
@@ -359,7 +359,7 @@ function bagianAkhir(s) {
     choice(
       'yoy_investasi',
       'IV.2 Investasi (yoy)',
-      'Investasi (Triwulan I-2026 dibandingkan Triwulan I-2025)',
+      'Investasi (Triwulan IV-2026 dibandingkan Triwulan IV-2025)',
       NAIK_TETAP_TURUN,
       true,
       { gen: 'real' },
@@ -512,8 +512,8 @@ function permintaanPembiayaan() {
   return [
     choice(
       'butuh_dana',
-      'X.1 Kebutuhan pembiayaan Triwulan I-2026',
-      'Bagaimana kebutuhan pembiayaan perusahaan Saudara pada triwulan I-2026 jika dibandingkan dengan realisasi pembiayaan pada triwulan IV-2025?',
+      'X.1 Kebutuhan pembiayaan Triwulan IV-2026',
+      'Bagaimana kebutuhan pembiayaan perusahaan Saudara pada triwulan IV-2026 jika dibandingkan dengan realisasi pembiayaan pada triwulan III-2026?',
       ['Naik', 'Tetap (lanjutkan ke No.6)', 'Turun (lanjutkan ke No.5)'],
       true,
       { gen: (p) => p.butuhDana ?? p.scenario.real, strict: true, section: 'X' },
@@ -569,8 +569,8 @@ function permintaanPembiayaan() {
     ),
     choice(
       'butuh_dana_eksp',
-      'X.6 Kebutuhan pembiayaan Triwulan II-2026',
-      'Bagaimana kebutuhan pembiayaan perusahaan Saudara pada triwulan II-2026 jika dibandingkan dengan realisasi pembiayaan pada triwulan I-2026?',
+      'X.6 Kebutuhan pembiayaan Triwulan I-2027',
+      'Bagaimana kebutuhan pembiayaan perusahaan Saudara pada triwulan I-2027 jika dibandingkan dengan realisasi pembiayaan pada triwulan IV-2026?',
       ['Naik', 'Tetap', 'Turun (lanjutkan ke No.9)'],
       true,
       { gen: 'eksp', strict: true },
@@ -1260,7 +1260,7 @@ function personas(s) {
 export const SKDU_META = {
   group: 'SKDU',
   freq: 'Triwulanan',
-  period: 'Triwulan I 2026',
+  period: 'Triwulan IV 2026',
   prev_label: 'triwulan lalu',
   current_label: 'triwulan ini',
   periods: ['triwulan ini', 'triwulan lalu'],

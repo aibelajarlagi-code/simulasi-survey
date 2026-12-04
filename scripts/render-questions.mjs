@@ -66,7 +66,7 @@ const FAMILIES = [
   [
     'spe',
     'Kuesioner SPE 2026.',
-    'Seluruh pertanyaan. Bulan pada kuesioner (Januari/Februari 2026) disesuaikan ke periode simulasi: realisasi Oktober 2026, perkiraan November 2026. Perincian penjualan hanya untuk kelompok barang yang dijual responden.',
+    'Seluruh pertanyaan. Bulan pada kuesioner (Januari/Februari 2026) disesuaikan ke periode simulasi: realisasi November 2026, perkiraan Desember 2026. Perincian penjualan hanya untuk kelompok barang yang dijual responden.',
   ],
   ['sk', 'Kuesioner SK 2026 (Oktober).', 'Seluruh pertanyaan bagian A, B, dan C. Porsi C5 harus berjumlah 100%.'],
   [

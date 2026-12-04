@@ -114,7 +114,7 @@ const SPECIFIC = {
   spe: {
     omzet_jan: {
       neutral: [
-        'Berapa total omzet penjualan selama satu bulan penuh Oktober 2026 (bulan lalu)?',
+        'Berapa total omzet penjualan selama satu bulan penuh November 2026 (bulan lalu)?',
         'Angka ini dalam juta rupiah, ya? Bukan omzet per hari atau per minggu?',
         'Sudah termasuk semua gerai yang dilaporkan?',
       ],
@@ -124,16 +124,16 @@ const SPECIFIC = {
     },
     omzet_feb: {
       neutral: [
-        'Berapa perkiraan total omzet penjualan November 2026 (bulan ini)?',
+        'Berapa perkiraan total omzet penjualan Desember 2026 (bulan ini)?',
         'Angka ini dalam juta rupiah untuk satu bulan penuh, ya?',
-        'Apa yang membuat perkiraannya berbeda dari Oktober?',
+        'Apa yang membuat perkiraannya berbeda dari November?',
       ],
-      avoid: ['Kira-kira sama dengan Oktober, ya?'],
+      avoid: ['Kira-kira sama dengan November, ya?'],
       same: 'Apakah gerai dan cakupan penjualannya sama dengan bulan lalu?',
       tenx: ['Bisa diulang angkanya, Bapak/Ibu?', 'Itu dalam juta rupiah untuk satu bulan penuh, ya?'],
     },
     alasan_omzet: {
-      neutral: ['Apa penyebab utama omzet Oktober naik atau turun dibanding September?', READ_ALL],
+      neutral: ['Apa penyebab utama omzet November naik atau turun dibanding Oktober?', READ_ALL],
       avoid: ['Karena musim liburan, ya?'],
     },
   },
@@ -520,8 +520,8 @@ function spe(q) {
     };
   return {
     neutral: [
-      'Sebutkan nama bulan dan tahunnya saat bertanya, dihitung dari bulan data (Oktober 2026), bukan hanya "… bulan mendatang".',
-      `Menurut Bapak/Ibu, bagaimana ${what} ${months} dibandingkan Oktober 2026?`,
+      'Sebutkan nama bulan dan tahunnya saat bertanya, dihitung dari bulan data (November 2026), bukan hanya "… bulan mendatang".',
+      `Menurut Bapak/Ibu, bagaimana ${what} ${months} dibandingkan November 2026?`,
       READ_ALL,
       WHY,
     ],

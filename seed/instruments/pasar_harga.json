@@ -5,7 +5,7 @@
     "meta": {
       "group": "PIHPS",
       "freq": "Harian",
-      "period": "Jumat, 6 November 2026",
+      "period": "Senin, 7 Desember 2026",
       "prev_label": "kemarin",
       "current_label": "hari ini",
       "periods": [
@@ -1914,7 +1914,7 @@
     "meta": {
       "group": "PIHPS",
       "freq": "Mingguan",
-      "period": "Minggu I November 2026",
+      "period": "Minggu II Desember 2026",
       "prev_label": "minggu lalu",
       "current_label": "minggu ini",
       "periods": [
@@ -3902,7 +3902,7 @@
     "meta": {
       "group": "PIHPS",
       "freq": "Mingguan",
-      "period": "Minggu I November 2026",
+      "period": "Minggu II Desember 2026",
       "prev_label": "minggu lalu",
       "current_label": "minggu ini",
       "periods": [
@@ -5735,7 +5735,7 @@
     "meta": {
       "group": "PIHPS",
       "freq": "Bulanan",
-      "period": "November 2026",
+      "period": "Desember 2026",
       "prev_label": "bulan lalu",
       "current_label": "bulan ini",
       "periods": [
@@ -7157,7 +7157,7 @@
     "meta": {
       "group": "SPH",
       "freq": "Mingguan",
-      "period": "Minggu I November 2026",
+      "period": "Minggu II Desember 2026",
       "prev_label": "minggu lalu",
       "current_label": "minggu ini",
       "periods": [

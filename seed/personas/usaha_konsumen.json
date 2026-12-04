@@ -25,10 +25,10 @@
         },
         "sc_mobil_feb": {
           "kind": "periode",
-          "first": "Sebut angka September 2026 seolah-olah angka Oktober 2026: \"252 Rp juta\".",
-          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk Oktober 2026, ya? Kalau Oktober 2026 berapa?\"",
-          "then": "Koreksi: \"Oh, itu September 2026. Kalau Oktober 2026 262 Rp juta.\"",
-          "trap": "Bila enumerator malah bertanya \"masih sama dengan September 2026, ya?\", jawab \"iya\" saja."
+          "first": "Sebut angka Oktober 2026 seolah-olah angka November 2026: \"252 Rp juta\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk November 2026, ya? Kalau November 2026 berapa?\"",
+          "then": "Koreksi: \"Oh, itu Oktober 2026. Kalau November 2026 262 Rp juta.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan Oktober 2026, ya?\", jawab \"iya\" saja."
         },
         "sc_motor_alasan_feb": {
           "kind": "samar",
@@ -243,10 +243,10 @@
         },
         "minuman_feb": {
           "kind": "periode",
-          "first": "Sebut angka September 2026 seolah-olah angka Oktober 2026: \"202 Rp juta\".",
-          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk Oktober 2026, ya? Kalau Oktober 2026 berapa?\"",
-          "then": "Koreksi: \"Oh, itu September 2026. Kalau Oktober 2026 198 Rp juta.\"",
-          "trap": "Bila enumerator malah bertanya \"masih sama dengan September 2026, ya?\", jawab \"iya\" saja."
+          "first": "Sebut angka Oktober 2026 seolah-olah angka November 2026: \"202 Rp juta\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk November 2026, ya? Kalau November 2026 berapa?\"",
+          "then": "Koreksi: \"Oh, itu Oktober 2026. Kalau November 2026 198 Rp juta.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan Oktober 2026, ya?\", jawab \"iya\" saja."
         }
       }
     },
@@ -536,10 +536,10 @@
         },
         "omzet_feb": {
           "kind": "periode",
-          "first": "Sebut angka September 2026 seolah-olah angka Oktober 2026: \"2.070 Rp juta\".",
-          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk Oktober 2026, ya? Kalau Oktober 2026 berapa?\"",
-          "then": "Koreksi: \"Oh, itu September 2026. Kalau Oktober 2026 2.045 Rp juta.\"",
-          "trap": "Bila enumerator malah bertanya \"masih sama dengan September 2026, ya?\", jawab \"iya\" saja."
+          "first": "Sebut angka Oktober 2026 seolah-olah angka November 2026: \"2.070 Rp juta\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk November 2026, ya? Kalau November 2026 berapa?\"",
+          "then": "Koreksi: \"Oh, itu Oktober 2026. Kalau November 2026 2.045 Rp juta.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan Oktober 2026, ya?\", jawab \"iya\" saja."
         },
         "eksp_harga_6_tetap": {
           "kind": "samar",
@@ -556,10 +556,10 @@
         },
         "tekstil_jan": {
           "kind": "periode",
-          "first": "Sebut angka September 2026 seolah-olah angka Oktober 2026: \"66 Rp juta\".",
-          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk Oktober 2026, ya? Kalau Oktober 2026 berapa?\"",
-          "then": "Koreksi: \"Oh, itu September 2026. Kalau Oktober 2026 63 Rp juta.\"",
-          "trap": "Bila enumerator malah bertanya \"masih sama dengan September 2026, ya?\", jawab \"iya\" saja."
+          "first": "Sebut angka Oktober 2026 seolah-olah angka November 2026: \"66 Rp juta\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk November 2026, ya? Kalau November 2026 berapa?\"",
+          "then": "Koreksi: \"Oh, itu Oktober 2026. Kalau November 2026 63 Rp juta.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan Oktober 2026, ya?\", jawab \"iya\" saja."
         },
         "konstruksi_tanah_alasan_jan": {
           "kind": "samar",
@@ -943,10 +943,10 @@
         },
         "farmasi_feb": {
           "kind": "periode",
-          "first": "Sebut angka September 2026 seolah-olah angka Oktober 2026: \"89 Rp juta\".",
-          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk Oktober 2026, ya? Kalau Oktober 2026 berapa?\"",
-          "then": "Koreksi: \"Oh, itu September 2026. Kalau Oktober 2026 93 Rp juta.\"",
-          "trap": "Bila enumerator malah bertanya \"masih sama dengan September 2026, ya?\", jawab \"iya\" saja."
+          "first": "Sebut angka Oktober 2026 seolah-olah angka November 2026: \"89 Rp juta\".",
+          "probe": "Enumerator menegaskan periodenya tanpa menyodorkan angka, mis. \"Itu untuk November 2026, ya? Kalau November 2026 berapa?\"",
+          "then": "Koreksi: \"Oh, itu Oktober 2026. Kalau November 2026 93 Rp juta.\"",
+          "trap": "Bila enumerator malah bertanya \"masih sama dengan Oktober 2026, ya?\", jawab \"iya\" saja."
         },
         "kacamata_alasan_feb": {
           "kind": "samar",
