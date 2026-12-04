@@ -59,6 +59,11 @@ function RoundCard({ r }: { r: RoundInfo }) {
           {id.guide.open}
         </Button>
       )}
+      {role === 'observer' && (
+        <Button className="self-start" onClick={() => navigate('/observasi')}>
+          {id.observation.open}
+        </Button>
+      )}
       {role === 'enumerator' &&
         (r.interview?.status === 'submitted' ? (
           <Pill tone="ok">{id.home.interviewDone}</Pill>

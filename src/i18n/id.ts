@@ -398,6 +398,17 @@ export const id = {
     savedLocal: 'Tersimpan di perangkat, menunggu koneksi',
     autosave: 'Isian tersimpan otomatis.',
     nav: 'Observasi',
+    open: 'Isi form observasi',
+    peerLead:
+      'Amati wawancara di kelompok Anda. Tandai Ya, Tidak, atau Tidak berlaku untuk setiap indikator; isian tersimpan otomatis dan bisa dilengkapi setelah ronde selesai. Enumerator baru melihatnya saat Umpan balik.',
+    peerNone: 'Anda belum menjadi observer di ronde yang sudah berjalan. Lihat peran Anda di Beranda.',
+    peerWho: (enumerator: string, respondent: string, persona: string) =>
+      `${enumerator} mewawancarai ${respondent} (${persona}).`,
+    ivStatus: {
+      not_started: 'Wawancara belum dimulai',
+      in_progress: 'Wawancara berjalan',
+      submitted: 'Wawancara sudah dikirim',
+    } as Record<string, string>,
   },
   scores: {
     nav: 'Skor',

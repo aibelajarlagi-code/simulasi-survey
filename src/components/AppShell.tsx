@@ -139,6 +139,12 @@ export default function AppShell({ me, children }: { me: Me; children: ReactNode
               )}
             </>
           )}
+          {me.role === 'enumerator' && (
+            <NavLink to="/observasi" className={sideClass}>
+              <Icon name="observasi" />
+              {id.observation.nav}
+            </NavLink>
+          )}
           <span className="mt-4 mb-1 px-3 text-xs font-medium tracking-wider text-muted uppercase">
             {id.nav.stagesHeading}
           </span>
@@ -189,6 +195,12 @@ export default function AppShell({ me, children }: { me: Me; children: ReactNode
             {id.stages[k].short}
           </NavLink>
         ))}
+        {me.role === 'enumerator' && (
+          <NavLink to="/observasi" className={tabClass}>
+            <Icon name="observasi" />
+            {id.observation.nav}
+          </NavLink>
+        )}
         <button
           type="button"
           onClick={() => setMenuOpen(true)}

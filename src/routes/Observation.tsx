@@ -1,11 +1,13 @@
 // Form observasi wawancara untuk observer dan fasilitator (SPEC 5.8). Keputusan 5 Nov: indikator lembar observer
 // per bagian, dijawab Ya / Tidak / Tidak berlaku dengan catatan per indikator, ditambah hitungan dan catatan umum.
 // 6 Nov: tersimpan otomatis, dengan cadangan di perangkat selama koneksi putus.
+// Tahap 4: peserta yang jadi observer di ronde itu memakai form yang sama untuk enumerator di kelompoknya.
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Button, Card, ErrorText } from '../components/ui';
+import { Link } from 'react-router';
+import { Button, Card, ErrorText, Pill } from '../components/ui';
 import { id } from '../i18n/id';
-import { api, ApiError, getViewTeam } from '../lib/api';
+import { api, ApiError, getViewTeam, retryTransient } from '../lib/api';
 import { useMe } from '../lib/session';
 
 type Mark = 'ya' | 'tidak' | 'na';
@@ -75,9 +77,129 @@ function SaveStatus({ state }: { state: SaveState }) {
   );
 }
 
+interface PeerSlot {
+  session: 1 | 2;
+  round: number;
+  current: boolean;
+  enumerator: string;
+  respondent: string;
+  persona: string | null;
+  status: 'not_started' | 'in_progress' | 'submitted';
+  observation: ObservationData | null;
+}
+
+interface PeerResponse {
+  session: 1 | 2;
+  round: number;
+  indicators: ObservationsResponse['indicators'];
+  slots: PeerSlot[];
+}
+
+const slotKey = (s: { session: number; round: number }) => `${s.session}-${s.round}`;
+
+/** The participant's own sheets: rounds of their group in which they are the observer. */
+function PeerObservation({ observerId }: { observerId: string }) {
+  const client = useQueryClient();
+  const query = useQuery({
+    queryKey: ['observe'],
+    queryFn: () => api<PeerResponse>('/observe'),
+    retry: retryTransient,
+  });
+  const [selected, setSelected] = useState<string | null>(null);
+
+  if (query.isPending) return <p className="text-muted">{id.status.checking}</p>;
+  if (query.isError)
+    return (
+      <div className="flex flex-col gap-3">
+        <h1 className="text-2xl font-semibold">{id.observation.title}</h1>
+        <ErrorText>{query.error.message}</ErrorText>
+        <Link to="/beranda" className="text-primary underline">
+          {id.guide.back}
+        </Link>
+      </div>
+    );
+  const { indicators, slots } = query.data;
+  const current = slots.find((s) => slotKey(s) === selected) ?? slots.find((s) => s.current) ?? slots[slots.length - 1];
+
+  return (
+    <div className="flex max-w-3xl flex-col gap-4">
+      <div>
+        <h1 className="text-2xl font-semibold">{id.observation.title}</h1>
+        <p className="mt-1 text-sm text-muted">{id.observation.peerLead}</p>
+      </div>
+      {!current ? (
+        <Card>
+          <p className="text-sm text-muted">{id.observation.peerNone}</p>
+        </Card>
+      ) : (
+        <>
+          <Card>
+            {slots.length > 1 && (
+              <>
+                <label htmlFor="obs-slot" className="text-sm font-medium text-muted">
+                  {id.observation.pick}
+                </label>
+                <select
+                  id="obs-slot"
+                  className="h-11 rounded-lg border border-[#b9c4da] px-3 text-base"
+                  value={slotKey(current)}
+                  onChange={(e) => setSelected(e.target.value)}
+                >
+                  {slots.map((s) => (
+                    <option key={slotKey(s)} value={slotKey(s)}>
+                      {id.session(s.session)} · {id.round(s.round)} · {s.enumerator}
+                    </option>
+                  ))}
+                </select>
+              </>
+            )}
+            <span className="text-xs text-muted">
+              {id.session(current.session)} · {id.round(current.round)}
+            </span>
+            <p className="text-sm">
+              {id.observation.peerWho(current.enumerator, current.respondent, current.persona ?? id.home.noPersona)}
+            </p>
+            <span>
+              <Pill tone={current.status === 'submitted' ? 'ok' : 'wait'}>
+                {id.observation.ivStatus[current.status]}
+              </Pill>
+            </span>
+          </Card>
+          <ObservationForm
+            key={slotKey(current)}
+            formId={`r${slotKey(current)}`}
+            url={`/observe/${current.session}/${current.round}`}
+            observerId={observerId}
+            saved={current.observation}
+            indicators={indicators}
+            onEdit={() => setSelected(slotKey(current))}
+            onSaved={async (sent) => {
+              await client.cancelQueries({ queryKey: ['observe'] });
+              client.setQueryData<PeerResponse>(['observe'], (old) =>
+                old
+                  ? {
+                      ...old,
+                      slots: old.slots.map((s) => (slotKey(s) === slotKey(current) ? { ...s, observation: sent } : s)),
+                    }
+                  : old,
+              );
+            }}
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function Observation() {
+  const me = useMe().data?.me;
+  if (!me) return <p className="text-muted">{id.status.checking}</p>;
+  return me.role === 'enumerator' ? <PeerObservation observerId={me.id} /> : <StaffObservation observerId={me.id} />;
+}
+
+function StaffObservation({ observerId }: { observerId: string }) {
+  const client = useQueryClient();
   const team = getViewTeam();
-  const observerId = useMe().data?.me.id;
   const query = useQuery({
     queryKey: ['observations', team],
     queryFn: () => api<ObservationsResponse>(`/observations?code=${encodeURIComponent(team ?? '')}`),
@@ -118,18 +240,28 @@ export default function Observation() {
               ))}
             </select>
           </Card>
-          {observerId && (
-            // A new form per interview: leaving one saves it, and edits can never land on another interview.
-            <ObservationForm
-              key={current.id}
-              team={team}
-              observerId={observerId}
-              interviewId={current.id}
-              saved={current.observation}
-              indicators={indicators}
-              onEdit={() => setSelected(current.id)}
-            />
-          )}
+          {/* A new form per interview: leaving one saves it, and edits can never land on another interview. */}
+          <ObservationForm
+            key={current.id}
+            formId={current.id}
+            url={`/observations/${current.id}`}
+            observerId={observerId}
+            saved={current.observation}
+            indicators={indicators}
+            onEdit={() => setSelected(current.id)}
+            onSaved={async (sent) => {
+              // Stop any read that began before this save, or it would bring the older sheet back into the cache.
+              await client.cancelQueries({ queryKey: ['observations', team] });
+              client.setQueryData<ObservationsResponse>(['observations', team], (old) =>
+                old
+                  ? {
+                      ...old,
+                      interviews: old.interviews.map((i) => (i.id === current.id ? { ...i, observation: sent } : i)),
+                    }
+                  : old,
+              );
+            }}
+          />
         </>
       )}
     </div>
@@ -137,22 +269,31 @@ export default function Observation() {
 }
 
 function ObservationForm({
-  team,
+  formId,
+  url,
   observerId,
-  interviewId,
   saved,
   indicators,
   onEdit,
+  onSaved,
 }: {
-  team: string | null;
+  /** Names the device backup of this sheet. */
+  formId: string;
+  /** Where the sheet is saved (PUT). */
+  url: string;
   observerId: string;
-  interviewId: string;
   saved: ObservationData | null;
   indicators: ObservationsResponse['indicators'];
   onEdit: () => void;
+  /** Puts the saved sheet into the cached list. */
+  onSaved: (sent: ObservationData) => Promise<void>;
 }) {
-  const client = useQueryClient();
-  const key = backupKey(observerId, interviewId);
+  const key = backupKey(observerId, formId);
+  // Kept in a ref: a new callback each render must not recreate flush (its effect saves on cleanup).
+  const saved$ = useRef(onSaved);
+  useEffect(() => {
+    saved$.current = onSaved;
+  });
   // An unsynced copy on this device is newer than the server's by construction.
   const [form, setForm] = useState<ObservationData | null>(() => readBackup(key));
   const [saveState, setSaveState] = useState<SaveState>(() => (form ? 'local' : 'idle'));
@@ -174,7 +315,7 @@ function ObservationForm({
       const sent = latest.current;
       setSaveState('saving');
       try {
-        await api(`/observations/${interviewId}`, { method: 'PUT', body: sent });
+        await api(url, { method: 'PUT', body: sent });
       } catch (e) {
         // Rejected by the server (not a lost connection): say why instead of retrying silently.
         setError(e instanceof ApiError && e.status > 0 ? e.message : '');
@@ -182,13 +323,7 @@ function ObservationForm({
         break;
       }
       setError('');
-      // Stop any read that began before this save, or it would bring the older sheet back into the cache.
-      await client.cancelQueries({ queryKey: ['observations', team] });
-      client.setQueryData<ObservationsResponse>(['observations', team], (old) =>
-        old
-          ? { ...old, interviews: old.interviews.map((i) => (i.id === interviewId ? { ...i, observation: sent } : i)) }
-          : old,
-      );
+      await saved$.current(sent);
       if (latest.current === sent) {
         dirty.current = false;
         writeBackup(key, null);
@@ -196,7 +331,7 @@ function ObservationForm({
       }
     }
     inFlight.current = false;
-  }, [client, interviewId, key, team]);
+  }, [key, url]);
 
   const edit = (patch: Partial<ObservationData>) => {
     const next = { ...data, ...patch };
