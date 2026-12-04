@@ -37,6 +37,8 @@ Status kerja, rencana, dan keputusan ada di `NOTES.md`. Baca di awal sesi, perba
 - `npm test`: semua tes (API di runtime Workers, UI di jsdom).
 - `npm run test:e2e`: tes E2E di Chrome terpasang (Playwright; mereset data lokal).
 - `npm run seed:check`: periksa konten `seed/`.
+- `npm run check:cpu`: perkiraan waktu CPU permintaan terberat dengan data acara penuh (batas 10 ms paket gratis).
+- `npm run db:migrate`: terapkan migrasi baru ke D1 lokal.
 - `npm run typecheck`, `npm run lint`, `npm run format`.
 - `npm run db:reset`: hapus D1 lokal, migrasi, lalu seed dari `seed/`.
 - `npm run deploy`: build lalu `wrangler deploy` (hanya setelah `database_id` sendiri diisi, lihat README).

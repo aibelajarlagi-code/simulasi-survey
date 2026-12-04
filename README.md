@@ -54,4 +54,6 @@ Satu Worker melayani tampilan dan API, database di D1. Langkah sekali jalan sete
 5. `npx wrangler secret put SESSION_SECRET` (isi string acak panjang).
 6. `npm run deploy` → aplikasi tersedia di `https://survey-enumerator.<subdomain>.workers.dev`.
 
-Batas paket gratis: 100 ribu panggilan API per hari dan 10 ms CPU per panggilan. Tampilan (static assets) tidak dihitung.
+Batas paket gratis: 100 ribu panggilan API per hari dan 10 ms CPU per panggilan. Tampilan (static assets) tidak dihitung. `npm run check:cpu` memperkirakan waktu CPU permintaan terberat dengan data acara penuh; skor disimpan saat wawancara dikirim dan ekspor data diunduh per kelompok agar tiap permintaan tetap ringan.
+
+Setelah menarik perubahan yang membawa migrasi baru (`migrations/`), jalankan `npm run db:migrate` untuk database lokal, dan `npx wrangler d1 migrations apply DB --remote` untuk database online.

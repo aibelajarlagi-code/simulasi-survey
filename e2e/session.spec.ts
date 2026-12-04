@@ -2,7 +2,7 @@
 // Observer mengisi form observasi; responden membuka panduan persona; di Sesi 2 layar panduannya mengikuti pertanyaan
 // yang dibuka enumerator; di fase Umpan balik enumerator melihat jawabannya dibanding kunci dan catatan observer.
 // Jawaban wawancara diisi lewat API simpan-draf (sama seperti simpan otomatis aplikasi); semua langkah lain lewat layar.
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { devices, expect, test, type Browser, type Page } from '@playwright/test';
 import { id } from '../src/i18n/id';
 
 const EVENT = 'SF0611';
@@ -10,8 +10,11 @@ const PIN = process.env.E2E_PIN ?? '0611';
 const TEAM = 'PSR1KQ';
 const MEMBERS = ['Andi A.', 'Bunga H.', 'Cahyo O.'];
 
+/** The narrowest phone the app supports (360 px), with touch. */
+const PHONE = { ...devices['Pixel 7'], viewport: { width: 360, height: 760 } };
+
 async function open(browser: Browser): Promise<Page> {
-  const ctx = await browser.newContext();
+  const ctx = await browser.newContext(PHONE);
   const page = await ctx.newPage();
   page.on('dialog', (d) => d.accept());
   return page;
@@ -43,6 +46,12 @@ async function setPhase(fac: Page, phase: string) {
     .getByRole('button', { name: id.panel.setPhase })
     .click();
   await expect(fac.getByRole('heading', { name: `${id.panel.phaseNow}: ${id.phases[phase]}` })).toBeVisible();
+}
+
+/** Mobile-first: nothing on the screen may need sideways scrolling at 360 px. */
+async function fitsPhone(page: Page) {
+  const overflow = await page.evaluate<number>('document.documentElement.scrollWidth - window.innerWidth');
+  expect(overflow, `${page.url()} lebih lebar dari layar`).toBeLessThanOrEqual(0);
 }
 
 async function apiAs<T>(page: Page, path: string, init: { method?: string; data?: unknown } = {}): Promise<T> {
@@ -114,6 +123,7 @@ test('satu triad: tiga ronde Sesi 1 bergiliran, lalu panduan responden mengikuti
     await expect(respondent.getByRole('heading', { name: id.guide.title })).toBeVisible();
     await expect(respondent.getByText(id.guide.paper)).toBeVisible();
     await expect(respondent.getByTestId('guide-answer')).not.toBeEmpty();
+    await fitsPhone(respondent);
     await observer.goto('/beranda');
     await expect(observer.getByText(`${id.home.yourRole}: ${id.roundRoles.observer}`)).toBeVisible();
     // The observer's sheet, opened before the enumerator starts; saved automatically.
@@ -121,6 +131,7 @@ test('satu triad: tiga ronde Sesi 1 bergiliran, lalu panduan responden mengikuti
     await expect(observer.getByText(id.observation.ivStatus.not_started)).toBeVisible();
     await observer.getByText(id.observation.marks.ya, { exact: true }).first().click();
     await expect(observer.getByText(id.observation.saved).first()).toBeVisible();
+    await fitsPhone(observer);
 
     await enumerator.goto('/beranda');
     await expect(enumerator.getByText(`${id.home.yourRole}: ${id.roundRoles.enumerator}`)).toBeVisible();
@@ -137,6 +148,7 @@ test('satu triad: tiga ronde Sesi 1 bergiliran, lalu panduan responden mengikuti
       data: { answers: calmAnswers(iv.questions, iv.instrument.currentPeriod), index: iv.questions.length },
     });
     await enumerator.reload();
+    await fitsPhone(enumerator);
     await enumerator.getByRole('button', { name: id.interview.submit }).click();
     await enumerator.waitForURL(/\/wawancara$/);
     const card = enumerator
@@ -183,4 +195,8 @@ test('satu triad: tiga ronde Sesi 1 bergiliran, lalu panduan responden mengikuti
   await expect(enumerator.getByText(id.scores.mine)).toBeVisible();
   await expect(enumerator.getByText(MEMBERS[2]).first()).toBeVisible();
   await expect(enumerator.getByText(id.feedback.notSent)).toBeVisible();
+  await fitsPhone(enumerator);
+  await enumerator.goto('/beranda');
+  await expect(enumerator.getByRole('heading', { name: id.home.title })).toBeVisible();
+  await fitsPhone(enumerator);
 });
