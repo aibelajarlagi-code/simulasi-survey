@@ -40,7 +40,7 @@ Mockup lama: `node mockup/server.mjs` → http://localhost:5190.
 
 ## Versi online
 
-Belum ada. Aplikasi ini memakai Worker dan database sendiri, terpisah dari Survey Floor (`survey-floor.belajarlagi.workers.dev`). Jangan deploy sebelum `database_id` di `wrangler.jsonc` diisi dengan database baru (langkah di bawah).
+https://survey-enumerator.belajarlagi.workers.dev (sejak 6 Desember 2026). Worker dan database D1-nya sendiri, terpisah dari Survey Floor. PIN fasilitator produksi tersimpan di `.wrangler/produksi.txt` (tidak masuk git). Untuk memperbarui aplikasi: `npm run deploy`; bila ada migrasi baru, jalankan juga `npx wrangler d1 migrations apply DB --remote`.
 
 ## Deploy ke Cloudflare dari nol (paket gratis)
 
