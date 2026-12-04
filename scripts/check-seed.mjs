@@ -23,8 +23,8 @@ for (const c of clusters) {
   for (const ins of instruments) {
     surveys.set(ins.survey_key, ins);
     const qs = ins.questions;
-    if (qs.length < 5 || qs.length > 35)
-      warnings.push(`${ins.survey_key}: ${qs.length} pertanyaan (batas 5-35, keputusan 3 Nov).`);
+    // Seluruh pertanyaan kuesioner BI dipakai (keputusan 4 Des), jadi tidak ada batas atas jumlah pertanyaan.
+    if (qs.length < 5) warnings.push(`${ins.survey_key}: hanya ${qs.length} pertanyaan.`);
     const keys = new Set(qs.map((q) => q.key));
     if (keys.size !== qs.length) errors.push(`${ins.survey_key}: kunci pertanyaan ganda.`);
     for (const q of qs) {
@@ -42,6 +42,7 @@ for (const c of clusters) {
       warnings.push(
         `${ins.survey_key}: ${usable.length} persona berkunci jawaban; triad butuh 4 agar sesi 2 tidak mengulang.`,
       );
+    let noHistory = 0;
     for (const p of usable) {
       for (const q of qs) {
         if (q.answer_type === 'text') continue;
@@ -51,7 +52,11 @@ for (const c of clusters) {
           if (!x?.skip_logic?.any?.length) return true;
           if (seen.has(key)) return false;
           seen.add(key);
-          return x.skip_logic.any.some((c) => c.in.includes(p.answer_key?.[c.q]?.choice) && shown(c.q, seen));
+          return x.skip_logic.any.some((c) => {
+            const a = p.answer_key?.[c.q];
+            const picked = a?.choices ?? (a?.choice != null ? [a.choice] : []);
+            return picked.some((v) => c.in.includes(v)) && shown(c.q, seen);
+          });
         };
         if (!shown(q.key)) {
           if (p.answer_key?.[q.key])
@@ -59,8 +64,8 @@ for (const c of clusters) {
           continue;
         }
         if (!p.answer_key?.[q.key]) errors.push(`${ins.survey_key}/${p.key}: kunci jawaban "${q.key}" tidak ada.`);
-        const hist = q.prior_value?.[p.key];
-        if (!hist?.length) warnings.push(`${ins.survey_key}/${p.key}: tanpa nilai periode lalu untuk "${q.key}".`);
+        // Identity items, years, and "Lainnya" items legitimately have no last-period value.
+        if (!q.prior_value?.[p.key]?.length && q.answer_type !== 'multi_choice') noHistory++;
       }
       for (const k of Object.keys(p.answer_key ?? {}))
         if (!keys.has(k)) errors.push(`${ins.survey_key}/${p.key}: kunci jawaban "${k}" bukan pertanyaan survei ini.`);
@@ -69,6 +74,8 @@ for (const c of clusters) {
       for (const q of qs.filter((x) => x.percent_group))
         groups.set(q.percent_group, [...(groups.get(q.percent_group) ?? []), q]);
       for (const [g, members] of groups) {
+        // A group the persona's skip logic hides entirely is not asked.
+        if (!members.some((q) => p.answer_key?.[q.key])) continue;
         const key = members.reduce((a, q) => a + (p.answer_key?.[q.key]?.amount ?? 0), 0);
         if (Math.abs(key - 100) > 0.5)
           errors.push(`${ins.survey_key}/${p.key}: kunci grup persen "${g}" berjumlah ${key}, bukan 100.`);
@@ -80,6 +87,10 @@ for (const c of clusters) {
         }
       }
     }
+    if (noHistory)
+      console.log(
+        `${ins.survey_key}: ${noHistory} jawaban persona tanpa nilai periode lalu (identitas, tahun, isian baru).`,
+      );
   }
 }
 

@@ -14,7 +14,25 @@ import { join } from 'node:path';
 
 const root = join(import.meta.dirname, '..', 'seed', 'instruments');
 const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
-const UNIT = { kg: 'per kg', liter: 'per liter', bungkus: 'per bungkus', pack: 'per pack', tabung: 'per tabung' };
+const UNIT = {
+  kg: 'per kg',
+  liter: 'per liter',
+  bungkus: 'per bungkus',
+  pack: 'per pack',
+  tabung: 'per tabung',
+  butir: 'per butir',
+  porsi: 'per porsi',
+  buah: 'per buah',
+  gram: 'per gram',
+  botol: 'per botol',
+  m3: 'per m³',
+  biji: 'per biji',
+  batang: 'per batang',
+  sak: 'per sak',
+  kaleng: 'per kaleng',
+  tiket: 'per tiket',
+  m3air: 'per m³',
+};
 
 const READ_ALL = 'Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.';
 const WHY = 'Apa yang membuat Bapak/Ibu menilai begitu?';
@@ -529,9 +547,10 @@ function hintsFor(s, q) {
   if (own) return own;
   if (s.survey_key === 'pihps-pasokan' && q.answer_type === 'number') return supply(s, q);
   if (q.answer_type === 'price') return goodsPrice(s, q);
-  if (s.survey_key === 'spe') return spe(q);
+  if (s.survey_key === 'spe' && /^(eksp_|inflasi_)/.test(q.key)) return spe(q);
   if (s.survey_key === 'sk' && q.answer_type === 'scale5') return skScale(q);
-  throw new Error(`Belum ada petunjuk probing untuk ${s.survey_key}.${q.key}`);
+  // Questions without written hints keep the per-type defaults from scripts/content/lib.mjs.
+  return null;
 }
 
 for (const cluster of ['pasar_harga', 'usaha_konsumen', 'properti']) {
@@ -540,6 +559,7 @@ for (const cluster of ['pasar_harga', 'usaha_konsumen', 'properti']) {
   for (const s of instruments)
     for (const q of s.questions) {
       const h = hintsFor(s, q);
+      if (!h) continue;
       q.probe_hints = { ...h, note: q.probe_hints?.note ?? null };
     }
   writeFileSync(file, JSON.stringify(instruments, null, 2) + '\n');
