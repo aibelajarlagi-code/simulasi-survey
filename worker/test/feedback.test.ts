@@ -60,6 +60,9 @@ describe('umpan balik', () => {
     expect(res.interviews.map((i: { id: string }) => i.id)).toEqual([first, second]);
 
     const [s1, s2] = res.interviews;
+    // Own official score: sent interviews only (Sesi 2 was not sent), probing from the observer sheet.
+    expect(res.score.sessions[1]).toEqual({ accuracy: s1.correct / s1.scored, probing: 0.5 });
+    expect(res.score.sessions[2]).toEqual({ accuracy: null, probing: null });
     expect(s1).toMatchObject({ session: 1, round: 1, status: 'submitted', respondent: 'Bunga H.' });
     expect(s1.scored).toBeGreaterThan(0);
     expect(s1.correct).toBeGreaterThan(0);

@@ -6,7 +6,7 @@ import { requireRole } from '../lib/access';
 import { csvResponse } from '../lib/csv';
 import { loadCatalog, personaIds, resetStatements, rosterStatements } from '../lib/event';
 import { maxRound } from '../lib/rounds';
-import { COMPONENTS, computeScores, loadScoreFacts } from '../lib/scoring';
+import { COMPONENTS, computeScores, loadScoreFacts, type Scores, type SessionScores } from '../lib/scoring';
 import type { AppEnv, Phase } from '../lib/types';
 
 const panel = new Hono<AppEnv>();
@@ -379,37 +379,30 @@ const pct = (v: number | null | undefined) => (v == null ? '' : Math.round(v * 1
 panel.get('/scores.csv', async (c) => {
   const { facts, weights } = await loadScoreFacts(c.env.DB, c.get('me').eventId);
   const s = computeScores(facts, weights);
-  const kind = c.req.query('kind') ?? 'teams';
-  if (kind === 'individuals')
+  // Per component: overall, Sesi 1 (paper), Sesi 2 (app).
+  const compHead = COMPONENTS.flatMap((k) => [k, `${k}_sesi1`, `${k}_sesi2`]);
+  const compVals = (x: { scores: Scores; sessions: SessionScores }) =>
+    COMPONENTS.flatMap((k) => [pct(x.scores[k]), pct(x.sessions[1][k]), pct(x.sessions[2][k])]);
+  const kind = c.req.query('kind') ?? 'individuals';
+  if (kind === 'partners' || kind === 'surveys')
     return csvResponse(
-      'skor-individu.csv',
-      ['tim', 'nama', 'mitra', 'peran', ...COMPONENTS, 'total'],
-      s.individuals.map((p) => [
-        facts.teams.find((t) => t.code === p.teamCode)?.name ?? p.teamCode,
-        p.name,
-        p.partner,
-        p.role,
-        ...COMPONENTS.map((k) => (k in p.scores ? pct(p.scores[k]) : '')),
-        pct(p.total),
-      ]),
-    );
-  if (kind === 'partners')
-    return csvResponse(
-      'skor-mitra.csv',
-      ['mitra', 'jumlah_orang', 'total'],
-      s.partners.map((p) => [p.name, p.people, pct(p.total)]),
+      kind === 'partners' ? 'skor-lembaga.csv' : 'skor-survei.csv',
+      [kind === 'partners' ? 'lembaga' : 'survei', 'jumlah_orang', ...compHead, 'total'],
+      (kind === 'partners' ? s.partners : s.surveys).map((g) => [g.name, g.people, ...compVals(g), pct(g.total)]),
     );
   return csvResponse(
-    'skor-tim.csv',
-    ['tim', 'kode', 'klaster', ...COMPONENTS, 'total', 'jawaban_benar', 'jawaban'],
-    s.teams.map((t) => [
-      t.name,
-      t.code,
-      t.cluster,
-      ...COMPONENTS.map((k) => pct(t.scores[k])),
-      pct(t.total),
-      t.detail.correct,
-      t.detail.answers,
+    'skor-individu.csv',
+    ['nama', 'lembaga', 'survei', 'tim', ...compHead, 'total', 'jawaban_benar', 'jawaban_dinilai', 'lembar_observasi'],
+    s.individuals.map((p) => [
+      p.name,
+      p.partner,
+      p.survey,
+      p.team,
+      ...compVals(p),
+      pct(p.total),
+      p.detail.correct,
+      p.detail.answers,
+      p.detail.observations,
     ]),
   );
 });

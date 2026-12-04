@@ -6,7 +6,7 @@ import { HTTPException } from 'hono/http-exception';
 import { toQuestion, type InstrumentMeta, type QuestionRow } from '../../shared/instrument';
 import type { Answer, Answers } from '../../shared/validation';
 import { mistakeOf } from '../lib/feedback';
-import { isCorrect } from '../lib/scoring';
+import { computeScores, isCorrect, loadScoreFacts } from '../lib/scoring';
 import type { AppEnv } from '../lib/types';
 import { readStored } from './observations';
 
@@ -89,7 +89,12 @@ feedback.get('/feedback', async (c) => {
     recorded.get(r.interview_id)![r.key] = JSON.parse(r.value) as Answer;
   }
 
+  // The official score (sent interviews only), for this participant alone.
+  const { facts, weights } = await loadScoreFacts(db, me.eventId, me.teamId);
+  const own = computeScores(facts, weights).individuals.find((i) => i.id === me.id);
+
   return c.json({
+    score: own ? { scores: own.scores, sessions: own.sessions, total: own.total } : null,
     indicators,
     interviews: (ivs.results as unknown as IvRow[]).map((iv) => {
       const key = JSON.parse(iv.answer_key) as Answers;

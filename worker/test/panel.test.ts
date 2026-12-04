@@ -159,12 +159,15 @@ describe('pantauan, mode latihan, dan ekspor', () => {
     await setPhase('session1');
     await submittedInterview(TEAM_A);
     const fac = await staff('facilitator');
-    for (const kind of ['teams', 'individuals', 'partners']) {
+    for (const kind of ['individuals', 'partners', 'surveys']) {
       const r = await api(`/facilitator/scores.csv?kind=${kind}`, { token: fac });
       expect(r.status).toBe(200);
       expect(r.type).toContain('text/csv');
     }
-    expect((await api('/facilitator/scores.csv', { token: fac })).text.split('\n')).toHaveLength(16);
+    // One row per participant (42 in the seed), with Sesi 1 and Sesi 2 columns.
+    const people = (await api('/facilitator/scores.csv', { token: fac })).text.trim().split('\n');
+    expect(people).toHaveLength(43);
+    expect(people[0]).toContain('nama,lembaga,survei,tim,accuracy,accuracy_sesi1,accuracy_sesi2,probing');
     const all = await api('/facilitator/export.csv', { token: fac });
     expect(all.text).toContain('tim,kode_tim,survei,sesi,ronde,wawancara');
     expect(all.text).toContain('Tim 1,PSR1KQ,pihps-trad,1,1,');
