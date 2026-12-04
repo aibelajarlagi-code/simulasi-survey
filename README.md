@@ -1,0 +1,53 @@
+# Survey Enumerator
+
+Aplikasi simulasi survei untuk pelatihan enumerator: peserta mewawancarai aktor responden dan mencatat jawaban di HP. Dibuat dari Survey Floor (pelatihan Capacity Building Surveyor KPw BI DKI Jakarta, 6 November 2026) dan sedang dipangkas ke bagian enumerator saja. Rencana, status, dan keputusan: `NOTES.md`. Dokumen asal Survey Floor: `docs/asal-survey-floor/`.
+
+## Isi repo
+
+| Folder | Isi |
+|---|---|
+| `src/` | Tampilan React + TypeScript + Tailwind (teks di `src/i18n/id.ts`) |
+| `worker/` | API Cloudflare Worker (Hono) di `/api/*`, aturan akses di `worker/lib/access.ts` |
+| `migrations/` | Skema database D1 |
+| `seed/` | Data dummy: instrumen, persona, aturan injeksi, kartu inject, tim dan peserta |
+| `scripts/` | Pembuat SQL seed dan reset database lokal |
+| `mockup/` | Prototipe HTML untuk proposal beserta screenshot (`mockup/mockup-screens/`) |
+
+## Menjalankan di laptop
+
+Tidak perlu akun Cloudflare untuk pengembangan lokal.
+
+```bash
+npm install
+cp .dev.vars.example .dev.vars   # lalu isi SESSION_SECRET dengan string acak
+npm run db:reset                 # buat database lokal, migrasi, seed
+npm run dev                      # http://localhost:5173
+```
+
+Kode demo lokal: event `SF0611`, tim misalnya `PSR1KQ`, PIN fasilitator `0611`.
+
+```bash
+npm test            # tes API (runtime Workers + D1) dan UI
+npm run typecheck
+npm run lint
+```
+
+Mockup lama: `node mockup/server.mjs` → http://localhost:5190.
+
+## Versi online
+
+Belum ada. Aplikasi ini memakai Worker dan database sendiri, terpisah dari Survey Floor (`survey-floor.belajarlagi.workers.dev`). Jangan deploy sebelum `database_id` di `wrangler.jsonc` diisi dengan database baru (langkah di bawah).
+
+## Deploy ke Cloudflare dari nol (paket gratis)
+
+Satu Worker melayani tampilan dan API, database di D1. Langkah sekali jalan setelah akun Cloudflare dibuat:
+
+1. `npx wrangler login`
+2. `npx wrangler d1 create survey-enumerator`, lalu salin `database_id` yang muncul ke `wrangler.jsonc` (menggantikan placeholder `00000000-...`).
+3. `npx wrangler d1 migrations apply DB --remote`
+4. Seed dengan PIN fasilitator rahasia:
+   `FACILITATOR_PIN=<pin> node scripts/build-seed-sql.mjs` lalu `npx wrangler d1 execute DB --remote --file=.wrangler/seed.sql`
+5. `npx wrangler secret put SESSION_SECRET` (isi string acak panjang).
+6. `npm run deploy` → aplikasi tersedia di `https://survey-enumerator.<subdomain>.workers.dev`.
+
+Batas paket gratis: 100 ribu panggilan API per hari dan 10 ms CPU per panggilan. Tampilan (static assets) tidak dihitung.

@@ -1,0 +1,208 @@
+[
+  {
+    "trigger": "enumerator_to_data_entry",
+    "mutation": {
+      "type": "drop_value"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-trad",
+      "question_key": "bawang_putih",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "unit_swap",
+      "from": "kg",
+      "to": "ons"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-trad",
+      "question_key": "beras_medium",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "value_swap",
+      "with_question_key": "bawang_merah"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-trad",
+      "question_key": "cabai_rawit",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "qc_to_supervisor",
+    "mutation": {
+      "type": "period_shift",
+      "to": "kemarin"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-trad",
+      "question_key": "cabai_merah",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "enumerator_to_data_entry",
+    "mutation": {
+      "type": "drop_value"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-pb",
+      "question_key": "telur",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "unit_swap",
+      "from": "kg",
+      "to": "kuintal"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-pb",
+      "question_key": "beras_medium",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "value_swap",
+      "with_question_key": "cabai_rawit"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-pb",
+      "question_key": "cabai_merah",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "qc_to_supervisor",
+    "mutation": {
+      "type": "period_shift",
+      "to": "minggu lalu"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-pb",
+      "question_key": "bawang_merah",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "enumerator_to_data_entry",
+    "mutation": {
+      "type": "drop_value"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-pasokan",
+      "question_key": "stok_beras",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "unit_swap",
+      "from": "kuintalq",
+      "to": "tonq"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-pasokan",
+      "question_key": "pasokan_beras",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "value_swap",
+      "with_question_key": "pasokan_bawang"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-pasokan",
+      "question_key": "pasokan_cabai_merah",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "qc_to_supervisor",
+    "mutation": {
+      "type": "direction_flip"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "pihps-pasokan",
+      "question_key": "kondisi_pasokan",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "enumerator_to_data_entry",
+    "mutation": {
+      "type": "drop_value"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "sph",
+      "question_key": "bawang_putih",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "unit_swap",
+      "from": "kg",
+      "to": "ons"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "sph",
+      "question_key": "telur",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "value_swap",
+      "with_question_key": "bawang_merah"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "sph",
+      "question_key": "cabai_merah",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "qc_to_supervisor",
+    "mutation": {
+      "type": "direction_flip"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "sph",
+      "question_key": "eksp_harga",
+      "persona_key": "r1"
+    }
+  }
+]

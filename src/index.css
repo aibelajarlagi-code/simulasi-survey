@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+/* Tema SPEC 9: teks #1d345f, primer #30579d, aksen #fdc50f, font Rubik. Kesalahan: oranye + label. */
+@theme {
+  --font-sans: 'Rubik', system-ui, sans-serif;
+  --color-ink: #1d345f;
+  --color-primary: #30579d;
+  --color-accent: #fdc50f;
+  --color-accent-soft: #fdf1c4;
+  --color-muted: #4a5d82;
+  --color-ground: #eef2f9;
+  --color-line: #d5dcea;
+  --color-active: #e3ebf8;
+  --color-warn-bg: #fbe3c8;
+  --color-warn-fg: #7a3a06;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-ground font-sans text-ink;
+}
+
+/* Font input >= 16px agar iOS tidak memperbesar layar (SPEC 9). */
+input,
+select,
+textarea,
+button {
+  font-size: 16px;
+}

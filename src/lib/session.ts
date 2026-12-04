@@ -1,0 +1,37 @@
+// Sesi di perangkat: siapa yang masuk, dan data Beranda tim yang sedang dilihat.
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback } from 'react';
+import { api, getToken, getViewTeam, setToken, setViewTeam } from './api';
+import type { HomeResponse, MeResponse } from './types';
+
+/** Polling interval while the screen is visible; paused in the background to stay within the free tier. */
+export const POLL_MS = 30_000;
+
+export function useMe() {
+  return useQuery({ queryKey: ['me'], queryFn: () => api<MeResponse>('/me'), enabled: !!getToken(), retry: false });
+}
+
+export function useHome(enabled = true) {
+  const team = getViewTeam();
+  return useQuery({
+    queryKey: ['home', team],
+    queryFn: () => api<HomeResponse>('/home' + (team ? `?code=${encodeURIComponent(team)}` : '')),
+    enabled,
+    refetchInterval: POLL_MS,
+    refetchIntervalInBackground: false,
+  });
+}
+
+export function useLogout() {
+  const client = useQueryClient();
+  return useCallback(async () => {
+    try {
+      await api('/logout', { method: 'POST' });
+    } catch {
+      // Already signed out on the server, or offline: clear the device either way.
+    }
+    setToken(null);
+    setViewTeam(null);
+    client.clear();
+  }, [client]);
+}

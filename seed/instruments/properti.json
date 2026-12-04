@@ -1,0 +1,3488 @@
+[
+  {
+    "survey_key": "shpr-primer",
+    "title": "SHPR Primer",
+    "meta": {
+      "group": "SHPR",
+      "freq": "Triwulanan",
+      "period": "Triwulan IV 2026",
+      "prev_label": "triwulan lalu",
+      "current_label": "triwulan ini",
+      "periods": [
+        "triwulan ini",
+        "triwulan lalu"
+      ],
+      "respondent_type": "Pengembang perumahan",
+      "objective": "Memperoleh harga jual rumah baru per tipe, penjualan, dan sumber pembiayaan untuk menyusun indeks harga properti residensial primer.",
+      "reasons": [
+        "Perubahan permintaan atau pesanan",
+        "Perubahan biaya input atau bahan baku",
+        "Faktor musiman",
+        "Kebijakan atau regulasi",
+        "Kondisi khusus responden (ekspansi, renovasi, dsb.)",
+        "Responden salah sebut, sudah dikoreksi",
+        "Lainnya (tulis di catatan)"
+      ],
+      "pitfalls": [
+        "Harga tanpa diskon, kecuali diskon berlaku untuk semua pembeli",
+        "Unit terjual dihitung sejak pembayaran uang muka (DP)"
+      ],
+      "risks": [
+        "Tipe rumah berganti",
+        "Harga promo atau diskon",
+        "Proyek habis terjual"
+      ],
+      "checklist": [
+        [
+          "Enumerator",
+          "Memastikan tipe rumah (luas bangunan) sama dengan periode lalu"
+        ]
+      ],
+      "groups": [
+        {
+          "id": "bayar",
+          "label": "cara pembayaran"
+        }
+      ],
+      "panel": true,
+      "reason_any_change": false
+    },
+    "questions": [
+      {
+        "ord": 1,
+        "key": "harga_kecil",
+        "label": "Harga rata-rata tipe kecil",
+        "text_verbatim": "Rata-rata harga per unit tipe kecil (LB s.d. 36 m²) yang terjual pada triwulan periode survei",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta/unit"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            456,
+            454,
+            453,
+            452,
+            450,
+            448,
+            448,
+            451,
+            450
+          ],
+          "r4": [
+            453,
+            452,
+            454,
+            452,
+            451,
+            452,
+            453,
+            454,
+            453
+          ],
+          "r5": [
+            458,
+            455,
+            454,
+            453,
+            454,
+            454,
+            454,
+            457,
+            459
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa rata-rata harga rumah tipe kecil yang terjual triwulan ini, dalam juta rupiah per unit?",
+            "Ini harga yang benar-benar dibayar pembeli, bukan harga di brosur?",
+            "Apakah ada diskon, cashback, atau bonus yang berlaku untuk semua pembeli?"
+          ],
+          "avoid": [
+            "Harga tipe kecil sama dengan brosur, ya?",
+            "Harganya masih sama dengan triwulan lalu, ya?"
+          ],
+          "same": "Apakah tipe, lokasi, dan spesifikasi rumahnya sama dengan triwulan lalu?",
+          "na": [
+            "Apakah proyek ini memang tidak punya rumah tipe ini?",
+            "Kalau masih rencana, belum dihitung, ya."
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah per unit, ya?"
+          ],
+          "note": "Harga rumah baru hampir tidak pernah turun. Penurunan biasanya berarti promo, tipe berbeda, atau lokasi berbeda."
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.15,
+          "alert": 0.3,
+          "min": 90,
+          "max": 1800,
+          "round": 1,
+          "vol": 0.006,
+          "required": true,
+          "up": 0.12,
+          "down": 0.01,
+          "confirm": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 2,
+        "key": "harga_menengah",
+        "label": "Harga rata-rata tipe menengah",
+        "text_verbatim": "Rata-rata harga per unit tipe menengah (LB >36 m² s.d. 70 m²) yang terjual pada triwulan periode survei",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta/unit"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            799,
+            797,
+            797,
+            800,
+            797,
+            794,
+            792,
+            793,
+            790
+          ],
+          "r2": [
+            934,
+            928,
+            926,
+            926,
+            921,
+            925,
+            929,
+            929,
+            925
+          ],
+          "r3": [
+            1103,
+            1108,
+            1111,
+            1115,
+            1116,
+            1121,
+            1121,
+            1117,
+            1120
+          ],
+          "r4": [
+            856,
+            857,
+            858,
+            858,
+            856,
+            860,
+            863,
+            858,
+            856
+          ],
+          "r5": [
+            881,
+            884,
+            879,
+            875,
+            870,
+            866,
+            869,
+            868,
+            867
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa rata-rata harga rumah tipe menengah yang terjual triwulan ini, dalam juta rupiah per unit?",
+            "Ini harga yang benar-benar dibayar pembeli, bukan harga di brosur?",
+            "Apakah ada diskon, cashback, atau bonus yang berlaku untuk semua pembeli?"
+          ],
+          "avoid": [
+            "Harga tipe menengah sama dengan brosur, ya?",
+            "Harganya masih sama dengan triwulan lalu, ya?"
+          ],
+          "same": "Apakah tipe, lokasi, dan spesifikasi rumahnya sama dengan triwulan lalu?",
+          "na": [
+            "Apakah proyek ini memang tidak punya rumah tipe ini?",
+            "Kalau masih rencana, belum dihitung, ya."
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah per unit, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.15,
+          "alert": 0.3,
+          "min": 170,
+          "max": 3400,
+          "round": 1,
+          "vol": 0.006,
+          "required": true,
+          "up": 0.12,
+          "down": 0.01,
+          "confirm": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 3,
+        "key": "harga_besar",
+        "label": "Harga rata-rata tipe besar",
+        "text_verbatim": "Rata-rata harga per unit tipe besar (LB >70 m²) yang terjual pada triwulan periode survei",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta/unit"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            1428,
+            1430,
+            1437,
+            1435,
+            1428,
+            1426,
+            1426,
+            1420,
+            1420
+          ],
+          "r3": [
+            1853,
+            1844,
+            1851,
+            1853,
+            1857,
+            1853,
+            1846,
+            1841,
+            1850
+          ],
+          "r4": [
+            1680,
+            1676,
+            1674,
+            1672,
+            1678,
+            1676,
+            1676,
+            1671,
+            1662
+          ],
+          "r5": [
+            1703,
+            1701,
+            1697,
+            1703,
+            1701,
+            1698,
+            1690,
+            1682,
+            1683
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa rata-rata harga rumah tipe besar yang terjual triwulan ini, dalam juta rupiah per unit?",
+            "Ini harga yang benar-benar dibayar pembeli, bukan harga di brosur?",
+            "Apakah ada diskon, cashback, atau bonus yang berlaku untuk semua pembeli?"
+          ],
+          "avoid": [
+            "Harga tipe besar sama dengan brosur, ya?",
+            "Harganya masih sama dengan triwulan lalu, ya?"
+          ],
+          "same": "Apakah tipe, lokasi, dan spesifikasi rumahnya sama dengan triwulan lalu?",
+          "na": [
+            "Apakah proyek ini memang tidak punya rumah tipe ini?",
+            "Kalau masih rencana, belum dihitung, ya."
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah per unit, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.15,
+          "alert": 0.3,
+          "min": 330,
+          "max": 6600,
+          "round": 1,
+          "vol": 0.006,
+          "required": true,
+          "up": 0.12,
+          "down": 0.01,
+          "confirm": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 4,
+        "key": "unit_terjual",
+        "label": "Jumlah unit terjual",
+        "text_verbatim": "Jumlah unit yang terjual pada triwulan periode survei (semua tipe)",
+        "answer_type": "number",
+        "unit_options": [
+          "unit"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [],
+          "r2": [],
+          "r3": [],
+          "r4": [
+            29,
+            28,
+            31,
+            29,
+            31,
+            33,
+            32,
+            37,
+            38
+          ],
+          "r5": [
+            31,
+            34,
+            32,
+            31,
+            33,
+            36,
+            35,
+            35,
+            39
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa unit yang terjual triwulan ini, dihitung dari yang sudah membayar DP?",
+            "Apakah angka itu termasuk yang baru booking fee atau reservasi?"
+          ],
+          "avoid": [
+            "Kira-kira sama dengan triwulan lalu, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu jumlah unit, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.15,
+          "alert": 0.3,
+          "min": 1,
+          "max": 152,
+          "round": 1,
+          "vol": 0.15,
+          "required": true,
+          "up": 1,
+          "down": 0.6
+        },
+        "composed": true
+      },
+      {
+        "ord": 5,
+        "key": "unit_dibangun",
+        "label": "Jumlah unit dibangun",
+        "text_verbatim": "Jumlah Unit Dibangun pada triwulan periode survei",
+        "answer_type": "number",
+        "unit_options": [
+          "unit"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [],
+          "r2": [],
+          "r3": [],
+          "r4": [
+            58,
+            61,
+            64,
+            61,
+            60,
+            60,
+            56,
+            59,
+            55
+          ],
+          "r5": [
+            48,
+            44,
+            46,
+            50,
+            48,
+            51,
+            54,
+            54,
+            56
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa unit yang dibangun triwulan ini, dihitung dari yang pondasinya sudah selesai?",
+            "Apakah termasuk unit yang masih tahap rencana atau pematangan lahan?"
+          ],
+          "avoid": [
+            "Semua unit di siteplan dihitung, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu jumlah unit, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.3,
+          "alert": 0.6,
+          "min": 1,
+          "max": 220,
+          "round": 1,
+          "vol": 0.1,
+          "required": true
+        },
+        "composed": true
+      },
+      {
+        "ord": 6,
+        "key": "tunai_keras",
+        "label": "B.1 Pembiayaan konsumen: cash keras",
+        "text_verbatim": "Sebutkan sumber-sumber pembiayaan yang dipakai konsumen dalam transaksi pembelian rumah dari developer Saudara: Cash Keras (%)",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "r2": [
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17
+          ],
+          "r3": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "r4": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "r5": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Dari unit yang terjual triwulan ini, berapa persen yang dibayar dengan cash keras (lunas sekaligus)?",
+            "Total cash keras, cash bertahap, dan KPR harus 100%."
+          ],
+          "avoid": [
+            "Kebanyakan KPR, ya?"
+          ],
+          "same": "Apakah yang dihitung tetap unit yang terjual triwulan ini?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": "bayar",
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 10,
+          "min": 0,
+          "max": 100,
+          "round": 1,
+          "vol": 0,
+          "required": true
+        }
+      },
+      {
+        "ord": 7,
+        "key": "tunai_bertahap",
+        "label": "B.1 Pembiayaan konsumen: cash bertahap",
+        "text_verbatim": "Sebutkan sumber-sumber pembiayaan yang dipakai konsumen dalam transaksi pembelian rumah dari developer Saudara: Cash Bertahap (%)",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "r2": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33
+          ],
+          "r3": [
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "r4": [
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17
+          ],
+          "r5": [
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Dari unit yang terjual triwulan ini, berapa persen yang dibayar dengan cash bertahap?",
+            "Total cash keras, cash bertahap, dan KPR harus 100%."
+          ],
+          "avoid": [
+            "Kebanyakan KPR, ya?"
+          ],
+          "same": "Apakah yang dihitung tetap unit yang terjual triwulan ini?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": "bayar",
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 10,
+          "min": 0,
+          "max": 100,
+          "round": 1,
+          "vol": 0,
+          "required": true
+        }
+      },
+      {
+        "ord": 8,
+        "key": "kpr",
+        "label": "B.1 Pembiayaan konsumen: KPR",
+        "text_verbatim": "Sebutkan sumber-sumber pembiayaan yang dipakai konsumen dalam transaksi pembelian rumah dari developer Saudara: KPR (%)",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "r2": [
+            49,
+            49,
+            49,
+            49,
+            49,
+            49,
+            49,
+            49,
+            50
+          ],
+          "r3": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "r4": [
+            76,
+            76,
+            76,
+            76,
+            76,
+            76,
+            76,
+            76,
+            75
+          ],
+          "r5": [
+            76,
+            76,
+            76,
+            76,
+            76,
+            76,
+            76,
+            76,
+            75
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Dari unit yang terjual triwulan ini, berapa persen yang dibayar dengan KPR?",
+            "Total cash keras, cash bertahap, dan KPR harus 100%."
+          ],
+          "avoid": [
+            "Kebanyakan KPR, ya?"
+          ],
+          "same": "Apakah yang dihitung tetap unit yang terjual triwulan ini?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": "bayar",
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 10,
+          "min": 0,
+          "max": 100,
+          "round": 1,
+          "vol": 0,
+          "required": true
+        }
+      },
+      {
+        "ord": 9,
+        "key": "kenaikan_harga",
+        "label": "A.1 Rata-rata kenaikan/penurunan harga",
+        "text_verbatim": "Berapa persen rata-rata kenaikan/penurunan harga rumah selama triwulan laporan?",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Turun",
+          "Tidak berubah",
+          "1-3%",
+          ">3-5%",
+          ">5-8%",
+          ">8-10%",
+          ">10%"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            4
+          ],
+          "r2": [
+            2,
+            1,
+            1,
+            2,
+            3,
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "r3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "r4": [
+            6,
+            6,
+            6,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "r5": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Secara rata-rata untuk semua tipe, berapa kenaikan atau penurunan harga rumah dibanding triwulan lalu?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Naiknya lebih dari 10%, ya, seperti tipe kecil?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "required": true
+        }
+      },
+      {
+        "ord": 10,
+        "key": "prospek",
+        "label": "A.5a Prospek permintaan rumah",
+        "text_verbatim": "Menurut Saudara, bagaimana prospek permintaan rumah pada triwulan yang akan datang?",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Meningkat",
+          "Normal",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "r2": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "r3": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2
+          ],
+          "r5": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Bagaimana prospek permintaan rumah triwulan depan: meningkat, normal, atau turun?",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Prospeknya bagus, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true
+        }
+      },
+      {
+        "ord": 11,
+        "key": "hambatan",
+        "label": "A.6 Faktor penghambat bisnis",
+        "text_verbatim": "Sebutkan faktor utama yang menjadi penghambat bisnis perusahaan Saudara?",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Suku Bunga KPR",
+          "Uang Muka Rumah",
+          "Perijinan/Birokrasi",
+          "Kenaikan Harga Bahan Bangunan",
+          "Pajak",
+          "Keterbatasan Lahan",
+          "Penambahan Infrastruktur",
+          "Lainnya"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r2": [
+            4,
+            3,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "r3": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            3
+          ],
+          "r4": [
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa faktor yang paling menghambat bisnis perumahan saat ini?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Suku bunga KPR, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        }
+      }
+    ]
+  },
+  {
+    "survey_key": "shpr-sekunder",
+    "title": "SHPR Sekunder",
+    "meta": {
+      "group": "SHPR",
+      "freq": "Triwulanan",
+      "period": "Triwulan IV 2026",
+      "prev_label": "triwulan lalu",
+      "current_label": "triwulan ini",
+      "periods": [
+        "triwulan ini",
+        "triwulan lalu"
+      ],
+      "respondent_type": "Agen properti",
+      "objective": "Memperoleh harga transaksi rumah bekas per tipe dan aktivitas pasar sekunder untuk indeks harga properti residensial sekunder.",
+      "reasons": [
+        "Perubahan permintaan atau pesanan",
+        "Perubahan biaya input atau bahan baku",
+        "Faktor musiman",
+        "Kebijakan atau regulasi",
+        "Kondisi khusus responden (ekspansi, renovasi, dsb.)",
+        "Responden salah sebut, sudah dikoreksi",
+        "Lainnya (tulis di catatan)"
+      ],
+      "pitfalls": [
+        "Rumah utama dibandingkan dengan 3 pembanding yang sebanding",
+        "Bedakan harga penawaran dan harga transaksi"
+      ],
+      "risks": [
+        "Agen menyebut harga iklan",
+        "Transaksi sedikit",
+        "Lokasi transaksi di luar wilayah"
+      ],
+      "checklist": [
+        [
+          "Enumerator",
+          "Membedakan harga penawaran dan harga transaksi"
+        ]
+      ],
+      "groups": [],
+      "panel": true,
+      "reason_any_change": false
+    },
+    "questions": [
+      {
+        "ord": 1,
+        "key": "tipe_rumah",
+        "label": "Tipe rumah tinggal (LB/LT)",
+        "text_verbatim": "Tipe Rumah Tinggal (LB/LT)",
+        "answer_type": "text",
+        "unit_options": [],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {},
+        "probe_hints": {
+          "neutral": [
+            "Berapa luas bangunan dan luas tanah rumah yang terjual (LB/LT)?",
+            "Boleh dicek dari dokumen atau data listing?"
+          ],
+          "avoid": [
+            "Sekitar 180 meter, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "required": true
+        }
+      },
+      {
+        "ord": 2,
+        "key": "harga_penawaran",
+        "label": "Harga penawaran (asking price)",
+        "text_verbatim": "Harga Penawaran/Asking Price",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            2045,
+            2049,
+            2040,
+            2047,
+            2033,
+            2049,
+            2053,
+            2063,
+            2068,
+            2080
+          ],
+          "r2": [
+            1319,
+            1318,
+            1318,
+            1328,
+            1328,
+            1328,
+            1337,
+            1343,
+            1341,
+            1350
+          ],
+          "r3": [
+            2430,
+            2439,
+            2445,
+            2454,
+            2470,
+            2451,
+            2461,
+            2457,
+            2443,
+            2444
+          ],
+          "r4": [
+            2282,
+            2300,
+            2314,
+            2330,
+            2344,
+            2360,
+            2371,
+            2363,
+            2371,
+            2362
+          ],
+          "r5": [
+            2295,
+            2281,
+            2294,
+            2293,
+            2275,
+            2261,
+            2277,
+            2271,
+            2286,
+            2303
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga yang ditawarkan atau diiklankan saat rumah mulai dipasarkan?",
+            "Angka ini dalam juta rupiah, ya?"
+          ],
+          "avoid": [
+            "Laku di harga itu, ya?"
+          ],
+          "same": "Apakah tipe, lokasi, dan kondisi rumahnya sama dengan sebelumnya?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.04,
+          "alert": 0.08,
+          "min": 470,
+          "max": 9400,
+          "round": 1,
+          "vol": 0.008,
+          "required": true,
+          "sticky": true,
+          "confirm": true
+        }
+      },
+      {
+        "ord": 3,
+        "key": "harga_transaksi",
+        "label": "Harga rumah/transaksi",
+        "text_verbatim": "Harga Rumah/Transaksi",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            1900,
+            1896,
+            1887,
+            1900,
+            1906,
+            1912,
+            1922,
+            1920,
+            1920
+          ],
+          "r2": [
+            1211,
+            1209,
+            1211,
+            1215,
+            1222,
+            1229,
+            1227,
+            1226,
+            1220
+          ],
+          "r3": [
+            995,
+            990,
+            995,
+            995,
+            995,
+            1002,
+            1003,
+            1006,
+            1012
+          ],
+          "r4": [
+            1017,
+            1017,
+            1012,
+            1007,
+            1004,
+            1003,
+            998,
+            998,
+            1001
+          ],
+          "r5": [
+            991,
+            995,
+            993,
+            990,
+            995,
+            991,
+            986,
+            985,
+            986
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga sepakat akhirnya, seperti yang tercatat di akta jual beli?",
+            "Apakah sudah termasuk diskon atau hasil negosiasi?"
+          ],
+          "avoid": [
+            "Sama dengan harga penawarannya, ya?"
+          ],
+          "same": "Apakah tipe, lokasi, dan kondisi rumahnya sama dengan sebelumnya?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah, ya?"
+          ],
+          "note": "Pastikan ini harga transaksi, bukan harga penawaran di iklan."
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.04,
+          "alert": 0.08,
+          "min": 430,
+          "max": 8600,
+          "round": 1,
+          "vol": 0.008,
+          "required": true,
+          "sticky": true,
+          "confirm": true
+        }
+      },
+      {
+        "ord": 4,
+        "key": "harga_tanah",
+        "label": "Harga jual tanah (kawasan)",
+        "text_verbatim": "Harga Jual Tanah (kawasan) per m²",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta/m²"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            9.3,
+            9.3,
+            9.3,
+            9.3,
+            9.4,
+            9.5,
+            9.4,
+            9.4,
+            9.4,
+            9.4
+          ],
+          "r2": [
+            10.5,
+            10.6,
+            10.6,
+            10.7,
+            10.6,
+            10.6,
+            10.6,
+            10.7,
+            10.7,
+            10.8
+          ],
+          "r3": [
+            14.4,
+            14.5,
+            14.6,
+            14.6,
+            14.5,
+            14.6,
+            14.6,
+            14.5,
+            14.6,
+            14.6
+          ],
+          "r4": [
+            14,
+            13.9,
+            13.9,
+            14,
+            14,
+            13.9,
+            13.9,
+            14,
+            14,
+            14.1
+          ],
+          "r5": [
+            13.6,
+            13.7,
+            13.8,
+            13.7,
+            13.6,
+            13.6,
+            13.6,
+            13.5,
+            13.6,
+            13.7
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa harga tanah per meter persegi di kawasan ini?",
+            "Kalau yang disebut harga total, berapa luas tanahnya supaya bisa dihitung per m²?"
+          ],
+          "avoid": [
+            "Harga tanahnya total berapa?"
+          ],
+          "same": "Apakah kawasan yang dimaksud sama dengan sebelumnya?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah per m², ya? Bukan harga total?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 2.8,
+          "max": 56,
+          "round": 0.1,
+          "vol": 0.01,
+          "required": true
+        }
+      },
+      {
+        "ord": 5,
+        "key": "harga_bangunan",
+        "label": "Indikasi harga jual bangunan per m²",
+        "text_verbatim": "Indikasi Harga Jual Bangunan Per-m2",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta/m²"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            4.2,
+            4.2,
+            4.2,
+            4.2,
+            4.2,
+            4.2,
+            4.2,
+            4.2,
+            4.2,
+            4.2
+          ],
+          "r2": [
+            3.9,
+            3.9,
+            3.9,
+            3.9,
+            3.9,
+            3.9,
+            3.9,
+            3.9,
+            3.9,
+            3.9
+          ],
+          "r3": [
+            4.7,
+            4.7,
+            4.7,
+            4.7,
+            4.7,
+            4.7,
+            4.7,
+            4.7,
+            4.7,
+            4.7
+          ],
+          "r4": [
+            4.5,
+            4.5,
+            4.5,
+            4.5,
+            4.5,
+            4.5,
+            4.5,
+            4.5,
+            4.5,
+            4.5
+          ],
+          "r5": [
+            4.4,
+            4.4,
+            4.4,
+            4.4,
+            4.4,
+            4.4,
+            4.4,
+            4.4,
+            4.4,
+            4.4
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa harga bangunan per meter persegi, di luar harga tanah?",
+            "Angka ini dalam juta rupiah per m², ya?"
+          ],
+          "avoid": [
+            "Sama dengan biaya bangun baru, ya?"
+          ],
+          "same": "Apakah kondisi dan spesifikasi bangunannya sama dengan sebelumnya?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah per m², ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 0.9,
+          "max": 18,
+          "round": 0.1,
+          "vol": 0.01,
+          "required": true
+        }
+      },
+      {
+        "ord": 6,
+        "key": "kecepatan",
+        "label": "Kecepatan penjualan",
+        "text_verbatim": "Kecepatan Penjualan/Transaksi Rumah Tersebut di Atas",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Sangat Cepat (< 3 bulan)",
+          "Cepat (3-6 bulan)",
+          "Sedang (6-9 bulan)",
+          "Lambat (> 9 bulan)"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            3,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            1
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            2
+          ],
+          "r3": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sejak rumah mulai dipasarkan sampai terjual, berapa lama waktunya?",
+            "Dihitung dari tanggal mulai dipasarkan, bukan dari saat pembeli datang, ya?"
+          ],
+          "avoid": [
+            "Lakunya cepat, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "required": true
+        }
+      },
+      {
+        "ord": 7,
+        "key": "konsumen",
+        "label": "Konsumen pembeli",
+        "text_verbatim": "Konsumen Pembeli Rumah Tersebut di Atas",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Pegawai/karyawan",
+          "Pensiunan",
+          "Pedagang",
+          "Pengusaha",
+          "Profesional Executive",
+          "Lainnya"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Pembelinya bekerja sebagai apa?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Pembelinya karyawan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        }
+      },
+      {
+        "ord": 8,
+        "key": "cara_beli",
+        "label": "Cara pembelian",
+        "text_verbatim": "Cara Pembelian Rumah Oleh Konsumen Tersebut di Atas",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Cash",
+          "Cash Bertahap",
+          "Kredit"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "r3": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Pembeli membayar dengan cara apa: cash, cash bertahap, atau kredit/KPR?"
+          ],
+          "avoid": [
+            "Pakai KPR, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        }
+      },
+      {
+        "ord": 9,
+        "key": "eksp_harga_rumah",
+        "label": "Perkiraan harga rumah triwulan depan",
+        "text_verbatim": "Harga Rumah (Transaksi), perkiraan satu triwulan ke depan",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            1942,
+            1942,
+            1954,
+            1961,
+            1976,
+            1986,
+            1988,
+            1982,
+            1973,
+            1960
+          ],
+          "r2": [
+            1270,
+            1269,
+            1272,
+            1279,
+            1274,
+            1267,
+            1258,
+            1260,
+            1252,
+            1260
+          ],
+          "r3": [
+            2272,
+            2280,
+            2266,
+            2282,
+            2273,
+            2276,
+            2263,
+            2247,
+            2265,
+            2267
+          ],
+          "r4": [
+            2206,
+            2202,
+            2198,
+            2186,
+            2186,
+            2175,
+            2182,
+            2185,
+            2174,
+            2191
+          ],
+          "r5": [
+            2105,
+            2113,
+            2122,
+            2133,
+            2128,
+            2131,
+            2127,
+            2137,
+            2152,
+            2136
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa harga rumah dengan tipe yang sama pada triwulan depan?",
+            "Apa yang membuat Bapak/Ibu memperkirakan begitu?"
+          ],
+          "avoid": [
+            "Harganya tetap, ya?"
+          ],
+          "same": "Apakah tipe dan lokasi rumah yang diperkirakan sama?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.04,
+          "alert": 0.08,
+          "min": 436,
+          "max": 8720,
+          "round": 1,
+          "vol": 0.008,
+          "required": true,
+          "sticky": true,
+          "confirm": true
+        }
+      },
+      {
+        "ord": 10,
+        "key": "naik_harga_rumah",
+        "label": "Perkiraan kenaikan harga rumah",
+        "text_verbatim": "Perkiraan Kenaikan Harga Rumah Satu Triwulan Ke depan",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            4.5,
+            3.5,
+            2.5,
+            2.5,
+            2,
+            2,
+            1.5,
+            2,
+            1.5,
+            2
+          ],
+          "r2": [
+            0.5,
+            1.5,
+            2,
+            2,
+            2.5,
+            4.5,
+            3.5,
+            2.5,
+            2.5,
+            2
+          ],
+          "r3": [
+            1.5,
+            1.5,
+            2,
+            2.5,
+            3.5,
+            3.5,
+            3,
+            2,
+            2,
+            1.5
+          ],
+          "r4": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            1,
+            1,
+            1.5,
+            1.5
+          ],
+          "r5": [
+            2.5,
+            3,
+            2.5,
+            2,
+            2,
+            2,
+            2.5,
+            2,
+            2,
+            1.5
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa persen kenaikan harga rumah di kawasan ini dalam setahun ke depan?",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Sekitar 5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 2,
+          "min": 0,
+          "max": 100,
+          "round": 0.5,
+          "vol": 0.5,
+          "required": true
+        }
+      },
+      {
+        "ord": 11,
+        "key": "naik_harga_tanah",
+        "label": "Perkiraan kenaikan harga tanah",
+        "text_verbatim": "Perkiraan Kenaikan Harga Tanah Satu Triwulan Ke depan",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2.5,
+            2.5,
+            2.5,
+            2,
+            1.5,
+            1.5,
+            2,
+            1.5,
+            1.5,
+            2.5
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1.5,
+            3,
+            4,
+            3
+          ],
+          "r3": [
+            1.5,
+            1.5,
+            1.5,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "r4": [
+            2.5,
+            2.5,
+            4.5,
+            3.5,
+            3,
+            2,
+            2,
+            3,
+            2,
+            2
+          ],
+          "r5": [
+            12.5,
+            8.5,
+            6,
+            4,
+            6,
+            4,
+            3,
+            3,
+            2.5,
+            2
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa persen kenaikan harga tanah di kawasan ini dalam setahun ke depan?",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Sama dengan kenaikan harga rumah, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 2,
+          "min": 0,
+          "max": 100,
+          "round": 0.5,
+          "vol": 0.5,
+          "required": true
+        }
+      }
+    ]
+  },
+  {
+    "survey_key": "ppkom",
+    "title": "Perkembangan Properti Komersial",
+    "meta": {
+      "group": "PPKom",
+      "freq": "Triwulanan",
+      "period": "Triwulan IV 2026",
+      "prev_label": "triwulan lalu",
+      "current_label": "triwulan ini",
+      "periods": [
+        "triwulan ini",
+        "triwulan lalu"
+      ],
+      "respondent_type": "Pengelola gedung perkantoran",
+      "objective": "Memperoleh tarif sewa, tingkat hunian, dan pasokan ruang perkantoran untuk memantau perkembangan properti komersial.",
+      "reasons": [
+        "Perubahan permintaan atau pesanan",
+        "Perubahan biaya input atau bahan baku",
+        "Faktor musiman",
+        "Kebijakan atau regulasi",
+        "Kondisi khusus responden (ekspansi, renovasi, dsb.)",
+        "Responden salah sebut, sudah dikoreksi",
+        "Lainnya (tulis di catatan)"
+      ],
+      "pitfalls": [
+        "Catat achieved price (harga tercapai), bukan harga penawaran",
+        "Tarif sewa dasar di luar service charge"
+      ],
+      "risks": [
+        "Tarif sewa termasuk service charge",
+        "Data hunian belum diperbarui",
+        "Pengelola baru"
+      ],
+      "checklist": [
+        [
+          "Enumerator",
+          "Menanyakan tarif sewa dasar, di luar service charge"
+        ]
+      ],
+      "groups": [],
+      "panel": true,
+      "reason_any_change": false
+    },
+    "questions": [
+      {
+        "ord": 1,
+        "key": "luas_sewa",
+        "label": "Luasan leaseable (typical floor)",
+        "text_verbatim": "Luasan Leaseable (Typical Floor), periode triwulan berjalan",
+        "answer_type": "number",
+        "unit_options": [
+          "m²"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            1600,
+            1600,
+            1600,
+            1600,
+            1600,
+            1600,
+            1600,
+            1600,
+            1600
+          ],
+          "r2": [
+            1200,
+            1200,
+            1200,
+            1200,
+            1200,
+            1200,
+            1200,
+            1200,
+            1200
+          ],
+          "r3": [
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500
+          ],
+          "r4": [
+            42000,
+            42000,
+            42000,
+            42000,
+            42000,
+            42000,
+            42000,
+            42000,
+            42000
+          ],
+          "r5": [
+            41500,
+            41500,
+            41500,
+            41500,
+            41500,
+            41500,
+            41500,
+            41500,
+            41500
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa luas ruang yang bisa disewakan per lantai (typical floor), dalam m²?",
+            "Ini luas per lantai, bukan luas seluruh gedung, ya?"
+          ],
+          "avoid": [
+            "Luas seluruh gedung berapa?"
+          ],
+          "same": "Apakah ada perluasan atau alih fungsi lantai sejak triwulan lalu?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu m² per lantai, ya?"
+          ],
+          "note": "Luas gedung hampir tidak berubah kecuali ada perluasan atau alih fungsi lantai."
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.02,
+          "alert": 0.1,
+          "min": 200,
+          "max": 10000,
+          "round": 100,
+          "vol": 0,
+          "required": true
+        }
+      },
+      {
+        "ord": 2,
+        "key": "sewa",
+        "label": "Harga sewa per m² per bulan",
+        "text_verbatim": "Harga Sewa per M² (Khusus Perkantoran Sewa, Harga Sewa per Bulan), Typical Floor",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp ribu/m²/bln"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            181,
+            180,
+            180,
+            179,
+            180,
+            181,
+            180,
+            180,
+            180
+          ],
+          "r2": [
+            151,
+            151,
+            150,
+            150,
+            150,
+            150,
+            149,
+            149,
+            150
+          ],
+          "r3": [
+            196,
+            196,
+            196,
+            196,
+            195,
+            195,
+            195,
+            195,
+            195
+          ],
+          "r4": [
+            183,
+            183,
+            184,
+            184,
+            185,
+            185,
+            185,
+            185,
+            185
+          ],
+          "r5": [
+            184,
+            184,
+            184,
+            183,
+            183,
+            183,
+            183,
+            183,
+            183
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa tarif sewa per m² per bulan saat ini, dalam ribu rupiah?",
+            "Tarif ini belum termasuk service charge, ya?",
+            "Apakah ada diskon atau masa bebas sewa untuk semua penyewa?"
+          ],
+          "avoid": [
+            "Tarifnya sama dengan triwulan lalu, ya?"
+          ],
+          "same": "Apakah lantai, spesifikasi ruang, dan termin pembayarannya sama dengan sebelumnya?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam ribu rupiah per m² per bulan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 37,
+          "max": 740,
+          "round": 1,
+          "vol": 0.005,
+          "required": true,
+          "sticky": true,
+          "confirm": true
+        }
+      },
+      {
+        "ord": 3,
+        "key": "service_charge",
+        "label": "Service charge per m²",
+        "text_verbatim": "Service Charge per unit (sudah termasuk biaya power, lighting, dan AC)",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp ribu/m²/bln"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            97,
+            97,
+            97,
+            96,
+            96,
+            96,
+            95,
+            95,
+            95
+          ],
+          "r2": [
+            85,
+            86,
+            86,
+            86,
+            85,
+            86,
+            86,
+            85,
+            85
+          ],
+          "r3": [
+            91,
+            90,
+            90,
+            90,
+            91,
+            90,
+            90,
+            90,
+            90
+          ],
+          "r4": [
+            96,
+            96,
+            95,
+            96,
+            96,
+            95,
+            95,
+            95,
+            95
+          ],
+          "r5": [
+            95,
+            94,
+            94,
+            94,
+            94,
+            94,
+            94,
+            94,
+            94
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa service charge per m² per bulan, dalam ribu rupiah?",
+            "Apa saja yang termasuk dalam service charge?"
+          ],
+          "avoid": [
+            "Service charge-nya tetap, ya?"
+          ],
+          "same": "Apakah komponen service charge-nya sama dengan sebelumnya?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam ribu rupiah per m² per bulan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 19,
+          "max": 380,
+          "round": 1,
+          "vol": 0.005,
+          "required": true,
+          "confirm": true
+        }
+      },
+      {
+        "ord": 4,
+        "key": "hunian",
+        "label": "Tingkat hunian",
+        "text_verbatim": "Tingkat Hunian",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            78,
+            78,
+            77,
+            76,
+            76,
+            75,
+            75,
+            75,
+            75
+          ],
+          "r2": [
+            69,
+            69,
+            68,
+            69,
+            68,
+            68,
+            69,
+            70,
+            70
+          ],
+          "r3": [
+            79,
+            78,
+            79,
+            79,
+            80,
+            81,
+            82,
+            81,
+            82
+          ],
+          "r4": [
+            74,
+            74,
+            74,
+            75,
+            74,
+            74,
+            75,
+            75,
+            74
+          ],
+          "r5": [
+            73,
+            74,
+            75,
+            75,
+            75,
+            74,
+            74,
+            74,
+            73
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa persen ruang yang sudah tersewa saat ini?",
+            "Apakah ada penyewa besar yang masuk atau keluar triwulan ini?"
+          ],
+          "avoid": [
+            "Penuh, ya?"
+          ],
+          "same": "Apakah luas yang dihitung sama dengan sebelumnya?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": "Tanyakan penyewa besar yang masuk atau keluar triwulan ini."
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 5,
+          "min": 0,
+          "max": 100,
+          "round": 1,
+          "vol": 1,
+          "required": true
+        }
+      },
+      {
+        "ord": 5,
+        "key": "termin",
+        "label": "Termin pembayaran sewa",
+        "text_verbatim": "Termin Pembayaran Sewa (Khusus Perkantoran Sewa)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Bulanan",
+          "Kuartalan",
+          "Semesteran",
+          "Tahunan",
+          "3 Tahun Sekali",
+          "Lebih dari 3 Tahun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Penyewa biasanya membayar sewa setiap berapa lama?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Bayarnya tahunan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        }
+      },
+      {
+        "ord": 6,
+        "key": "hunian_tren",
+        "label": "Tingkat hunian dibanding triwulan lalu",
+        "text_verbatim": "Tingkat hunian dibandingkan triwulan sebelumnya",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            0,
+            0,
+            2
+          ],
+          "r3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "r4": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "r5": [
+            1,
+            1,
+            2,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Dibandingkan triwulan lalu, tingkat hunian naik, tetap, atau turun?",
+            "Penyewa mana yang masuk atau keluar?"
+          ],
+          "avoid": [
+            "Huniannya stabil, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true
+        }
+      },
+      {
+        "ord": 7,
+        "key": "sewa_tren",
+        "label": "Tarif sewa dibanding triwulan lalu",
+        "text_verbatim": "Tarif sewa/harga jual dibandingkan triwulan sebelumnya",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r3": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "r5": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Dibandingkan triwulan lalu, tarif sewa naik, tetap, atau turun?",
+            "Apakah perubahannya berlaku untuk semua penyewa?"
+          ],
+          "avoid": [
+            "Tarifnya tetap, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true
+        }
+      },
+      {
+        "ord": 8,
+        "key": "penyebab_sewa",
+        "label": "Penyebab perubahan tarif sewa",
+        "text_verbatim": "Penyebab kenaikan/penurunan tarif sewa/harga jual",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Permintaan meningkat",
+          "Tren harga di pasar naik",
+          "Inflasi",
+          "Kurs Rupiah melemah",
+          "Tingginya biaya operasional",
+          "Permintaan menurun",
+          "Tren harga di pasar turun",
+          "Persaingan pasar/kompetisi",
+          "Pergeseran permintaan ke wilayah lain",
+          "Lainnya"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            7
+          ],
+          "r3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "r4": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa penyebab utama perubahan tarif sewa?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena inflasi, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        }
+      },
+      {
+        "ord": 9,
+        "key": "eksp_sewa_nilai",
+        "label": "Perkiraan harga sewa triwulan depan",
+        "text_verbatim": "Harga Sewa per M² (Harga Sewa per Bulan), perkiraan periode 1 triwulan ke depan",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp ribu/m²/bln"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            185,
+            185,
+            184,
+            185,
+            185,
+            186,
+            186,
+            185,
+            185,
+            185
+          ],
+          "r2": [
+            148,
+            149,
+            150,
+            151,
+            150,
+            149,
+            149,
+            149,
+            150,
+            150
+          ],
+          "r3": [
+            202,
+            202,
+            202,
+            201,
+            201,
+            201,
+            200,
+            200,
+            201,
+            200
+          ],
+          "r4": [
+            180,
+            181,
+            182,
+            181,
+            181,
+            181,
+            182,
+            181,
+            180,
+            180
+          ],
+          "r5": [
+            194,
+            194,
+            194,
+            195,
+            196,
+            197,
+            197,
+            196,
+            196,
+            195
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa perkiraan tarif sewa per m² per bulan pada triwulan depan, dalam ribu rupiah?",
+            "Apa yang membuat Bapak/Ibu memperkirakan begitu?"
+          ],
+          "avoid": [
+            "Sama dengan sekarang, ya?"
+          ],
+          "same": "Apakah lantai dan spesifikasi ruang yang diperkirakan sama?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam ribu rupiah per m² per bulan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.05,
+          "alert": 0.1,
+          "min": 37.4,
+          "max": 748,
+          "round": 1,
+          "vol": 0.005,
+          "required": true,
+          "sticky": true,
+          "confirm": true
+        }
+      },
+      {
+        "ord": 10,
+        "key": "eksp_hunian",
+        "label": "Perkiraan tingkat hunian triwulan depan",
+        "text_verbatim": "Tingkat hunian, perkiraan periode 1 triwulan ke depan (dibandingkan triwulan berjalan)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "r3": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "r5": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Untuk triwulan depan, tingkat hunian diperkirakan naik, tetap, atau turun?",
+            "Apakah ada penyewa yang sudah konfirmasi masuk atau keluar?"
+          ],
+          "avoid": [
+            "Huniannya naik, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true
+        }
+      },
+      {
+        "ord": 11,
+        "key": "pertimbangan",
+        "label": "Pertimbangan tenant menyewa",
+        "text_verbatim": "Pertimbangan tenant menyewa/membeli di gedung ini",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Lokasi yang strategis",
+          "Grup usaha yang sama berada pada perkantoran ini",
+          "Gedung/perkantoran dimiliki oleh grup usaha/shareholders",
+          "Menghindari kemacetan",
+          "Banyak tenant besar yang bergabung di gedung/perkantoran ini",
+          "Harga sewa/beli yang relatif murah",
+          "Lainnya"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            5
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Menurut Bapak/Ibu, apa pertimbangan utama penyewa memilih gedung ini?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena lokasinya strategis, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,604 @@
+{
+  "event": {
+    "key": "sf2026",
+    "name": "Capacity Building Surveyor KPw BI DKI Jakarta",
+    "event_date": "2026-11-06",
+    "join_code": "SF0611",
+    "settings": {
+      "price_anomaly_threshold": 0.2,
+      "scoring_weights": {
+        "accuracy": 1,
+        "qc_catch": 1,
+        "probing": 1,
+        "decisions": 1,
+        "audit": 1,
+        "commitment": 1
+      },
+      "features": {
+        "ai_respondent": false
+      },
+      "checklist": [
+        {
+          "id": "dasar-1",
+          "role": "enumerator",
+          "text": "Membaca pertanyaan apa adanya, tanpa mengarahkan"
+        },
+        {
+          "id": "dasar-2",
+          "role": "enumerator",
+          "text": "Menanyakan satuan dan periode referensi"
+        },
+        {
+          "id": "dasar-3",
+          "role": "data_entry",
+          "text": "Input apa adanya, periksa ulang angka"
+        },
+        {
+          "id": "dasar-4",
+          "role": "qc_officer",
+          "text": "Cek kelengkapan, satuan, dan outlier"
+        },
+        {
+          "id": "dasar-5",
+          "role": "pm_supervisor",
+          "text": "Cek kesiapan tim dan daftar responden sebelum ke lapangan"
+        }
+      ],
+      "witness_indicators": [
+        {
+          "id": "sapa",
+          "group": "Sikap dan Probing",
+          "text": "Menyapa, menyebut identitas dan tujuan wawancara"
+        },
+        {
+          "id": "rahasia",
+          "group": "Sikap dan Probing",
+          "text": "Menjelaskan kerahasiaan (data agregat)"
+        },
+        {
+          "id": "netral",
+          "group": "Sikap dan Probing",
+          "text": "Bersikap netral dan sopan"
+        },
+        {
+          "id": "tidak_mengarahkan",
+          "group": "Sikap dan Probing",
+          "text": "Tidak menyebut riwayat atau alasan lebih dulu (tidak mengarahkan)"
+        },
+        {
+          "id": "klarifikasi",
+          "group": "Sikap dan Probing",
+          "text": "Klarifikasi: meminta penjelasan jawaban yang samar"
+        },
+        {
+          "id": "elaborasi",
+          "group": "Sikap dan Probing",
+          "text": "Elaborasi: menggali alasan dan contoh"
+        },
+        {
+          "id": "verifikasi",
+          "group": "Sikap dan Probing",
+          "text": "Verifikasi: mengulang jawaban responden (angka, satuan, periode)"
+        },
+        {
+          "id": "harga_dibayar",
+          "group": "Ketepatan Angka",
+          "text": "Menanyakan harga yang benar-benar dibayar (bukan tawaran)"
+        },
+        {
+          "id": "satuan",
+          "group": "Ketepatan Angka",
+          "text": "Menanyakan satuan dan ukuran atau isi"
+        },
+        {
+          "id": "periode",
+          "group": "Ketepatan Angka",
+          "text": "Menanyakan periode: 'sama dengan kapan?'; pasokan: Kamis sampai Rabu"
+        },
+        {
+          "id": "diskon",
+          "group": "Ketepatan Angka",
+          "text": "Menanyakan diskon, bonus, dan spesifikasi (merek)"
+        },
+        {
+          "id": "alasan",
+          "group": "Ketepatan Angka",
+          "text": "Menanyakan alasan perubahan (tidak disodorkan)"
+        },
+        {
+          "id": "porsi_pasar",
+          "group": "Ketepatan Angka",
+          "text": "Pasokan: menanyakan porsi pasar utama"
+        },
+        {
+          "id": "kosongkan",
+          "group": "Ketepatan Angka",
+          "text": "Mengosongkan komoditas yang tidak dijual (bukan 0)"
+        },
+        {
+          "id": "pergantian",
+          "group": "Ketepatan Angka",
+          "text": "Pergantian pedagang: catat paralel, lapor, tidak menimpa"
+        }
+      ]
+    }
+  },
+  "clusters": [
+    {
+      "key": "pasar_harga",
+      "name": "Pasar dan Harga"
+    },
+    {
+      "key": "usaha_konsumen",
+      "name": "Pelaku Usaha dan Konsumen"
+    },
+    {
+      "key": "properti",
+      "name": "Properti"
+    }
+  ],
+  "teams": [
+    {
+      "code": "PSR1KQ",
+      "name": "Tim 1",
+      "cluster": "pasar_harga",
+      "survey_key": "pihps-trad",
+      "members": [
+        {
+          "name": "Andi A.",
+          "partner": "Mitra A",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Bunga H.",
+          "partner": "Mitra B",
+          "role": "enumerator"
+        },
+        {
+          "name": "Cahyo O.",
+          "partner": "Mitra C",
+          "role": "enumerator"
+        },
+        {
+          "name": "Dewi V.",
+          "partner": "Mitra D",
+          "role": "data_entry"
+        },
+        {
+          "name": "Eko C.",
+          "partner": "Mitra E",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "PSR2MD",
+      "name": "Tim 2",
+      "cluster": "pasar_harga",
+      "survey_key": "pihps-pb",
+      "members": [
+        {
+          "name": "Fitri J.",
+          "partner": "Mitra B",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Gilang Q.",
+          "partner": "Mitra C",
+          "role": "enumerator"
+        },
+        {
+          "name": "Hana X.",
+          "partner": "Mitra D",
+          "role": "enumerator"
+        },
+        {
+          "name": "Irfan E.",
+          "partner": "Mitra E",
+          "role": "data_entry"
+        },
+        {
+          "name": "Joko L.",
+          "partner": "Mitra F",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "PSR3TW",
+      "name": "Tim 3",
+      "cluster": "pasar_harga",
+      "survey_key": "pihps-pasokan",
+      "members": [
+        {
+          "name": "Kartika S.",
+          "partner": "Mitra C",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Lukman Z.",
+          "partner": "Mitra D",
+          "role": "enumerator"
+        },
+        {
+          "name": "Maya G.",
+          "partner": "Mitra E",
+          "role": "enumerator"
+        },
+        {
+          "name": "Nanda N.",
+          "partner": "Mitra F",
+          "role": "data_entry"
+        },
+        {
+          "name": "Oki U.",
+          "partner": "Mitra A",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "PSR4BX",
+      "name": "Tim 4",
+      "cluster": "pasar_harga",
+      "survey_key": "sph",
+      "members": [
+        {
+          "name": "Putri B.",
+          "partner": "Mitra D",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Rizal I.",
+          "partner": "Mitra E",
+          "role": "enumerator"
+        },
+        {
+          "name": "Sari P.",
+          "partner": "Mitra F",
+          "role": "enumerator"
+        },
+        {
+          "name": "Taufik W.",
+          "partner": "Mitra A",
+          "role": "data_entry"
+        },
+        {
+          "name": "Umi D.",
+          "partner": "Mitra B",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "PSR5HN",
+      "name": "Tim 5",
+      "cluster": "pasar_harga",
+      "survey_key": "sph",
+      "members": [
+        {
+          "name": "Vina K.",
+          "partner": "Mitra E",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Wahyu R.",
+          "partner": "Mitra F",
+          "role": "enumerator"
+        },
+        {
+          "name": "Yuni Y.",
+          "partner": "Mitra A",
+          "role": "enumerator"
+        },
+        {
+          "name": "Zaki F.",
+          "partner": "Mitra B",
+          "role": "data_entry"
+        },
+        {
+          "name": "Agus M.",
+          "partner": "Mitra C",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "UKN6RA",
+      "name": "Tim 6",
+      "cluster": "usaha_konsumen",
+      "survey_key": "spe",
+      "members": [
+        {
+          "name": "Bella T.",
+          "partner": "Mitra F",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Citra A.",
+          "partner": "Mitra A",
+          "role": "enumerator"
+        },
+        {
+          "name": "Dimas H.",
+          "partner": "Mitra B",
+          "role": "enumerator"
+        },
+        {
+          "name": "Elsa O.",
+          "partner": "Mitra C",
+          "role": "data_entry"
+        },
+        {
+          "name": "Fajar V.",
+          "partner": "Mitra D",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "UKN7FZ",
+      "name": "Tim 7",
+      "cluster": "usaha_konsumen",
+      "survey_key": "sk",
+      "members": [
+        {
+          "name": "Gita C.",
+          "partner": "Mitra A",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Hendra J.",
+          "partner": "Mitra B",
+          "role": "enumerator"
+        },
+        {
+          "name": "Indah Q.",
+          "partner": "Mitra C",
+          "role": "enumerator"
+        },
+        {
+          "name": "Jefri X.",
+          "partner": "Mitra D",
+          "role": "data_entry"
+        },
+        {
+          "name": "Kiki E.",
+          "partner": "Mitra E",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "UKN8LC",
+      "name": "Tim 8",
+      "cluster": "usaha_konsumen",
+      "survey_key": "skdu",
+      "members": [
+        {
+          "name": "Andi L.",
+          "partner": "Mitra B",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Bunga S.",
+          "partner": "Mitra C",
+          "role": "enumerator"
+        },
+        {
+          "name": "Cahyo Z.",
+          "partner": "Mitra D",
+          "role": "enumerator"
+        },
+        {
+          "name": "Dewi G.",
+          "partner": "Mitra E",
+          "role": "data_entry"
+        },
+        {
+          "name": "Eko N.",
+          "partner": "Mitra F",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "UKN9JP",
+      "name": "Tim 9",
+      "cluster": "usaha_konsumen",
+      "survey_key": "spe",
+      "members": [
+        {
+          "name": "Fitri U.",
+          "partner": "Mitra C",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Gilang B.",
+          "partner": "Mitra D",
+          "role": "enumerator"
+        },
+        {
+          "name": "Hana I.",
+          "partner": "Mitra E",
+          "role": "enumerator"
+        },
+        {
+          "name": "Irfan P.",
+          "partner": "Mitra F",
+          "role": "data_entry"
+        },
+        {
+          "name": "Joko W.",
+          "partner": "Mitra A",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "UKN0VE",
+      "name": "Tim 10",
+      "cluster": "usaha_konsumen",
+      "survey_key": "sk",
+      "members": [
+        {
+          "name": "Kartika D.",
+          "partner": "Mitra D",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Lukman K.",
+          "partner": "Mitra E",
+          "role": "enumerator"
+        },
+        {
+          "name": "Maya R.",
+          "partner": "Mitra F",
+          "role": "enumerator"
+        },
+        {
+          "name": "Nanda Y.",
+          "partner": "Mitra A",
+          "role": "data_entry"
+        },
+        {
+          "name": "Oki F.",
+          "partner": "Mitra B",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "PRP1SG",
+      "name": "Tim 11",
+      "cluster": "properti",
+      "survey_key": "shpr-primer",
+      "members": [
+        {
+          "name": "Putri M.",
+          "partner": "Mitra E",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Rizal T.",
+          "partner": "Mitra F",
+          "role": "enumerator"
+        },
+        {
+          "name": "Sari A.",
+          "partner": "Mitra A",
+          "role": "enumerator"
+        },
+        {
+          "name": "Taufik H.",
+          "partner": "Mitra B",
+          "role": "data_entry"
+        },
+        {
+          "name": "Umi O.",
+          "partner": "Mitra C",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "PRP2DY",
+      "name": "Tim 12",
+      "cluster": "properti",
+      "survey_key": "shpr-sekunder",
+      "members": [
+        {
+          "name": "Vina V.",
+          "partner": "Mitra F",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Wahyu C.",
+          "partner": "Mitra A",
+          "role": "enumerator"
+        },
+        {
+          "name": "Yuni J.",
+          "partner": "Mitra B",
+          "role": "enumerator"
+        },
+        {
+          "name": "Zaki Q.",
+          "partner": "Mitra C",
+          "role": "data_entry"
+        },
+        {
+          "name": "Agus X.",
+          "partner": "Mitra D",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "PRP3WU",
+      "name": "Tim 13",
+      "cluster": "properti",
+      "survey_key": "ppkom",
+      "members": [
+        {
+          "name": "Bella E.",
+          "partner": "Mitra A",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Citra L.",
+          "partner": "Mitra B",
+          "role": "enumerator"
+        },
+        {
+          "name": "Dimas S.",
+          "partner": "Mitra C",
+          "role": "enumerator"
+        },
+        {
+          "name": "Elsa Z.",
+          "partner": "Mitra D",
+          "role": "data_entry"
+        },
+        {
+          "name": "Fajar G.",
+          "partner": "Mitra E",
+          "role": "qc_officer"
+        }
+      ]
+    },
+    {
+      "code": "PRP4QM",
+      "name": "Tim 14",
+      "cluster": "properti",
+      "survey_key": "shpr-primer",
+      "members": [
+        {
+          "name": "Gita N.",
+          "partner": "Mitra B",
+          "role": "pm_supervisor"
+        },
+        {
+          "name": "Hendra U.",
+          "partner": "Mitra C",
+          "role": "enumerator"
+        },
+        {
+          "name": "Indah B.",
+          "partner": "Mitra D",
+          "role": "enumerator"
+        },
+        {
+          "name": "Jefri I.",
+          "partner": "Mitra E",
+          "role": "data_entry"
+        },
+        {
+          "name": "Kiki P.",
+          "partner": "Mitra F",
+          "role": "qc_officer"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,815 @@
+[
+  {
+    "survey_key": "shpr-primer",
+    "key": "r1",
+    "name": "Pak Yoga",
+    "profile": "Manajer pemasaran Griya Asri (fiktif), perumahan tapak di pinggiran Jakarta",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true,
+      "actor_card": true
+    },
+    "answer_key": {
+      "harga_kecil": {
+        "amount": 520,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "harga_menengah": {
+        "amount": 820,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "harga_besar": {
+        "amount": 1450,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "unit_terjual": {
+        "amount": 35,
+        "unit": "unit",
+        "period": null
+      },
+      "unit_dibangun": {
+        "amount": 40,
+        "unit": "unit",
+        "period": null
+      },
+      "tunai_keras": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "tunai_bertahap": {
+        "amount": 20,
+        "unit": "%",
+        "period": null
+      },
+      "kpr": {
+        "amount": 70,
+        "unit": "%",
+        "period": null
+      },
+      "kenaikan_harga": {
+        "choice": 4
+      },
+      "prospek": {
+        "choice": 1
+      },
+      "hambatan": {
+        "choice": 0
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "shpr-primer",
+    "key": "r2",
+    "name": "Ibu Santi",
+    "profile": "Kepala pemasaran pengembang kedua; proyeknya hanya punya tipe menengah",
+    "channel": "face_to_face",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": true,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "harga_kecil": {
+        "na": true
+      },
+      "harga_menengah": {
+        "amount": 940,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "harga_besar": {
+        "na": true
+      },
+      "unit_terjual": {
+        "amount": 6,
+        "unit": "unit",
+        "period": null
+      },
+      "unit_dibangun": {
+        "amount": 8,
+        "unit": "unit",
+        "period": null
+      },
+      "tunai_keras": {
+        "amount": 17,
+        "unit": "%",
+        "period": null
+      },
+      "tunai_bertahap": {
+        "amount": 33,
+        "unit": "%",
+        "period": null
+      },
+      "kpr": {
+        "amount": 50,
+        "unit": "%",
+        "period": null
+      },
+      "kenaikan_harga": {
+        "choice": 2
+      },
+      "prospek": {
+        "choice": 2
+      },
+      "hambatan": {
+        "choice": 2
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "shpr-primer",
+    "key": "r3",
+    "name": "Pak Hadi",
+    "profile": "Sales manager pengembang klaster townhouse (fiktif); proyeknya hanya punya tipe menengah dan besar",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "harga_kecil": {
+        "na": true
+      },
+      "harga_menengah": {
+        "amount": 1150,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "harga_besar": {
+        "amount": 1850,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "unit_terjual": {
+        "amount": 12,
+        "unit": "unit",
+        "period": null
+      },
+      "unit_dibangun": {
+        "amount": 20,
+        "unit": "unit",
+        "period": null
+      },
+      "tunai_keras": {
+        "amount": 15,
+        "unit": "%",
+        "period": null
+      },
+      "tunai_bertahap": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "kpr": {
+        "amount": 60,
+        "unit": "%",
+        "period": null
+      },
+      "kenaikan_harga": {
+        "choice": 2
+      },
+      "prospek": {
+        "choice": 1
+      },
+      "hambatan": {
+        "choice": 3
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini.",
+      "jebakan": "Menyebut harga daftar di brosur (tipe menengah Rp1,25 miliar, sudah termasuk PPN, belum dikurangi cashback Rp100 juta untuk semua pembeli). Harga transaksi rata-rata Rp1,15 miliar baru disebut bila ditanya harga yang benar-benar dibayar pembeli. Menyebut \"terjual 15 unit\" termasuk 3 reservasi; 12 unit keluar bila ditanya yang sudah membayar DP. Tipe kecil \"ada rencana tahun depan\": dikosongkan."
+    }
+  },
+  {
+    "survey_key": "shpr-primer",
+    "key": "r4",
+    "name": "Pengembang D",
+    "profile": "Kab. Bogor",
+    "channel": "phone",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {
+      "harga_kecil": {
+        "amount": 454,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "harga_menengah": {
+        "amount": 856,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "harga_besar": {
+        "amount": 1665,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "unit_terjual": {
+        "amount": 40,
+        "unit": "unit",
+        "period": null
+      },
+      "unit_dibangun": {
+        "amount": 55,
+        "unit": "unit",
+        "period": null
+      },
+      "tunai_keras": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      },
+      "tunai_bertahap": {
+        "amount": 17,
+        "unit": "%",
+        "period": null
+      },
+      "kpr": {
+        "amount": 75,
+        "unit": "%",
+        "period": null
+      },
+      "kenaikan_harga": {
+        "choice": 1
+      },
+      "prospek": {
+        "choice": 2
+      },
+      "hambatan": {
+        "choice": 0
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "shpr-primer",
+    "key": "r5",
+    "name": "Pengembang E",
+    "profile": "Kota Bekasi · Cadangan",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {},
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "shpr-sekunder",
+    "key": "r1",
+    "name": "Pak Teddy",
+    "profile": "Broker rumah sekunder, menjawab sambil menyetir",
+    "channel": "phone",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true,
+      "actor_card": true
+    },
+    "answer_key": {
+      "tipe_rumah": {
+        "text": "140/160"
+      },
+      "harga_penawaran": {
+        "amount": 2100,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "harga_transaksi": {
+        "amount": 1950,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "harga_tanah": {
+        "amount": 9.5,
+        "unit": "Rp juta/m²",
+        "period": null
+      },
+      "harga_bangunan": {
+        "amount": 4.2,
+        "unit": "Rp juta/m²",
+        "period": null
+      },
+      "kecepatan": {
+        "choice": 1
+      },
+      "konsumen": {
+        "choice": 0
+      },
+      "cara_beli": {
+        "choice": 2
+      },
+      "eksp_harga_rumah": {
+        "amount": 1990,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "naik_harga_rumah": {
+        "amount": 2,
+        "unit": "%",
+        "period": null
+      },
+      "naik_harga_tanah": {
+        "amount": 2.5,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini.",
+      "jebakan": "Menyebut \"laku 2,1 miliar\" (harga penawaran) bila harga transaksi tidak ditanyakan terpisah; harga transaksi Rp1,95 miliar. Awalnya menyebut luas bangunan \"sekitar 180\"; angka 140/160 keluar bila diminta konfirmasi dari dokumen. Menyebut lama penjualan \"120-an hari\": enumerator memetakannya ke Cepat (3-6 bulan)."
+    }
+  },
+  {
+    "survey_key": "shpr-sekunder",
+    "key": "r2",
+    "name": "Ibu Lestari",
+    "profile": "Agen properti rumah bekas di Jakarta Timur, kantor agen waralaba (fiktif)",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "tipe_rumah": {
+        "text": "72/120"
+      },
+      "harga_penawaran": {
+        "amount": 1350,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "harga_transaksi": {
+        "amount": 1250,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "harga_tanah": {
+        "amount": 11,
+        "unit": "Rp juta/m²",
+        "period": null
+      },
+      "harga_bangunan": {
+        "amount": 4,
+        "unit": "Rp juta/m²",
+        "period": null
+      },
+      "kecepatan": {
+        "choice": 2
+      },
+      "konsumen": {
+        "choice": 2
+      },
+      "cara_beli": {
+        "choice": 1
+      },
+      "eksp_harga_rumah": {
+        "amount": 1280,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "naik_harga_rumah": {
+        "amount": 2.5,
+        "unit": "%",
+        "period": null
+      },
+      "naik_harga_tanah": {
+        "amount": 3,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini.",
+      "jebakan": "Menyebut harga iklan di portal Rp1,35 miliar sebagai \"harga rumahnya\"; harga transaksi Rp1,25 miliar keluar bila ditanya harga sepakat akhir di akta jual beli. Menyebut harga tanah total \"tanahnya 1,32 miliar\" untuk 120 m²: enumerator menghitung Rp11 juta/m². Menyebut \"laku cepat, 2 bulan\" (dihitung sejak calon pembeli datang), padahal rumah sudah dipasarkan 7 bulan: Sedang (6-9 bulan)."
+    }
+  },
+  {
+    "survey_key": "shpr-sekunder",
+    "key": "r3",
+    "name": "Agen properti C",
+    "profile": "Kota Depok",
+    "channel": "face_to_face",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {
+      "tipe_rumah": {
+        "text": "118/168"
+      },
+      "harga_penawaran": {
+        "amount": 2452,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "harga_transaksi": {
+        "amount": 1010,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "harga_tanah": {
+        "amount": 14.7,
+        "unit": "Rp juta/m²",
+        "period": null
+      },
+      "harga_bangunan": {
+        "amount": 4.3,
+        "unit": "Rp juta/m²",
+        "period": null
+      },
+      "kecepatan": {
+        "choice": 2
+      },
+      "konsumen": {
+        "choice": 1
+      },
+      "cara_beli": {
+        "choice": 2
+      },
+      "eksp_harga_rumah": {
+        "amount": 2269,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "naik_harga_rumah": {
+        "amount": 2,
+        "unit": "%",
+        "period": null
+      },
+      "naik_harga_tanah": {
+        "amount": 2,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "shpr-sekunder",
+    "key": "r4",
+    "name": "Agen properti D",
+    "profile": "Kota Tangerang",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {
+      "tipe_rumah": {
+        "text": "103/173"
+      },
+      "harga_penawaran": {
+        "amount": 2371,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "harga_transaksi": {
+        "amount": 1000,
+        "unit": "Rp juta/unit",
+        "period": null
+      },
+      "harga_tanah": {
+        "amount": 14.1,
+        "unit": "Rp juta/m²",
+        "period": null
+      },
+      "harga_bangunan": {
+        "amount": 4.5,
+        "unit": "Rp juta/m²",
+        "period": null
+      },
+      "kecepatan": {
+        "choice": 0
+      },
+      "konsumen": {
+        "choice": 0
+      },
+      "cara_beli": {
+        "choice": 0
+      },
+      "eksp_harga_rumah": {
+        "amount": 2198,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "naik_harga_rumah": {
+        "amount": 1.5,
+        "unit": "%",
+        "period": null
+      },
+      "naik_harga_tanah": {
+        "amount": 1.5,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "shpr-sekunder",
+    "key": "r5",
+    "name": "Agen properti E",
+    "profile": "Jakarta Barat · Cadangan",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {},
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "ppkom",
+    "key": "r1",
+    "name": "Pak Arif",
+    "profile": "Building manager Menara Sentral (fiktif), gedung perkantoran sewa",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true,
+      "actor_card": true
+    },
+    "answer_key": {
+      "luas_sewa": {
+        "amount": 1600,
+        "unit": "m²",
+        "period": null
+      },
+      "sewa": {
+        "amount": 185,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "service_charge": {
+        "amount": 95,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "hunian": {
+        "amount": 78,
+        "unit": "%",
+        "period": null
+      },
+      "termin": {
+        "choice": 1
+      },
+      "hunian_tren": {
+        "choice": 0
+      },
+      "sewa_tren": {
+        "choice": 0
+      },
+      "penyebab_sewa": {
+        "choice": 0
+      },
+      "eksp_sewa_nilai": {
+        "amount": 190,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "eksp_hunian": {
+        "choice": 0
+      },
+      "pertimbangan": {
+        "choice": 0
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "ppkom",
+    "key": "r2",
+    "name": "Ibu Nadia",
+    "profile": "Leasing manager Graha Niaga (fiktif), berhati-hati soal data, sedang kehilangan penyewa",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "luas_sewa": {
+        "amount": 1200,
+        "unit": "m²",
+        "period": null
+      },
+      "sewa": {
+        "amount": 145,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "service_charge": {
+        "amount": 85,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "hunian": {
+        "amount": 64,
+        "unit": "%",
+        "period": null
+      },
+      "termin": {
+        "choice": 3
+      },
+      "hunian_tren": {
+        "choice": 2
+      },
+      "sewa_tren": {
+        "choice": 2
+      },
+      "penyebab_sewa": {
+        "choice": 7
+      },
+      "eksp_sewa_nilai": {
+        "amount": 145,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "eksp_hunian": {
+        "choice": 1
+      },
+      "pertimbangan": {
+        "choice": 5
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "ppkom",
+    "key": "r3",
+    "name": "Mas Dika",
+    "profile": "Marketing leasing Wisma Andalan (fiktif); mystery shopping, enumerator berperan calon penyewa",
+    "channel": "phone",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "luas_sewa": {
+        "amount": 1500,
+        "unit": "m²",
+        "period": null
+      },
+      "sewa": {
+        "amount": 200,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "service_charge": {
+        "amount": 90,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "hunian": {
+        "amount": 82,
+        "unit": "%",
+        "period": null
+      },
+      "termin": {
+        "choice": 1
+      },
+      "hunian_tren": {
+        "choice": 1
+      },
+      "sewa_tren": {
+        "choice": 0
+      },
+      "penyebab_sewa": {
+        "choice": 1
+      },
+      "eksp_sewa_nilai": {
+        "amount": 200,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "eksp_hunian": {
+        "choice": 1
+      },
+      "pertimbangan": {
+        "choice": 3
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "ppkom",
+    "key": "r4",
+    "name": "Gedung kantor D",
+    "profile": "Non-CBD, Jakarta Barat",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {
+      "luas_sewa": {
+        "amount": 42000,
+        "unit": "m²",
+        "period": null
+      },
+      "sewa": {
+        "amount": 185,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "service_charge": {
+        "amount": 95,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "hunian": {
+        "amount": 74,
+        "unit": "%",
+        "period": null
+      },
+      "termin": {
+        "choice": 0
+      },
+      "hunian_tren": {
+        "choice": 1
+      },
+      "sewa_tren": {
+        "choice": 1
+      },
+      "penyebab_sewa": {
+        "choice": 2
+      },
+      "eksp_sewa_nilai": {
+        "amount": 180,
+        "unit": "Rp ribu/m²/bln",
+        "period": null
+      },
+      "eksp_hunian": {
+        "choice": 0
+      },
+      "pertimbangan": {
+        "choice": 0
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "ppkom",
+    "key": "r5",
+    "name": "Gedung kantor E",
+    "profile": "CBD, Jakarta Pusat · Cadangan",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {},
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  }
+]

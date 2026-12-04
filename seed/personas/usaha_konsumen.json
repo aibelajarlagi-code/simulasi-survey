@@ -1,0 +1,936 @@
+[
+  {
+    "survey_key": "spe",
+    "key": "r1",
+    "name": "Ibu Linda",
+    "profile": "Store manager dua cabang toko elektronik dan gawai; cabang ketiga dibuka November",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true,
+      "actor_card": true
+    },
+    "answer_key": {
+      "omzet_jan": {
+        "amount": 5270,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "omzet_feb": {
+        "amount": 5000,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "alasan_omzet": {
+        "choice": 12
+      },
+      "eksp_jual_3": {
+        "choice": 1
+      },
+      "eksp_jual_3_tetap": {
+        "choice": 0
+      },
+      "eksp_jual_3_pct": {
+        "amount": 4,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_jual_3_naik": {
+        "choice": 1
+      },
+      "eksp_jual_6": {
+        "choice": 0
+      },
+      "eksp_jual_6_pct": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_jual_6_naik": {
+        "choice": 2
+      },
+      "eksp_harga_3": {
+        "choice": 0
+      },
+      "eksp_harga_3_pct": {
+        "amount": 1,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_harga_3_naik": {
+        "choice": 1
+      },
+      "eksp_harga_6": {
+        "choice": 1
+      },
+      "eksp_harga_6_tetap": {
+        "choice": 0
+      },
+      "eksp_harga_6_pct": {
+        "amount": 2,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_harga_6_naik": {
+        "choice": 7
+      },
+      "eksp_harga_12": {
+        "choice": 0
+      },
+      "eksp_harga_12_pct": {
+        "amount": 2.5,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_harga_12_naik": {
+        "choice": 6
+      },
+      "inflasi_2025": {
+        "amount": 2.7,
+        "unit": "%",
+        "period": null
+      },
+      "inflasi_2026": {
+        "amount": 2.5,
+        "unit": "%",
+        "period": null
+      },
+      "inflasi_2027": {
+        "amount": 2.8,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk bulan ini."
+    }
+  },
+  {
+    "survey_key": "spe",
+    "key": "r2",
+    "name": "Pak Hendra",
+    "profile": "Manajer supermarket, sibuk dan awalnya enggan menyebut omzet",
+    "channel": "face_to_face",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "omzet_jan": {
+        "amount": 8400,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "omzet_feb": {
+        "amount": 9100,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "alasan_omzet": {
+        "choice": 6
+      },
+      "eksp_jual_3": {
+        "choice": 0
+      },
+      "eksp_jual_3_pct": {
+        "amount": 6,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_jual_3_naik": {
+        "choice": 3
+      },
+      "eksp_jual_6": {
+        "choice": 1
+      },
+      "eksp_jual_6_tetap": {
+        "choice": 1
+      },
+      "eksp_harga_3": {
+        "choice": 0
+      },
+      "eksp_harga_3_pct": {
+        "amount": 1.5,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_harga_3_naik": {
+        "choice": 7
+      },
+      "eksp_harga_6": {
+        "choice": 1
+      },
+      "eksp_harga_6_tetap": {
+        "choice": 1
+      },
+      "eksp_harga_12": {
+        "choice": 0
+      },
+      "eksp_harga_12_pct": {
+        "amount": 3,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_harga_12_naik": {
+        "choice": 1
+      },
+      "inflasi_2025": {
+        "amount": 2.6,
+        "unit": "%",
+        "period": null
+      },
+      "inflasi_2026": {
+        "amount": 2.8,
+        "unit": "%",
+        "period": null
+      },
+      "inflasi_2027": {
+        "amount": 3,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk bulan ini."
+    }
+  },
+  {
+    "survey_key": "spe",
+    "key": "r3",
+    "name": "Mbak Dewi",
+    "profile": "Staf keuangan toko bahan bangunan, hanya bisa ditelepon, waktu sangat terbatas",
+    "channel": "phone",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "omzet_jan": {
+        "amount": 1490,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "omzet_feb": {
+        "amount": 1380,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "alasan_omzet": {
+        "choice": 13
+      },
+      "eksp_jual_3": {
+        "choice": 2
+      },
+      "eksp_jual_3_pct": {
+        "amount": 5,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_jual_3_turun": {
+        "choice": 4
+      },
+      "eksp_jual_6": {
+        "choice": 0
+      },
+      "eksp_jual_6_pct": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_jual_6_naik": {
+        "choice": 7
+      },
+      "eksp_harga_3": {
+        "choice": 1
+      },
+      "eksp_harga_3_tetap": {
+        "choice": 0
+      },
+      "eksp_harga_3_pct": {
+        "amount": 1,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_harga_3_naik": {
+        "choice": 4
+      },
+      "eksp_harga_6": {
+        "choice": 0
+      },
+      "eksp_harga_6_pct": {
+        "amount": 2.5,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_harga_6_naik": {
+        "choice": 2
+      },
+      "eksp_harga_12": {
+        "choice": 0
+      },
+      "eksp_harga_12_pct": {
+        "amount": 3,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_harga_12_naik": {
+        "choice": 6
+      },
+      "inflasi_2025": {
+        "amount": 2.5,
+        "unit": "%",
+        "period": null
+      },
+      "inflasi_2026": {
+        "amount": 3,
+        "unit": "%",
+        "period": null
+      },
+      "inflasi_2027": {
+        "amount": 3,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk bulan ini."
+    }
+  },
+  {
+    "survey_key": "spe",
+    "key": "r4",
+    "name": "Bu Rosa",
+    "profile": "Pemilik toko pakaian dan seragam dua lantai; penjualan Oktober turun setelah musim seragam sekolah lewat",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "omzet_jan": {
+        "amount": 680,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "omzet_feb": {
+        "amount": 760,
+        "unit": "Rp juta",
+        "period": null
+      },
+      "alasan_omzet": {
+        "choice": 10
+      },
+      "eksp_jual_3": {
+        "choice": 0
+      },
+      "eksp_jual_3_pct": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_jual_3_naik": {
+        "choice": 3
+      },
+      "eksp_jual_6": {
+        "choice": 0
+      },
+      "eksp_jual_6_pct": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_jual_6_naik": {
+        "choice": 2
+      },
+      "eksp_harga_3": {
+        "choice": 1
+      },
+      "eksp_harga_3_tetap": {
+        "choice": 1
+      },
+      "eksp_harga_6": {
+        "choice": 0
+      },
+      "eksp_harga_6_pct": {
+        "amount": 1.5,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_harga_6_naik": {
+        "choice": 7
+      },
+      "eksp_harga_12": {
+        "choice": 0
+      },
+      "eksp_harga_12_pct": {
+        "amount": 2,
+        "unit": "%",
+        "period": null
+      },
+      "eksp_harga_12_naik": {
+        "choice": 1
+      },
+      "inflasi_2025": {
+        "amount": 2.6,
+        "unit": "%",
+        "period": null
+      },
+      "inflasi_2026": {
+        "amount": 2.7,
+        "unit": "%",
+        "period": null
+      },
+      "inflasi_2027": {
+        "amount": 2.9,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk bulan ini.",
+      "jebakan": "Menyebut omzet harian (\"sehari sekitar 22 juta\"). Omzet Oktober Rp680 juta baru disebut bila ditanya total satu bulan. Alasan turun hanya disebut bila ditanya."
+    }
+  },
+  {
+    "survey_key": "spe",
+    "key": "r5",
+    "name": "Pengecer E",
+    "profile": "Kota A · Cadangan",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {},
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk bulan ini."
+    }
+  },
+  {
+    "survey_key": "sk",
+    "key": "r1",
+    "name": "Bu Wati",
+    "profile": "Ibu rumah tangga, pengeluaran sekitar Rp2,5 juta/bulan; suami pengemudi ojek daring",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": false,
+      "trainee": true,
+      "actor_card": true
+    },
+    "answer_key": {
+      "kegiatan_usaha": {
+        "choice": 1
+      },
+      "penghasilan": {
+        "choice": 3
+      },
+      "eksp_penghasilan": {
+        "choice": 2
+      },
+      "lapker": {
+        "choice": 2
+      },
+      "eksp_lapker": {
+        "choice": 1
+      },
+      "durable": {
+        "choice": 2
+      },
+      "wisata": {
+        "choice": 3
+      },
+      "eksp_wisata": {
+        "choice": 2
+      },
+      "prop_konsumsi": {
+        "amount": 80,
+        "unit": "%",
+        "period": null
+      },
+      "prop_cicilan": {
+        "amount": 15,
+        "unit": "%",
+        "period": null
+      },
+      "prop_tabungan": {
+        "amount": 5,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk saat ini."
+    }
+  },
+  {
+    "survey_key": "sk",
+    "key": "r2",
+    "name": "Pak Rudi",
+    "profile": "Karyawan swasta, pengeluaran sekitar Rp6 juta/bulan; menjawab cepat dan suka menyebut angka",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "kegiatan_usaha": {
+        "choice": 2
+      },
+      "penghasilan": {
+        "choice": 2
+      },
+      "eksp_penghasilan": {
+        "choice": 1
+      },
+      "lapker": {
+        "choice": 3
+      },
+      "eksp_lapker": {
+        "choice": 2
+      },
+      "durable": {
+        "choice": 3
+      },
+      "wisata": {
+        "choice": 1
+      },
+      "eksp_wisata": {
+        "choice": 3
+      },
+      "prop_konsumsi": {
+        "amount": 60,
+        "unit": "%",
+        "period": null
+      },
+      "prop_cicilan": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "prop_tabungan": {
+        "amount": 15,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk saat ini."
+    }
+  },
+  {
+    "survey_key": "sk",
+    "key": "r3",
+    "name": "Ibu Maya",
+    "profile": "Pengusaha katering, pengeluaran sekitar Rp12 juta/bulan; sibuk dan curiga terhadap penggunaan data",
+    "channel": "face_to_face",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "kegiatan_usaha": {
+        "choice": 2
+      },
+      "penghasilan": {
+        "choice": 1
+      },
+      "eksp_penghasilan": {
+        "choice": 1
+      },
+      "lapker": {
+        "choice": 2
+      },
+      "eksp_lapker": {
+        "choice": 2
+      },
+      "durable": {
+        "choice": 1
+      },
+      "wisata": {
+        "choice": 2
+      },
+      "eksp_wisata": {
+        "choice": 1
+      },
+      "prop_konsumsi": {
+        "amount": 55,
+        "unit": "%",
+        "period": null
+      },
+      "prop_cicilan": {
+        "amount": 20,
+        "unit": "%",
+        "period": null
+      },
+      "prop_tabungan": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk saat ini."
+    }
+  },
+  {
+    "survey_key": "sk",
+    "key": "r4",
+    "name": "Mas Fikri",
+    "profile": "Pekerja lepas desain grafis, pengeluaran sekitar Rp4 juta/bulan; penghasilan tidak tetap",
+    "channel": "face_to_face",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "kegiatan_usaha": {
+        "choice": 3
+      },
+      "penghasilan": {
+        "choice": 3
+      },
+      "eksp_penghasilan": {
+        "choice": 1
+      },
+      "lapker": {
+        "choice": 3
+      },
+      "eksp_lapker": {
+        "choice": 2
+      },
+      "durable": {
+        "choice": 2
+      },
+      "wisata": {
+        "choice": 3
+      },
+      "eksp_wisata": {
+        "choice": 1
+      },
+      "prop_konsumsi": {
+        "amount": 70,
+        "unit": "%",
+        "period": null
+      },
+      "prop_cicilan": {
+        "amount": 25,
+        "unit": "%",
+        "period": null
+      },
+      "prop_tabungan": {
+        "amount": 5,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk saat ini.",
+      "jebakan": "Menjawab \"biasa aja\" untuk kegiatan usaha di kota; baru memilih \"sedikit memburuk\" bila semua pilihan dibacakan. Menyebut porsi dalam rupiah (\"makan dan kos sekitar Rp2,8 juta, cicilan laptop sejuta, sisanya ditabung\"), enumerator mengubahnya ke persen: 70/25/5. Penghasilan 6 bulan ke depan dijawab \"tergantung klien\" sampai ditanya perkiraannya."
+    }
+  },
+  {
+    "survey_key": "sk",
+    "key": "r5",
+    "name": "Rumah tangga E",
+    "profile": "Kota A · Cadangan",
+    "channel": "face_to_face",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {},
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk saat ini."
+    }
+  },
+  {
+    "survey_key": "skdu",
+    "key": "r1",
+    "name": "Bu Fitri",
+    "profile": "Manajer keuangan PT Sentosa Makmur Distribusi (fiktif); wawancara telepon, sibuk dan menjawab cepat",
+    "channel": "phone",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": false,
+      "trainee": true,
+      "actor_card": true
+    },
+    "answer_key": {
+      "real_usaha": {
+        "choice": 0
+      },
+      "nilai_jual": {
+        "choice": 0
+      },
+      "eksp_nilai_jual": {
+        "choice": 0
+      },
+      "real_harga": {
+        "choice": 1
+      },
+      "inflasi_2026": {
+        "amount": 2.5,
+        "unit": "%",
+        "period": null
+      },
+      "upah_tren": {
+        "choice": 0
+      },
+      "upah_bawah": {
+        "amount": 5.2,
+        "unit": "Rp juta/bulan",
+        "period": null
+      },
+      "upah_mandor": {
+        "amount": 7.5,
+        "unit": "Rp juta/bulan",
+        "period": null
+      },
+      "rencana_naik": {
+        "choice": 1
+      },
+      "rencana_naik_pct": {
+        "amount": 5,
+        "unit": "%",
+        "period": null
+      },
+      "margin": {
+        "amount": 12,
+        "unit": "%",
+        "period": null
+      },
+      "margin_min": {
+        "amount": 8,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini.",
+      "jebakan": "Awalnya menyebut kegiatan usaha \"turun\"; jadi \"naik\" bila enumerator menyadari penjualan naik. Menyebut inflasi \"dua lima\" (2,5%, bukan 25%). Menyebut upah \"lima juta dua ratus ribu\" (ditulis 5,2 juta). Awalnya tertukar: margin saat ini 8% dan minimum 12%; benar setelah enumerator menjelaskan arti margin minimum."
+    }
+  },
+  {
+    "survey_key": "skdu",
+    "key": "r2",
+    "name": "Pak Bambang",
+    "profile": "Direktur operasional PT Graha Retail Nusantara (fiktif); sering mengisi asal",
+    "channel": "face_to_face",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": false,
+      "trainee": false,
+      "actor_card": true
+    },
+    "answer_key": {
+      "real_usaha": {
+        "choice": 0
+      },
+      "nilai_jual": {
+        "choice": 0
+      },
+      "eksp_nilai_jual": {
+        "choice": 2
+      },
+      "real_harga": {
+        "choice": 0
+      },
+      "inflasi_2026": {
+        "amount": 2.8,
+        "unit": "%",
+        "period": null
+      },
+      "upah_tren": {
+        "choice": 0
+      },
+      "upah_bawah": {
+        "amount": 4.8,
+        "unit": "Rp juta/bulan",
+        "period": null
+      },
+      "upah_mandor": {
+        "amount": 6.5,
+        "unit": "Rp juta/bulan",
+        "period": null
+      },
+      "rencana_naik": {
+        "choice": 0
+      },
+      "margin": {
+        "amount": 10,
+        "unit": "%",
+        "period": null
+      },
+      "margin_min": {
+        "amount": 6,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "skdu",
+    "key": "r3",
+    "name": "Perusahaan C",
+    "profile": "Kota B · Konstruksi",
+    "channel": "phone",
+    "difficulty": 3,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {
+      "real_usaha": {
+        "choice": 0
+      },
+      "nilai_jual": {
+        "choice": 2
+      },
+      "eksp_nilai_jual": {
+        "choice": 1
+      },
+      "real_harga": {
+        "choice": 1
+      },
+      "inflasi_2026": {
+        "amount": 2.7,
+        "unit": "%",
+        "period": null
+      },
+      "upah_tren": {
+        "choice": 1
+      },
+      "upah_bawah": {
+        "amount": 6.6,
+        "unit": "Rp juta/bulan",
+        "period": null
+      },
+      "upah_mandor": {
+        "amount": 7.85,
+        "unit": "Rp juta/bulan",
+        "period": null
+      },
+      "rencana_naik": {
+        "choice": 1
+      },
+      "rencana_naik_pct": {
+        "amount": 6,
+        "unit": "%",
+        "period": null
+      },
+      "margin": {
+        "amount": 11,
+        "unit": "%",
+        "period": null
+      },
+      "margin_min": {
+        "amount": 6.5,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "skdu",
+    "key": "r4",
+    "name": "Perusahaan D",
+    "profile": "Kota B · Jasa",
+    "channel": "online_self_fill",
+    "difficulty": 2,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {
+      "real_usaha": {
+        "choice": 1
+      },
+      "nilai_jual": {
+        "choice": 2
+      },
+      "eksp_nilai_jual": {
+        "choice": 0
+      },
+      "real_harga": {
+        "choice": 1
+      },
+      "inflasi_2026": {
+        "amount": 3.2,
+        "unit": "%",
+        "period": null
+      },
+      "upah_tren": {
+        "choice": 1
+      },
+      "upah_bawah": {
+        "amount": 5.85,
+        "unit": "Rp juta/bulan",
+        "period": null
+      },
+      "upah_mandor": {
+        "amount": 8.55,
+        "unit": "Rp juta/bulan",
+        "period": null
+      },
+      "rencana_naik": {
+        "choice": 1
+      },
+      "rencana_naik_pct": {
+        "amount": 5,
+        "unit": "%",
+        "period": null
+      },
+      "margin": {
+        "amount": 18.5,
+        "unit": "%",
+        "period": null
+      },
+      "margin_min": {
+        "amount": 7,
+        "unit": "%",
+        "period": null
+      }
+    },
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  },
+  {
+    "survey_key": "skdu",
+    "key": "r5",
+    "name": "Perusahaan E",
+    "profile": "Kota A · Cadangan, industri",
+    "channel": "online_self_fill",
+    "difficulty": 1,
+    "behavior": {
+      "reserve": true,
+      "trainee": false
+    },
+    "answer_key": {},
+    "clarifications": {
+      "default": "Responden mengonfirmasi angka yang dikirim sudah benar dan berlaku untuk triwulan ini."
+    }
+  }
+]

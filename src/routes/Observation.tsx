@@ -1,0 +1,330 @@
+// Form observasi wawancara untuk observer dan fasilitator (SPEC 5.8). Keputusan 5 Nov: indikator lembar observer
+// per bagian, dijawab Ya / Tidak / Tidak berlaku dengan catatan per indikator, ditambah hitungan dan catatan umum.
+// 6 Nov: tersimpan otomatis, dengan cadangan di perangkat selama koneksi putus.
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Button, Card, ErrorText } from '../components/ui';
+import { id } from '../i18n/id';
+import { api, ApiError, getViewTeam } from '../lib/api';
+import { useMe } from '../lib/session';
+
+type Mark = 'ya' | 'tidak' | 'na';
+const MARKS: Mark[] = ['ya', 'tidak', 'na'];
+
+interface ObservationData {
+  scores: Record<string, Mark>;
+  itemNotes: Record<string, string>;
+  leading: number;
+  neutral: number;
+  notes: string;
+}
+
+interface ObservationsResponse {
+  indicators: { id: string; text: string; group?: string }[];
+  interviews: {
+    id: string;
+    status: string;
+    persona: string;
+    enumerator: string;
+    observation: ObservationData | null;
+  }[];
+}
+
+const EMPTY: ObservationData = { scores: {}, itemNotes: {}, leading: 0, neutral: 0, notes: '' };
+
+/** Quiet time after the last edit before saving. */
+const SAVE_DELAY_MS = 1500;
+const RETRY_MS = 15_000;
+
+type SaveState = 'idle' | 'dirty' | 'saving' | 'saved' | 'local';
+
+// Per account: each staff login is its own observer, and a sheet must not be saved under someone else's name.
+const backupKey = (observerId: string, interviewId: string) => `sf.obs.${observerId}.${interviewId}`;
+
+function readBackup(key: string): ObservationData | null {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as ObservationData) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeBackup(key: string, value: ObservationData | null) {
+  try {
+    if (value) localStorage.setItem(key, JSON.stringify(value));
+    else localStorage.removeItem(key);
+  } catch {
+    // Storage full or blocked: the server copy is still saved when online.
+  }
+}
+
+function SaveStatus({ state }: { state: SaveState }) {
+  const text =
+    state === 'saving'
+      ? id.observation.saving
+      : state === 'saved'
+        ? id.observation.saved
+        : state === 'local'
+          ? id.observation.savedLocal
+          : id.observation.autosave;
+  return (
+    <p role="status" className={`text-sm ${state === 'local' ? 'font-medium text-warn-fg' : 'text-muted'}`}>
+      {text}
+    </p>
+  );
+}
+
+export default function Observation() {
+  const team = getViewTeam();
+  const observerId = useMe().data?.me.id;
+  const query = useQuery({
+    queryKey: ['observations', team],
+    queryFn: () => api<ObservationsResponse>(`/observations?code=${encodeURIComponent(team ?? '')}`),
+  });
+  const [selected, setSelected] = useState<string | null>(null);
+
+  if (query.isPending) return <p className="text-muted">{id.status.checking}</p>;
+  if (query.isError) return <ErrorText>{query.error.message}</ErrorText>;
+  const { indicators, interviews } = query.data;
+  const current = interviews.find((i) => i.id === selected) ?? interviews[0];
+
+  return (
+    <div className="flex max-w-3xl flex-col gap-4">
+      <div>
+        <h1 className="text-2xl font-semibold lg:text-[28px]">{id.observation.title}</h1>
+        <p className="mt-1 text-sm text-muted">{id.observation.lead}</p>
+      </div>
+      {!current ? (
+        <Card>
+          <p className="text-sm text-muted">{id.observation.none}</p>
+        </Card>
+      ) : (
+        <>
+          <Card>
+            <label htmlFor="obs-interview" className="text-sm font-medium text-muted">
+              {id.observation.pick}
+            </label>
+            <select
+              id="obs-interview"
+              className="h-11 rounded-lg border border-[#b9c4da] px-3"
+              value={current.id}
+              onChange={(e) => setSelected(e.target.value)}
+            >
+              {interviews.map((i) => (
+                <option key={i.id} value={i.id}>
+                  {i.persona} · {i.enumerator} · {id.interviews.status[i.status]}
+                </option>
+              ))}
+            </select>
+          </Card>
+          {observerId && (
+            // A new form per interview: leaving one saves it, and edits can never land on another interview.
+            <ObservationForm
+              key={current.id}
+              team={team}
+              observerId={observerId}
+              interviewId={current.id}
+              saved={current.observation}
+              indicators={indicators}
+              onEdit={() => setSelected(current.id)}
+            />
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function ObservationForm({
+  team,
+  observerId,
+  interviewId,
+  saved,
+  indicators,
+  onEdit,
+}: {
+  team: string | null;
+  observerId: string;
+  interviewId: string;
+  saved: ObservationData | null;
+  indicators: ObservationsResponse['indicators'];
+  onEdit: () => void;
+}) {
+  const client = useQueryClient();
+  const key = backupKey(observerId, interviewId);
+  // An unsynced copy on this device is newer than the server's by construction.
+  const [form, setForm] = useState<ObservationData | null>(() => readBackup(key));
+  const [saveState, setSaveState] = useState<SaveState>(() => (form ? 'local' : 'idle'));
+  const [error, setError] = useState('');
+  const latest = useRef(form);
+  const dirty = useRef(!!form);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inFlight = useRef(false);
+  const data = { ...EMPTY, ...(form ?? saved ?? {}) };
+  const groups = [...new Set(indicators.map((i) => i.group ?? ''))];
+
+  const flush = useCallback(async () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    // One save at a time, so an older sheet can never arrive after a newer one; the loop sends what came in between.
+    if (inFlight.current) return;
+    inFlight.current = true;
+    while (dirty.current && latest.current) {
+      const sent = latest.current;
+      setSaveState('saving');
+      try {
+        await api(`/observations/${interviewId}`, { method: 'PUT', body: sent });
+      } catch (e) {
+        // Rejected by the server (not a lost connection): say why instead of retrying silently.
+        setError(e instanceof ApiError && e.status > 0 ? e.message : '');
+        setSaveState('local');
+        break;
+      }
+      setError('');
+      // Stop any read that began before this save, or it would bring the older sheet back into the cache.
+      await client.cancelQueries({ queryKey: ['observations', team] });
+      client.setQueryData<ObservationsResponse>(['observations', team], (old) =>
+        old
+          ? { ...old, interviews: old.interviews.map((i) => (i.id === interviewId ? { ...i, observation: sent } : i)) }
+          : old,
+      );
+      if (latest.current === sent) {
+        dirty.current = false;
+        writeBackup(key, null);
+        setSaveState('saved');
+      }
+    }
+    inFlight.current = false;
+  }, [client, interviewId, key, team]);
+
+  const edit = (patch: Partial<ObservationData>) => {
+    const next = { ...data, ...patch };
+    latest.current = next;
+    dirty.current = true;
+    setForm(next);
+    setSaveState('dirty');
+    writeBackup(key, next);
+    onEdit();
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(flush, SAVE_DELAY_MS);
+  };
+
+  // Resend what is kept on the device when the connection returns, and retry while offline.
+  useEffect(() => {
+    if (saveState !== 'local') return;
+    const retry = () => flush();
+    window.addEventListener('online', retry);
+    const every = setInterval(retry, RETRY_MS);
+    return () => {
+      window.removeEventListener('online', retry);
+      clearInterval(every);
+    };
+  }, [saveState, flush]);
+
+  // Save when choosing another interview, leaving the screen, or hiding the app.
+  useEffect(() => {
+    const onHide = () => document.visibilityState === 'hidden' && flush();
+    document.addEventListener('visibilitychange', onHide);
+    if (dirty.current) setTimeout(flush, 0);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      flush();
+    };
+  }, [flush]);
+
+  const counter = (field: 'leading' | 'neutral', label: string) => (
+    <div className="flex items-center justify-between gap-3">
+      <span className="text-sm">{label}</span>
+      <span className="flex items-center gap-2">
+        <Button
+          variant="outline"
+          aria-label={`${id.observation.minus}: ${label}`}
+          onClick={() => edit({ [field]: Math.max(0, data[field] - 1) })}
+        >
+          −
+        </Button>
+        <b className="w-8 text-center text-lg" aria-live="polite">
+          {data[field]}
+        </b>
+        <Button
+          variant="outline"
+          aria-label={`${id.observation.plus}: ${label}`}
+          onClick={() => edit({ [field]: data[field] + 1 })}
+        >
+          +
+        </Button>
+      </span>
+    </div>
+  );
+
+  return (
+    <>
+      <SaveStatus state={saveState} />
+      <Card>
+        <h2 className="font-semibold">{id.observation.counters}</h2>
+        {counter('leading', id.observation.leading)}
+        {counter('neutral', id.observation.neutral)}
+      </Card>
+      {groups.map((g) => (
+        <Card key={g}>
+          <h2 className="font-semibold">{g || id.observation.indicators}</h2>
+          {g === groups[0] && <p className="text-sm text-muted">{id.observation.scale}</p>}
+          {indicators
+            .filter((ind) => (ind.group ?? '') === g)
+            .map((ind) => (
+              <fieldset key={ind.id} className="flex flex-col gap-2 border-t border-[#e6ebf4] pt-3">
+                <legend className="sr-only">{ind.text}</legend>
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <span aria-hidden="true" className="text-sm">
+                    {ind.text}
+                  </span>
+                  <span className="grid flex-none grid-cols-3 divide-x divide-primary overflow-hidden rounded-lg border border-primary sm:w-80">
+                    {MARKS.map((v) => (
+                      <label key={v} className="flex">
+                        <input
+                          type="radio"
+                          name={`ind-${ind.id}`}
+                          className="peer sr-only"
+                          checked={data.scores[ind.id] === v}
+                          onChange={() => edit({ scores: { ...data.scores, [ind.id]: v } })}
+                        />
+                        <span className="flex min-h-11 flex-1 cursor-pointer items-center justify-center px-2 text-center text-sm text-primary peer-checked:bg-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink">
+                          {id.observation.marks[v]}
+                        </span>
+                      </label>
+                    ))}
+                  </span>
+                </div>
+                <input
+                  type="text"
+                  aria-label={`${id.observation.itemNote}: ${ind.text}`}
+                  placeholder={id.observation.itemNote}
+                  className="h-11 rounded-lg border border-[#b9c4da] px-3"
+                  value={data.itemNotes[ind.id] ?? ''}
+                  onChange={(e) => edit({ itemNotes: { ...data.itemNotes, [ind.id]: e.target.value } })}
+                />
+              </fieldset>
+            ))}
+        </Card>
+      ))}
+      <Card>
+        <label htmlFor="obs-notes" className="font-semibold">
+          {id.observation.notes}
+        </label>
+        <textarea
+          id="obs-notes"
+          rows={3}
+          className="rounded-lg border border-[#b9c4da] px-3 py-2"
+          value={data.notes}
+          onChange={(e) => edit({ notes: e.target.value })}
+        />
+      </Card>
+      <Button className="self-start" disabled={saveState !== 'dirty' && saveState !== 'local'} onClick={() => flush()}>
+        {id.observation.save}
+      </Button>
+      <SaveStatus state={saveState} />
+      <ErrorText>{error}</ErrorText>
+    </>
+  );
+}

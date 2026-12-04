@@ -1,0 +1,152 @@
+[
+  {
+    "trigger": "enumerator_to_data_entry",
+    "mutation": {
+      "type": "drop_value"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "shpr-primer",
+      "question_key": "unit_dibangun",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "outlier",
+      "factor": 3.2
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "shpr-primer",
+      "question_key": "harga_kecil",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "value_swap",
+      "with_question_key": "harga_besar"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "shpr-primer",
+      "question_key": "harga_menengah",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "qc_to_supervisor",
+    "mutation": {
+      "type": "direction_flip"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "shpr-primer",
+      "question_key": "eksp_harga",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "enumerator_to_data_entry",
+    "mutation": {
+      "type": "drop_value"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "shpr-sekunder",
+      "question_key": "lama_terjual",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "outlier",
+      "factor": 3.2
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "shpr-sekunder",
+      "question_key": "jml_transaksi",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "value_swap",
+      "with_question_key": "harga_menengah"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "shpr-sekunder",
+      "question_key": "harga_kecil",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "qc_to_supervisor",
+    "mutation": {
+      "type": "direction_flip"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "shpr-sekunder",
+      "question_key": "eksp_harga",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "enumerator_to_data_entry",
+    "mutation": {
+      "type": "drop_value"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "ppkom",
+      "question_key": "service_charge",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "outlier",
+      "factor": 3.2
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "ppkom",
+      "question_key": "luas_sewa",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "data_entry_to_qc",
+    "mutation": {
+      "type": "value_swap",
+      "with_question_key": "service_charge"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "ppkom",
+      "question_key": "sewa",
+      "persona_key": "r1"
+    }
+  },
+  {
+    "trigger": "qc_to_supervisor",
+    "mutation": {
+      "type": "direction_flip"
+    },
+    "target": {
+      "selector": "by_question",
+      "survey_key": "ppkom",
+      "question_key": "eksp_hunian",
+      "persona_key": "r1"
+    }
+  }
+]

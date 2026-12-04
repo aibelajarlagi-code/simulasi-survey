@@ -1,0 +1,14 @@
+{
+  "name": "Survey Floor",
+  "short_name": "Survey Floor",
+  "description": "Aplikasi pengambilan data dan simulasi survei dengan pengecekan anomali terhadap data historis.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef2f9",
+  "theme_color": "#30579d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

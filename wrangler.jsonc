@@ -1,0 +1,24 @@
+{
+  // Satu Worker melayani API (/api/*) dan tampilan React (static assets, gratis tanpa batas).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "survey-enumerator",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "survey-enumerator",
+      // Database baru, terpisah dari Survey Floor. Isi setelah `npx wrangler d1 create survey-enumerator`
+      // (lihat README). Jangan memakai database_id Survey Floor: deploy dari folder ini akan menimpa datanya.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "observability": { "enabled": true },
+  // 01.00 WIB setiap hari: hapus data event 30 hari setelah acara (SPEC 9 privasi).
+  "triggers": { "crons": ["0 18 * * *"] },
+}

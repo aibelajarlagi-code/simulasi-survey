@@ -1,0 +1,6031 @@
+[
+  {
+    "survey_key": "spe",
+    "title": "Survei Penjualan Eceran",
+    "meta": {
+      "group": "SPE",
+      "freq": "Bulanan",
+      "period": "Oktober 2026 (dilaksanakan November 2026)",
+      "prev_label": "September 2026",
+      "current_label": "Oktober 2026",
+      "periods": [
+        "September 2026",
+        "Oktober 2026",
+        "November 2026"
+      ],
+      "respondent_type": "Pengecer (supermarket, minimarket, toko)",
+      "objective": "Memperoleh nilai penjualan eceran per kelompok barang dan ekspektasi penjualan untuk memantau konsumsi rumah tangga.",
+      "reasons": [
+        "Perubahan permintaan atau pesanan",
+        "Perubahan biaya input atau bahan baku",
+        "Faktor musiman",
+        "Kebijakan atau regulasi",
+        "Kondisi khusus responden (ekspansi, renovasi, dsb.)",
+        "Responden salah sebut, sudah dikoreksi",
+        "Lainnya (tulis di catatan)"
+      ],
+      "pitfalls": [
+        "Omzet dalam juta rupiah, bukan rupiah penuh",
+        "Jawaban \"tetap\" perlu diklarifikasi: tetap dibanding apa?",
+        "Bedakan \"perkiraan\" dengan \"harapan\""
+      ],
+      "risks": [
+        "Angka belum tutup buku",
+        "Responden hanya memberi total",
+        "Penjualan online tercampur"
+      ],
+      "checklist": [
+        [
+          "Enumerator",
+          "Menanyakan apakah angka dari pembukuan atau perkiraan"
+        ]
+      ],
+      "groups": [],
+      "panel": true,
+      "reason_any_change": false
+    },
+    "questions": [
+      {
+        "ord": 1,
+        "key": "omzet_jan",
+        "label": "Total omset penjualan Oktober 2026",
+        "text_verbatim": "Berapakah Total Omset Penjualan Perusahaan Saudara? (Oktober 2026)",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta"
+        ],
+        "options": [],
+        "reference_period": "Oktober 2026",
+        "prior_value": {
+          "r1": [
+            5663,
+            5469,
+            5384,
+            5398,
+            5672,
+            5488,
+            5512,
+            5549,
+            5526,
+            5450
+          ],
+          "r2": [
+            6890,
+            7005,
+            7066,
+            7168,
+            7431,
+            7296,
+            7303,
+            7418,
+            7702,
+            8000
+          ],
+          "r3": [
+            1400,
+            1417,
+            1485,
+            1525,
+            1509,
+            1467,
+            1480,
+            1525,
+            1565,
+            1560
+          ],
+          "r4": [
+            946,
+            905,
+            868,
+            837,
+            801,
+            828,
+            858,
+            883,
+            859,
+            820
+          ],
+          "r5": [
+            1112,
+            1098,
+            1131,
+            1176,
+            1142,
+            1178,
+            1215,
+            1231,
+            1187,
+            1146
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa total omzet penjualan selama satu bulan penuh Oktober 2026 (bulan lalu)?",
+            "Angka ini dalam juta rupiah, ya? Bukan omzet per hari atau per minggu?",
+            "Sudah termasuk semua gerai yang dilaporkan?"
+          ],
+          "avoid": [
+            "Kira-kira sama dengan bulan lalu, ya?",
+            "Sehari berapa? Nanti saya kalikan sendiri."
+          ],
+          "same": "Apakah gerai dan cakupan penjualannya sama dengan bulan lalu?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah untuk satu bulan penuh, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.15,
+          "alert": 0.3,
+          "min": 100,
+          "max": 50000,
+          "round": 1,
+          "vol": 0.05,
+          "required": true,
+          "na": "Tidak menjual"
+        }
+      },
+      {
+        "ord": 2,
+        "key": "omzet_feb",
+        "label": "Total omset penjualan November 2026 (perkiraan)",
+        "text_verbatim": "Berapakah Total Omset Penjualan Perusahaan Saudara? (November 2026, angka perkiraan)",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta"
+        ],
+        "options": [],
+        "reference_period": "November 2026",
+        "prior_value": {
+          "r1": [
+            5964,
+            5955,
+            5838,
+            5782,
+            5917,
+            5749,
+            5506,
+            5567,
+            5347,
+            5300
+          ],
+          "r2": [
+            7556,
+            7608,
+            7783,
+            8193,
+            7907,
+            7783,
+            8039,
+            8449,
+            8507,
+            8500
+          ],
+          "r3": [
+            1590,
+            1540,
+            1508,
+            1468,
+            1474,
+            1423,
+            1421,
+            1398,
+            1466,
+            1450
+          ],
+          "r4": [
+            732,
+            711,
+            746,
+            721,
+            730,
+            756,
+            753,
+            724,
+            746,
+            760
+          ],
+          "r5": [
+            1059,
+            1053,
+            1049,
+            1052,
+            1096,
+            1117,
+            1099,
+            1144,
+            1107,
+            1127
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa perkiraan total omzet penjualan November 2026 (bulan ini)?",
+            "Angka ini dalam juta rupiah untuk satu bulan penuh, ya?",
+            "Apa yang membuat perkiraannya berbeda dari Oktober?"
+          ],
+          "avoid": [
+            "Kira-kira sama dengan Oktober, ya?"
+          ],
+          "same": "Apakah gerai dan cakupan penjualannya sama dengan bulan lalu?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah untuk satu bulan penuh, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.15,
+          "alert": 0.3,
+          "min": 100,
+          "max": 50000,
+          "round": 1,
+          "vol": 0.05,
+          "required": true,
+          "period": "November 2026"
+        }
+      },
+      {
+        "ord": 3,
+        "key": "alasan_omzet",
+        "label": "Alasan kenaikan/penurunan Oktober 2026",
+        "text_verbatim": "Alasan kenaikan / penurunan Oktober 2026",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik: Permintaan luar negeri meningkat",
+          "Naik: Permintaan dalam negeri meningkat",
+          "Naik: Musim liburan sekolah",
+          "Naik: Musim puasa dan persiapan lebaran",
+          "Naik: Perayaan keagamaan (HBKN) a.l. Lebaran, Menyambut Natal, Nyepi dll",
+          "Naik: Terdapat event tahunan (seperti: tahun baru, kemerdekaan, dll)",
+          "Naik: Banyaknya program diskon",
+          "Naik: Keadaan musim/cuaca yang mendukung",
+          "Naik: Distribusi lancar",
+          "Turun: Permintaan luar negeri menurun",
+          "Turun: Permintaan dalam negeri menurun",
+          "Turun: Musim ujian sekolah",
+          "Turun: Berakhirnya program diskon",
+          "Turun: Keadaan musim/cuaca yang tidak mendukung",
+          "Turun: Distribusi kurang lancar",
+          "Turun: Persaingan dengan produk lain",
+          "Turun: Kekurangan pasokan",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            12
+          ],
+          "r2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          "r3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            13
+          ],
+          "r4": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            10
+          ],
+          "r5": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa penyebab utama omzet Oktober naik atau turun dibanding September?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        }
+      },
+      {
+        "ord": 4,
+        "key": "eksp_jual_3",
+        "label": "1a. Ekspektasi penjualan 3 bulan",
+        "text_verbatim": "Bagaimana ekspektasi Saudara mengenai rata-rata Total Penjualan Saudara dalam 3 bulan mendatang (sebutkan nama bulannya ke responden)?",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r3": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "r4": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahunnya saat bertanya, dihitung dari bulan data (Oktober 2026), bukan hanya \"… bulan mendatang\".",
+            "Menurut Bapak/Ibu, bagaimana penjualan 3 bulan ke depan dibandingkan Oktober 2026?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Perkiraan penjualannya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true,
+          "askMonth": true,
+          "refMonth": "Januari 2027"
+        },
+        "star": true
+      },
+      {
+        "ord": 5,
+        "key": "eksp_jual_3_tetap",
+        "label": "1b. Makna \"tetap\"",
+        "text_verbatim": "Jika menjawab tetap, apakah yang anda maksud dengan \"tetap\"? (pilih satu jawaban saja)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Rata-rata Total Penjualan meningkat sama dengan kenaikan saat ini",
+          "Rata-rata Total Penjualan tidak mengalami perubahan/tetap",
+          "Rata-rata Total Penjualan menurun sama dengan penurunan saat ini"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Yang Bapak/Ibu maksud \"tetap\" itu bagaimana: sama persis, atau berubah sedikit?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Tetap itu artinya tidak berubah sama sekali, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_jual_3",
+              "in": [
+                1
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 6,
+        "key": "eksp_jual_3_pct",
+        "label": "1. Besaran perubahan (%)",
+        "text_verbatim": "Berapa persen perubahan rata-rata Total Penjualan tersebut?",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0.1,
+            0.3,
+            0.3,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            4
+          ],
+          "r2": [
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            10.9,
+            11.2,
+            5.8,
+            6
+          ],
+          "r3": [
+            0.1,
+            0.7,
+            0.3,
+            0.6,
+            0.3,
+            0.2,
+            0.1,
+            0.1,
+            0.1,
+            5
+          ],
+          "r4": [
+            0.2,
+            0.3,
+            0.2,
+            0.2,
+            0.2,
+            0.5,
+            3.4,
+            8.2,
+            5.8,
+            10
+          ],
+          "r5": [
+            0.1,
+            0.1,
+            0.1,
+            0.9,
+            0.7,
+            0.4,
+            1.7,
+            1.1,
+            0.8,
+            5.7
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa persen perubahan penjualan 3 bulan ke depan?",
+            "Persen ini dibandingkan dengan kondisi saat ini, ya?"
+          ],
+          "avoid": [
+            "Sekitar 5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_jual_3",
+              "in": [
+                0,
+                2
+              ]
+            },
+            {
+              "q": "eksp_jual_3_tetap",
+              "in": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 5,
+          "min": 0,
+          "max": 100,
+          "round": 0.1,
+          "vol": 1.5,
+          "required": true
+        },
+        "star": true,
+        "composed": true
+      },
+      {
+        "ord": 7,
+        "key": "eksp_jual_3_naik",
+        "label": "1c. Alasan naik",
+        "text_verbatim": "Apabila jawaban Saudara naik, sebutkan alasannya (alasan utama)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Permintaan luar negeri meningkat",
+          "Permintaan dalam negeri meningkat",
+          "Musim liburan sekolah",
+          "Musim puasa dan persiapan lebaran",
+          "Perayaan keagamaan (HBKN) a.l. Lebaran, Menyambut Natal, Nyepi dll",
+          "Terdapat event tahunan (seperti: tahun baru, kemerdekaan, dll)",
+          "Banyaknya program diskon",
+          "Keadaan musim/cuaca yang mendukung",
+          "Distribusi lancar",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "r5": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa alasan utama penjualan diperkirakan naik?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_jual_3",
+              "in": [
+                0
+              ]
+            },
+            {
+              "q": "eksp_jual_3_tetap",
+              "in": [
+                0
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 8,
+        "key": "eksp_jual_3_turun",
+        "label": "1c. Alasan turun",
+        "text_verbatim": "Apabila jawaban Saudara turun, sebutkan alasannya (alasan utama)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Permintaan luar negeri menurun",
+          "Permintaan dalam negeri menurun",
+          "Musim ujian sekolah",
+          "Berakhirnya program diskon",
+          "Keadaan musim/cuaca yang tidak mendukung",
+          "Distribusi kurang lancar",
+          "Persaingan dengan produk lain",
+          "Kekurangan pasokan",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa alasan utama penjualan diperkirakan turun?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_jual_3",
+              "in": [
+                2
+              ]
+            },
+            {
+              "q": "eksp_jual_3_tetap",
+              "in": [
+                2
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 9,
+        "key": "eksp_jual_6",
+        "label": "2a. Ekspektasi penjualan 6 bulan",
+        "text_verbatim": "Bagaimana ekspektasi Saudara mengenai rata-rata Total Penjualan Saudara dalam 6 bulan mendatang (sebutkan nama bulannya ke responden)?",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            0
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r3": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0
+          ],
+          "r4": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "r5": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahunnya saat bertanya, dihitung dari bulan data (Oktober 2026), bukan hanya \"… bulan mendatang\".",
+            "Menurut Bapak/Ibu, bagaimana penjualan 6 bulan ke depan dibandingkan Oktober 2026?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Perkiraan penjualannya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true,
+          "askMonth": true,
+          "refMonth": "April 2027"
+        },
+        "star": true
+      },
+      {
+        "ord": 10,
+        "key": "eksp_jual_6_tetap",
+        "label": "2b. Makna \"tetap\"",
+        "text_verbatim": "Jika menjawab tetap, apakah yang anda maksud dengan \"tetap\"? (pilih satu jawaban saja)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Rata-rata Total Penjualan meningkat sama dengan kenaikan saat ini",
+          "Rata-rata Total Penjualan tidak mengalami perubahan/tetap",
+          "Rata-rata Total Penjualan menurun sama dengan penurunan saat ini"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Yang Bapak/Ibu maksud \"tetap\" itu bagaimana: sama persis, atau berubah sedikit?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Tetap itu artinya tidak berubah sama sekali, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_jual_6",
+              "in": [
+                1
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 11,
+        "key": "eksp_jual_6_pct",
+        "label": "2. Besaran perubahan (%)",
+        "text_verbatim": "Berapa persen perubahan rata-rata Total Penjualan tersebut?",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1.1,
+            0.7,
+            0.3,
+            0.1,
+            0.3,
+            0.1,
+            41.4,
+            28.1,
+            12.1,
+            8
+          ],
+          "r3": [
+            2.3,
+            1.3,
+            2.1,
+            1,
+            0.7,
+            0.7,
+            2.1,
+            1.6,
+            23.4,
+            10
+          ],
+          "r4": [
+            0.2,
+            0.2,
+            0.8,
+            0.6,
+            2.7,
+            4.1,
+            13.9,
+            7.5,
+            7.2,
+            12
+          ],
+          "r5": [
+            0.2,
+            0.2,
+            0.1,
+            1.1,
+            1.4,
+            1.1,
+            0.6,
+            2.7,
+            10.9,
+            5.7
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa persen perubahan penjualan 6 bulan ke depan?",
+            "Persen ini dibandingkan dengan kondisi saat ini, ya?"
+          ],
+          "avoid": [
+            "Sekitar 5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_jual_6",
+              "in": [
+                0,
+                2
+              ]
+            },
+            {
+              "q": "eksp_jual_6_tetap",
+              "in": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 5,
+          "min": 0,
+          "max": 100,
+          "round": 0.1,
+          "vol": 1.5,
+          "required": true
+        },
+        "star": true,
+        "composed": true
+      },
+      {
+        "ord": 12,
+        "key": "eksp_jual_6_naik",
+        "label": "2c. Alasan naik",
+        "text_verbatim": "Apabila jawaban Saudara naik, sebutkan alasannya (alasan utama)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Permintaan luar negeri meningkat",
+          "Permintaan dalam negeri meningkat",
+          "Musim liburan sekolah",
+          "Musim puasa dan persiapan lebaran",
+          "Perayaan keagamaan (HBKN) a.l. Lebaran, Menyambut Natal, Nyepi dll",
+          "Terdapat event tahunan (seperti: tahun baru, kemerdekaan, dll)",
+          "Banyaknya program diskon",
+          "Keadaan musim/cuaca yang mendukung",
+          "Distribusi lancar",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            7
+          ],
+          "r4": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa alasan utama penjualan diperkirakan naik?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_jual_6",
+              "in": [
+                0
+              ]
+            },
+            {
+              "q": "eksp_jual_6_tetap",
+              "in": [
+                0
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 13,
+        "key": "eksp_jual_6_turun",
+        "label": "2c. Alasan turun",
+        "text_verbatim": "Apabila jawaban Saudara turun, sebutkan alasannya (alasan utama)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Permintaan luar negeri menurun",
+          "Permintaan dalam negeri menurun",
+          "Musim ujian sekolah",
+          "Berakhirnya program diskon",
+          "Keadaan musim/cuaca yang tidak mendukung",
+          "Distribusi kurang lancar",
+          "Persaingan dengan produk lain",
+          "Kekurangan pasokan",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa alasan utama penjualan diperkirakan turun?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_jual_6",
+              "in": [
+                2
+              ]
+            },
+            {
+              "q": "eksp_jual_6_tetap",
+              "in": [
+                2
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 14,
+        "key": "eksp_harga_3",
+        "label": "4a. Perkiraan harga (IHK) 3 bulan",
+        "text_verbatim": "Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK) dalam 3 bulan mendatang (sebutkan nama bulannya ke responden)?",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            0
+          ],
+          "r2": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r3": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r4": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahunnya saat bertanya, dihitung dari bulan data (Oktober 2026), bukan hanya \"… bulan mendatang\".",
+            "Menurut Bapak/Ibu, bagaimana harga jual 3 bulan ke depan dibandingkan Oktober 2026?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Perkiraan harga jualnya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true,
+          "askMonth": true,
+          "refMonth": "Januari 2027"
+        },
+        "star": true
+      },
+      {
+        "ord": 15,
+        "key": "eksp_harga_3_tetap",
+        "label": "4b. Makna \"tetap\"",
+        "text_verbatim": "Jika menjawab tetap, apakah yang anda maksud dengan \"tetap\"? (pilih satu jawaban saja)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Tingkat inflasi meningkat sama dengan kenaikan saat ini",
+          "Tidak ada perubahan harga (inflasi/deflasi)",
+          "Tingkat deflasi sama dengan penurunan saat ini"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r4": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Yang Bapak/Ibu maksud \"tetap\" itu bagaimana: sama persis, atau berubah sedikit?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Tetap itu artinya tidak berubah sama sekali, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_3",
+              "in": [
+                1
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 16,
+        "key": "eksp_harga_3_pct",
+        "label": "4. Besaran perubahan (%)",
+        "text_verbatim": "Berapa persen perubahan harga barang/jasa secara umum tersebut?",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2.2,
+            1.7,
+            1.7,
+            1.3,
+            1,
+            0.8,
+            1.2,
+            1,
+            0.9,
+            1
+          ],
+          "r2": [
+            2.7,
+            2.7,
+            2.6,
+            2,
+            1.9,
+            1.7,
+            1.7,
+            1.5,
+            1.9,
+            1.5
+          ],
+          "r3": [
+            0.6,
+            0.6,
+            0.6,
+            0.5,
+            0.4,
+            0.4,
+            0.5,
+            0.5,
+            0.8,
+            1
+          ],
+          "r5": [
+            4.9,
+            5.6,
+            5.4,
+            4.8,
+            5.2,
+            4.7,
+            3.8,
+            3.2,
+            2.7,
+            2.4
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa persen perubahan harga jual 3 bulan ke depan?",
+            "Persen ini dibandingkan dengan kondisi saat ini, ya?"
+          ],
+          "avoid": [
+            "Sekitar 5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_3",
+              "in": [
+                0,
+                2
+              ]
+            },
+            {
+              "q": "eksp_harga_3_tetap",
+              "in": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 1.5,
+          "min": 0,
+          "max": 100,
+          "round": 0.1,
+          "vol": 0.3,
+          "required": true
+        },
+        "star": true,
+        "composed": true
+      },
+      {
+        "ord": 17,
+        "key": "eksp_harga_3_naik",
+        "label": "4c. Alasan naik",
+        "text_verbatim": "Apabila jawaban Saudara naik, sebutkan alasannya (alasan utama)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Ketersediaan barang/jasa akan berkurang",
+          "Dampak kenaikan harga BBM",
+          "Dampak kenaikan TTL (Tarif Tenaga Listrik)",
+          "Dampak kenaikan LPG",
+          "Distribusi barang terganggu",
+          "Suku bunga akan meningkat",
+          "Kurs Rupiah akan melemah (Dollar akan meningkat)",
+          "Pengaruh hari raya keagamaan, tahun baru",
+          "Pengaruh tahun ajaran baru",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            7
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa alasan utama harga jual diperkirakan naik?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_3",
+              "in": [
+                0
+              ]
+            },
+            {
+              "q": "eksp_harga_3_tetap",
+              "in": [
+                0
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 18,
+        "key": "eksp_harga_3_turun",
+        "label": "4c. Alasan turun",
+        "text_verbatim": "Apabila jawaban Saudara turun, sebutkan alasannya (alasan utama)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Barang/jasa akan tersedia secara cukup",
+          "Dampak penurunan harga BBM",
+          "Dampak penurunan TTL (Tarif Tenaga Listrik)",
+          "Dampak penurunan LPG",
+          "Distribusi barang semakin lancar",
+          "Suku bunga akan menurun",
+          "Kurs Rupiah akan meningkat (Dollar akan melemah)",
+          "Telah berlalunya hari raya keagamaan, tahun baru",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa alasan utama harga jual diperkirakan turun?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_3",
+              "in": [
+                2
+              ]
+            },
+            {
+              "q": "eksp_harga_3_tetap",
+              "in": [
+                2
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 19,
+        "key": "eksp_harga_6",
+        "label": "5a. Perkiraan harga (IHK) 6 bulan",
+        "text_verbatim": "Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK) dalam 6 bulan mendatang (sebutkan nama bulannya ke responden)?",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "r2": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r3": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r4": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahunnya saat bertanya, dihitung dari bulan data (Oktober 2026), bukan hanya \"… bulan mendatang\".",
+            "Menurut Bapak/Ibu, bagaimana harga jual 6 bulan ke depan dibandingkan Oktober 2026?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Perkiraan harga jualnya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true,
+          "askMonth": true,
+          "refMonth": "April 2027"
+        },
+        "star": true
+      },
+      {
+        "ord": 20,
+        "key": "eksp_harga_6_tetap",
+        "label": "5b. Makna \"tetap\"",
+        "text_verbatim": "Jika menjawab tetap, apakah yang anda maksud dengan \"tetap\"? (pilih satu jawaban saja)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Tingkat inflasi meningkat sama dengan kenaikan saat ini",
+          "Tidak ada perubahan harga (inflasi/deflasi)",
+          "Tingkat deflasi sama dengan penurunan saat ini"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Yang Bapak/Ibu maksud \"tetap\" itu bagaimana: sama persis, atau berubah sedikit?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Tetap itu artinya tidak berubah sama sekali, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_6",
+              "in": [
+                1
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 21,
+        "key": "eksp_harga_6_pct",
+        "label": "5. Besaran perubahan (%)",
+        "text_verbatim": "Berapa persen perubahan harga barang/jasa secara umum tersebut?",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0.9,
+            1.2,
+            0.9,
+            1.3,
+            1.1,
+            1.4,
+            1.5,
+            2.1,
+            1.7,
+            2
+          ],
+          "r3": [
+            0.7,
+            0.6,
+            0.9,
+            1,
+            1.4,
+            1.6,
+            2.1,
+            2.6,
+            2.7,
+            2.5
+          ],
+          "r4": [
+            1.8,
+            1.4,
+            1.6,
+            1.3,
+            1.8,
+            1.7,
+            1.8,
+            1.7,
+            1.6,
+            1.5
+          ],
+          "r5": [
+            3.7,
+            4.5,
+            3.5,
+            3.2,
+            3.7,
+            3.6,
+            2.9,
+            3.7,
+            2.9,
+            2.4
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa persen perubahan harga jual 6 bulan ke depan?",
+            "Persen ini dibandingkan dengan kondisi saat ini, ya?"
+          ],
+          "avoid": [
+            "Sekitar 5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_6",
+              "in": [
+                0,
+                2
+              ]
+            },
+            {
+              "q": "eksp_harga_6_tetap",
+              "in": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 1.5,
+          "min": 0,
+          "max": 100,
+          "round": 0.1,
+          "vol": 0.3,
+          "required": true
+        },
+        "star": true,
+        "composed": true
+      },
+      {
+        "ord": 22,
+        "key": "eksp_harga_6_naik",
+        "label": "5c. Alasan naik",
+        "text_verbatim": "Apabila jawaban Saudara naik, sebutkan alasannya (alasan utama)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Ketersediaan barang/jasa akan berkurang",
+          "Dampak kenaikan harga BBM",
+          "Dampak kenaikan TTL (Tarif Tenaga Listrik)",
+          "Dampak kenaikan LPG",
+          "Distribusi barang terganggu",
+          "Suku bunga akan meningkat",
+          "Kurs Rupiah akan melemah (Dollar akan meningkat)",
+          "Pengaruh hari raya keagamaan, tahun baru",
+          "Pengaruh tahun ajaran baru",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            7
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "r4": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            7
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa alasan utama harga jual diperkirakan naik?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_6",
+              "in": [
+                0
+              ]
+            },
+            {
+              "q": "eksp_harga_6_tetap",
+              "in": [
+                0
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 23,
+        "key": "eksp_harga_6_turun",
+        "label": "5c. Alasan turun",
+        "text_verbatim": "Apabila jawaban Saudara turun, sebutkan alasannya (alasan utama)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Barang/jasa akan tersedia secara cukup",
+          "Dampak penurunan harga BBM",
+          "Dampak penurunan TTL (Tarif Tenaga Listrik)",
+          "Dampak penurunan LPG",
+          "Distribusi barang semakin lancar",
+          "Suku bunga akan menurun",
+          "Kurs Rupiah akan meningkat (Dollar akan melemah)",
+          "Telah berlalunya hari raya keagamaan, tahun baru",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa alasan utama harga jual diperkirakan turun?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_6",
+              "in": [
+                2
+              ]
+            },
+            {
+              "q": "eksp_harga_6_tetap",
+              "in": [
+                2
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 24,
+        "key": "eksp_harga_12",
+        "label": "6a. Perkiraan harga (IHK) 12 bulan",
+        "text_verbatim": "Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK) dalam 12 bulan mendatang (sebutkan nama bulannya ke responden)?",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "r3": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r4": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahunnya saat bertanya, dihitung dari bulan data (Oktober 2026), bukan hanya \"… bulan mendatang\".",
+            "Menurut Bapak/Ibu, bagaimana harga jual 12 bulan ke depan dibandingkan Oktober 2026?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Perkiraan harga jualnya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true,
+          "askMonth": true,
+          "refMonth": "Oktober 2027"
+        },
+        "star": true
+      },
+      {
+        "ord": 25,
+        "key": "eksp_harga_12_tetap",
+        "label": "6b. Makna \"tetap\"",
+        "text_verbatim": "Jika menjawab tetap, apakah yang anda maksud dengan \"tetap\"? (pilih satu jawaban saja)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Tingkat inflasi meningkat sama dengan kenaikan saat ini",
+          "Tidak ada perubahan harga (inflasi/deflasi)",
+          "Tingkat deflasi sama dengan penurunan saat ini"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Yang Bapak/Ibu maksud \"tetap\" itu bagaimana: sama persis, atau berubah sedikit?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Tetap itu artinya tidak berubah sama sekali, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_12",
+              "in": [
+                1
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 26,
+        "key": "eksp_harga_12_pct",
+        "label": "6. Besaran perubahan (%)",
+        "text_verbatim": "Berapa persen perubahan harga barang/jasa secara umum tersebut?",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            3.5,
+            3.4,
+            3.1,
+            2.4,
+            2.9,
+            2.3,
+            2.9,
+            2.7,
+            2.8,
+            2.5
+          ],
+          "r2": [
+            2.5,
+            2.4,
+            2.5,
+            2.5,
+            2.4,
+            2.8,
+            3.1,
+            3,
+            2.8,
+            3
+          ],
+          "r3": [
+            3.1,
+            3,
+            3.6,
+            2.9,
+            3.1,
+            2.5,
+            3.1,
+            3,
+            2.5,
+            3
+          ],
+          "r4": [
+            1.3,
+            1.8,
+            1.6,
+            1.3,
+            1.2,
+            1.8,
+            1.9,
+            2.3,
+            2.3,
+            2
+          ],
+          "r5": [
+            2,
+            2,
+            1.7,
+            1.8,
+            1.5,
+            2.1,
+            2.2,
+            2.4,
+            3,
+            2.4
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa persen perubahan harga jual 12 bulan ke depan?",
+            "Persen ini dibandingkan dengan kondisi saat ini, ya?"
+          ],
+          "avoid": [
+            "Sekitar 5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_12",
+              "in": [
+                0,
+                2
+              ]
+            },
+            {
+              "q": "eksp_harga_12_tetap",
+              "in": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 1.5,
+          "min": 0,
+          "max": 100,
+          "round": 0.1,
+          "vol": 0.3,
+          "required": true
+        },
+        "star": true,
+        "composed": true
+      },
+      {
+        "ord": 27,
+        "key": "eksp_harga_12_naik",
+        "label": "6c. Alasan naik",
+        "text_verbatim": "Apabila jawaban Saudara naik, sebutkan alasannya (alasan utama)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Ketersediaan barang/jasa akan berkurang",
+          "Dampak kenaikan harga BBM",
+          "Dampak kenaikan TTL (Tarif Tenaga Listrik)",
+          "Dampak kenaikan LPG",
+          "Distribusi barang terganggu",
+          "Suku bunga akan meningkat",
+          "Kurs Rupiah akan melemah (Dollar akan meningkat)",
+          "Pengaruh hari raya keagamaan, tahun baru",
+          "Pengaruh tahun ajaran baru",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            6
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            6
+          ],
+          "r4": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa alasan utama harga jual diperkirakan naik?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_12",
+              "in": [
+                0
+              ]
+            },
+            {
+              "q": "eksp_harga_12_tetap",
+              "in": [
+                0
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 28,
+        "key": "eksp_harga_12_turun",
+        "label": "6c. Alasan turun",
+        "text_verbatim": "Apabila jawaban Saudara turun, sebutkan alasannya (alasan utama)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Barang/jasa akan tersedia secara cukup",
+          "Dampak penurunan harga BBM",
+          "Dampak penurunan TTL (Tarif Tenaga Listrik)",
+          "Dampak penurunan LPG",
+          "Distribusi barang semakin lancar",
+          "Suku bunga akan menurun",
+          "Kurs Rupiah akan meningkat (Dollar akan melemah)",
+          "Telah berlalunya hari raya keagamaan, tahun baru",
+          "Lain-lain"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apa alasan utama harga jual diperkirakan turun?",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri."
+          ],
+          "avoid": [
+            "Karena musim liburan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "eksp_harga_12",
+              "in": [
+                2
+              ]
+            },
+            {
+              "q": "eksp_harga_12_tetap",
+              "in": [
+                2
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 29,
+        "key": "inflasi_2025",
+        "label": "7. Perkiraan inflasi akhir tahun 2025",
+        "text_verbatim": "Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum selama setahun yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK)? (Akhir tahun 2025)",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1.9,
+            2.4,
+            2.4,
+            2.4,
+            2.9,
+            2.5,
+            2.6,
+            2.3,
+            2.3,
+            2.7
+          ],
+          "r2": [
+            2.7,
+            2.9,
+            2.9,
+            3.1,
+            2.6,
+            2.7,
+            2.9,
+            2.7,
+            2.9,
+            2.6
+          ],
+          "r3": [
+            1.9,
+            1.7,
+            1.9,
+            2.3,
+            2.3,
+            2.3,
+            2.5,
+            3,
+            2.5,
+            2.5
+          ],
+          "r4": [
+            3.9,
+            3.8,
+            3.4,
+            4.2,
+            3.6,
+            3.1,
+            3.8,
+            3.4,
+            3.1,
+            2.6
+          ],
+          "r5": [
+            3.2,
+            3.1,
+            3.2,
+            2.7,
+            3,
+            3.3,
+            2.8,
+            3.1,
+            2.8,
+            2.5
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Menurut Bapak/Ibu, berapa persen kenaikan harga barang dan jasa secara umum sampai akhir 2025?",
+            "Perkiraan ini untuk harga umum, bukan harga di toko sendiri, ya?"
+          ],
+          "avoid": [
+            "Sekitar target BI, 2,5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 1.5,
+          "min": 0,
+          "max": 100,
+          "round": 0.1,
+          "vol": 0.2,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 30,
+        "key": "inflasi_2026",
+        "label": "7. Perkiraan inflasi akhir tahun 2026",
+        "text_verbatim": "Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum selama setahun yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK)? (Akhir tahun 2026)",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            3.1,
+            2.9,
+            2.7,
+            2.5,
+            2.2,
+            1.9,
+            1.8,
+            2.2,
+            2.5,
+            2.5
+          ],
+          "r2": [
+            2.9,
+            3.3,
+            3,
+            2.9,
+            2.7,
+            2.6,
+            2.4,
+            2.4,
+            2.8,
+            2.8
+          ],
+          "r3": [
+            2.6,
+            2.7,
+            2.3,
+            2.8,
+            3.3,
+            3.6,
+            3.3,
+            3.7,
+            3.6,
+            3
+          ],
+          "r4": [
+            3,
+            2.5,
+            2.2,
+            2.3,
+            2,
+            2.1,
+            1.9,
+            2.3,
+            2.8,
+            2.7
+          ],
+          "r5": [
+            3.4,
+            4.1,
+            3.6,
+            3.1,
+            2.7,
+            2.8,
+            3.2,
+            3.2,
+            2.9,
+            2.6
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Menurut Bapak/Ibu, berapa persen kenaikan harga barang dan jasa secara umum sampai akhir 2026?",
+            "Perkiraan ini untuk harga umum, bukan harga di toko sendiri, ya?"
+          ],
+          "avoid": [
+            "Sekitar target BI, 2,5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 1.5,
+          "min": 0,
+          "max": 100,
+          "round": 0.1,
+          "vol": 0.2,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 31,
+        "key": "inflasi_2027",
+        "label": "7. Perkiraan inflasi akhir tahun 2027",
+        "text_verbatim": "Bagaimana perkiraan Saudara mengenai perubahan harga barang/jasa secara umum selama setahun yang diukur berdasarkan inflasi Indeks Harga Konsumen (IHK)? (Akhir tahun 2027)",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1.6,
+            1.5,
+            1.3,
+            1.2,
+            1.6,
+            1.9,
+            2.3,
+            2.2,
+            2.4,
+            2.8
+          ],
+          "r2": [
+            2,
+            2,
+            1.8,
+            1.6,
+            2,
+            2.3,
+            2.6,
+            2.5,
+            3,
+            3
+          ],
+          "r3": [
+            3,
+            3.8,
+            3.3,
+            2.9,
+            2.6,
+            2.5,
+            3,
+            3.2,
+            3.5,
+            3
+          ],
+          "r4": [
+            3.9,
+            3.3,
+            2.9,
+            3.4,
+            3.5,
+            2.9,
+            3.1,
+            3.4,
+            3.4,
+            2.9
+          ],
+          "r5": [
+            1.4,
+            1.6,
+            1.8,
+            2.1,
+            2,
+            2.3,
+            2.2,
+            2.4,
+            2.2,
+            2.7
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Menurut Bapak/Ibu, berapa persen kenaikan harga barang dan jasa secara umum sampai akhir 2027?",
+            "Perkiraan ini untuk harga umum, bukan harga di toko sendiri, ya?"
+          ],
+          "avoid": [
+            "Sekitar target BI, 2,5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 1.5,
+          "min": 0,
+          "max": 100,
+          "round": 0.1,
+          "vol": 0.2,
+          "required": true
+        },
+        "star": true
+      }
+    ]
+  },
+  {
+    "survey_key": "sk",
+    "title": "Survei Konsumen",
+    "meta": {
+      "group": "SK",
+      "freq": "Bulanan",
+      "period": "November 2026",
+      "prev_label": "bulan lalu",
+      "current_label": "saat ini",
+      "periods": [
+        "saat ini",
+        "bulan lalu"
+      ],
+      "respondent_type": "Rumah tangga (berganti tiap periode)",
+      "objective": "Memperoleh persepsi dan ekspektasi rumah tangga terhadap kondisi ekonomi untuk menyusun indeks keyakinan konsumen.",
+      "reasons": [
+        "Perubahan penghasilan rumah tangga",
+        "Perubahan pekerjaan anggota rumah tangga",
+        "Kenaikan harga kebutuhan pokok",
+        "Ada pengeluaran besar (sekolah, kesehatan, hajatan)",
+        "Responden keliru memahami pertanyaan, sudah diulang",
+        "Lainnya (tulis di catatan)"
+      ],
+      "pitfalls": [
+        "Bedakan pertanyaan tentang kondisi kota dengan penghasilan rumah tangga sendiri",
+        "Telepon hanya untuk kondisi darurat dan wajib direkam"
+      ],
+      "risks": [
+        "Responden panel pindah",
+        "Responden menebak proporsi",
+        "Kepala rumah tangga tidak di rumah"
+      ],
+      "checklist": [
+        [
+          "Enumerator",
+          "Membacakan pilihan jawaban lengkap tanpa menekankan salah satu"
+        ]
+      ],
+      "groups": [
+        {
+          "id": "alokasi",
+          "label": "alokasi pendapatan"
+        }
+      ],
+      "panel": false,
+      "reason_any_change": false
+    },
+    "questions": [
+      {
+        "ord": 1,
+        "key": "kegiatan_usaha",
+        "label": "B2. Kondisi kegiatan usaha 6 bulan mendatang",
+        "text_verbatim": "Menurut perkiraan Bapak/Ibu, bagaimana kondisi kegiatan usaha di kota Bapak/Ibu pada 6 bulan yang akan datang dibandingkan saat ini?",
+        "answer_type": "scale5",
+        "unit_options": [],
+        "options": [
+          "Semakin jauh membaik",
+          "Sedikit membaik",
+          "Sama",
+          "Sedikit memburuk",
+          "Semakin jauh memburuk"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "r2": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "r4": [
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            2,
+            3
+          ],
+          "r5": [
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            2,
+            1,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahun pembandingnya saat bertanya, bukan hanya \"… bulan yang lalu\" atau \"… bulan yang akan datang\".",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu memperkirakan begitu?"
+          ],
+          "avoid": [
+            "Perkiraannya membaik, ya?",
+            "Jawabannya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "required": true,
+          "noNa": true,
+          "askMonth": true,
+          "refMonth": "Mei 2027"
+        }
+      },
+      {
+        "ord": 2,
+        "key": "penghasilan",
+        "label": "B3. Penghasilan saat ini",
+        "text_verbatim": "Bagaimana perubahan penghasilan Bapak/Ibu saat ini dibandingkan 6 bulan yang lalu?",
+        "answer_type": "scale5",
+        "unit_options": [],
+        "options": [
+          "Meningkat cukup banyak",
+          "Sedikit meningkat",
+          "Sama",
+          "Sedikit menurun",
+          "Menurun cukup banyak"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            2,
+            2
+          ],
+          "r3": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r4": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            3,
+            3,
+            2,
+            3
+          ],
+          "r5": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahun pembandingnya saat bertanya, bukan hanya \"… bulan yang lalu\" atau \"… bulan yang akan datang\".",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Sama saja dengan dulu, ya?",
+            "Jawabannya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "required": true,
+          "noNa": true,
+          "askMonth": true,
+          "refMonth": "Mei 2026"
+        }
+      },
+      {
+        "ord": 3,
+        "key": "eksp_penghasilan",
+        "label": "B4. Penghasilan 6 bulan mendatang",
+        "text_verbatim": "Menurut perkiraan Bapak/Ibu, bagaimana perubahan penghasilan Bapak/Ibu pada 6 bulan yang akan datang dibandingkan saat ini?",
+        "answer_type": "scale5",
+        "unit_options": [],
+        "options": [
+          "Meningkat cukup banyak",
+          "Sedikit meningkat",
+          "Sama",
+          "Sedikit menurun",
+          "Menurun cukup banyak"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            4,
+            4,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            2
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            2,
+            1
+          ],
+          "r3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1
+          ],
+          "r4": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            1
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahun pembandingnya saat bertanya, bukan hanya \"… bulan yang lalu\" atau \"… bulan yang akan datang\".",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu memperkirakan begitu?"
+          ],
+          "avoid": [
+            "Perkiraannya membaik, ya?",
+            "Jawabannya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "required": true,
+          "noNa": true,
+          "askMonth": true,
+          "refMonth": "Mei 2027"
+        },
+        "star": true
+      },
+      {
+        "ord": 4,
+        "key": "lapker",
+        "label": "B5. Lapangan kerja saat ini",
+        "text_verbatim": "Bagaimana ketersediaan lapangan kerja di kota Bapak/Ibu saat ini dibandingkan 6 bulan yang lalu?",
+        "answer_type": "scale5",
+        "unit_options": [],
+        "options": [
+          "Meningkat cukup banyak",
+          "Sedikit meningkat",
+          "Sama",
+          "Sedikit menurun",
+          "Menurun cukup banyak"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "r2": [
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            4,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "r3": [
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r4": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "r5": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahun pembandingnya saat bertanya, bukan hanya \"… bulan yang lalu\" atau \"… bulan yang akan datang\".",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Sama saja dengan dulu, ya?",
+            "Jawabannya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "required": true,
+          "noNa": true,
+          "askMonth": true,
+          "refMonth": "Mei 2026"
+        }
+      },
+      {
+        "ord": 5,
+        "key": "eksp_lapker",
+        "label": "B6. Lapangan kerja 6 bulan mendatang",
+        "text_verbatim": "Menurut perkiraan Bapak/Ibu, bagaimana ketersediaan lapangan kerja di kota Bapak/Ibu pada 6 bulan yang akan datang dibandingkan saat ini?",
+        "answer_type": "scale5",
+        "unit_options": [],
+        "options": [
+          "Meningkat cukup banyak",
+          "Sedikit meningkat",
+          "Sama",
+          "Sedikit menurun",
+          "Menurun cukup banyak"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1
+          ],
+          "r2": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            2
+          ],
+          "r3": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            2
+          ],
+          "r4": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            3,
+            3,
+            4,
+            3,
+            3
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahun pembandingnya saat bertanya, bukan hanya \"… bulan yang lalu\" atau \"… bulan yang akan datang\".",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu memperkirakan begitu?"
+          ],
+          "avoid": [
+            "Perkiraannya membaik, ya?",
+            "Jawabannya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "required": true,
+          "noNa": true,
+          "askMonth": true,
+          "refMonth": "Mei 2027"
+        },
+        "star": true
+      },
+      {
+        "ord": 6,
+        "key": "durable",
+        "label": "B7. Pengeluaran barang tahan lama",
+        "text_verbatim": "Bagaimana pengeluaran Bapak/Ibu untuk konsumsi barang-barang tahan lama (seperti barang elektronik, furnitur, kendaraan, perhiasan) saat ini dibandingkan 6 bulan yang lalu?",
+        "answer_type": "scale5",
+        "unit_options": [],
+        "options": [
+          "Meningkat cukup banyak",
+          "Sedikit meningkat",
+          "Sama",
+          "Sedikit menurun",
+          "Menurun cukup banyak"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r2": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            2,
+            3
+          ],
+          "r3": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            1
+          ],
+          "r4": [
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            3,
+            2
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahun pembandingnya saat bertanya, bukan hanya \"… bulan yang lalu\" atau \"… bulan yang akan datang\".",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Sama saja dengan dulu, ya?",
+            "Jawabannya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "required": true,
+          "noNa": true,
+          "askMonth": true,
+          "refMonth": "Mei 2026"
+        }
+      },
+      {
+        "ord": 7,
+        "key": "wisata",
+        "label": "B8. Pengeluaran wisata saat ini",
+        "text_verbatim": "Bagaimana pengeluaran Bapak/Ibu untuk berwisata saat ini baik di dalam maupun di luar negeri, dibandingkan 3 bulan yang lalu? (termasuk juga jalan-jalan ke pusat perbelanjaan/mal, taman rekreasi, makan di rumah makan/restoran, dll)",
+        "answer_type": "scale5",
+        "unit_options": [],
+        "options": [
+          "Meningkat cukup banyak",
+          "Sedikit meningkat",
+          "Sama",
+          "Sedikit menurun",
+          "Menurun cukup banyak"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            2,
+            2,
+            3
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "r3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "r4": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            3,
+            4,
+            3,
+            2,
+            2,
+            2,
+            3
+          ],
+          "r5": [
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahun pembandingnya saat bertanya, bukan hanya \"… bulan yang lalu\" atau \"… bulan yang akan datang\".",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Sama saja dengan dulu, ya?",
+            "Jawabannya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "required": true,
+          "noNa": true,
+          "askMonth": true,
+          "refMonth": "Agustus 2026"
+        }
+      },
+      {
+        "ord": 8,
+        "key": "eksp_wisata",
+        "label": "B9. Pengeluaran wisata 3 bulan mendatang",
+        "text_verbatim": "Bagaimana perkiraan pengeluaran Bapak/Ibu untuk berwisata, baik di dalam maupun di luar negeri, pada 3 bulan yang akan datang dibandingkan saat ini? (termasuk juga jalan-jalan ke pusat perbelanjaan/mal, taman rekreasi, makan di rumah makan/restoran, dll)",
+        "answer_type": "scale5",
+        "unit_options": [],
+        "options": [
+          "Meningkat cukup banyak",
+          "Sedikit meningkat",
+          "Sama",
+          "Sedikit menurun",
+          "Menurun cukup banyak"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "r2": [
+            2,
+            3,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3
+          ],
+          "r3": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "r4": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Sebutkan nama bulan dan tahun pembandingnya saat bertanya, bukan hanya \"… bulan yang lalu\" atau \"… bulan yang akan datang\".",
+            "Bacakan semua pilihan jawaban, lalu biarkan responden memilih sendiri.",
+            "Apa yang membuat Bapak/Ibu memperkirakan begitu?"
+          ],
+          "avoid": [
+            "Perkiraannya membaik, ya?",
+            "Jawabannya sama dengan bulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "required": true,
+          "noNa": true,
+          "askMonth": true,
+          "refMonth": "Februari 2027"
+        },
+        "star": true
+      },
+      {
+        "ord": 9,
+        "key": "prop_konsumsi",
+        "label": "C5. Porsi penghasilan untuk konsumsi",
+        "text_verbatim": "Pada bulan ini, berapa persen penghasilan Bapak/Ibu yang digunakan untuk: Konsumsi",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80
+          ],
+          "r2": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "r3": [
+            55,
+            55,
+            55,
+            55,
+            55,
+            55,
+            55,
+            55,
+            55,
+            55,
+            55,
+            55,
+            55,
+            55
+          ],
+          "r4": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65,
+            65,
+            65,
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "r5": [
+            69,
+            69,
+            69,
+            69,
+            69,
+            69,
+            69,
+            69,
+            69,
+            69,
+            69,
+            69,
+            69,
+            69
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Dari penghasilan sebulan, kira-kira berapa persen yang dipakai untuk konsumsi (makan, transport, listrik, dan kebutuhan rutin)?",
+            "Kalau lebih mudah, sebutkan rupiahnya dulu, nanti kita hitung persennya bersama.",
+            "Total konsumsi, cicilan, dan tabungan harus 100%."
+          ],
+          "avoid": [
+            "Konsumsi sekitar 70%, ya, seperti kebanyakan orang?"
+          ],
+          "same": "Apakah yang dihitung tetap penghasilan rumah tangga sebulan?",
+          "na": [
+            "Boleh diperkirakan kira-kira berapa?",
+            "Apakah ada orang lain di tempat Bapak/Ibu yang lebih tahu angkanya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": "alokasi",
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 10,
+          "min": 0,
+          "max": 100,
+          "round": 1,
+          "vol": 0,
+          "required": true,
+          "noNa": true
+        }
+      },
+      {
+        "ord": 10,
+        "key": "prop_cicilan",
+        "label": "C5. Porsi penghasilan untuk cicilan",
+        "text_verbatim": "Pada bulan ini, berapa persen penghasilan Bapak/Ibu yang digunakan untuk: Pembayaran cicilan/pinjaman (pembayaran cicilan rumah, cicilan kendaraan, utang lainnya)",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "r2": [
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "r3": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "r4": [
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "r5": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa persen penghasilan sebulan yang dipakai untuk membayar cicilan atau utang?",
+            "Cicilan apa saja yang sedang berjalan: rumah, kendaraan, atau pinjaman lain?",
+            "Total konsumsi, cicilan, dan tabungan harus 100%."
+          ],
+          "avoid": [
+            "Tidak ada cicilan, kan?"
+          ],
+          "same": "Apakah yang dihitung tetap penghasilan rumah tangga sebulan?",
+          "na": [
+            "Boleh diperkirakan kira-kira berapa?",
+            "Apakah ada orang lain di tempat Bapak/Ibu yang lebih tahu angkanya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": "alokasi",
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 10,
+          "min": 0,
+          "max": 100,
+          "round": 1,
+          "vol": 0,
+          "required": true,
+          "noNa": true
+        }
+      },
+      {
+        "ord": 11,
+        "key": "prop_tabungan",
+        "label": "C5. Porsi penghasilan untuk tabungan",
+        "text_verbatim": "Pada bulan ini, berapa persen penghasilan Bapak/Ibu yang digunakan untuk: Tabungan (sisa pendapatan yang tidak habis dikonsumsi)",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "r2": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "r3": [
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "r4": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            10
+          ],
+          "r5": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            19
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Setelah konsumsi dan cicilan, kira-kira berapa persen penghasilan yang disisihkan atau ditabung?",
+            "Sisanya biasanya ditabung di mana, atau habis untuk kebutuhan lain?",
+            "Total konsumsi, cicilan, dan tabungan harus 100%."
+          ],
+          "avoid": [
+            "Sisanya ditabung semua, ya?"
+          ],
+          "same": "Apakah yang dihitung tetap penghasilan rumah tangga sebulan?",
+          "na": [
+            "Boleh diperkirakan kira-kira berapa?",
+            "Apakah ada orang lain di tempat Bapak/Ibu yang lebih tahu angkanya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": "alokasi",
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 10,
+          "min": 0,
+          "max": 100,
+          "round": 1,
+          "vol": 0,
+          "required": true,
+          "noNa": true
+        }
+      }
+    ]
+  },
+  {
+    "survey_key": "skdu",
+    "title": "Survei Kegiatan Dunia Usaha",
+    "meta": {
+      "group": "SKDU",
+      "freq": "Triwulanan",
+      "period": "Triwulan IV 2026",
+      "prev_label": "triwulan lalu",
+      "current_label": "triwulan ini",
+      "periods": [
+        "triwulan ini",
+        "triwulan lalu"
+      ],
+      "respondent_type": "Perusahaan lintas sektor",
+      "objective": "Memperoleh realisasi dan perkiraan kegiatan usaha, kapasitas produksi, dan tenaga kerja untuk memantau kondisi dunia usaha.",
+      "reasons": [
+        "Perubahan permintaan atau pesanan",
+        "Perubahan biaya input atau bahan baku",
+        "Faktor musiman",
+        "Kebijakan atau regulasi",
+        "Kondisi khusus responden (ekspansi, renovasi, dsb.)",
+        "Responden salah sebut, sudah dikoreksi",
+        "Lainnya (tulis di catatan)"
+      ],
+      "pitfalls": [
+        "Bedakan perbandingan qtq (triwulan lalu) dan yoy (triwulan yang sama tahun lalu)",
+        "\"Kondisi normal\" berarti kondisi usaha rata-rata, bukan triwulan lalu"
+      ],
+      "risks": [
+        "Narasumber bukan pengambil keputusan",
+        "Data tenaga kerja termasuk outsourcing",
+        "Perusahaan merger atau tutup"
+      ],
+      "checklist": [
+        [
+          "Enumerator",
+          "Mewawancarai pejabat yang memahami kondisi usaha (keuangan atau operasional)"
+        ]
+      ],
+      "groups": [],
+      "panel": true,
+      "reason_any_change": false
+    },
+    "questions": [
+      {
+        "ord": 1,
+        "key": "real_usaha",
+        "label": "II.1 Kondisi kegiatan usaha",
+        "text_verbatim": "Kondisi kegiatan usaha secara umum (Triwulan I-2026 dibandingkan Triwulan IV-2025)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "r2": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r3": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "r4": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "r5": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Dibandingkan triwulan lalu, kegiatan usaha triwulan ini naik, tetap, atau turun?",
+            "Apa yang membuat Bapak/Ibu menilai begitu?"
+          ],
+          "avoid": [
+            "Usahanya lancar seperti biasa, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true
+        }
+      },
+      {
+        "ord": 2,
+        "key": "nilai_jual",
+        "label": "III.2 Total nilai penjualan",
+        "text_verbatim": "Total nilai penjualan/permintaan (Triwulan I-2026 dibandingkan Triwulan IV-2025)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            0
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          "r4": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "r5": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Dibandingkan triwulan lalu, total nilai penjualan triwulan ini naik, tetap, atau turun?",
+            "Apa penyebab utamanya: volume, harga, atau pelanggan baru?"
+          ],
+          "avoid": [
+            "Penjualannya naik, kan?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true
+        }
+      },
+      {
+        "ord": 3,
+        "key": "eksp_nilai_jual",
+        "label": "III.2 Perkiraan total nilai penjualan",
+        "text_verbatim": "Total nilai penjualan/permintaan (Perkiraan Triwulan II-2026 dibandingkan Triwulan I-2026)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            2,
+            1,
+            1,
+            2
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "r5": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Untuk triwulan depan, total nilai penjualan diperkirakan naik, tetap, atau turun dibanding triwulan ini?",
+            "Apa yang membuat Bapak/Ibu memperkirakan begitu?"
+          ],
+          "avoid": [
+            "Perkiraannya sama dengan triwulan lalu, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true
+        }
+      },
+      {
+        "ord": 4,
+        "key": "real_harga",
+        "label": "III.3 Rata-rata harga jual produk",
+        "text_verbatim": "Rata-rata harga jual produk (Triwulan I-2026 dibandingkan Triwulan IV-2025)",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "r3": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "r5": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Dibandingkan triwulan lalu, rata-rata harga jual produk naik, tetap, atau turun?",
+            "Apa penyebabnya: biaya bahan baku, kurs, atau persaingan?"
+          ],
+          "avoid": [
+            "Harga jualnya tetap, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true
+        }
+      },
+      {
+        "ord": 5,
+        "key": "inflasi_2026",
+        "label": "V.1 Perkiraan inflasi 2026",
+        "text_verbatim": "Perkiraan Inflasi tahun 2026 (Inflasi tahun 2023 sebesar 2,61% (yoy) dan inflasi tahun 2024 sebesar 1,57% (yoy))",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1.4,
+            1.4,
+            1.4,
+            1.6,
+            2,
+            2.2,
+            2,
+            2.3,
+            2.8,
+            2.6
+          ],
+          "r2": [
+            1.8,
+            2,
+            1.9,
+            1.7,
+            2.1,
+            1.9,
+            2.1,
+            2.4,
+            2.6,
+            2.7
+          ],
+          "r3": [
+            2.2,
+            2.7,
+            2.4,
+            2.1,
+            2.3,
+            2.7,
+            3.1,
+            2.8,
+            2.3,
+            2.5
+          ],
+          "r4": [
+            2.7,
+            2.4,
+            2.2,
+            1.8,
+            2,
+            2.3,
+            2.7,
+            2.6,
+            3.2,
+            2.7
+          ],
+          "r5": [
+            2.2,
+            2.1,
+            2,
+            1.8,
+            1.9,
+            2.2,
+            2.6,
+            2.7,
+            2.6,
+            2.7
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Menurut Bapak/Ibu, berapa persen kenaikan harga barang dan jasa secara umum sampai akhir 2026?",
+            "Perkiraan ini untuk harga umum, bukan harga produk perusahaan sendiri, ya?"
+          ],
+          "avoid": [
+            "Sekitar target BI, 2,5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 1.5,
+          "min": 0,
+          "max": 100,
+          "round": 0.1,
+          "vol": 0.2,
+          "required": true
+        }
+      },
+      {
+        "ord": 6,
+        "key": "upah_tren",
+        "label": "VI.1 Perkembangan upah",
+        "text_verbatim": "Perkembangan rata-rata upah/gaji buruh/pegawai/pekerja pada semester I-2026 jika dibandingkan semester II-2025?",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Naik",
+          "Tetap",
+          "Turun"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            0
+          ],
+          "r2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "r3": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "r4": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r5": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Dibandingkan triwulan lalu, upah karyawan naik, tetap, atau turun?",
+            "Untuk level jabatan mana saja?"
+          ],
+          "avoid": [
+            "Upahnya tetap, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": true,
+          "score": [
+            1,
+            0,
+            -1
+          ],
+          "required": true
+        }
+      },
+      {
+        "ord": 7,
+        "key": "upah_bawah",
+        "label": "VI.2a Upah level di bawah mandor",
+        "text_verbatim": "Berapakah estimasi rata-rata upah/gaji buruh/pegawai/pekerja pada semester I-2026? a. Level dibawah mandor/supervisor",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta/bulan"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            4.8,
+            4.8,
+            4.8,
+            4.8,
+            4.85,
+            4.85,
+            4.95,
+            5,
+            4.95,
+            5
+          ],
+          "r2": [
+            4.7,
+            4.65,
+            4.55,
+            4.55,
+            4.6,
+            4.5,
+            4.5,
+            4.6,
+            4.6,
+            4.6
+          ],
+          "r3": [
+            5.55,
+            5.65,
+            5.55,
+            5.5,
+            5.4,
+            5.35,
+            5.25,
+            5.3,
+            5.4,
+            5.4
+          ],
+          "r4": [
+            5.7,
+            5.65,
+            5.7,
+            5.75,
+            5.65,
+            5.65,
+            5.7,
+            5.8,
+            5.85,
+            5.9
+          ],
+          "r5": [
+            5.75,
+            5.7,
+            5.8,
+            5.9,
+            5.95,
+            5.9,
+            5.8,
+            5.9,
+            5.85,
+            5.75
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa rata-rata upah per bulan untuk karyawan di bawah level mandor?",
+            "Ini gaji pokok ditambah tunjangan tetap, dalam juta rupiah per bulan?"
+          ],
+          "avoid": [
+            "Sama dengan UMP, ya?"
+          ],
+          "same": "Apakah level jabatan dan komponen upahnya sama dengan sebelumnya?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah per bulan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.1,
+          "alert": 0.25,
+          "min": 1.12,
+          "max": 22.4,
+          "round": 0.05,
+          "vol": 0.02,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 8,
+        "key": "upah_mandor",
+        "label": "VI.2b Upah level setingkat mandor",
+        "text_verbatim": "Berapakah estimasi rata-rata upah/gaji buruh/pegawai/pekerja pada semester I-2026? b. Level setingkat mandor/supervisor",
+        "answer_type": "number",
+        "unit_options": [
+          "Rp juta/bulan"
+        ],
+        "options": [],
+        "reference_period": "triwulan ini",
+        "prior_value": {
+          "r1": [
+            6.95,
+            7.05,
+            7,
+            7.05,
+            7.15,
+            7.2,
+            7.3,
+            7.3,
+            7.25,
+            7.2
+          ],
+          "r2": [
+            6.35,
+            6.4,
+            6.25,
+            6.25,
+            6.2,
+            6.2,
+            6.25,
+            6.25,
+            6.35,
+            6.3
+          ],
+          "r3": [
+            8.3,
+            8.15,
+            8.15,
+            8.1,
+            8.05,
+            7.9,
+            7.85,
+            7.9,
+            8,
+            7.9
+          ],
+          "r4": [
+            8.9,
+            8.75,
+            8.6,
+            8.7,
+            8.85,
+            8.8,
+            8.75,
+            8.75,
+            8.75,
+            8.6
+          ],
+          "r5": [
+            8.65,
+            8.5,
+            8.45,
+            8.6,
+            8.65,
+            8.55,
+            8.45,
+            8.45,
+            8.5,
+            8.4
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa rata-rata upah per bulan untuk karyawan setingkat mandor atau supervisor lapangan?",
+            "Ini gaji pokok ditambah tunjangan tetap, dalam juta rupiah per bulan?"
+          ],
+          "avoid": [
+            "Sama dengan triwulan lalu, ya?"
+          ],
+          "same": "Apakah level jabatan dan komponen upahnya sama dengan sebelumnya?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam juta rupiah per bulan, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warn": 0.1,
+          "alert": 0.25,
+          "min": 1.64,
+          "max": 32.8,
+          "round": 0.05,
+          "vol": 0.02,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 9,
+        "key": "rencana_naik",
+        "label": "VI.2c Rencana kenaikan upah",
+        "text_verbatim": "Rencana kenaikan upah/gaji semester II-2026?",
+        "answer_type": "choice",
+        "unit_options": [],
+        "options": [
+          "Tidak Ada",
+          "Ada"
+        ],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "r2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "r3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r4": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Apakah perusahaan berencana menaikkan upah dalam waktu dekat?",
+            "Kapan rencananya berlaku?"
+          ],
+          "avoid": [
+            "Tidak ada rencana naik, kan?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "ordinal": false,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 10,
+        "key": "rencana_naik_pct",
+        "label": "VI.2c Besaran rencana kenaikan (%)",
+        "text_verbatim": "Rencana kenaikan upah/gaji semester II-2026: Ada, yaitu … %",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            1,
+            2,
+            1.5,
+            1.5,
+            1,
+            1.5,
+            2,
+            2.5,
+            2.5,
+            5
+          ],
+          "r3": [
+            6.5,
+            9,
+            6.5,
+            7,
+            10.5,
+            11,
+            9.5,
+            8,
+            6,
+            5
+          ],
+          "r4": [
+            9.5,
+            8,
+            12,
+            8.5,
+            7.5,
+            7,
+            5.5,
+            4.5,
+            5,
+            5.5
+          ],
+          "r5": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            1,
+            2,
+            3,
+            2,
+            2.5,
+            5
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Kira-kira berapa persen rencana kenaikannya?",
+            "Kenaikan ini untuk semua level atau level tertentu?"
+          ],
+          "avoid": [
+            "Sekitar 5%, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": {
+          "any": [
+            {
+              "q": "rencana_naik",
+              "in": [
+                1
+              ]
+            }
+          ]
+        },
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 3,
+          "min": 0,
+          "max": 100,
+          "round": 0.5,
+          "vol": 0.5,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 11,
+        "key": "margin",
+        "label": "VI.4 Margin keuntungan",
+        "text_verbatim": "Berapakah estimasi persentase margin keuntungan perusahaan pada semester I-2026?",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            0.5,
+            1.5,
+            4.5,
+            18,
+            20.5,
+            27,
+            25,
+            41,
+            23,
+            12
+          ],
+          "r2": [
+            3.5,
+            2,
+            1,
+            1,
+            1.5,
+            1.5,
+            3,
+            8,
+            7,
+            10
+          ],
+          "r3": [
+            1.5,
+            1,
+            13.5,
+            12,
+            37.5,
+            19.5,
+            17,
+            9.5,
+            20.5,
+            13.5
+          ],
+          "r4": [
+            1,
+            0.5,
+            5,
+            6.5,
+            13,
+            8,
+            16,
+            15.5,
+            24,
+            14.5
+          ],
+          "r5": [
+            1,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            34,
+            18.5,
+            14.5
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa persen margin keuntungan perusahaan saat ini?",
+            "Margin dihitung dari keuntungan dibagi nilai penjualan, ya?"
+          ],
+          "avoid": [
+            "Sekitar 10%, ya?"
+          ],
+          "same": "Apakah cara menghitung marginnya sama dengan sebelumnya?",
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 4,
+          "min": 0,
+          "max": 100,
+          "round": 0.5,
+          "vol": 1,
+          "required": true
+        },
+        "star": true
+      },
+      {
+        "ord": 12,
+        "key": "margin_min",
+        "label": "VI.5 Margin keuntungan minimum",
+        "text_verbatim": "Berapakah estimasi persentase margin keuntungan minimum yang belum mengganggu kegiatan usaha Saudara pada semester I-2026?",
+        "answer_type": "percent",
+        "unit_options": [
+          "%"
+        ],
+        "options": [],
+        "reference_period": null,
+        "prior_value": {
+          "r1": [
+            20,
+            13.5,
+            13.5,
+            11.5,
+            22.5,
+            26.5,
+            19,
+            13.5,
+            9.5,
+            8
+          ],
+          "r2": [
+            12,
+            21.5,
+            14.5,
+            18,
+            13,
+            10,
+            7,
+            8,
+            7.5,
+            6
+          ],
+          "r3": [
+            13,
+            13.5,
+            14.5,
+            11.5,
+            8.5,
+            8.5,
+            15,
+            11.5,
+            10.5,
+            7.5
+          ],
+          "r4": [
+            1,
+            1.5,
+            2.5,
+            4,
+            5,
+            3.5,
+            4,
+            5.5,
+            4.5,
+            8.5
+          ],
+          "r5": [
+            3.5,
+            4,
+            3,
+            3.5,
+            3.5,
+            5.5,
+            10,
+            13,
+            10,
+            8
+          ]
+        },
+        "probe_hints": {
+          "neutral": [
+            "Berapa persen margin paling rendah yang masih bisa diterima perusahaan?",
+            "Di bawah margin itu, apa yang biasanya dilakukan perusahaan?"
+          ],
+          "avoid": [
+            "Sama dengan margin sekarang, ya?"
+          ],
+          "tenx": [
+            "Bisa diulang angkanya, Bapak/Ibu?",
+            "Itu dalam persen, ya?"
+          ],
+          "note": null
+        },
+        "pitfalls": [],
+        "unit_rule": {},
+        "percent_group": null,
+        "skip_logic": null,
+        "blank_allowed": false,
+        "validation": {
+          "warnPP": 4,
+          "min": 0,
+          "max": 100,
+          "round": 0.5,
+          "vol": 0.5,
+          "required": true
+        },
+        "star": true
+      }
+    ]
+  }
+]
