@@ -257,7 +257,17 @@ describe('staf', () => {
     routes['GET /api/me'] = () => [200, me('facilitator')];
     routes['GET /api/teams'] = () => [
       200,
-      { teams: [{ code: 'PSR1KQ', name: 'Tim 1', cluster: 'Pasar dan Harga', instrument: 'PIHPS Pasar Tradisional' }] },
+      {
+        teams: [
+          {
+            code: 'PSR1KQ',
+            name: 'Tim 1',
+            cluster: 'Pasar dan Harga',
+            instrument: 'PIHPS Pasar Tradisional',
+            members: ['Andi A.', 'Bunga H.'],
+          },
+        ],
+      },
     ];
   });
 

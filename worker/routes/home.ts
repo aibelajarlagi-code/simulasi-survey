@@ -97,14 +97,28 @@ home.get('/home', async (c) => {
 });
 
 home.get('/teams', requireRole('facilitator', 'observer'), async (c) => {
-  const { results } = await c.env.DB.prepare(
-    `SELECT t.code, t.name, c.name AS cluster, i.title AS instrument FROM teams t
-     JOIN clusters c ON c.id = t.cluster_id LEFT JOIN instruments i ON i.id = t.instrument_id
-     WHERE t.event_id = ? ORDER BY CAST(SUBSTR(t.name, 5) AS INTEGER)`,
-  )
-    .bind(c.get('me').eventId)
-    .all();
-  return c.json({ teams: results });
+  const db = c.env.DB;
+  const eventId = c.get('me').eventId;
+  const [teams, people] = await db.batch([
+    db
+      .prepare(
+        `SELECT t.id, t.code, t.name, c.name AS cluster, i.title AS instrument FROM teams t
+         JOIN clusters c ON c.id = t.cluster_id LEFT JOIN instruments i ON i.id = t.instrument_id
+         WHERE t.event_id = ? ORDER BY CAST(SUBSTR(t.name, 5) AS INTEGER)`,
+      )
+      .bind(eventId),
+    db
+      .prepare(
+        'SELECT team_id, display_name FROM participants WHERE event_id = ? AND team_id IS NOT NULL ORDER BY seat, display_name',
+      )
+      .bind(eventId),
+  ]);
+  const names = new Map<string, string[]>();
+  for (const p of people.results as { team_id: string; display_name: string }[])
+    names.set(p.team_id, [...(names.get(p.team_id) ?? []), p.display_name]);
+  return c.json({
+    teams: (teams.results as { id: string }[]).map(({ id, ...t }) => ({ ...t, members: names.get(id) ?? [] })),
+  });
 });
 
 /** Ends the session on this device. */

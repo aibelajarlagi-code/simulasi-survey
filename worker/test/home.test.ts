@@ -99,6 +99,7 @@ describe('daftar tim dan keluar', () => {
     const res = await api('/teams', { token: await staff('facilitator') });
     expect(res.json.teams).toHaveLength(14);
     expect(res.json.teams[0].name).toBe('Tim 1');
+    expect(res.json.teams[0].members.length).toBeGreaterThan(0);
     expect(res.json.teams[13].name).toBe('Tim 14');
     expect((await api('/teams', { token: await joinAs(TEAM_A, 1) })).status).toBe(403);
   });

@@ -74,6 +74,7 @@ export interface TeamListItem {
   name: string;
   cluster: string;
   instrument: string | null;
+  members: string[];
 }
 
 export const isStaffRole = (r: Role) => r === 'facilitator' || r === 'observer';
