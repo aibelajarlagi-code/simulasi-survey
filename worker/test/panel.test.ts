@@ -212,7 +212,10 @@ describe('unduh data peserta', () => {
     const fac = await staff('facilitator');
     const res = await api('/facilitator/participants.csv', { token: fac });
     expect(res.status).toBe(200);
-    const lines = res.text.replace(/^\uFEFF/, '').trim().split('\n');
+    const lines = res.text
+      .replace(/^\uFEFF/, '')
+      .trim()
+      .split('\n');
     expect(lines[0]).toBe(
       'nama,lembaga,survei,kelompok,persona 1,persona 2,kursi,sudah_masuk,wawancara_terkirim,lembar_observasi',
     );
