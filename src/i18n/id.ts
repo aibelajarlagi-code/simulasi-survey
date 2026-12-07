@@ -120,6 +120,7 @@ export const id = {
     roundNow: 'Ronde sekarang',
     yourRole: 'Peran Anda',
     playsPersona: (persona: string) => `memerankan ${persona}`,
+    playsPersonaMe: (persona: string) => `Anda memerankan ${persona}`,
     partner: {
       enumerator: 'Anda mewawancarai',
       respondent: 'Anda diwawancarai oleh',
