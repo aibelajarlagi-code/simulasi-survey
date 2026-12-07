@@ -36,7 +36,13 @@ export default function TeamPicker() {
           >
             <Card className={`h-full hover:border-primary ${t.code === current ? 'border-2 border-primary' : ''}`}>
               <span className="font-semibold">{t.name}</span>
-              {t.members.length > 0 && <span className="text-sm text-muted">{t.members.join(', ')}</span>}
+              {t.members.length > 0 && (
+                <ul className="list-disc pl-5 text-sm text-muted">
+                  {t.members.map((m, i) => (
+                    <li key={i}>{m}</li>
+                  ))}
+                </ul>
+              )}
             </Card>
           </button>
         ))}
