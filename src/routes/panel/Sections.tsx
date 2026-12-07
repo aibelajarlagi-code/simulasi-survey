@@ -190,7 +190,9 @@ export function Practice() {
   });
 
   const teams = setup.data?.teams ?? [];
-  const people = teams.flatMap((t) => t.members.map((m) => ({ id: m.id, label: `${m.name} (${t.name})` })));
+  const people = teams.flatMap((t) =>
+    t.members.map((m) => ({ id: m.id, label: m.partner ? `${m.name} (${m.partner})` : m.name })),
+  );
   const [fillProgress, setFillProgress] = useState('');
   const fill = useMutation({
     // Satu kelompok per permintaan agar tiap permintaan tetap ringan.
