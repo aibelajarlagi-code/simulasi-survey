@@ -36,10 +36,7 @@ export default function TeamPicker() {
           >
             <Card className={`h-full hover:border-primary ${t.code === current ? 'border-2 border-primary' : ''}`}>
               <span className="font-semibold">{t.name}</span>
-              <span className="text-sm text-muted">
-                {t.cluster}
-                {t.instrument ? ` · ${t.instrument}` : ''}
-              </span>
+              {t.instrument && <span className="text-sm text-muted">{t.instrument}</span>}
             </Card>
           </button>
         ))}
