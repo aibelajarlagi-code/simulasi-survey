@@ -149,7 +149,7 @@ export default function AppShell({ me, children }: { me: Me; children: ReactNode
             {id.nav.stagesHeading}
           </span>
           {stageLinks(sideClass)}
-          <PartnerLogos className="mt-auto flex-col py-4" />
+          <PartnerLogos stacked className="mt-auto mb-3" />
           <button
             type="button"
             onClick={signOut}
