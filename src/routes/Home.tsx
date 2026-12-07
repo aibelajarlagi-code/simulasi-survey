@@ -47,6 +47,21 @@ function RoundCard({ r }: { r: RoundInfo }) {
           {id.home.yourRole}: {id.roundRoles[role]}
         </span>
       )}
+      {(role === 'enumerator' || role === 'respondent' || role === 'observer') && (
+        <div className="flex flex-col gap-1 rounded-lg border-2 border-accent bg-accent-soft p-3">
+          <span className="text-sm font-medium text-muted">{id.home.partner[role]}</span>
+          <span className="text-2xl font-bold">
+            {role === 'enumerator'
+              ? (r.respondent?.name ?? '-')
+              : role === 'respondent'
+                ? (r.enumerator?.name ?? '-')
+                : `${r.enumerator?.name ?? '-'} → ${r.respondent?.name ?? '-'}`}
+          </span>
+          {role === 'enumerator' && r.respondent?.persona && (
+            <span className="text-base font-medium">{id.home.playsPersona(r.respondent.persona)}</span>
+          )}
+        </div>
+      )}
       <p className="text-sm">{hint}</p>
       {r.observers.length > 0 && role !== 'observer' && (
         <p className="text-sm text-muted">

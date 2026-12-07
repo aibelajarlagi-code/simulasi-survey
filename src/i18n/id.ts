@@ -119,6 +119,12 @@ export const id = {
     submitted: (n: number) => `${n} terkirim`,
     roundNow: 'Ronde sekarang',
     yourRole: 'Peran Anda',
+    playsPersona: (persona: string) => `memerankan ${persona}`,
+    partner: {
+      enumerator: 'Anda mewawancarai',
+      respondent: 'Anda diwawancarai oleh',
+      observer: 'Anda mengamati',
+    } as Record<string, string>,
     roleHint: {
       enumerator: (respondent: string, persona: string) => `Wawancarai ${respondent}, yang memerankan ${persona}.`,
       respondent: (enumerator: string, persona: string) =>
