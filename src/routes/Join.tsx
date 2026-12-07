@@ -3,7 +3,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Button, Card, ErrorText, Logo, TextField } from '../components/ui';
+import { Button, Card, ErrorText, Logo, PartnerLogos, TextField } from '../components/ui';
 import { id } from '../i18n/id';
 import { api, ApiError, setToken, setViewTeam } from '../lib/api';
 import type { PeopleResponse, Person } from '../lib/types';
@@ -59,6 +59,7 @@ export default function Join() {
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 py-8">
+      <PartnerLogos />
       <div className="flex flex-col items-center gap-2 text-center">
         <Logo size="lg" />
         <div className="flex flex-col items-center">

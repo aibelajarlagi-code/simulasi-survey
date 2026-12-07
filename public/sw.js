@@ -1,6 +1,6 @@
 // Service worker Survey Floor (SPEC 9 ketahanan): tampilan aplikasi tetap bisa dibuka saat sinyal hilang.
 // Data (/api) tidak pernah disimpan di sini; isian wawancara dicadangkan oleh aplikasi di perangkat.
-const CACHE = 'survey-floor-app-v3';
+const CACHE = 'survey-floor-app-v4';
 const SHELL = ['/', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (e) => {

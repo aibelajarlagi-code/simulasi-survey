@@ -7,7 +7,7 @@ import { useHome, useLogout } from '../lib/session';
 import { ROLE_TABS, STAGE_KEYS } from '../lib/stages';
 import { isStaffRole, type Me } from '../lib/types';
 import ConnectionBanner from './ConnectionBanner';
-import { Logo } from './ui';
+import { Logo, PartnerLogos } from './ui';
 
 const ICONS: Record<string, string> = {
   beranda: 'M3 11 12 4l9 7M5 10v10h14V10',
@@ -149,10 +149,11 @@ export default function AppShell({ me, children }: { me: Me; children: ReactNode
             {id.nav.stagesHeading}
           </span>
           {stageLinks(sideClass)}
+          <PartnerLogos className="mt-auto flex-col py-4" />
           <button
             type="button"
             onClick={signOut}
-            className="mt-auto flex min-h-11 items-center gap-3 px-3 text-sm text-primary"
+            className="flex min-h-11 items-center gap-3 px-3 text-sm text-primary"
           >
             <Icon name="keluar" />
             {id.nav.logout}

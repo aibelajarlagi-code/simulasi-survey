@@ -2,7 +2,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Button, Card, ErrorText, Logo, TextField } from '../components/ui';
+import { Button, Card, ErrorText, Logo, PartnerLogos, TextField } from '../components/ui';
 import { id } from '../i18n/id';
 import { api, ApiError, setToken, setViewTeam } from '../lib/api';
 
@@ -34,6 +34,7 @@ export default function StaffLogin() {
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 py-8">
+      <PartnerLogos />
       <div className="flex items-center gap-3">
         <Logo />
         <h1 className="text-2xl font-semibold">{id.staff.title}</h1>

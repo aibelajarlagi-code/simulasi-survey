@@ -74,6 +74,16 @@ export function ErrorText({ children }: { children: ReactNode }) {
   );
 }
 
+/** Logo penyelenggara: Bank Indonesia dan Belajarlagi. */
+export function PartnerLogos({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex items-center justify-center gap-5 ${className}`}>
+      <img src="/logo-bi.png" alt="Bank Indonesia" className="h-8 w-auto" />
+      <img src="/logo-bl.png" alt="Belajarlagi" className="h-8 w-auto" />
+    </div>
+  );
+}
+
 export function Logo({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
   const cls = size === 'lg' ? 'size-14 rounded-2xl text-xl' : 'size-9 rounded-lg text-sm';
   return (
