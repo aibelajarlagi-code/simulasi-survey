@@ -1,4 +1,4 @@
-// Fasilitator dan observer masuk dengan PIN acara (tanpa kode event).
+// Fasilitator masuk dengan PIN acara (tanpa kode event).
 import { useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -10,7 +10,6 @@ export default function StaffLogin() {
   const navigate = useNavigate();
   const client = useQueryClient();
   const [pin, setPin] = useState('');
-  const [role, setRole] = useState<'facilitator' | 'observer'>('facilitator');
   const [name, setName] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -21,12 +20,12 @@ export default function StaffLogin() {
     setBusy(true);
     try {
       const res = await api<{ token: string }>('/staff/login', {
-        body: { pin, role, displayName: name },
+        body: { pin, role: 'facilitator', displayName: name },
       });
       setToken(res.token);
       setViewTeam(null);
       client.clear();
-      navigate(role === 'facilitator' ? '/fasilitator' : '/staf/tim', { replace: true });
+      navigate('/fasilitator', { replace: true });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : id.errors.generic);
       setBusy(false);
@@ -51,26 +50,6 @@ export default function StaffLogin() {
             onChange={(e) => setPin(e.target.value)}
             required
           />
-          <fieldset className="flex flex-col gap-1.5">
-            <legend className="mb-1.5 text-sm font-medium text-muted">{id.staff.role}</legend>
-            <div className="flex overflow-hidden rounded-lg border border-primary">
-              {(['facilitator', 'observer'] as const).map((r) => (
-                <label key={r} className="flex-1">
-                  <input
-                    type="radio"
-                    name="role"
-                    value={r}
-                    checked={role === r}
-                    onChange={() => setRole(r)}
-                    className="peer sr-only"
-                  />
-                  <span className="flex min-h-11 cursor-pointer items-center justify-center text-primary peer-checked:bg-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink">
-                    {id.roles[r]}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
           <TextField
             id="s-name"
             label={id.staff.name}
