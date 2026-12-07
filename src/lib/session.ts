@@ -6,6 +6,7 @@ import type { HomeResponse, MeResponse } from './types';
 
 /** Polling interval while the screen is visible; paused in the background to stay within the free tier. */
 export const POLL_MS = 30_000;
+export const ROUND_POLL_MS = 10_000;
 
 export function useMe() {
   return useQuery({
@@ -23,7 +24,8 @@ export function useHome(enabled = true) {
     queryKey: ['home', team],
     queryFn: () => api<HomeResponse>('/home' + (team ? `?code=${encodeURIComponent(team)}` : '')),
     enabled,
-    refetchInterval: POLL_MS,
+    // Selama sesi berjalan, peserta perlu cepat tahu bahwa ronde sudah berganti.
+    refetchInterval: (q) => (/^session[12]$/.test(q.state.data?.event.phase ?? '') ? ROUND_POLL_MS : POLL_MS),
     refetchIntervalInBackground: false,
   });
 }

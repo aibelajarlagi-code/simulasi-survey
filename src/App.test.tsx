@@ -227,6 +227,34 @@ describe('Beranda Tim dan navigasi', () => {
     expect(screen.queryByRole('button', { name: id.home.startInterview })).toBeNull();
   });
 
+  it('ronde berganti: peserta otomatis kembali ke Beranda dengan peran barunya', async () => {
+    let round = 1;
+    routes['GET /api/home'] = () => [
+      200,
+      {
+        ...home('session1'),
+        myPersonas: { 1: 'Pedagang C', 2: 'Bu Sri' },
+        round: {
+          session: 1,
+          round,
+          rounds: 3,
+          myRole: round === 1 ? 'observer' : 'enumerator',
+          enumerator: { id: 'pt_1', name: 'Andi K.' },
+          respondent: { id: 'pt_3', name: 'Cahyo O.', persona: 'Pedagang C' },
+          observers: [],
+          interview: null,
+          paperOpen: false,
+        },
+      },
+    ];
+    renderAt('/panduan');
+    await screen.findByRole('navigation', { name: id.nav.menu });
+    await waitFor(() => expect(calls).toContain('GET /api/home'));
+    round = 2;
+    window.dispatchEvent(new Event('visibilitychange'));
+    expect(await screen.findByText(`${id.home.yourRole}: ${id.roundRoles.enumerator}`)).toBeInTheDocument();
+  });
+
   it('tab bawah enumerator berisi Wawancara', async () => {
     renderAt('/beranda');
     const nav = await screen.findByRole('navigation', { name: id.nav.menu });

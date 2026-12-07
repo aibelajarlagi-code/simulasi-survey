@@ -60,6 +60,18 @@ export default function AppShell({ me, children }: { me: Me; children: ReactNode
   const locked = home.data ? !home.data.interviews.open : false;
   const tabs = ROLE_TABS[me.role] ?? [];
 
+  // Ronde berganti (observer menekan Lanjut, atau fasilitator memindahkan): peserta kembali ke Beranda untuk melihat
+  // peran barunya. Pembukaan pertama tidak dihitung.
+  const roundKey = home.data?.round
+    ? `${home.data.event.phase}-${home.data.round.session}-${home.data.round.round}`
+    : null;
+  const lastRound = useRef<string | null>(null);
+  useEffect(() => {
+    if (roundKey == null) return;
+    if (lastRound.current != null && lastRound.current !== roundKey && !staff) navigate('/beranda');
+    lastRound.current = roundKey;
+  }, [roundKey, staff, navigate]);
+
   useEffect(() => {
     if (menuOpen) closeRef.current?.focus();
   }, [menuOpen]);
