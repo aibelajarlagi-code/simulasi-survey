@@ -48,10 +48,14 @@ describe('reset satu peserta', () => {
     expect(res.status).toBe(200);
     expect(await count(`SELECT COUNT(*) AS n FROM interviews WHERE enumerator_id = '${row.id}'`)).toBe(0);
     expect(await count('SELECT COUNT(*) AS n FROM interviews')).toBeLessThan(before);
-    const p = await env.DB.prepare('SELECT auth_uid, team_id FROM participants WHERE id = ?')
+    await env.DB.prepare("UPDATE participants SET partner_name = 'Lembaga Uji' WHERE id = ?").bind(row.id).run();
+    const res2 = await api(`/facilitator/participants/${row.id}/reset`, { token: fac, body: {} });
+    expect(res2.status).toBe(200);
+    const p = await env.DB.prepare('SELECT auth_uid, team_id, partner_name FROM participants WHERE id = ?')
       .bind(row.id)
-      .first<{ auth_uid: string | null; team_id: string | null }>();
+      .first<{ auth_uid: string | null; team_id: string | null; partner_name: string | null }>();
     expect(p?.auth_uid).toBeNull();
+    expect(p?.partner_name).toBeNull();
     expect(p?.team_id).not.toBeNull();
   });
 

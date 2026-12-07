@@ -39,13 +39,25 @@ interface PoolPerson {
 /** Names the groups editor offers: the imported roster plus everyone already in a group. */
 function poolOf(settings: string, members: { display_name: string; partner_name: string | null }[]): PoolPerson[] {
   const saved = (JSON.parse(settings) as { roster?: PoolPerson[] }).roster ?? [];
+  const current = members.map((m) => ({ name: m.display_name, partner: m.partner_name ?? '' }));
+  const key = (p: PoolPerson) => `${p.name}\u0001${p.partner}`;
   const seen = new Set<string>();
-  return [...saved, ...members.map((m) => ({ name: m.display_name, partner: m.partner_name ?? '' }))].filter((p) => {
-    const k = `${p.name}\u0001${p.partner}`;
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
+  const out: PoolPerson[] = [];
+  const add = (p: PoolPerson) => {
+    if (seen.has(key(p))) return;
+    seen.add(key(p));
+    out.push(p);
+  };
+  current.forEach(add);
+  // A saved entry whose institution was changed or cleared (participant reset) is replaced by the member's current
+  // entry: keep only as many extra saved entries of a name as there are people of that name outside the groups.
+  for (const name of new Set(saved.map((p) => p.name))) {
+    const total = saved.filter((p) => p.name === name).length;
+    const inGroups = current.filter((p) => p.name === name).length;
+    const extra = saved.filter((p) => p.name === name && !seen.has(key(p)));
+    extra.slice(0, Math.max(0, total - inGroups)).forEach(add);
+  }
+  return out;
 }
 
 // ---------- Setup ----------

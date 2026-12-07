@@ -563,7 +563,7 @@ export const id = {
     demoCleared: (n: number) => `${n} wawancara contoh dihapus.`,
     resetOneTitle: 'Reset satu peserta',
     resetOneLead:
-      'Untuk peserta yang sudah mencoba-coba sebelum acara: menghapus wawancara yang ia lakukan, lembar observasi yang ia isi, dan aktivitasnya, lalu mengeluarkannya dari perangkat (ia memilih namanya lagi). Kelompok, urutan, persona, dan ronde kelompok tidak berubah.',
+      'Untuk peserta yang sudah mencoba-coba sebelum acara: menghapus wawancara yang ia lakukan, lembar observasi yang ia isi, aktivitasnya, dan nama lembaga yang ia ketik saat pertama masuk, lalu mengeluarkannya dari perangkat (ia memilih namanya lagi dan mengisi lembaga dari awal). Kelompok, urutan, persona, dan ronde kelompok tidak berubah.',
     resetOnePick: 'Peserta',
     resetOneEmpty: 'Pilih peserta...',
     resetOneButton: 'Reset peserta ini',

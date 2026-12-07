@@ -170,7 +170,7 @@ export function demoClearStatements(db: D1Database, eventId: string): D1Prepared
 
 /**
  * Statements that undo one participant's trying-out: interviews they conducted (with records and every sheet on
- * them), sheets they wrote, their activity lines, and their sign-in (they pick their name again). Their team,
+ * them), sheets they wrote, their activity lines, and their sign-in and the institution they typed (they pick their name and type it again). Their team,
  * seat, personas, and the group's round stay.
  */
 export function participantResetStatements(db: D1Database, participantId: string): D1PreparedStatement[] {
@@ -184,6 +184,6 @@ export function participantResetStatements(db: D1Database, participantId: string
     `DELETE FROM interviews WHERE enumerator_id = ?`,
     `DELETE FROM observations WHERE observer_id = ?`,
     `DELETE FROM activity WHERE actor_id = ?`,
-    `UPDATE participants SET auth_uid = NULL WHERE id = ?`,
+    `UPDATE participants SET auth_uid = NULL, partner_name = NULL WHERE id = ?`,
   ].map((sql) => db.prepare(sql).bind(participantId));
 }
