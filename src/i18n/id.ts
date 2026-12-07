@@ -507,8 +507,10 @@ export const id = {
     } as Record<string, string | ((p: Record<string, string | number>) => string)>,
     line: (n: number) => `Baris ${n}`,
     teams: 'Tim dan survei',
-    teamsHint: 'Survei bisa diganti selama tim belum mulai wawancara.',
+    teamsHint:
+      'Survei tim dan survei tiap anggota bisa diganti selama tim belum mulai wawancara. Satu tim boleh berisi survei berbeda: tiap anggota berlatih sebagai enumerator untuk surveinya sendiri, dan responden memerankan persona dari survei enumerator yang mewawancarainya. Mengganti survei seorang anggota mengisi ulang persona seluruh anggota tim.',
     survey: 'Survei',
+    memberSurvey: (name: string) => `Survei ${name}`,
     joined: (n: number, total: number) => `${n}/${total} sudah masuk`,
     printCodes: 'Cetak kartu kode tim',
     // Fase

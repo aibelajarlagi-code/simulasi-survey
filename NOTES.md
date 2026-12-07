@@ -94,6 +94,8 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 
 - 7 Des 2026 (permintaan pemilik produk): Panel > Mode latihan di `simulasi-survey` mendapat "Data contoh" (isi per kelompok, hapus semua) dan "Reset satu peserta", mengikuti fitur yang ada di produksi `survey-enumerator`. Kodenya disalin dari source map Worker produksi (`worker/lib/demo.ts`), disesuaikan dengan skema repo ini (migrasi 0005_demo menambah `interviews.demo`; kolom `ended_at` tidak dipakai). Masuk staf kini hanya untuk fasilitator.
 
+- 7 Des 2026 (usulan pengembang, disetujui pemilik produk, bisa diubah): survei per anggota bisa diatur di Panel > Setup. Tiap anggota punya pilihan survei sendiri (`PUT /facilitator/participants/:id/survey`); mengganti satu anggota mengisi ulang persona seluruh anggota tim dengan aturan bawaan (responden memerankan persona dari survei enumerator di kursi sebelumnya). Hanya sebelum tim mulai wawancara. Bila semua anggota akhirnya sama, survei tim ikut berganti.
+
 ## Log sesi
 - 6 Des: persiapan kolaborasi lewat GitHub (opsi A, disetujui pemilik): tes otomatis GitHub Actions, skrip `deploy:ci` untuk Cloudflare Workers Builds, cabang lokal diganti nama ke `main`. Akun Cloudflare tidak dibagikan ke rekan.
 - 6 Des: deploy pertama ke https://survey-enumerator.belajarlagi.workers.dev, database online diisi dan peserta dimuat. Belum diuji di HP sungguhan.

@@ -60,3 +60,53 @@ describe('reset satu peserta', () => {
     expect((await api('/facilitator/participants/pt_tidak_ada/reset', { token: fac, body: {} })).status).toBe(404);
   });
 });
+
+describe('survei per anggota', () => {
+  const survei = async (id: string) =>
+    (await env.DB.prepare('SELECT instrument_id AS i FROM participants WHERE id = ?').bind(id).first<{ i: string }>())!
+      .i;
+
+  it('mengganti survei satu anggota membuat kelompok campuran dengan persona dari survei enumerator', async () => {
+    const fac = await staff('facilitator');
+    const people = (
+      await env.DB.prepare(
+        'SELECT id FROM participants WHERE team_id = (SELECT id FROM teams WHERE code = ?) ORDER BY seat',
+      )
+        .bind(TEAM_A)
+        .all<{ id: string }>()
+    ).results;
+    const other = (await env.DB.prepare(
+      "SELECT survey_key FROM instruments WHERE id != (SELECT instrument_id FROM teams WHERE code = ?) AND id IN (SELECT instrument_id FROM personas WHERE answer_key != '{}') LIMIT 1",
+    )
+      .bind(TEAM_A)
+      .first<{ survey_key: string }>())!.survey_key;
+    const res = await api(`/facilitator/participants/${people[0].id}/survey`, {
+      token: fac,
+      method: 'PUT',
+      body: { surveyKey: other },
+    });
+    expect(res.status).toBe(200);
+    expect(res.json.mixed).toBe(true);
+    const own = await survei(people[0].id);
+    expect(own).not.toBe(await survei(people[1].id));
+    // Kursi 2 diwawancarai kursi 1: persona sesi 1-nya dari survei kursi 1.
+    const persona = await env.DB.prepare(
+      'SELECT p.instrument_id AS i FROM participants u JOIN personas p ON p.id = u.persona1_id WHERE u.id = ?',
+    )
+      .bind(people[1].id)
+      .first<{ i: string }>();
+    expect(persona?.i).toBe(own);
+  });
+
+  it('menolak survei tak dikenal, peserta tak dikenal, dan peran selain fasilitator', async () => {
+    const fac = await staff('facilitator');
+    const first = (await env.DB.prepare('SELECT id FROM participants WHERE team_id IS NOT NULL LIMIT 1').first<{
+      id: string;
+    }>())!.id;
+    const put = (id: string, token: string, surveyKey: string) =>
+      api(`/facilitator/participants/${id}/survey`, { token, method: 'PUT', body: { surveyKey } });
+    expect((await put(first, fac, 'tidak-ada')).status).toBe(400);
+    expect((await put('pt_tidak_ada', fac, 'sph')).status).toBe(404);
+    expect((await put(first, await joinAs(TEAM_A, 1), 'sph')).status).toBe(403);
+  });
+});

@@ -1,6 +1,7 @@
 // Panel fasilitator: setup, pantauan, mode latihan, cetak, dan ekspor. Hanya peran facilitator.
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
+import { defaultPersonasBySurvey } from '../../shared/rotation';
 import { assignTeams, isBlocking, readRoster } from '../../shared/roster';
 import { requireRole } from '../lib/access';
 import { csvResponse } from '../lib/csv';
@@ -221,6 +222,69 @@ panel.put('/teams/:code', async (c) => {
     ),
   ]);
   return c.json({ saved: true });
+});
+
+/**
+ * Sets the survey one member practises as enumerator (groups may mix surveys). Personas of the whole group are
+ * refilled by the default rule, since a respondent plays a persona of the enumerator's survey. Only before the
+ * team starts interviews.
+ */
+panel.put('/participants/:id/survey', async (c) => {
+  const db = c.env.DB;
+  const eventId = c.get('me').eventId;
+  const { surveyKey } = (await c.req.json().catch(() => ({}))) as { surveyKey?: unknown };
+  const who = await db
+    .prepare(
+      `SELECT u.id, u.team_id, (SELECT COUNT(*) FROM interviews WHERE team_id = u.team_id) AS n
+       FROM participants u WHERE u.id = ? AND u.event_id = ? AND u.team_id IS NOT NULL`,
+    )
+    .bind(c.req.param('id'), eventId)
+    .first<{ id: string; team_id: string; n: number }>();
+  if (!who) throw new HTTPException(404, { message: 'Peserta tidak ditemukan.' });
+  if (who.n) throw new HTTPException(409, { message: 'Tim sudah mulai wawancara. Survei tidak bisa diganti.' });
+  const catalog = await loadCatalog(db, eventId);
+  const picked = catalog.find((e) => e.key === String(surveyKey ?? ''));
+  if (!picked) throw new HTTPException(400, { message: 'Survei tidak dikenal.' });
+  const [team, people] = await Promise.all([
+    db.prepare('SELECT instrument_id FROM teams WHERE id = ?').bind(who.team_id).first<{ instrument_id: string }>(),
+    db
+      .prepare('SELECT id, instrument_id FROM participants WHERE team_id = ? ORDER BY seat, id')
+      .bind(who.team_id)
+      .all<{ id: string; instrument_id: string | null }>(),
+  ]);
+  const byInstrument = (iid: string | null) => catalog.find((e) => e.instrumentId === (iid ?? team!.instrument_id))!;
+  const entries = people.results.map((m) => (m.id === who.id ? picked : byInstrument(m.instrument_id)));
+  const mixed = new Set(entries.map((e) => e.key)).size > 1;
+  const n = entries.length;
+  const filled = mixed
+    ? defaultPersonasBySurvey(
+        entries.map((e) => ({ survey: e.key, persona1: null, persona2: null })),
+        Object.fromEntries(catalog.map((e) => [e.key, e.personas.map((p) => p.key)])),
+      ).map((f, k) => {
+        const owner = entries[(k - 1 + n) % n];
+        const pid = (key: string | null) => owner.personas.find((p) => p.key === key)?.id ?? null;
+        return { persona1: pid(f.persona1), persona2: pid(f.persona2) };
+      })
+    : personaIds(
+        picked,
+        entries.map(() => ({ persona1: null, persona2: null })),
+      );
+  await db.batch([
+    // A group of one survey takes that survey (and its cluster) as the team's own.
+    ...(mixed
+      ? []
+      : [
+          db
+            .prepare('UPDATE teams SET instrument_id = ?, cluster_id = ? WHERE id = ?')
+            .bind(picked.instrumentId, picked.clusterId, who.team_id),
+        ]),
+    ...people.results.map((m, k) =>
+      db
+        .prepare('UPDATE participants SET persona1_id = ?, persona2_id = ?, instrument_id = ? WHERE id = ?')
+        .bind(filled[k].persona1, filled[k].persona2, entries[k].instrumentId, m.id),
+    ),
+  ]);
+  return c.json({ saved: true, mixed });
 });
 
 /** SPEC 5.8 "Mode latihan": clears all team work for a dress rehearsal. Needs the event code typed back. */

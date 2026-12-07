@@ -182,6 +182,11 @@ function TeamSurveys({ data }: { data: SetupData }) {
       api(`/facilitator/teams/${code}`, { method: 'PUT', body: { surveyKey } }),
     onSettled: () => client.invalidateQueries(),
   });
+  const changeMember = useMutation({
+    mutationFn: ({ memberId, surveyKey }: { memberId: string; surveyKey: string }) =>
+      api(`/facilitator/participants/${memberId}/survey`, { method: 'PUT', body: { surveyKey } }),
+    onSettled: () => client.invalidateQueries(),
+  });
   return (
     <Card>
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -232,8 +237,27 @@ function TeamSurveys({ data }: { data: SetupData }) {
                 const owner = cat.find((x) => x.key === (t.members[(k - 1 + n) % n].survey ?? t.surveyKey));
                 const own = mixed ? cat.find((x) => x.key === (m.survey ?? t.surveyKey))?.title : undefined;
                 return (
-                  <li key={m.seat ?? m.name}>
-                    {m.seat}. {memberText(m, m, owner, own)}
+                  <li key={m.seat ?? m.name} className="flex flex-col gap-1 py-1">
+                    <span>
+                      {m.seat}. {memberText(m, m, owner, own)}
+                    </span>
+                    <select
+                      aria-label={id.panel.memberSurvey(m.name)}
+                      className={selectCls}
+                      value={m.survey ?? t.surveyKey}
+                      disabled={t.interviews > 0 || change.isPending || changeMember.isPending}
+                      onChange={(e) => changeMember.mutate({ memberId: m.id, surveyKey: e.target.value })}
+                    >
+                      {data.clusters.map((cl) => (
+                        <optgroup key={cl.key} label={cl.name}>
+                          {cl.instruments.map((i) => (
+                            <option key={i.key} value={i.key}>
+                              {i.title}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
                   </li>
                 );
               })}
@@ -241,7 +265,7 @@ function TeamSurveys({ data }: { data: SetupData }) {
           </li>
         ))}
       </ul>
-      <ErrorText>{change.error?.message}</ErrorText>
+      <ErrorText>{change.error?.message ?? changeMember.error?.message}</ErrorText>
     </Card>
   );
 }
