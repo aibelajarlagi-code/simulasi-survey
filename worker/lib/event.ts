@@ -22,6 +22,8 @@ export function resetStatements(db: D1Database, eventId: string): D1PreparedStat
     del(`DELETE FROM activity WHERE team_id IN (${TEAM})`),
     del("UPDATE events SET phase = 'setup', round = 1 WHERE id = ?"),
     del('UPDATE teams SET round = 1 WHERE event_id = ?'),
+    // Peserta mulai dari awal: keluar dari perangkat dan lembaga yang diketik dikosongkan (staf tidak tersentuh).
+    del('UPDATE participants SET auth_uid = NULL, partner_name = NULL WHERE event_id = ? AND team_id IS NOT NULL'),
   ];
 }
 const PREFIX: Record<string, string> = { pasar_harga: 'PSR', usaha_konsumen: 'UKN', properti: 'PRP' };

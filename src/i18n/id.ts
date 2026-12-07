@@ -569,7 +569,7 @@ export const id = {
     resetOneButton: 'Reset peserta ini',
     resetOneDone: (name: string) => `${name} sudah direset.`,
     practiceLead:
-      'Hapus semua wawancara, data, dan observasi untuk gladi bersih. Tim, peserta, dan konten tetap. Fase kembali ke setup.',
+      'Hapus semua wawancara, data, dan observasi untuk gladi bersih. Semua peserta keluar dari perangkat dan lembaga yang mereka ketik dikosongkan, jadi mereka memilih nama dan mengisi lembaga dari awal. Tim, daftar peserta, persona, dan konten tetap. Fase kembali ke setup.',
     practiceConfirm: (code: string) => `Ketik kode event (${code}) untuk mengonfirmasi`,
     practiceButton: 'Reset data event',
     practiceDone: 'Data event sudah direset.',

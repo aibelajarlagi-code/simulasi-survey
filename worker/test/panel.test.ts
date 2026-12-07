@@ -165,15 +165,25 @@ describe('pantauan, mode latihan, dan ekspor', () => {
     expect(a.records).toBeGreaterThan(0);
   });
 
-  it('mode latihan menghapus pekerjaan tim, tim dan peserta tetap', async () => {
+  it('mode latihan menghapus pekerjaan tim dan mengembalikan peserta ke awal; tim dan daftar peserta tetap', async () => {
     await setPhase('session1');
     await submittedInterview(TEAM_A);
+    await env.DB.prepare("UPDATE participants SET partner_name = 'Lembaga Uji' WHERE team_id IS NOT NULL").run();
     const fac = await staff('facilitator');
+    expect(
+      await count('SELECT COUNT(*) AS n FROM participants WHERE auth_uid IS NOT NULL AND team_id IS NOT NULL'),
+    ).toBeGreaterThan(0);
     expect((await api('/facilitator/reset', { token: fac, body: { confirm: 'SALAH' } })).status).toBe(400);
     expect((await api('/facilitator/reset', { token: fac, body: { confirm: EVENT.toLowerCase() } })).status).toBe(200);
     expect(await count('SELECT COUNT(*) AS n FROM interviews')).toBe(0);
     expect(await count('SELECT COUNT(*) AS n FROM record_versions')).toBe(0);
     expect(await count('SELECT COUNT(*) AS n FROM participants WHERE team_id IS NOT NULL')).toBe(42);
+    // Peserta mulai dari awal: keluar dari perangkat dan lembaga dikosongkan; sesi fasilitator tetap.
+    expect(
+      await count('SELECT COUNT(*) AS n FROM participants WHERE auth_uid IS NOT NULL AND team_id IS NOT NULL'),
+    ).toBe(0);
+    expect(await count('SELECT COUNT(*) AS n FROM participants WHERE partner_name IS NOT NULL')).toBe(0);
+    expect((await api('/facilitator/setup', { token: fac })).status).toBe(200);
     expect((await env.DB.prepare('SELECT phase FROM events').first<{ phase: string }>())!.phase).toBe('setup');
   });
 
