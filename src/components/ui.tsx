@@ -75,13 +75,5 @@ export function ErrorText({ children }: { children: ReactNode }) {
 }
 
 export function Logo({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
-  const cls = size === 'lg' ? 'size-14 rounded-2xl text-xl' : 'size-9 rounded-lg text-sm';
-  return (
-    <span
-      aria-hidden="true"
-      className={`flex flex-none items-center justify-center bg-primary font-semibold text-white ${cls}`}
-    >
-      SF
-    </span>
-  );
+  return <img src="/logo-bl.png" alt="Belajarlagi" className={`flex-none ${size === 'lg' ? 'h-14' : 'h-9'} w-auto`} />;
 }
