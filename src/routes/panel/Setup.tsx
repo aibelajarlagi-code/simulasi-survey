@@ -175,13 +175,66 @@ function RosterImport({ data }: { data: SetupData }) {
   );
 }
 
+/** Survei dipilih dua tahap: nama survei (mis. SKDU), lalu jenisnya (mis. Perdagangan) bila survei itu punya beberapa. */
+function SurveyPicker({
+  data,
+  name,
+  value,
+  disabled,
+  onChange,
+}: {
+  data: SetupData;
+  name: string;
+  value: string;
+  disabled: boolean;
+  onChange: (surveyKey: string) => void;
+}) {
+  const all = data.clusters.flatMap((cl) => cl.instruments);
+  // Keluarga survei = bagian kunci sebelum "-" (skdu-bank, skdu-jasa → skdu).
+  const family = (key: string) => key.split('-')[0];
+  const families = [...new Set(all.map((i) => family(i.key)))].map((f) => {
+    const variants = all.filter((i) => family(i.key) === f);
+    const common = variants.length > 1 ? variants[0].title.split(' ')[0] : variants[0].title;
+    return { key: f, label: common, variants };
+  });
+  const current = families.find((f) => f.key === family(value)) ?? families[0];
+  const strip = (title: string) => title.replace(new RegExp('^' + current.label + '\\s*'), '') || title;
+  return (
+    <div className="flex flex-col gap-1.5 sm:flex-row">
+      <select
+        aria-label={id.panel.memberSurvey(name)}
+        className={selectCls}
+        value={current.key}
+        disabled={disabled}
+        onChange={(e) => onChange(families.find((f) => f.key === e.target.value)!.variants[0].key)}
+      >
+        {families.map((f) => (
+          <option key={f.key} value={f.key}>
+            {f.label}
+          </option>
+        ))}
+      </select>
+      {current.variants.length > 1 && (
+        <select
+          aria-label={id.panel.memberSurveyType(name)}
+          className={selectCls}
+          value={value}
+          disabled={disabled}
+          onChange={(e) => onChange(e.target.value)}
+        >
+          {current.variants.map((v) => (
+            <option key={v.key} value={v.key}>
+              {strip(v.title)}
+            </option>
+          ))}
+        </select>
+      )}
+    </div>
+  );
+}
+
 function TeamSurveys({ data }: { data: SetupData }) {
   const client = useQueryClient();
-  const change = useMutation({
-    mutationFn: ({ code, surveyKey }: { code: string; surveyKey: string }) =>
-      api(`/facilitator/teams/${code}`, { method: 'PUT', body: { surveyKey } }),
-    onSettled: () => client.invalidateQueries(),
-  });
   const changeMember = useMutation({
     mutationFn: ({ memberId, surveyKey }: { memberId: string; surveyKey: string }) =>
       api(`/facilitator/participants/${memberId}/survey`, { method: 'PUT', body: { surveyKey } }),
@@ -209,25 +262,6 @@ function TeamSurveys({ data }: { data: SetupData }) {
                 {id.panel.joined(t.members.filter((m) => m.joined).length, t.members.length)}
               </span>
             </div>
-            <label className="flex flex-col gap-1 text-xs text-muted">
-              {id.panel.survey}
-              <select
-                className={selectCls}
-                value={t.surveyKey}
-                disabled={t.interviews > 0 || change.isPending}
-                onChange={(e) => change.mutate({ code: t.code, surveyKey: e.target.value })}
-              >
-                {data.clusters.map((cl) => (
-                  <optgroup key={cl.key} label={cl.name}>
-                    {cl.instruments.map((i) => (
-                      <option key={i.key} value={i.key}>
-                        {i.title}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-            </label>
             <ol className="text-xs text-muted">
               {t.members.map((m, k) => {
                 const cat = catalogOf(data);
@@ -241,23 +275,13 @@ function TeamSurveys({ data }: { data: SetupData }) {
                     <span>
                       {m.seat}. {memberText(m, m, owner, own)}
                     </span>
-                    <select
-                      aria-label={id.panel.memberSurvey(m.name)}
-                      className={selectCls}
+                    <SurveyPicker
+                      data={data}
+                      name={m.name}
                       value={m.survey ?? t.surveyKey}
-                      disabled={t.interviews > 0 || change.isPending || changeMember.isPending}
-                      onChange={(e) => changeMember.mutate({ memberId: m.id, surveyKey: e.target.value })}
-                    >
-                      {data.clusters.map((cl) => (
-                        <optgroup key={cl.key} label={cl.name}>
-                          {cl.instruments.map((i) => (
-                            <option key={i.key} value={i.key}>
-                              {i.title}
-                            </option>
-                          ))}
-                        </optgroup>
-                      ))}
-                    </select>
+                      disabled={t.interviews > 0 || changeMember.isPending}
+                      onChange={(surveyKey) => changeMember.mutate({ memberId: m.id, surveyKey })}
+                    />
                   </li>
                 );
               })}
@@ -265,7 +289,7 @@ function TeamSurveys({ data }: { data: SetupData }) {
           </li>
         ))}
       </ul>
-      <ErrorText>{change.error?.message ?? changeMember.error?.message}</ErrorText>
+      <ErrorText>{changeMember.error?.message}</ErrorText>
     </Card>
   );
 }

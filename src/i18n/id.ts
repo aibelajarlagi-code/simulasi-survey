@@ -508,9 +508,10 @@ export const id = {
     line: (n: number) => `Baris ${n}`,
     teams: 'Tim dan survei',
     teamsHint:
-      'Survei tim dan survei tiap anggota bisa diganti selama tim belum mulai wawancara. Satu tim boleh berisi survei berbeda: tiap anggota berlatih sebagai enumerator untuk surveinya sendiri, dan responden memerankan persona dari survei enumerator yang mewawancarainya. Mengganti survei seorang anggota mengisi ulang persona seluruh anggota tim.',
+      'Survei tiap anggota dipilih dari nama survei dan jenisnya, selama tim belum mulai wawancara. Satu tim boleh berisi survei berbeda: tiap anggota berlatih sebagai enumerator untuk surveinya sendiri, dan responden memerankan persona dari survei enumerator yang mewawancarainya. Mengganti survei seorang anggota mengisi ulang persona seluruh anggota tim.',
     survey: 'Survei',
-    memberSurvey: (name: string) => `Survei ${name}`,
+    memberSurvey: (name: string) => `Nama survei ${name}`,
+    memberSurveyType: (name: string) => `Jenis survei ${name}`,
     joined: (n: number, total: number) => `${n}/${total} sudah masuk`,
     printCodes: 'Cetak kartu kode tim',
     // Fase
