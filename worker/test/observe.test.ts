@@ -182,3 +182,22 @@ describe('input Sesi 1 dikunci sampai semua ronde kertas selesai', () => {
     expect((await api('/home', { token: enumerator })).json.round.paperOpen).toBe(true);
   });
 });
+
+describe('nilai observasi masuk Skor walau enumerator belum memulai di aplikasi', () => {
+  it('lembar pada wawancara berstatus draf ikut dihitung', async () => {
+    await setPhase('session1');
+    const observer = await joinAs(TEAM_A, 3);
+    await api('/observe/1/1', { token: observer, method: 'PUT', body: sheet });
+    const status = await env.DB.prepare(
+      'SELECT status FROM interviews WHERE session = 1 AND round = 1 AND team_id = (SELECT id FROM teams WHERE code = ?)',
+    )
+      .bind(TEAM_A)
+      .first<{ status: string }>();
+    expect(status?.status).toBe('draft');
+    const res = await api('/facilitator/scores', { token: await staff('facilitator') });
+    expect(res.status).toBe(200);
+    const andi = res.json.individuals.find((i: { name: string }) => i.name.startsWith('Andi'));
+    expect(andi.scores.probing).toBe(0.5);
+    expect(andi.detail.observations).toBe(1);
+  });
+});

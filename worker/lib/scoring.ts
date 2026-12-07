@@ -254,7 +254,7 @@ export async function loadScoreFacts(db: D1Database, eventId: string, teamId: st
       db.prepare(
         `SELECT i.team_id, i.enumerator_id, i.session, o.share FROM observations o
          JOIN interviews i ON i.id = o.interview_id JOIN teams t ON t.id = i.team_id
-         WHERE ${scope} AND i.status != 'draft' AND o.share IS NOT NULL`,
+         WHERE ${scope} AND o.share IS NOT NULL`,
       ),
     ),
     db.prepare('SELECT settings FROM events WHERE id = ?').bind(eventId),
