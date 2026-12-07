@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Button, Card, ErrorText, Pill } from '../../components/ui';
 import { id } from '../../i18n/id';
-import { api, downloadCsvParts, setViewTeam } from '../../lib/api';
+import { api, downloadCsvParts, downloadFile, setViewTeam } from '../../lib/api';
 import { time } from '../../lib/format';
 import { EVENT_PHASES, isSessionPhase, phaseStep } from '../../lib/stages';
 import { useMonitor, useSetup } from './data';
@@ -231,6 +231,9 @@ export function Practice() {
       );
     },
   });
+  const exportPeople = useMutation({
+    mutationFn: () => downloadFile('/facilitator/participants.csv', 'data-peserta.csv'),
+  });
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
       <div className="flex flex-col gap-4 lg:flex-1">
@@ -307,6 +310,14 @@ export function Practice() {
         <Button variant="outline" className="self-start" disabled={exp.isPending} onClick={() => exp.mutate()}>
           {id.panel.exportAll}
         </Button>
+        <Button
+          variant="outline"
+          className="self-start"
+          disabled={exportPeople.isPending}
+          onClick={() => exportPeople.mutate()}
+        >
+          {id.panel.exportPeople}
+        </Button>
         <Link to="/skor" className="min-h-11 py-2 text-sm text-primary underline">
           {id.scores.title}
         </Link>
@@ -316,7 +327,7 @@ export function Practice() {
         <Link to="/fasilitator/observasi" className="min-h-11 py-2 text-sm text-primary underline">
           {id.obsSummary.nav}
         </Link>
-        <ErrorText>{exp.error?.message}</ErrorText>
+        <ErrorText>{exp.error?.message ?? exportPeople.error?.message}</ErrorText>
       </Card>
     </div>
   );

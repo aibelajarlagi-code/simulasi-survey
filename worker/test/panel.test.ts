@@ -206,3 +206,18 @@ describe('pantauan, mode latihan, dan ekspor', () => {
     expect(all.text).toContain('Tim 1,PSR1KQ,pihps-trad,1,1,');
   });
 });
+
+describe('unduh data peserta', () => {
+  it('fasilitator mengunduh daftar peserta CSV; peserta ditolak', async () => {
+    const fac = await staff('facilitator');
+    const res = await api('/facilitator/participants.csv', { token: fac });
+    expect(res.status).toBe(200);
+    const lines = res.text.replace(/^﻿/, '').trim().split('\n');
+    expect(lines[0]).toBe(
+      'nama,lembaga,survei,kelompok,persona 1,persona 2,kursi,sudah_masuk,wawancara_terkirim,lembar_observasi',
+    );
+    expect(lines.length).toBeGreaterThan(10);
+    expect(lines[1]).toContain('Tim 1');
+    expect((await api('/facilitator/participants.csv', { token: await joinAs(TEAM_A, 1) })).status).toBe(403);
+  });
+});

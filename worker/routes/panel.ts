@@ -598,6 +598,53 @@ panel.get('/print', async (c) => {
 
 const pct = (v: number | null | undefined) => (v == null ? '' : Math.round(v * 1000) / 10);
 
+/** Daftar peserta sebagai CSV: kolom awal sama dengan format impor, lalu kursi, status masuk, dan kemajuan. */
+panel.get('/participants.csv', async (c) => {
+  const { results } = await c.env.DB.prepare(
+    `SELECT p.display_name, p.partner_name, COALESCE(i.title, ti.title) AS survey, t.name AS team, p.seat,
+       p1.name AS persona1, p2.name AS persona2, p.auth_uid IS NOT NULL AS joined,
+       (SELECT COUNT(*) FROM interviews v WHERE v.enumerator_id = p.id AND v.status = 'submitted') AS submitted,
+       (SELECT COUNT(*) FROM observations o WHERE o.observer_id = p.id) AS sheets
+     FROM participants p
+     LEFT JOIN teams t ON t.id = p.team_id
+     LEFT JOIN instruments i ON i.id = p.instrument_id
+     LEFT JOIN instruments ti ON ti.id = t.instrument_id
+     LEFT JOIN personas p1 ON p1.id = p.persona1_id
+     LEFT JOIN personas p2 ON p2.id = p.persona2_id
+     WHERE p.event_id = ? AND p.role = 'enumerator'
+     ORDER BY CAST(SUBSTR(t.name, 5) AS INTEGER), p.seat, p.display_name`,
+  )
+    .bind(c.get('me').eventId)
+    .all<Record<string, string | number | null>>();
+  return csvResponse(
+    'data-peserta.csv',
+    [
+      'nama',
+      'lembaga',
+      'survei',
+      'kelompok',
+      'persona 1',
+      'persona 2',
+      'kursi',
+      'sudah_masuk',
+      'wawancara_terkirim',
+      'lembar_observasi',
+    ],
+    results.map((r) => [
+      r.display_name,
+      r.partner_name,
+      r.survey,
+      r.team,
+      r.persona1,
+      r.persona2,
+      r.seat,
+      r.joined ? 'ya' : 'belum',
+      r.submitted,
+      r.sheets,
+    ]),
+  );
+});
+
 panel.get('/scores.csv', async (c) => {
   const { facts, weights } = await loadScoreFacts(c.env.DB, c.get('me').eventId);
   const s = computeScores(facts, weights);

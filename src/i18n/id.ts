@@ -593,6 +593,7 @@ export const id = {
     practiceDone: 'Data event sudah direset.',
     exportTitle: 'Ekspor data',
     exportAll: 'Unduh seluruh data event (CSV)',
+    exportPeople: 'Unduh data peserta (CSV)',
   },
   projector: {
     title: 'Layar proyektor',
