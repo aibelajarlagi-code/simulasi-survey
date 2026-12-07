@@ -74,21 +74,6 @@ export function ErrorText({ children }: { children: ReactNode }) {
   );
 }
 
-/** Logo penyelenggara dalam satu kartu putih: Bank Indonesia dan Belajarlagi, dipisah garis tipis. */
-export function PartnerLogos({ className = '', stacked = false }: { className?: string; stacked?: boolean }) {
-  return (
-    <div
-      className={`flex items-center justify-center rounded-xl border border-line bg-white shadow-sm ${
-        stacked ? 'flex-col gap-3 px-3 py-4' : 'gap-3 px-4 py-3 sm:gap-5 sm:px-5'
-      } ${className}`}
-    >
-      <img src="/logo-bi.png" alt="Bank Indonesia" className={stacked ? 'h-7 w-auto' : 'h-6 min-w-0 w-auto sm:h-9'} />
-      <span aria-hidden="true" className={stacked ? 'h-px w-full bg-line' : 'h-8 w-px flex-none bg-line'} />
-      <img src="/logo-bl.png" alt="Belajarlagi" className={stacked ? 'h-8 w-auto' : 'h-7 min-w-0 w-auto sm:h-10'} />
-    </div>
-  );
-}
-
 export function Logo({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
   const cls = size === 'lg' ? 'size-14 rounded-2xl text-xl' : 'size-9 rounded-lg text-sm';
   return (
