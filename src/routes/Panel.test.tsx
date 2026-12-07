@@ -172,8 +172,11 @@ describe('Panel fasilitator', () => {
     renderAt('/fasilitator?bagian=setup');
     fireEvent.click(await screen.findByRole('button', { name: id.panel.addMember }));
     const pick = (await screen.findByLabelText(id.panel.pickName(1, 2))) as HTMLSelectElement;
-    // Nama yang sudah dipakai di kelompok ini tidak ditawarkan lagi.
-    expect(Array.from(pick.options).some((o) => o.textContent?.startsWith('Andi A.'))).toBe(false);
+    // Semua nama tampil; yang sudah dipakai tidak bisa dipilih ganda.
+    const andi = Array.from(pick.options).find((o) => o.textContent?.startsWith('Andi A.'));
+    expect(andi?.disabled).toBe(true);
+    expect(andi?.textContent).not.toContain(id.panel.group(1));
+    expect(pick.options.length).toBe(4);
     const save = screen.getByRole('button', { name: id.panel.saveGroups }) as HTMLButtonElement;
     expect(save.disabled).toBe(true);
     fireEvent.change(pick, { target: { value: 'Budi B.|Lembaga B' } });

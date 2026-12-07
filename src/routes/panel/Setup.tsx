@@ -310,9 +310,10 @@ function GroupEditor({ data }: { data: SetupData }) {
                 >
                   <option value="">{id.panel.pickNameEmpty}</option>
                   {pool
-                    .filter((p) => p.name && (!used.has(whoKey(p)) || whoKey(p) === m.who))
+                    .filter((p) => p.name)
                     .map((p) => (
-                      <option key={whoKey(p)} value={whoKey(p)}>
+                      // Semua nama tampil; yang sudah dipakai di kelompok lain tidak bisa dipilih ganda.
+                      <option key={whoKey(p)} value={whoKey(p)} disabled={used.has(whoKey(p)) && whoKey(p) !== m.who}>
                         {p.name}
                         {p.partner ? ` (${p.partner})` : ''}
                       </option>
