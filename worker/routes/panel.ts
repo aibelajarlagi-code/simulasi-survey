@@ -2,7 +2,7 @@
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { defaultPersonasBySurvey } from '../../shared/rotation';
-import { assignTeams, isBlocking, readRoster } from '../../shared/roster';
+import { assignTeams, isBlocking, readRoster, type RosterRow } from '../../shared/roster';
 import { requireRole } from '../lib/access';
 import { csvResponse } from '../lib/csv';
 import { demoClearStatements, demoFillStatements, participantResetStatements } from '../lib/demo';
@@ -29,6 +29,23 @@ async function eventRow(db: D1Database, eventId: string) {
       join_code: string;
       settings: string;
     }>())!;
+}
+
+interface PoolPerson {
+  name: string;
+  partner: string;
+}
+
+/** Names the groups editor offers: the imported roster plus everyone already in a group. */
+function poolOf(settings: string, members: { display_name: string; partner_name: string | null }[]): PoolPerson[] {
+  const saved = (JSON.parse(settings) as { roster?: PoolPerson[] }).roster ?? [];
+  const seen = new Set<string>();
+  return [...saved, ...members.map((m) => ({ name: m.display_name, partner: m.partner_name ?? '' }))].filter((p) => {
+    const k = `${p.name}\u0001${p.partner}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
 }
 
 // ---------- Setup ----------
@@ -90,6 +107,7 @@ panel.get('/setup', async (c) => {
       joinCode: ev.join_code,
       weights: (JSON.parse(ev.settings) as { scoring_weights?: Record<string, number> }).scoring_weights ?? {},
     },
+    pool: poolOf(ev.settings, members),
     clusters: (clusters.results as { key: string; name: string }[]).map((cl) => ({
       key: cl.key,
       name: cl.name,
@@ -179,8 +197,83 @@ panel.post('/roster', async (c) => {
     .bind(ev.id)
     .all<{ id: string; code: string; name: string; survey_key: string | null }>();
   const { statements, codes } = rosterStatements(db, ev.id, plan.teams, existing.results, catalog);
-  await db.batch([...resetStatements(db, ev.id), ...statements]);
+  const settings = JSON.parse(ev.settings) as Record<string, unknown>;
+  settings.roster = read.rows.map((r) => ({ name: r.name, partner: r.partner }));
+  await db.batch([
+    ...resetStatements(db, ev.id),
+    ...statements,
+    db.prepare('UPDATE events SET settings = ? WHERE id = ?').bind(JSON.stringify(settings), ev.id),
+  ]);
   return c.json({ teams: codes.length, participants: read.rows.length, issues });
+});
+
+/**
+ * Rebuilds the groups from the editor: each group lists names (from the roster pool) with the survey each person
+ * practises. Same rules and effects as the CSV import (only in `setup`; clears team work and sign-ins), but the
+ * facilitator chooses the group sizes (2 to 4).
+ */
+panel.put('/groups', async (c) => {
+  const db = c.env.DB;
+  const ev = await eventRow(db, c.get('me').eventId);
+  if (ev.phase !== 'setup')
+    throw new HTTPException(409, {
+      message: 'Kelompok hanya bisa diatur pada fase setup. Kembalikan fase lebih dulu.',
+    });
+  const body = (await c.req.json().catch(() => ({}))) as {
+    groups?: { members?: { name?: unknown; partner?: unknown; surveyKey?: unknown }[] }[];
+  };
+  if (!Array.isArray(body.groups) || !body.groups.length || body.groups.length > 40)
+    throw new HTTPException(400, { message: 'Tambahkan minimal satu kelompok.' });
+  const catalog = await loadCatalog(db, ev.id);
+  const existingPeople = await db
+    .prepare('SELECT display_name, partner_name FROM participants WHERE event_id = ? AND team_id IS NOT NULL')
+    .bind(ev.id)
+    .all<{ display_name: string; partner_name: string | null }>();
+  const pool = poolOf(ev.settings, existingPeople.results);
+  const inPool = new Set(pool.map((p) => `${p.name}\u0001${p.partner}`));
+  const used = new Set<string>();
+  const rows: RosterRow[] = [];
+  body.groups.forEach((g, gi) => {
+    const members = Array.isArray(g.members) ? g.members : [];
+    if (members.length < 2 || members.length > 4)
+      throw new HTTPException(400, { message: `Kelompok ${gi + 1} harus berisi 2 sampai 4 peserta.` });
+    for (const m of members) {
+      const name = String(m.name ?? '');
+      const partner = String(m.partner ?? '');
+      const key = `${name}\u0001${partner}`;
+      if (!inPool.has(key)) throw new HTTPException(400, { message: `Nama "${name}" tidak ada di daftar peserta.` });
+      if (used.has(key)) throw new HTTPException(400, { message: `Nama "${name}" dipakai lebih dari sekali.` });
+      used.add(key);
+      const survey = catalog.find((e) => e.key === String(m.surveyKey ?? ''));
+      if (!survey) throw new HTTPException(400, { message: `Pilih survei untuk ${name}.` });
+      rows.push({
+        line: rows.length + 2,
+        name,
+        partner,
+        survey: survey.key,
+        team: gi + 1,
+        persona1: null,
+        persona2: null,
+      });
+    }
+  });
+  const plan = assignTeams(rows, catalog);
+  if (plan.issues.some(isBlocking)) return c.json({ error: 'Susunan kelompok tidak valid.', issues: plan.issues }, 400);
+  const existing = await db
+    .prepare(
+      'SELECT t.id, t.code, t.name, i.survey_key FROM teams t LEFT JOIN instruments i ON i.id = t.instrument_id WHERE t.event_id = ?',
+    )
+    .bind(ev.id)
+    .all<{ id: string; code: string; name: string; survey_key: string | null }>();
+  const { statements, codes } = rosterStatements(db, ev.id, plan.teams, existing.results, catalog);
+  const settings = JSON.parse(ev.settings) as Record<string, unknown>;
+  settings.roster = pool;
+  await db.batch([
+    ...resetStatements(db, ev.id),
+    ...statements,
+    db.prepare('UPDATE events SET settings = ? WHERE id = ?').bind(JSON.stringify(settings), ev.id),
+  ]);
+  return c.json({ teams: codes.length, participants: rows.length });
 });
 
 /** Assigns a survey (and with it the cluster) to a team before it has started work. */

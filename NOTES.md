@@ -96,6 +96,8 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 
 - 7 Des 2026 (usulan pengembang, disetujui pemilik produk, bisa diubah): survei per anggota bisa diatur di Panel > Setup. Tiap anggota punya pilihan survei sendiri (`PUT /facilitator/participants/:id/survey`); mengganti satu anggota mengisi ulang persona seluruh anggota tim dengan aturan bawaan (responden memerankan persona dari survei enumerator di kursi sebelumnya). Hanya sebelum tim mulai wawancara. Bila semua anggota akhirnya sama, survei tim ikut berganti.
 
+- 7 Des 2026 (permintaan pemilik produk): Setup > Tim dan survei kini editor kelompok. Tiap kelompok berisi baris (dropdown nama dari daftar peserta, dropdown nama survei dan jenisnya); fasilitator menambah/menghapus peserta (2–4 per kelompok, batas 4 karena kursi dan ronde di database) dan kelompok lalu menekan Simpan (`PUT /facilitator/groups`). Cara kerja sama dengan impor CSV (hanya fase setup; mengatur ulang persona dan mengeluarkan peserta yang sudah masuk). Daftar nama (`events.settings.roster`) diisi dari impor CSV dan dari peserta yang sudah ada; nama yang dikeluarkan dari kelompok tetap ada di daftar. Menggantikan dropdown survei per tim dan per anggota sebelumnya (rutenya masih ada di server).
+
 ## Log sesi
 - 6 Des: persiapan kolaborasi lewat GitHub (opsi A, disetujui pemilik): tes otomatis GitHub Actions, skrip `deploy:ci` untuk Cloudflare Workers Builds, cabang lokal diganti nama ke `main`. Akun Cloudflare tidak dibagikan ke rekan.
 - 6 Des: deploy pertama ke https://survey-enumerator.belajarlagi.workers.dev, database online diisi dan peserta dimuat. Belum diuji di HP sungguhan.

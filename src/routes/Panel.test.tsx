@@ -41,6 +41,11 @@ beforeEach(() => {
             joinCode: 'SF0611',
             weights: {},
           },
+          pool: [
+            { name: 'Andi A.', partner: 'Lembaga A' },
+            { name: 'Budi B.', partner: 'Lembaga B' },
+            { name: 'Citra C.', partner: 'Lembaga C' },
+          ],
           clusters: [
             {
               key: 'pasar_harga',
@@ -66,7 +71,7 @@ beforeEach(() => {
               clusterKey: 'pasar_harga',
               surveyKey: 'sph',
               interviews: 0,
-              members: [{ name: 'Andi A.', partner: 'Lembaga A', role: 'enumerator', joined: true }],
+              members: [{ id: 'pt1', name: 'Andi A.', partner: 'Lembaga A', role: 'enumerator', joined: true }],
             },
           ],
         });
@@ -160,6 +165,21 @@ describe('Panel fasilitator', () => {
     expect(screen.getByText('A (L1) · Pak Andi / Pedagang D')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: id.panel.import }));
     await waitFor(() => expect(calls.some((c) => c.path === '/facilitator/roster')).toBe(true));
+  });
+
+  it('editor kelompok: tambah peserta dari daftar nama lalu simpan', async () => {
+    phase = 'setup';
+    renderAt('/fasilitator?bagian=setup');
+    fireEvent.click(await screen.findByRole('button', { name: id.panel.addMember }));
+    const pick = (await screen.findByLabelText(id.panel.pickName(1, 2))) as HTMLSelectElement;
+    // Nama yang sudah dipakai di kelompok ini tidak ditawarkan lagi.
+    expect(Array.from(pick.options).some((o) => o.textContent?.startsWith('Andi A.'))).toBe(false);
+    const save = screen.getByRole('button', { name: id.panel.saveGroups }) as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    fireEvent.change(pick, { target: { value: 'Budi B.|Lembaga B' } });
+    expect(save.disabled).toBe(false);
+    fireEvent.click(save);
+    await waitFor(() => expect(calls.some((c) => c.path === '/facilitator/groups')).toBe(true));
   });
 
   it('mode latihan butuh kode event', async () => {

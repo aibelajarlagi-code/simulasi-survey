@@ -15,6 +15,8 @@ export interface SetupData {
     joinCode: string;
     weights: Record<string, number>;
   };
+  /** Names available for the groups editor (roster pool). */
+  pool: { name: string; partner: string }[];
   clusters: {
     key: string;
     name: string;

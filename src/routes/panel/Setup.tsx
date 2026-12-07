@@ -233,13 +233,46 @@ function SurveyPicker({
   );
 }
 
-function TeamSurveys({ data }: { data: SetupData }) {
+interface DraftMember {
+  /** Kunci nama di daftar peserta ("nama|lembaga"), kosong bila belum dipilih. */
+  who: string;
+  surveyKey: string;
+}
+
+const whoKey = (p: { name: string; partner: string | null }) => `${p.name}|${p.partner ?? ''}`;
+
+/** Susunan kelompok: tiap kelompok berisi baris (nama, survei); fasilitator menentukan jumlah peserta dan kelompok. */
+function GroupEditor({ data }: { data: SetupData }) {
   const client = useQueryClient();
-  const changeMember = useMutation({
-    mutationFn: ({ memberId, surveyKey }: { memberId: string; surveyKey: string }) =>
-      api(`/facilitator/participants/${memberId}/survey`, { method: 'PUT', body: { surveyKey } }),
-    onSettled: () => client.invalidateQueries(),
+  const pool = data.pool ?? [];
+  const firstSurvey = data.clusters[0]?.instruments[0]?.key ?? '';
+  const [groups, setGroups] = useState<DraftMember[][]>(() =>
+    data.teams.map((t) => t.members.map((m) => ({ who: whoKey(m), surveyKey: m.survey ?? t.surveyKey }))),
+  );
+  const open = data.event.phase === 'setup';
+  const used = new Set(groups.flat().map((m) => m.who));
+  const joined = data.teams.reduce((n, t) => n + t.members.filter((m) => m.joined).length, 0);
+  const valid = groups.length > 0 && groups.every((g) => g.length >= 2 && g.length <= 4 && g.every((m) => m.who));
+  const save = useMutation({
+    mutationFn: () =>
+      api('/facilitator/groups', {
+        method: 'PUT',
+        body: {
+          groups: groups.map((g) => ({
+            members: g.map((m) => {
+              const p = pool.find((x) => whoKey(x) === m.who)!;
+              return { name: p.name, partner: p.partner, surveyKey: m.surveyKey };
+            }),
+          })),
+        },
+      }),
+    onSuccess: () => {
+      if (getViewTeam()) setViewTeam(null);
+      return client.invalidateQueries();
+    },
   });
+  const edit = (gi: number, mi: number, patch: Partial<DraftMember>) =>
+    setGroups((gs) => gs.map((g, i) => (i === gi ? g.map((m, k) => (k === mi ? { ...m, ...patch } : m)) : g)));
   return (
     <Card>
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -251,45 +284,95 @@ function TeamSurveys({ data }: { data: SetupData }) {
           {id.panel.printCodes}
         </Link>
       </div>
-      <ul className="flex flex-col gap-3">
-        {data.teams.map((t) => (
-          <li key={t.code} className="flex flex-col gap-2 border-t border-line pt-3 first:border-t-0 first:pt-0">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <b className="font-medium">
-                {t.name} · <span className="font-mono">{t.code}</span>
-              </b>
-              <span className="text-xs text-muted">
-                {id.panel.joined(t.members.filter((m) => m.joined).length, t.members.length)}
-              </span>
+      {!open && <p className="text-sm text-muted">{id.panel.groupsLocked}</p>}
+      <ul className="flex flex-col gap-4">
+        {groups.map((g, gi) => (
+          <li key={gi} className="flex flex-col gap-2 border-t border-line pt-3 first:border-t-0 first:pt-0">
+            <div className="flex items-center justify-between gap-2">
+              <b className="font-medium">{id.panel.group(gi + 1)}</b>
+              <Button
+                variant="outline"
+                className="min-h-11"
+                disabled={!open}
+                onClick={() => setGroups((gs) => gs.filter((_, i) => i !== gi))}
+              >
+                {id.panel.removeGroup}
+              </Button>
             </div>
-            <ol className="text-xs text-muted">
-              {t.members.map((m, k) => {
-                const cat = catalogOf(data);
-                const n = t.members.length;
-                const mixed = new Set(t.members.map((x) => x.survey ?? t.surveyKey)).size > 1;
-                // A respondent's personas belong to the survey of the enumerator before them.
-                const owner = cat.find((x) => x.key === (t.members[(k - 1 + n) % n].survey ?? t.surveyKey));
-                const own = mixed ? cat.find((x) => x.key === (m.survey ?? t.surveyKey))?.title : undefined;
-                return (
-                  <li key={m.seat ?? m.name} className="flex flex-col gap-1 py-1">
-                    <span>
-                      {m.seat}. {memberText(m, m, owner, own)}
-                    </span>
-                    <SurveyPicker
-                      data={data}
-                      name={m.name}
-                      value={m.survey ?? t.surveyKey}
-                      disabled={t.interviews > 0 || changeMember.isPending}
-                      onChange={(surveyKey) => changeMember.mutate({ memberId: m.id, surveyKey })}
-                    />
-                  </li>
-                );
-              })}
-            </ol>
+            {g.map((m, mi) => (
+              <div key={mi} className="flex flex-col gap-1.5 rounded-lg bg-[#f4f7fc] p-2">
+                <select
+                  aria-label={id.panel.pickName(gi + 1, mi + 1)}
+                  className={selectCls}
+                  value={m.who}
+                  disabled={!open}
+                  onChange={(e) => edit(gi, mi, { who: e.target.value })}
+                >
+                  <option value="">{id.panel.pickNameEmpty}</option>
+                  {pool
+                    .filter((p) => p.name && (!used.has(whoKey(p)) || whoKey(p) === m.who))
+                    .map((p) => (
+                      <option key={whoKey(p)} value={whoKey(p)}>
+                        {p.name}
+                        {p.partner ? ` (${p.partner})` : ''}
+                      </option>
+                    ))}
+                </select>
+                <SurveyPicker
+                  data={data}
+                  name={m.who.split('|')[0] || id.panel.pickNameEmpty}
+                  value={m.surveyKey}
+                  disabled={!open}
+                  onChange={(surveyKey) => edit(gi, mi, { surveyKey })}
+                />
+                <Button
+                  variant="outline"
+                  className="min-h-11 self-start"
+                  disabled={!open}
+                  onClick={() => setGroups((gs) => gs.map((x, i) => (i === gi ? x.filter((_, k) => k !== mi) : x)))}
+                >
+                  {id.panel.removeMember}
+                </Button>
+              </div>
+            ))}
+            <Button
+              variant="outline"
+              className="self-start"
+              disabled={!open || g.length >= 4}
+              onClick={() =>
+                setGroups((gs) =>
+                  gs.map((x, i) => (i === gi ? [...x, { who: '', surveyKey: x.at(-1)?.surveyKey ?? firstSurvey }] : x)),
+                )
+              }
+            >
+              {id.panel.addMember}
+            </Button>
           </li>
         ))}
       </ul>
-      <ErrorText>{changeMember.error?.message}</ErrorText>
+      <Button
+        variant="outline"
+        className="self-start"
+        disabled={!open || groups.length >= 40}
+        onClick={() =>
+          setGroups((gs) => [
+            ...gs,
+            [
+              { who: '', surveyKey: firstSurvey },
+              { who: '', surveyKey: firstSurvey },
+            ],
+          ])
+        }
+      >
+        {id.panel.addGroup}
+      </Button>
+      <p className="text-sm text-muted">{id.panel.groupsRules(used.size, pool.length)}</p>
+      {joined > 0 && <p className="text-sm text-muted">{id.panel.groupsJoinedWarning(joined)}</p>}
+      <Button className="self-start" disabled={!open || !valid || save.isPending} onClick={() => save.mutate()}>
+        {id.panel.saveGroups}
+      </Button>
+      {save.isSuccess && <p className="text-sm">{id.panel.groupsSaved}</p>}
+      <ErrorText>{save.error?.message}</ErrorText>
     </Card>
   );
 }
@@ -301,7 +384,10 @@ export default function Setup() {
     <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <RosterImport data={q.data} />
-        <TeamSurveys data={q.data} />
+        <GroupEditor
+          key={JSON.stringify(q.data.teams.map((t) => [t.code, t.members.map((m) => [m.name, m.survey])]))}
+          data={q.data}
+        />
       </div>
       <div className="lg:w-96 lg:flex-none">
         <EventForm key={q.data.event.name + q.data.event.eventDate} data={q.data.event} />
