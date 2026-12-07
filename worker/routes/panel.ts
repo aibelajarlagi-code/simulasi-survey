@@ -4,6 +4,7 @@ import { HTTPException } from 'hono/http-exception';
 import { assignTeams, isBlocking, readRoster } from '../../shared/roster';
 import { requireRole } from '../lib/access';
 import { csvResponse } from '../lib/csv';
+import { demoClearStatements, demoFillStatements, participantResetStatements } from '../lib/demo';
 import { loadCatalog, personaIds, resetStatements, rosterStatements } from '../lib/event';
 import { maxRound } from '../lib/rounds';
 import { COMPONENTS, computeScores, loadScoreFacts, type Scores, type SessionScores } from '../lib/scoring';
@@ -49,7 +50,7 @@ panel.get('/setup', async (c) => {
       .bind(eventId),
     db
       .prepare(
-        `SELECT u.team_id, u.display_name, u.partner_name, u.role, u.seat, u.auth_uid IS NOT NULL AS joined,
+        `SELECT u.id, u.team_id, u.display_name, u.partner_name, u.role, u.seat, u.auth_uid IS NOT NULL AS joined,
            p1.key AS persona1, p2.key AS persona2, pi.survey_key AS survey
          FROM participants u LEFT JOIN personas p1 ON p1.id = u.persona1_id LEFT JOIN personas p2 ON p2.id = u.persona2_id
          LEFT JOIN instruments pi ON pi.id = u.instrument_id
@@ -65,6 +66,7 @@ panel.get('/setup', async (c) => {
   const ev = await eventRow(db, eventId);
   const ins = instruments.results as { survey_key: string; title: string; cluster_key: string }[];
   const members = people.results as {
+    id: string;
     team_id: string;
     display_name: string;
     partner_name: string | null;
@@ -111,6 +113,7 @@ panel.get('/setup', async (c) => {
         members: members
           .filter((m) => m.team_id === t.id)
           .map((m) => ({
+            id: m.id,
             name: m.display_name,
             partner: m.partner_name,
             role: m.role,
@@ -229,6 +232,45 @@ panel.post('/reset', async (c) => {
     throw new HTTPException(400, { message: 'Ketik kode event untuk mengonfirmasi.' });
   await db.batch(resetStatements(db, ev.id));
   return c.json({ reset: true });
+});
+
+/** Example data for one team (the panel calls it team by team, to stay within the free plan's limits). */
+panel.post('/demo/fill', async (c) => {
+  const db = c.env.DB;
+  const ev = await eventRow(db, c.get('me').eventId);
+  const { team } = (await c.req.json().catch(() => ({}))) as { team?: unknown };
+  const t = await db
+    .prepare('SELECT id FROM teams WHERE event_id = ? AND code = ?')
+    .bind(ev.id, String(team ?? ''))
+    .first<{ id: string }>();
+  if (!t) throw new HTTPException(404, { message: 'Kelompok tidak ditemukan.' });
+  const indicators =
+    (JSON.parse(ev.settings) as { witness_indicators?: { id: string; sessions?: number[] }[] }).witness_indicators ??
+    [];
+  const { statements, interviews } = await demoFillStatements(db, t.id, indicators);
+  if (statements.length) await db.batch(statements);
+  return c.json({ interviews });
+});
+
+/** Removes all example data; participants' own work stays. */
+panel.post('/demo/clear', async (c) => {
+  const db = c.env.DB;
+  const ev = await eventRow(db, c.get('me').eventId);
+  const res = await db.batch(demoClearStatements(db, ev.id));
+  return c.json({ interviews: res.at(-1)?.meta.changes ?? 0 });
+});
+
+/** Undoes one participant's trying-out before the event (their interviews, sheets, sign-in). */
+panel.post('/participants/:id/reset', async (c) => {
+  const db = c.env.DB;
+  const ev = await eventRow(db, c.get('me').eventId);
+  const who = await db
+    .prepare('SELECT id, display_name FROM participants WHERE id = ? AND event_id = ? AND team_id IS NOT NULL')
+    .bind(c.req.param('id'), ev.id)
+    .first<{ id: string; display_name: string }>();
+  if (!who) throw new HTTPException(404, { message: 'Peserta tidak ditemukan.' });
+  await db.batch(participantResetStatements(db, who.id));
+  return c.json({ reset: true, name: who.display_name });
 });
 
 // ---------- Pantauan ----------

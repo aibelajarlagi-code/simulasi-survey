@@ -188,6 +188,37 @@ export function Practice() {
       return client.invalidateQueries();
     },
   });
+
+  const teams = setup.data?.teams ?? [];
+  const people = teams.flatMap((t) => t.members.map((m) => ({ id: m.id, label: `${m.name} (${t.name})` })));
+  const [fillProgress, setFillProgress] = useState('');
+  const fill = useMutation({
+    // Satu kelompok per permintaan agar tiap permintaan tetap ringan.
+    mutationFn: async () => {
+      let total = 0;
+      for (const [i, t] of teams.entries()) {
+        setFillProgress(id.panel.demoFilling(i + 1, teams.length));
+        total += (await api<{ interviews: number }>('/facilitator/demo/fill', { body: { team: t.code } })).interviews;
+      }
+      return total;
+    },
+    onSettled: () => {
+      setFillProgress('');
+      return client.invalidateQueries();
+    },
+  });
+  const clear = useMutation({
+    mutationFn: () => api<{ interviews: number }>('/facilitator/demo/clear', { body: {} }),
+    onSuccess: () => client.invalidateQueries(),
+  });
+  const [who, setWho] = useState('');
+  const resetOne = useMutation({
+    mutationFn: () => api<{ name: string }>(`/facilitator/participants/${who}/reset`, { body: {} }),
+    onSuccess: () => {
+      setWho('');
+      return client.invalidateQueries();
+    },
+  });
   // Per team, joined in the browser: keeps each request within the free plan's CPU limit.
   const exp = useMutation({
     mutationFn: async () => {
@@ -200,28 +231,75 @@ export function Practice() {
   });
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-      <Card className="lg:flex-1">
-        <h2 className="font-semibold">{id.panel.tabs.latihan}</h2>
-        <p className="text-sm text-muted">{id.panel.practiceLead}</p>
-        <label className="flex flex-col gap-1 text-sm font-medium text-muted">
-          {id.panel.practiceConfirm(code)}
-          <input
-            className="h-11 rounded-lg border border-[#b9c4da] px-3 text-base text-ink uppercase"
-            value={confirm}
-            autoComplete="off"
-            onChange={(e) => setConfirm(e.target.value)}
-          />
-        </label>
-        <Button
-          className="self-start"
-          disabled={!code || confirm.trim().toUpperCase() !== code || reset.isPending}
-          onClick={() => reset.mutate()}
-        >
-          {id.panel.practiceButton}
-        </Button>
-        {reset.isSuccess && <p className="text-sm">{id.panel.practiceDone}</p>}
-        <ErrorText>{reset.error?.message}</ErrorText>
-      </Card>
+      <div className="flex flex-col gap-4 lg:flex-1">
+        <Card>
+          <h2 className="font-semibold">{id.panel.demoTitle}</h2>
+          <p className="text-sm text-muted">{id.panel.demoLead}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button disabled={!teams.length || fill.isPending || clear.isPending} onClick={() => fill.mutate()}>
+              {id.panel.demoFill}
+            </Button>
+            <Button variant="outline" disabled={fill.isPending || clear.isPending} onClick={() => clear.mutate()}>
+              {id.panel.demoClear}
+            </Button>
+          </div>
+          {fill.isPending && <p className="text-sm">{fillProgress}</p>}
+          {fill.isSuccess && <p className="text-sm">{id.panel.demoFilled(fill.data)}</p>}
+          {clear.isSuccess && <p className="text-sm">{id.panel.demoCleared(clear.data.interviews)}</p>}
+          <ErrorText>{fill.error?.message ?? clear.error?.message}</ErrorText>
+        </Card>
+        <Card>
+          <h2 className="font-semibold">{id.panel.resetOneTitle}</h2>
+          <p className="text-sm text-muted">{id.panel.resetOneLead}</p>
+          <label className="flex flex-col gap-1 text-sm font-medium text-muted">
+            {id.panel.resetOnePick}
+            <select
+              className="h-11 rounded-lg border border-[#b9c4da] bg-white px-3 text-base text-ink"
+              value={who}
+              onChange={(e) => setWho(e.target.value)}
+            >
+              <option value="">{id.panel.resetOneEmpty}</option>
+              {people.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <Button
+            variant="outline"
+            className="self-start"
+            disabled={!who || resetOne.isPending}
+            onClick={() => resetOne.mutate()}
+          >
+            {id.panel.resetOneButton}
+          </Button>
+          {resetOne.isSuccess && <p className="text-sm">{id.panel.resetOneDone(resetOne.data.name)}</p>}
+          <ErrorText>{resetOne.error?.message}</ErrorText>
+        </Card>
+        <Card>
+          <h2 className="font-semibold">{id.panel.tabs.latihan}</h2>
+          <p className="text-sm text-muted">{id.panel.practiceLead}</p>
+          <label className="flex flex-col gap-1 text-sm font-medium text-muted">
+            {id.panel.practiceConfirm(code)}
+            <input
+              className="h-11 rounded-lg border border-[#b9c4da] px-3 text-base text-ink uppercase"
+              value={confirm}
+              autoComplete="off"
+              onChange={(e) => setConfirm(e.target.value)}
+            />
+          </label>
+          <Button
+            className="self-start"
+            disabled={!code || confirm.trim().toUpperCase() !== code || reset.isPending}
+            onClick={() => reset.mutate()}
+          >
+            {id.panel.practiceButton}
+          </Button>
+          {reset.isSuccess && <p className="text-sm">{id.panel.practiceDone}</p>}
+          <ErrorText>{reset.error?.message}</ErrorText>
+        </Card>
+      </div>
       <Card className="lg:w-96">
         <h2 className="font-semibold">{id.panel.exportTitle}</h2>
         <Button variant="outline" className="self-start" disabled={exp.isPending} onClick={() => exp.mutate()}>

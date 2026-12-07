@@ -537,6 +537,21 @@ export const id = {
     lastActivity: (t: string) => `Aktivitas terakhir ${t}`,
     openTeam: 'Buka tim',
     // Latihan
+    demoTitle: 'Data contoh',
+    demoLead:
+      'Mengisi semua kelompok seolah semua peserta sudah menyelesaikan Sesi 1 dan Sesi 2 (wawancara terkirim dan lembar observer), agar pantauan, Dasbor Skor, dan Rangkuman Observasi bisa dilihat berisi data. Data peserta asli tidak ditimpa. Hapus data contoh sebelum peserta mulai.',
+    demoFill: 'Isi data contoh',
+    demoClear: 'Hapus data contoh',
+    demoFilling: (done: number, total: number) => `Mengisi kelompok ${done} dari ${total}...`,
+    demoFilled: (n: number) => `${n} wawancara contoh ditambahkan.`,
+    demoCleared: (n: number) => `${n} wawancara contoh dihapus.`,
+    resetOneTitle: 'Reset satu peserta',
+    resetOneLead:
+      'Untuk peserta yang sudah mencoba-coba sebelum acara: menghapus wawancara yang ia lakukan, lembar observasi yang ia isi, dan aktivitasnya, lalu mengeluarkannya dari perangkat (ia memilih namanya lagi). Kelompok, urutan, persona, dan ronde kelompok tidak berubah.',
+    resetOnePick: 'Peserta',
+    resetOneEmpty: 'Pilih peserta...',
+    resetOneButton: 'Reset peserta ini',
+    resetOneDone: (name: string) => `${name} sudah direset.`,
     practiceLead:
       'Hapus semua wawancara, data, dan observasi untuk gladi bersih. Tim, peserta, dan konten tetap. Fase kembali ke setup.',
     practiceConfirm: (code: string) => `Ketik kode event (${code}) untuk mengonfirmasi`,

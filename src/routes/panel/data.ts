@@ -27,6 +27,7 @@ export interface SetupData {
     surveyKey: string;
     interviews: number;
     members: {
+      id: string;
       name: string;
       partner: string | null;
       role: string;

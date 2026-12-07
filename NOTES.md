@@ -92,6 +92,8 @@ Setiap peserta punya 2 persona (satu untuk tiap sesi). Saat jadi responden ia di
 
 - 7 Des 2026 (permintaan pemilik produk): aplikasi kedua di Worker `simulasi-survey` dengan D1 sendiri `simulasi-survey` (`database_id` 2bef9fcc-c56a-44be-aea0-26458bcdbc83, dibuat 7 Des, masih kosong). Konfigurasinya `wrangler.simulasi.jsonc`; `wrangler.jsonc` (survey-enumerator) tidak diubah. Worker `simulasi-survey` lama tadinya terhubung ke D1 survey-enumerator tanpa SESSION_SECRET (penyebab "Terjadi kesalahan di server" saat masuk staf); bindingnya ikut diganti saat deploy dengan konfigurasi baru. Deploy lewat Cloudflare Workers Builds (cabang `claude/happy-gates-kqz01p`, deploy command `npm run deploy:simulasi`, variabel build `FACILITATOR_PIN`); SESSION_SECRET sudah dipasang lewat API.
 
+- 7 Des 2026 (permintaan pemilik produk): Panel > Mode latihan di `simulasi-survey` mendapat "Data contoh" (isi per kelompok, hapus semua) dan "Reset satu peserta", mengikuti fitur yang ada di produksi `survey-enumerator`. Kodenya disalin dari source map Worker produksi (`worker/lib/demo.ts`), disesuaikan dengan skema repo ini (migrasi 0005_demo menambah `interviews.demo`; kolom `ended_at` tidak dipakai). Masuk staf kini hanya untuk fasilitator.
+
 ## Log sesi
 - 6 Des: persiapan kolaborasi lewat GitHub (opsi A, disetujui pemilik): tes otomatis GitHub Actions, skrip `deploy:ci` untuk Cloudflare Workers Builds, cabang lokal diganti nama ke `main`. Akun Cloudflare tidak dibagikan ke rekan.
 - 6 Des: deploy pertama ke https://survey-enumerator.belajarlagi.workers.dev, database online diisi dan peserta dimuat. Belum diuji di HP sungguhan.
