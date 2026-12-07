@@ -54,7 +54,7 @@ describe('memulai wawancara', () => {
     }
   });
 
-  it('jadwal: tiap ronde satu wawancara, hanya enumerator ronde berjalan yang bisa memulai', async () => {
+  it('jadwal: tiap ronde satu wawancara, tiap enumerator hanya bisa mengisi rondenya sendiri', async () => {
     await setPhase('session1');
     const res = await api('/interviews', { token: await joinAs(TEAM_A, 1) });
     expect(res.json).toMatchObject({ open: true, session: 1, round: 1 });
@@ -83,17 +83,21 @@ describe('memulai wawancara', () => {
       respondent: { name: 'Bunga H.' },
       persona: { name: 'Pak Azwar' },
     });
+    // Sesi 1 (kertas) dibuka setelah semua ronde selesai: tiap enumerator bisa mengisi ronde miliknya.
     expect(slots.filter((x) => x.canStart)).toHaveLength(1);
     const other = await api('/interviews', { token: await joinAs(TEAM_A, 2) });
-    expect(other.json.slots.some((x: Slot) => x.canStart)).toBe(false);
+    expect(other.json.slots.filter((x: Slot) => x.canStart).map((x: Slot) => `${x.session}.${x.round}`)).toEqual([
+      '1.2',
+    ]);
     const obs = await api(`/interviews?code=${TEAM_A}`, { token: await staff('observer') });
     expect(obs.json.slots.some((x: Slot) => x.canStart)).toBe(false);
   });
 
-  it('hanya enumerator ronde ini; memulai lagi membuka wawancara yang sama', async () => {
+  it('hanya enumerator pemilik ronde; memulai lagi membuka wawancara yang sama', async () => {
     await setPhase('session1');
     expect((await api('/interviews', { token: await staff('observer'), body: {} })).status).toBe(403);
-    expect((await start(TEAM_A, 2)).status).toBe(403);
+    const second = await start(TEAM_A, 2);
+    expect(second.status).toBe(201);
     const first = await start(TEAM_A, 1);
     expect(first.status).toBe(201);
     const again = await api('/interviews', { token: first.token, body: {} });
@@ -109,14 +113,16 @@ describe('memulai wawancara', () => {
     await setPhase('session1', 2);
     // Joining again replaces the session token.
     const later = await start(TEAM_A, 1);
-    expect(later.status).toBe(403);
+    // Memulai lagi membuka wawancara yang sama, bukan ronde baru.
+    expect(later.id).toBe(first.id);
     const list = await api('/interviews', { token: later.token });
     expect(list.json.slots[0]).toMatchObject({ current: false, canStart: true });
     const body = { answers: { gula: { amount: 18000, unit: 'kg', period: 'hari ini' } } };
     expect((await api(`/interviews/${first.id}/draft`, { token: later.token, method: 'PUT', body })).status).toBe(200);
     expect((await start(TEAM_A, 2)).status).toBe(201);
     await setPhase('session1', 4);
-    expect((await api('/interviews', { token: later.token, body: {} })).status).toBe(409);
+    // Semua ronde Sesi 1 sudah dimulai pemiliknya: tidak ada ronde baru untuk kursi 1 selain yang berjalan.
+    expect((await api('/interviews', { token: later.token, body: {} })).json.id).toBe(first.id);
     await setPhase('feedback');
     expect((await api(`/interviews/${first.id}/draft`, { token: later.token, method: 'PUT', body })).status).toBe(409);
   });

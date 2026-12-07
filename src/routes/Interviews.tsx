@@ -25,6 +25,7 @@ interface ScheduleResponse {
   session: 1 | 2 | null;
   round: number;
   slots: Slot[];
+  paperOpen?: boolean;
 }
 
 export default function Interviews() {
@@ -39,7 +40,7 @@ export default function Interviews() {
     refetchIntervalInBackground: false,
   });
   const start = useMutation({
-    mutationFn: () => api<{ id: string }>('/interviews', { body: {} }),
+    mutationFn: (slot: { session: number; round: number }) => api<{ id: string }>('/interviews', { body: slot }),
     onSuccess: async (res) => {
       await client.invalidateQueries();
       navigate(`/wawancara/${res.id}`);
@@ -57,6 +58,11 @@ export default function Interviews() {
           <h1 className="text-2xl font-semibold lg:text-[28px]">{id.interviews.title}</h1>
           <p className="mt-1 text-sm text-muted">{id.interviews.lead(home.data?.team.instrument ?? '')}</p>
         </div>
+        {list.data.paperOpen === false && (
+          <Card className="border-active bg-active">
+            <p className="text-sm">{id.interviews.paperLocked}</p>
+          </Card>
+        )}
         <ErrorText>{start.error?.message}</ErrorText>
         {([1, 2] as const).map((session) => (
           <div key={session} className="flex flex-col gap-2">
@@ -107,7 +113,11 @@ export default function Interviews() {
                           <Button
                             className="self-start"
                             disabled={start.isPending}
-                            onClick={() => (x.interview ? navigate(`/wawancara/${x.interview.id}`) : start.mutate())}
+                            onClick={() =>
+                              x.interview
+                                ? navigate(`/wawancara/${x.interview.id}`)
+                                : start.mutate({ session: x.session, round: x.round })
+                            }
                           >
                             {x.interview ? id.interviews.resume : id.interviews.start}
                           </Button>

@@ -20,7 +20,7 @@ describe('Beranda Tim', () => {
   it('wawancara tertutup pada fase setup, terbuka di sesi 1 dan 2, tertutup lagi di umpan balik', async () => {
     const token = await joinAs(TEAM_A, 1);
     const home = async () => (await api('/home', { token })).json;
-    expect((await home()).interviews).toEqual({ open: false, inProgress: 0, submitted: 0 });
+    expect((await home()).interviews).toMatchObject({ open: false, inProgress: 0, submitted: 0 });
     expect((await home()).round).toBeNull();
     for (const [phase, open] of [
       ['session1', true],
@@ -64,7 +64,7 @@ describe('Beranda Tim', () => {
     await setPhase('session1', 2);
     await api('/interviews', { token: await joinAs(TEAM_A, 2), body: {} });
     const res = await api('/home', { token: await joinAs(TEAM_A, 3) });
-    expect(res.json.interviews).toEqual({ open: true, inProgress: 1, submitted: 1 });
+    expect(res.json.interviews).toMatchObject({ open: true, inProgress: 1, submitted: 1 });
     expect(res.json.round.interview.status).toBe('in_progress');
   });
 

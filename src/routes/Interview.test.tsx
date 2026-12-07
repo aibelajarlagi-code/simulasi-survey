@@ -295,7 +295,13 @@ describe('jadwal kelompok', () => {
     expect(screen.getByText(id.interviews.answered(10))).toBeInTheDocument();
     expect(screen.getByText(new RegExp(id.interviews.plays('Pedagang A')))).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: id.interviews.start }));
-    await waitFor(() => expect(calls).toContainEqual({ method: 'POST', path: '/interviews', body: {} }));
+    await waitFor(() =>
+      expect(calls).toContainEqual({
+        method: 'POST',
+        path: '/interviews',
+        body: expect.objectContaining({ session: expect.any(Number) }),
+      }),
+    );
     expect(await screen.findByText(QUESTIONS[0].text)).toBeInTheDocument();
   });
 });

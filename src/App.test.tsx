@@ -181,7 +181,7 @@ describe('Beranda Tim dan navigasi', () => {
         ...home('session1'),
         myPersonas: { 1: 'Pedagang C', 2: 'Bu Sari' },
         round: {
-          session: 1,
+          session: 2,
           round: 2,
           rounds: 3,
           myRole: 'enumerator',
@@ -196,10 +196,35 @@ describe('Beranda Tim dan navigasi', () => {
     renderAt('/beranda');
     expect(await screen.findByText(`${id.home.yourRole}: ${id.roundRoles.enumerator}`)).toBeInTheDocument();
     expect(screen.getByText(id.home.roleHint.enumerator('Cahyo O.', 'Pedagang C'))).toBeInTheDocument();
-    expect(screen.getByText(id.home.paperNote)).toBeInTheDocument();
     expect(screen.getByText('Bu Sari')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: id.home.startInterview }));
     await waitFor(() => expect(calls).toContain('POST /api/interviews'));
+  });
+
+  it('Sesi 1 (kertas): input ke aplikasi terkunci sampai semua ronde selesai', async () => {
+    routes['GET /api/home'] = () => [
+      200,
+      {
+        ...home('session1'),
+        myPersonas: { 1: 'Pedagang C', 2: 'Bu Sari' },
+        round: {
+          session: 1,
+          round: 2,
+          rounds: 3,
+          myRole: 'enumerator',
+          enumerator: { id: 'pt_2', name: 'Bunga H.' },
+          respondent: { id: 'pt_3', name: 'Cahyo O.', persona: 'Pedagang C' },
+          observers: [{ id: 'pt_1', name: 'Andi K.' }],
+          interview: null,
+          paperOpen: false,
+        },
+      },
+    ];
+    renderAt('/beranda');
+    expect(await screen.findByText(`${id.home.yourRole}: ${id.roundRoles.enumerator}`)).toBeInTheDocument();
+    expect(screen.getByText(id.home.roleHint.enumerator('Cahyo O.', 'Pedagang C'))).toBeInTheDocument();
+    expect(screen.getByText(id.home.paperLocked)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: id.home.startInterview })).toBeNull();
   });
 
   it('tab bawah enumerator berisi Wawancara', async () => {

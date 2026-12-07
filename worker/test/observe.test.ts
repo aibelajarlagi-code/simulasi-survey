@@ -148,3 +148,37 @@ describe('ronde dilanjutkan observer kelompok', () => {
     expect(monitor.json.teams.find((t: { code: string }) => t.code === TEAM_A).round).toBe(1);
   });
 });
+
+describe('input Sesi 1 dikunci sampai semua ronde kertas selesai', () => {
+  it('terkunci, lalu terbuka setelah observer ronde terakhir menandai selesai', async () => {
+    await setEventPhase(env.DB, 'session1', 3, false);
+    const enumerator = await joinAs(TEAM_A, 1);
+    const locked = await api('/interviews', { token: enumerator, body: { session: 1, round: 3 } });
+    expect(locked.status).toBe(409);
+    expect(locked.json.error).toMatch(/kertas/);
+    expect((await api('/home', { token: enumerator })).json.round.paperOpen).toBe(false);
+
+    const observer = await joinAs(TEAM_A, 2);
+    // Only the observer of the last round, and only after saving the sheet.
+    expect((await api('/round/finish', { token: enumerator, body: {} })).status).toBe(403);
+    expect((await api('/round/finish', { token: observer, body: {} })).status).toBe(409);
+    await api('/observe/1/3', { token: observer, method: 'PUT', body: sheet });
+    expect((await api('/round/finish', { token: observer, body: {} })).status).toBe(200);
+
+    expect((await api('/home', { token: enumerator })).json.round.paperOpen).toBe(true);
+    expect((await api('/interviews', { token: enumerator, body: { session: 1, round: 1 } })).status).toBe(201);
+  });
+
+  it('pindah ronde atau fase menutup lagi; Sesi 2 tidak terkunci', async () => {
+    await setEventPhase(env.DB, 'session1', 3, true);
+    const fac = await staff('facilitator');
+    await api(`/facilitator/teams/${TEAM_A}/round`, { token: fac, body: { round: 1 } });
+    const row = await env.DB.prepare('SELECT session_done FROM teams WHERE code = ?').bind(TEAM_A).first<{
+      session_done: number;
+    }>();
+    expect(row?.session_done).toBe(0);
+    await setEventPhase(env.DB, 'session2', 1, false);
+    const enumerator = await joinAs(TEAM_A, 1);
+    expect((await api('/home', { token: enumerator })).json.round.paperOpen).toBe(true);
+  });
+});

@@ -15,7 +15,7 @@ import {
 } from '../../shared/validation';
 import { assertTeamAccess, viewedTeam } from '../lib/access';
 import { tally } from '../lib/scoring';
-import { loadGroup, schedule, slotOf } from '../lib/rounds';
+import { loadGroup, paperInputOpen, schedule, slotOf } from '../lib/rounds';
 import { assertInterviewsOpen, interviewsOpen } from '../lib/stages';
 import type { AppEnv, Phase } from '../lib/types';
 
@@ -71,6 +71,9 @@ export async function loadInterview(c: Context<AppEnv>, id: string): Promise<Int
   return iv;
 }
 
+const PAPER_LOCKED =
+  'Sesi 1 memakai kertas. Input ke aplikasi dibuka setelah semua ronde Sesi 1 kelompok Anda selesai.';
+
 /** Only the enumerator who started the interview fills it in, while it is open. */
 export function canFill(me: { id: string }, iv: InterviewRow): boolean {
   return iv.status === 'in_progress' && iv.enumerator_id === me.id;
@@ -82,6 +85,9 @@ async function loadOwnDraft(c: Context<AppEnv>, id: string): Promise<InterviewRo
   if (iv.status !== 'in_progress') throw new HTTPException(409, { message: 'Wawancara ini sudah dikirim.' });
   if (!canFill(c.get('me'), iv)) throw new HTTPException(403, { message: 'Wawancara ini dipegang enumerator lain.' });
   await assertInterviewsOpen(c.env.DB, c.get('me').teamId);
+  // Session 1 is on paper: typing it into the app waits until all its rounds are finished.
+  if (iv.session === 1 && !paperInputOpen(await loadGroup(c.env.DB, iv.team_id)))
+    throw new HTTPException(409, { message: PAPER_LOCKED });
   return iv;
 }
 
@@ -179,8 +185,10 @@ interviews.get('/interviews', async (c) => {
       .all<{ id: string; profile: string | null; channel: string; difficulty: number }>(),
   ]);
   const open = interviewsOpen(group.phase);
+  const paperOpen = paperInputOpen(group);
   return c.json({
     open,
+    paperOpen,
     phase: group.phase,
     session: group.session,
     round: group.round,
@@ -216,7 +224,15 @@ interviews.get('/interviews', async (c) => {
           ? { id: iv.id, status: iv.status, startedAt: iv.started_at, submittedAt: iv.submitted_at, answered }
           : null,
         // Start in the current round; an unfinished interview (e.g. typing up session 1 paper) can be finished later.
-        canStart: mineToFill && !!persona && (iv ? iv.status === 'in_progress' : current),
+        // Session 1 (paper) is typed in once all its rounds are finished, any of my rounds; session 2 is live.
+        canStart:
+          mineToFill &&
+          !!persona &&
+          (slot.session === 1
+            ? paperOpen && (!iv || iv.status === 'in_progress')
+            : iv
+              ? iv.status === 'in_progress'
+              : current),
       };
     }),
   });
@@ -230,7 +246,25 @@ interviews.post('/interviews', async (c) => {
   await assertInterviewsOpen(c.env.DB, me.teamId);
   const db = c.env.DB;
   const group = await loadGroup(db, me.teamId);
-  const slot = slotOf(group, group.session!, group.round);
+  const body = (await c.req.json().catch(() => ({}))) as { session?: unknown; round?: unknown };
+  // Paper session 1 is typed in after its rounds: the enumerator names the round (default: their first one left).
+  const wantsPaper = Number(body.session) === 1 || group.session === 1;
+  let slot;
+  if (wantsPaper) {
+    if (!paperInputOpen(group)) throw new HTTPException(409, { message: PAPER_LOCKED });
+    const done = await db
+      .prepare("SELECT round FROM interviews WHERE team_id = ? AND session = 1 AND status != 'draft'")
+      .bind(me.teamId)
+      .all<{ round: number }>();
+    const taken = new Set(done.results.map((r) => r.round));
+    const mine = schedule(group).filter((s) => s.session === 1 && s.enumerator.id === me.id);
+    slot =
+      Number.isInteger(Number(body.round)) && body.round != null
+        ? slotOf(group, 1, Number(body.round))
+        : (mine.find((s) => !taken.has(s.round)) ?? mine[0] ?? null);
+  } else {
+    slot = slotOf(group, group.session!, group.round);
+  }
   if (!slot) throw new HTTPException(409, { message: 'Kelompok Anda istirahat di ronde ini.' });
   if (slot.enumerator.id !== me.id)
     throw new HTTPException(403, { message: `Enumerator ronde ini adalah ${slot.enumerator.name}.` });

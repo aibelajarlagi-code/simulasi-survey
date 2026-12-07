@@ -15,14 +15,24 @@ export interface GroupState {
   round: number;
   /** 1 or 2 while a simulation session runs, otherwise null. */
   session: 1 | 2 | null;
+  /** The observer of the last round marked every round of this session finished. */
+  sessionDone: boolean;
   members: GroupMember[];
 }
+
+/**
+ * Session 1 is on paper: typing it into the app opens once all its rounds are finished (or the event has moved on
+ * to session 2 or later). Session 2 is typed live, so it is always open.
+ */
+export const paperInputOpen = (g: GroupState) => g.phase !== 'session1' || g.sessionDone;
 
 export const sessionOf = (phase: Phase): 1 | 2 | null => (phase === 'session1' ? 1 : phase === 'session2' ? 2 : null);
 
 export async function loadGroup(db: D1Database, teamId: string): Promise<GroupState> {
   const [ev, people] = await db.batch([
-    db.prepare('SELECT e.phase, t.round FROM teams t JOIN events e ON e.id = t.event_id WHERE t.id = ?').bind(teamId),
+    db
+      .prepare('SELECT e.phase, t.round, t.session_done FROM teams t JOIN events e ON e.id = t.event_id WHERE t.id = ?')
+      .bind(teamId),
     db
       .prepare(
         `SELECT u.id, u.display_name, u.partner_name, u.seat,
@@ -32,7 +42,7 @@ export async function loadGroup(db: D1Database, teamId: string): Promise<GroupSt
       )
       .bind(teamId),
   ]);
-  const e = ev.results[0] as { phase: Phase; round: number };
+  const e = ev.results[0] as { phase: Phase; round: number; session_done: number };
   type Row = Record<string, string | number | null>;
   const persona = (r: Row, n: 1 | 2) =>
     r[`p${n}_id`] ? { id: String(r[`p${n}_id`]), key: String(r[`p${n}_key`]), name: String(r[`p${n}_name`]) } : null;
@@ -40,6 +50,7 @@ export async function loadGroup(db: D1Database, teamId: string): Promise<GroupSt
     phase: e.phase,
     round: e.round,
     session: sessionOf(e.phase),
+    sessionDone: !!e.session_done,
     members: (people.results as Row[]).map((r, i) => ({
       id: String(r.id),
       name: String(r.display_name),

@@ -188,7 +188,12 @@ function PeerObservation({ observerId }: { observerId: string }) {
             }}
           />
           {current.current && (
-            <NextRound round={current.round} last={current.round >= query.data.rounds} saved={!!current.observation} />
+            <NextRound
+              round={current.round}
+              session={current.session}
+              last={current.round >= query.data.rounds}
+              saved={!!current.observation}
+            />
           )}
         </>
       )}
@@ -197,16 +202,33 @@ function PeerObservation({ observerId }: { observerId: string }) {
 }
 
 /** The observer moves their group to the next round once their sheet is saved. */
-function NextRound({ round, last, saved }: { round: number; last: boolean; saved: boolean }) {
+function NextRound({ round, session, last, saved }: { round: number; session: number; last: boolean; saved: boolean }) {
   const client = useQueryClient();
   const next = useMutation({
     mutationFn: () => api<{ round: number }>('/round/next', { body: { from: round } }),
     onSuccess: () => client.invalidateQueries(),
   });
+  const finish = useMutation({
+    mutationFn: () => api<{ ok: true }>('/round/finish', { body: {} }),
+    onSuccess: () => client.invalidateQueries(),
+  });
   return (
     <Card className="border-2 border-primary">
       <h2 className="font-semibold">{id.observation.nextTitle}</h2>
-      {last ? (
+      {last && session === 1 ? (
+        <>
+          <p className="text-sm text-muted">
+            {finish.isSuccess ? id.observation.finishPaperDone : id.observation.finishPaper}
+          </p>
+          <Button
+            disabled={!saved || finish.isPending || finish.isSuccess}
+            onClick={() => window.confirm(id.observation.finishPaperConfirm) && finish.mutate()}
+          >
+            {id.observation.finishPaperButton}
+          </Button>
+          <ErrorText>{finish.error?.message}</ErrorText>
+        </>
+      ) : last ? (
         <p className="text-sm text-muted">{id.observation.lastRound}</p>
       ) : (
         <>

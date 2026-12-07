@@ -14,6 +14,7 @@ observations.use('/observations', requireRole('observer', 'facilitator'));
 observations.use('/observe/*', requireRole('enumerator'));
 observations.use('/observe', requireRole('enumerator'));
 observations.use('/round/next', requireRole('enumerator'));
+observations.use('/round/finish', requireRole('enumerator'));
 
 interface Indicator {
   id: string;
@@ -264,6 +265,39 @@ observations.post('/round/next', async (c) => {
       .bind(crypto.randomUUID(), me.teamId, me.id, `melanjutkan ke ronde ${group.round + 1}`)
       .run();
   return c.json({ round: res.meta.changes ? group.round + 1 : group.round });
+});
+
+/**
+ * In the last round of session 1 (paper) the observer, once their own sheet is saved, marks all rounds finished.
+ * That opens typing the paper answers into the app for the group.
+ */
+observations.post('/round/finish', async (c) => {
+  const me = c.get('me');
+  const group = await peerGroup(c);
+  const db = c.env.DB;
+  const slot = schedule(group).find((s) => s.session === group.session && s.round === group.round);
+  if (group.session !== 1 || group.round < group.members.length)
+    throw new HTTPException(409, { message: 'Hanya bisa ditandai selesai di ronde terakhir Sesi 1.' });
+  if (!slot?.observers.some((o) => o.id === me.id))
+    throw new HTTPException(403, { message: 'Hanya observer ronde ini yang bisa menandai Sesi 1 selesai.' });
+  const saved = await db
+    .prepare(
+      `SELECT 1 FROM observations o JOIN interviews i ON i.id = o.interview_id
+       WHERE i.team_id = ? AND i.session = 1 AND i.round = ? AND o.observer_id = ?`,
+    )
+    .bind(me.teamId, slot.round, me.id)
+    .first();
+  if (!saved) throw new HTTPException(409, { message: 'Simpan form observasi ronde ini dulu.' });
+  const res = await db
+    .prepare('UPDATE teams SET session_done = 1 WHERE id = ? AND session_done = 0')
+    .bind(me.teamId)
+    .run();
+  if (res.meta.changes)
+    await db
+      .prepare('INSERT INTO activity (id, team_id, actor_id, text) VALUES (?, ?, ?, ?)')
+      .bind(crypto.randomUUID(), me.teamId, me.id, 'menandai semua ronde Sesi 1 selesai; input ke aplikasi dibuka')
+      .run();
+  return c.json({ done: true });
 });
 
 observations.put('/observe/:session/:round', async (c) => {

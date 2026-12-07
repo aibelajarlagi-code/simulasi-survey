@@ -127,6 +127,10 @@ export const id = {
         `Amati ${enumerator} mewawancarai ${respondent}. Catat probing dan sikap netralnya.`,
       rest: 'Kelompok Anda tidak punya giliran di ronde ini. Tunggu ronde berikutnya.',
     },
+    paperLocked:
+      'Sesi 1 memakai kertas. Fokus ke kertas dulu: input ke aplikasi baru terbuka setelah semua ronde Sesi 1 kelompok Anda selesai.',
+    paperLockedPill: 'Input dibuka setelah semua ronde Sesi 1 selesai',
+    openPaperInput: 'Input hasil kertas ke aplikasi',
     paperNote: 'Sesi 1: catat jawaban di kertas saat wawancara, lalu ketik ke aplikasi setelah selesai.',
     startInterview: 'Mulai wawancara',
     resumeInterview: 'Lanjutkan wawancara',
@@ -146,6 +150,7 @@ export const id = {
     interviews: (enumerator: string, respondent: string) => `${enumerator} mewawancarai ${respondent}`,
     plays: (persona: string) => `memerankan ${persona}`,
     paper: 'Kertas, lalu diketik',
+    paperLocked: 'Sesi 1 memakai kertas. Input ke aplikasi dibuka setelah semua ronde Sesi 1 kelompok Anda selesai.',
     app: 'Langsung di aplikasi',
     start: 'Mulai',
     resume: 'Lanjutkan',
@@ -411,6 +416,13 @@ export const id = {
     nextConfirm: (n: number) =>
       `Wawancara ronde ini sudah selesai? Kelompok Anda akan pindah ke ronde ${n} dan peran bergiliran.`,
     lastRound: 'Ini ronde terakhir di sesi ini. Tunggu fasilitator membuka tahap berikutnya.',
+    finishPaper:
+      'Setelah wawancara ronde terakhir selesai dan form ini tersimpan, tekan tombol di bawah. Semua enumerator di kelompok Anda baru boleh memasukkan hasil kertas Sesi 1 ke aplikasi.',
+    finishPaperButton: 'Semua ronde Sesi 1 selesai',
+    finishPaperConfirm:
+      'Semua ronde Sesi 1 kelompok Anda sudah selesai? Input ke aplikasi akan dibuka untuk semua enumerator.',
+    finishPaperDone:
+      'Semua ronde Sesi 1 sudah ditandai selesai. Enumerator kini bisa mengetik hasil kertas ke aplikasi.',
     peerNone: 'Anda belum menjadi observer di ronde yang sudah berjalan. Lihat peran Anda di Beranda.',
     peerWho: (enumerator: string, respondent: string, persona: string) =>
       `${enumerator} mewawancarai ${respondent} (${persona}).`,

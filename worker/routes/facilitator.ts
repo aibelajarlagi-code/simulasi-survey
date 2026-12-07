@@ -21,7 +21,7 @@ fac.post('/phase', async (c) => {
     throw new HTTPException(400, { message: `Ronde 1 sampai ${max}.` });
   await db.batch([
     db.prepare('UPDATE events SET phase = ?, round = ? WHERE id = ?').bind(body.phase, round, eventId),
-    db.prepare('UPDATE teams SET round = ? WHERE event_id = ?').bind(round, eventId),
+    db.prepare('UPDATE teams SET round = ?, session_done = 0 WHERE event_id = ?').bind(round, eventId),
   ]);
   return c.json({ phase: body.phase, round });
 });
@@ -41,7 +41,7 @@ fac.post('/teams/:code/round', async (c) => {
   const r = Number(round);
   if (!Number.isInteger(r) || r < 1 || r > Math.max(3, team.n))
     throw new HTTPException(400, { message: `Ronde 1 sampai ${Math.max(3, team.n)}.` });
-  await db.prepare('UPDATE teams SET round = ? WHERE id = ?').bind(r, team.id).run();
+  await db.prepare('UPDATE teams SET round = ?, session_done = 0 WHERE id = ?').bind(r, team.id).run();
   return c.json({ round: r });
 });
 

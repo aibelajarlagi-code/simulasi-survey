@@ -1,7 +1,7 @@
 // Beranda peserta dan daftar tim untuk staf.
 import { Hono } from 'hono';
 import { requireRole, viewedTeam } from '../lib/access';
-import { loadGroup, myRole, slotOf } from '../lib/rounds';
+import { loadGroup, myRole, paperInputOpen, slotOf } from '../lib/rounds';
 import { interviewsOpen } from '../lib/stages';
 import type { AppEnv, Phase } from '../lib/types';
 
@@ -72,6 +72,7 @@ home.get('/home', async (c) => {
           session: group.session,
           round: group.round,
           rounds: group.members.length,
+          paperOpen: paperInputOpen(group),
           myRole: myRole(group, me.id),
           enumerator: slot ? person(slot.enumerator) : null,
           respondent: slot
@@ -83,6 +84,7 @@ home.get('/home', async (c) => {
       : null,
     interviews: {
       open: interviewsOpen(t.phase),
+      paperOpen: paperInputOpen(group),
       inProgress: counts.in_progress ?? 0,
       submitted: counts.submitted ?? 0,
     },

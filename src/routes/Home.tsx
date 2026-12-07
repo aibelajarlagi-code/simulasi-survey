@@ -17,7 +17,7 @@ function RoundCard({ r }: { r: RoundInfo }) {
   const navigate = useNavigate();
   const client = useQueryClient();
   const start = useMutation({
-    mutationFn: () => api<{ id: string }>('/interviews', { body: {} }),
+    mutationFn: () => api<{ id: string }>('/interviews', { body: { session: r.session, round: r.round } }),
     onSuccess: async (res) => {
       await client.invalidateQueries();
       navigate(`/wawancara/${res.id}`);
@@ -53,7 +53,9 @@ function RoundCard({ r }: { r: RoundInfo }) {
           {id.home.observers}: {r.observers.map((o) => o.name).join(', ')}
         </p>
       )}
-      {role === 'enumerator' && r.session === 1 && <p className="text-sm text-muted">{id.home.paperNote}</p>}
+      {role === 'enumerator' && r.session === 1 && (
+        <p className="text-sm text-muted">{r.paperOpen ? id.home.paperNote : id.home.paperLocked}</p>
+      )}
       {role === 'respondent' && (
         <Button className="self-start" onClick={() => navigate('/panduan')}>
           {id.guide.open}
@@ -65,15 +67,23 @@ function RoundCard({ r }: { r: RoundInfo }) {
         </Button>
       )}
       {role === 'enumerator' &&
-        (r.interview?.status === 'submitted' ? (
+        (r.session === 1 && !r.paperOpen ? (
+          <Pill tone="wait">{id.home.paperLockedPill}</Pill>
+        ) : r.interview?.status === 'submitted' ? (
           <Pill tone="ok">{id.home.interviewDone}</Pill>
         ) : (
           <Button
             className="self-start"
             disabled={start.isPending}
-            onClick={() => (r.interview ? navigate(`/wawancara/${r.interview.id}`) : start.mutate())}
+            onClick={() =>
+              r.session === 1
+                ? navigate('/wawancara')
+                : r.interview
+                  ? navigate(`/wawancara/${r.interview.id}`)
+                  : start.mutate()
+            }
           >
-            {r.interview ? id.home.resumeInterview : id.home.startInterview}
+            {r.session === 1 ? id.home.openPaperInput : r.interview ? id.home.resumeInterview : id.home.startInterview}
           </Button>
         ))}
       <ErrorText>{start.error?.message}</ErrorText>

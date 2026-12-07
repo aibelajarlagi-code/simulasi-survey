@@ -36,13 +36,15 @@ export interface RoundInfo {
   respondent: { id: string; name: string; persona: string | null } | null;
   observers: { id: string; name: string }[];
   interview: { id: string; status: string } | null;
+  /** Sesi 1 memakai kertas: input ke aplikasi baru terbuka setelah semua ronde Sesi 1 kelompok selesai. */
+  paperOpen?: boolean;
 }
 
 export interface HomeResponse {
   event: { name: string; phase: string };
   team: { code: string; name: string; cluster: string; instrument: string | null; period: string | null };
   members: Member[];
-  interviews: { open: boolean; inProgress: number; submitted: number };
+  interviews: { open: boolean; inProgress: number; submitted: number; paperOpen?: boolean };
   myPersonas: { 1: string | null; 2: string | null } | null;
   round: RoundInfo | null;
   activity: { at: string; actor: string | null; text: string }[];
