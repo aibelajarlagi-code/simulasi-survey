@@ -266,7 +266,6 @@ function Runner({ data }: { data: InterviewResponse }) {
   };
   const problemList = [
     probs.blocked.length && id.interview.problems.blocked(probs.blocked.length),
-    probs.reason.length && id.interview.problems.reason(probs.reason.length),
     probs.confirm.length && id.interview.problems.confirm(probs.confirm.length),
     probs.sameAs.length && id.interview.problems.sameAs(probs.sameAs.length),
     probs.evidence && id.interview.problems.evidence,
@@ -395,6 +394,14 @@ function Runner({ data }: { data: InterviewResponse }) {
           {editable && probs.missing.length > 0 && (
             <p className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-muted" data-testid="empty-note">
               {id.interview.emptyNote(probs.missing.length)}
+            </p>
+          )}
+          {editable && probs.reason.length > 0 && (
+            <p
+              className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-muted"
+              data-testid="reason-note"
+            >
+              {id.interview.reasonNote(probs.reason.length)}
             </p>
           )}
           {editable && problemList.length > 0 && (

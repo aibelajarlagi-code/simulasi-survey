@@ -431,7 +431,8 @@ export function problems(
     if (needsSameAs(iss) && !a?.same_as) p.sameAs.push(q.key);
   }
   p.evidence = opts.needsEvidence && !opts.hasEvidence;
-  // Pertanyaan kosong tidak menghalangi pengiriman: yang kosong dinilai belum terjawab.
-  p.count = p.blocked.length + p.reason.length + p.confirm.length + p.sameAs.length + (p.evidence ? 1 : 0);
+  // Pertanyaan kosong dan anomali tanpa alasan tidak menghalangi pengiriman: hanya kesalahan yang harus diperbaiki,
+  // konfirmasi, isian "sama dengan", dan bukti rekaman yang menghalangi.
+  p.count = p.blocked.length + p.confirm.length + p.sameAs.length + (p.evidence ? 1 : 0);
   return p;
 }

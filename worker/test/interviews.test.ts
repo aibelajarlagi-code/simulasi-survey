@@ -227,17 +227,25 @@ describe('mengirim wawancara', () => {
     expect(keys).not.toContain('eksp_jual_3_turun');
   });
 
-  it('anomali harga komoditas wajib alasan (tanpa tiga konfirmasi); tersimpan di nilai versi', async () => {
+  it('anomali harga komoditas tidak menghalangi kirim; alasan tersimpan bila diisi', async () => {
     await setPhase('session2', 2);
     const { token, id } = await start(TEAM_A, 2);
     const iv = await load(token, id);
     const answers = calmAnswers(iv.questions, 'hari ini') as Record<string, Record<string, unknown>>;
     answers.cabai_rawit = { amount: 60000, unit: 'kg', period: 'hari ini' };
     await api(`/interviews/${id}/draft`, { token, method: 'PUT', body: { answers } });
-    const bad = await api(`/interviews/${id}/submit`, { token, method: 'POST' });
-    expect(bad.json.problems).toMatchObject({ reason: ['cabai_rawit'], confirm: [] });
+    expect((await api(`/interviews/${id}/submit`, { token, method: 'POST' })).status).toBe(200);
+    const rec = (await recordsOf(id)).find((r) => r.question_key === 'cabai_rawit')!;
+    expect(JSON.parse(rec.value)).toMatchObject({ amount: 60000, confirmed_anomaly: true });
+    expect(JSON.parse(rec.value).reason).toBeUndefined();
+  });
 
-    answers.cabai_rawit = { ...answers.cabai_rawit, reason: 'Pasokan berkurang' };
+  it('alasan anomali yang diisi ikut tersimpan di nilai versi', async () => {
+    await setPhase('session2', 2);
+    const { token, id } = await start(TEAM_A, 2);
+    const iv = await load(token, id);
+    const answers = calmAnswers(iv.questions, 'hari ini') as Record<string, Record<string, unknown>>;
+    answers.cabai_rawit = { amount: 60000, unit: 'kg', period: 'hari ini', reason: 'Pasokan berkurang' };
     await api(`/interviews/${id}/draft`, { token, method: 'PUT', body: { answers } });
     expect((await api(`/interviews/${id}/submit`, { token, method: 'POST' })).status).toBe(200);
     const rec = (await recordsOf(id)).find((r) => r.question_key === 'cabai_rawit')!;

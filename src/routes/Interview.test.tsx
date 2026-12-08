@@ -250,9 +250,9 @@ describe('wawancara satu pertanyaan per layar', () => {
     // Pertanyaan kosong tidak menghalangi: hanya ada catatan.
     expect(screen.getByTestId('empty-note')).toBeInTheDocument();
     expect(screen.queryByText(id.interview.notReady)).toBeNull();
-    // Angka berubah tajam tanpa alasan tetap menghalangi pengiriman.
+    // Kesalahan yang harus diperbaiki (harga 0) tetap menghalangi pengiriman.
     fireEvent.click(screen.getByRole('button', { name: `${id.interview.position(1, 2)}: Cabai rawit merah` }));
-    await typeAmount('45.000');
+    await typeAmount('0');
     fireEvent.click(screen.getAllByRole('button', { name: id.interview.summaryBtn })[0]);
     fireEvent.click(screen.getByRole('button', { name: id.interview.submit }));
     expect(await screen.findByText(id.interview.notReady)).toBeInTheDocument();

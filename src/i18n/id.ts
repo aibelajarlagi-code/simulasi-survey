@@ -269,6 +269,8 @@ export const id = {
       `Masih ada ${n} pertanyaan kosong; yang kosong dinilai belum terjawab. Setelah dikirim, jawaban tidak bisa diubah lagi. Kirim sekarang?`,
     emptyNote: (n: number) =>
       `${n} pertanyaan masih kosong. Wawancara tetap bisa dikirim; yang kosong dinilai belum terjawab.`,
+    reasonNote: (n: number) =>
+      `${n} anomali belum diberi alasan. Wawancara tetap bisa dikirim, tapi sebaiknya isi alasannya dulu.`,
     submitted: 'Wawancara sudah dikirim.',
     notReady: 'Belum bisa dikirim:',
     problems: {
