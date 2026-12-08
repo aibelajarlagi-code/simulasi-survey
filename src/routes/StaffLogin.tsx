@@ -33,8 +33,8 @@ export default function StaffLogin() {
   }
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-4 px-4 py-8">
-      <div className="flex items-center gap-3">
+    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-4 px-4 py-8">
+      <div className="flex items-center justify-center gap-3">
         <Logo />
         <h1 className="text-2xl font-semibold">{id.staff.title}</h1>
       </div>
