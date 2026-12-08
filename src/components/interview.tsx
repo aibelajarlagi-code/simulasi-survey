@@ -324,6 +324,9 @@ function Thumb({ photoId, onRemove }: { photoId: string; onRemove?: () => void }
   );
 }
 
+/** Foto bukti disembunyikan untuk sementara. Ubah ke true untuk menampilkannya lagi; server dan kodenya tetap ada. */
+const SHOW_PHOTOS = false;
+
 function PhotoField({
   q,
   interviewId,
@@ -631,13 +634,15 @@ export function QuestionCard(props: {
           />
         </div>
       )}
-      <PhotoField
-        q={q}
-        interviewId={data.interview.id}
-        photos={props.photos}
-        editable={editable}
-        onChange={props.onPhotos}
-      />
+      {SHOW_PHOTOS && (
+        <PhotoField
+          q={q}
+          interviewId={data.interview.id}
+          photos={props.photos}
+          editable={editable}
+          onChange={props.onPhotos}
+        />
+      )}
       <ProbeDrawer q={q} data={data} />
     </section>
   );
