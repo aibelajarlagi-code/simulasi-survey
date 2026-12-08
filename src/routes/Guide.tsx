@@ -72,15 +72,7 @@ function AnswerBlock({ q, offPath }: { q: GuideQuestion; offPath: boolean }) {
   );
 }
 
-function FollowBar({
-  follow,
-  following,
-  onToggle,
-}: {
-  follow: GuideFollow | undefined;
-  following: boolean;
-  onToggle: () => void;
-}) {
+function FollowBar({ follow }: { follow: GuideFollow | undefined }) {
   const status = !follow?.interview
     ? id.guide.waiting
     : follow.interview.status === 'submitted'
@@ -91,12 +83,9 @@ function FollowBar({
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-[#f4f6fa] p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        {following ? <Pill tone="ok">{id.guide.following}</Pill> : <Pill tone="wait">{id.guide.manual}</Pill>}
-        <Button variant="outline" onClick={onToggle}>
-          {following ? id.guide.manual : id.guide.follow}
-        </Button>
+        <Pill tone="ok">{id.guide.following}</Pill>
       </div>
-      {following && <span className="text-sm text-muted">{id.guide.followHint}</span>}
+      <span className="text-sm text-muted">{id.guide.followHint}</span>
       {status && <span className="text-sm">{status}</span>}
     </div>
   );
@@ -113,37 +102,26 @@ function Runner({ g }: { g: GuideResponse }) {
   const [index, setIndex] = useState(0);
   const challenged = shown.filter((x) => x.challenge).length;
   const canFollow = g.session === 2 && !!g.myRound;
-  const [following, setFollowing] = useState(canFollow);
 
   const follow = useQuery({
     queryKey: ['guide-follow'],
     queryFn: () => api<GuideFollow>('/guide/follow'),
     enabled: canFollow,
-    refetchInterval: following ? FOLLOW_MS : false,
+    refetchInterval: FOLLOW_MS,
     refetchIntervalInBackground: false,
   });
 
-  const followedKey = following ? (follow.data?.currentKey ?? null) : null;
+  // Sesi 2: layar responden selalu mengikuti enumerator, tanpa pindah manual.
+  const followedKey = canFollow ? (follow.data?.currentKey ?? null) : null;
   const followed = followedKey ? g.questions.find((q) => q.key === followedKey) : undefined;
   const followedAt = followed ? shown.findIndex((q) => q.key === followed.key) : -1;
-  const q = followed ?? shown[Math.min(index, shown.length - 1)];
+  const q = canFollow ? followed : shown[Math.min(index, shown.length - 1)];
   const at = followed ? followedAt : Math.min(index, shown.length - 1);
   const offPath = !!followed && followedAt < 0;
 
   const go = (i: number) => {
-    // Moving by hand stops following; the respondent can turn it back on.
-    if (following) setFollowing(false);
     setIndex(Math.max(0, Math.min(shown.length - 1, i)));
     window.scrollTo(0, 0);
-  };
-  const toggle = () => {
-    if (following) {
-      setIndex(Math.max(0, at));
-      setFollowing(false);
-    } else {
-      setFollowing(true);
-      void follow.refetch();
-    }
   };
 
   const touch = useRef<number | null>(null);
@@ -188,14 +166,18 @@ function Runner({ g }: { g: GuideResponse }) {
       </Card>
 
       {canFollow ? (
-        <FollowBar follow={follow.data} following={following} onToggle={toggle} />
+        <FollowBar follow={follow.data} />
       ) : (
         g.session === 1 && <p className="text-sm text-muted">{id.guide.paper}</p>
       )}
 
       {q && (
         <Card className="touch-pan-y">
-          <div className="flex flex-col gap-3" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          <div
+            className="flex flex-col gap-3"
+            onTouchStart={canFollow ? undefined : onTouchStart}
+            onTouchEnd={canFollow ? undefined : onTouchEnd}
+          >
             <span className="text-xs text-muted">
               {at >= 0 ? id.guide.position(at + 1, shown.length) : id.guide.question}
             </span>
@@ -207,32 +189,36 @@ function Runner({ g }: { g: GuideResponse }) {
         </Card>
       )}
 
-      <label className="flex flex-col gap-1.5 text-sm">
-        <span className="font-medium text-muted">{id.guide.jump}</span>
-        <select
-          className="h-11 rounded-lg border border-[#b9c4da] bg-white px-3 text-base"
-          value={at >= 0 ? at : ''}
-          onChange={(e) => go(Number(e.target.value))}
-        >
-          {at < 0 && <option value="">{id.guide.question}</option>}
-          {shown.map((x, i) => (
-            <option key={x.key} value={i}>
-              {i + 1}. {x.challenge ? id.guide.challengeMark : ''}
-              {x.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      {!canFollow && (
+        <>
+          <label className="flex flex-col gap-1.5 text-sm">
+            <span className="font-medium text-muted">{id.guide.jump}</span>
+            <select
+              className="h-11 rounded-lg border border-[#b9c4da] bg-white px-3 text-base"
+              value={at >= 0 ? at : ''}
+              onChange={(e) => go(Number(e.target.value))}
+            >
+              {at < 0 && <option value="">{id.guide.question}</option>}
+              {shown.map((x, i) => (
+                <option key={x.key} value={i}>
+                  {i + 1}. {x.challenge ? id.guide.challengeMark : ''}
+                  {x.label}
+                </option>
+              ))}
+            </select>
+          </label>
 
-      <div className="flex justify-between gap-3">
-        <Button variant="outline" disabled={at <= 0 && !offPath} onClick={() => go((at < 0 ? index : at) - 1)}>
-          {id.guide.prev}
-        </Button>
-        <Button disabled={at >= shown.length - 1} onClick={() => go((at < 0 ? index : at) + 1)}>
-          {id.guide.next}
-        </Button>
-      </div>
-      <p className="text-xs text-muted">{id.guide.swipe}</p>
+          <div className="flex justify-between gap-3">
+            <Button variant="outline" disabled={at <= 0 && !offPath} onClick={() => go((at < 0 ? index : at) - 1)}>
+              {id.guide.prev}
+            </Button>
+            <Button disabled={at >= shown.length - 1} onClick={() => go((at < 0 ? index : at) + 1)}>
+              {id.guide.next}
+            </Button>
+          </div>
+          <p className="text-xs text-muted">{id.guide.swipe}</p>
+        </>
+      )}
     </div>
   );
 }

@@ -173,30 +173,27 @@ describe('panduan responden', () => {
     expect(screen.getByRole('button', { name: id.guide.next })).toBeDisabled();
   });
 
-  it('Sesi 2: layar mengikuti pertanyaan enumerator, bisa pindah manual dan kembali mengikuti', async () => {
+  it('Sesi 2: layar mengikuti pertanyaan enumerator, tanpa tombol pindah manual', async () => {
     session = 2;
     follow = { ...follow, interview: { id: 'iv1', status: 'in_progress' }, currentKey: 'cabai_rawit' };
     show();
     expect(await screen.findByText(id.guide.following)).toBeInTheDocument();
     expect(await screen.findByText('Rp37.000 per kg')).toBeInTheDocument();
     expect(screen.getByText(id.guide.position(2, 4))).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: id.guide.prev }));
-    expect(screen.getAllByText(id.guide.manual).length).toBeGreaterThan(0);
-    expect(answer()).toBe('Pasar Cik Puan');
-    fireEvent.click(screen.getByRole('button', { name: id.guide.follow }));
-    expect(await screen.findByText('Rp37.000 per kg')).toBeInTheDocument();
+    // Tidak ada kontrol pindah manual.
+    expect(screen.queryByRole('button', { name: id.guide.prev })).toBeNull();
+    expect(screen.queryByRole('button', { name: id.guide.next })).toBeNull();
+    expect(screen.queryByLabelText(id.guide.jump)).toBeNull();
   });
 
-  it('Sesi 2: pertanyaan yang seharusnya terlewati ditandai, menunggu enumerator memulai', async () => {
+  it('Sesi 2: menunggu enumerator memulai; pertanyaan di luar jalur persona ditandai', async () => {
     session = 2;
     show();
     expect(await screen.findByText(id.guide.waiting)).toBeInTheDocument();
+    expect(screen.queryByTestId('guide-answer')).toBeNull();
     follow = { ...follow, interview: { id: 'iv1', status: 'in_progress' }, currentKey: 'gula' };
-    fireEvent.click(screen.getByRole('button', { name: id.guide.manual }));
-    fireEvent.click(screen.getByRole('button', { name: id.guide.follow }));
-    expect(await screen.findByText(id.guide.offPath)).toBeInTheDocument();
-  });
+    expect(await screen.findByText(id.guide.offPath, {}, { timeout: 8000 })).toBeInTheDocument();
+  }, 12000);
 
   it('pesan server ditampilkan bila panduan belum boleh dibuka', async () => {
     guideStatus = 409;

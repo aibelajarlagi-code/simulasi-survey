@@ -707,8 +707,6 @@ export const id = {
     swipe: 'Geser ke kiri atau kanan untuk pindah pertanyaan.',
     following: 'Mengikuti layar enumerator',
     followHint: 'Layar ini pindah sendiri ke pertanyaan yang sedang dibuka enumerator.',
-    manual: 'Pindah manual',
-    follow: 'Ikuti enumerator',
     waiting: 'Menunggu enumerator memulai wawancara di aplikasi.',
     summary: 'Enumerator sedang memeriksa ringkasan jawaban.',
     done: 'Wawancara ini sudah dikirim.',
