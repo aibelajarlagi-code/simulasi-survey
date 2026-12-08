@@ -166,12 +166,14 @@ describe('isi wawancara', () => {
 });
 
 describe('mengirim wawancara', () => {
-  it('menolak wawancara yang belum lengkap dan menyebut apa yang kurang', async () => {
+  it('wawancara dengan pertanyaan kosong tetap bisa dikirim; yang kosong dinilai belum terjawab', async () => {
     await setPhase('session2', 2);
     const { token, id } = await start(TEAM_A, 2);
     const res = await api(`/interviews/${id}/submit`, { token, method: 'POST' });
-    expect(res.status).toBe(400);
-    expect(res.json.problems.missing).toHaveLength(24);
+    expect(res.status).toBe(200);
+    const iv = await load(token, id);
+    expect(iv.interview.status).toBe('submitted');
+    expect(iv.interview.scoreCorrect ?? 0).toBe(0);
   });
 
   it('wawancara selesai dan setiap jawaban tercatat sebagai versi entry', async () => {

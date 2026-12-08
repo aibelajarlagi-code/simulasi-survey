@@ -431,7 +431,7 @@ export function problems(
     if (needsSameAs(iss) && !a?.same_as) p.sameAs.push(q.key);
   }
   p.evidence = opts.needsEvidence && !opts.hasEvidence;
-  p.count =
-    p.missing.length + p.blocked.length + p.reason.length + p.confirm.length + p.sameAs.length + (p.evidence ? 1 : 0);
+  // Pertanyaan kosong tidak menghalangi pengiriman: yang kosong dinilai belum terjawab.
+  p.count = p.blocked.length + p.reason.length + p.confirm.length + p.sameAs.length + (p.evidence ? 1 : 0);
   return p;
 }

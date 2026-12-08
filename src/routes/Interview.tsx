@@ -231,7 +231,10 @@ function Runner({ data }: { data: InterviewResponse }) {
       setSubmitError(id.interview.notReady);
       return;
     }
-    if (!window.confirm(id.interview.submitAsk)) return;
+    if (
+      !window.confirm(probs.missing.length ? id.interview.submitAskEmpty(probs.missing.length) : id.interview.submitAsk)
+    )
+      return;
     setSubmitError('');
     dirty.current = true;
     if (!(await flush())) {
@@ -262,7 +265,6 @@ function Runner({ data }: { data: InterviewResponse }) {
     empty: 'border-[#b9c4da] bg-white',
   };
   const problemList = [
-    probs.missing.length && id.interview.problems.missing(probs.missing.length),
     probs.blocked.length && id.interview.problems.blocked(probs.blocked.length),
     probs.reason.length && id.interview.problems.reason(probs.reason.length),
     probs.confirm.length && id.interview.problems.confirm(probs.confirm.length),
@@ -389,6 +391,11 @@ function Runner({ data }: { data: InterviewResponse }) {
                 onChange={(e) => update({ evidenceNote: e.target.value })}
               />
             </Card>
+          )}
+          {editable && probs.missing.length > 0 && (
+            <p className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-muted" data-testid="empty-note">
+              {id.interview.emptyNote(probs.missing.length)}
+            </p>
           )}
           {editable && problemList.length > 0 && (
             <p className="rounded-lg border border-[#e0a35c] bg-[#fdf6ec] px-3 py-2 text-sm text-warn-fg">

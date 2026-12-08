@@ -247,6 +247,13 @@ describe('wawancara satu pertanyaan per layar', () => {
   it('ringkasan menyebut yang kurang; setelah lengkap wawancara terkirim', async () => {
     renderAt('/wawancara/iv1');
     fireEvent.click(await screen.findByRole('button', { name: id.interview.summaryBtn }));
+    // Pertanyaan kosong tidak menghalangi: hanya ada catatan.
+    expect(screen.getByTestId('empty-note')).toBeInTheDocument();
+    expect(screen.queryByText(id.interview.notReady)).toBeNull();
+    // Angka berubah tajam tanpa alasan tetap menghalangi pengiriman.
+    fireEvent.click(screen.getByRole('button', { name: `${id.interview.position(1, 2)}: Cabai rawit merah` }));
+    await typeAmount('45.000');
+    fireEvent.click(screen.getAllByRole('button', { name: id.interview.summaryBtn })[0]);
     fireEvent.click(screen.getByRole('button', { name: id.interview.submit }));
     expect(await screen.findByText(id.interview.notReady)).toBeInTheDocument();
     expect(calls.some((c) => c.path === '/interviews/iv1/submit')).toBe(false);

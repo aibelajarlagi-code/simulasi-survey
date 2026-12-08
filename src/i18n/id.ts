@@ -265,6 +265,10 @@ export const id = {
     evidenceNote: 'Nama file atau lokasi rekaman',
     submit: 'Kirim wawancara',
     submitAsk: 'Setelah dikirim, jawaban tidak bisa diubah lagi kecuali lewat query QC. Kirim sekarang?',
+    submitAskEmpty: (n: number) =>
+      `Masih ada ${n} pertanyaan kosong; yang kosong dinilai belum terjawab. Setelah dikirim, jawaban tidak bisa diubah lagi. Kirim sekarang?`,
+    emptyNote: (n: number) =>
+      `${n} pertanyaan masih kosong. Wawancara tetap bisa dikirim; yang kosong dinilai belum terjawab.`,
     submitted: 'Wawancara sudah dikirim.',
     notReady: 'Belum bisa dikirim:',
     problems: {
