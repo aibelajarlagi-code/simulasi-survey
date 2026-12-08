@@ -54,10 +54,13 @@ function AnswerBlock({ q, offPath }: { q: GuideQuestion; offPath: boolean }) {
       </span>
       {tip && <span className="text-sm text-muted">{tip}</span>}
       {q.prior != null && !a?.na && (
-        <span className="text-sm">
-          <span className="text-muted">{id.guide.prior}: </span>
-          {fmtBase(q, q.prior)}
-        </span>
+        <div className="flex flex-col gap-1 rounded-md border border-line bg-white p-2.5">
+          <span className="text-xs font-medium text-muted">{id.guide.priorTitle}</span>
+          <span className="text-lg font-semibold" data-testid="guide-prior">
+            {fmtBase(q, q.prior)}
+          </span>
+          <span className="text-sm text-muted">{id.guide.priorHint}</span>
+        </div>
       )}
       {q.note && (
         <span className="text-sm">

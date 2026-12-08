@@ -669,6 +669,9 @@ export const id = {
     question: 'Pertanyaan',
     answer: 'Jawaban Anda',
     prior: 'Periode lalu (sebut hanya bila ditanya)',
+    priorTitle: 'Jawaban periode lalu (sebagai pembanding)',
+    priorHint:
+      'Jangan sebut angka ini sendiri. Sebut hanya bila enumerator menanyakan periode lalu, misalnya "Berapa harganya minggu lalu?" atau "Apakah berubah dari sebelumnya?". Bila ditanya, jawab dengan angka ini beserta satuannya.',
     note: 'Catatan memerankan',
     challengeTitle: 'Tantangan untuk enumerator',
     challengeFirst: '1. Jawab dulu',
