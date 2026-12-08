@@ -2,7 +2,8 @@
 export const id = {
   app: {
     name: 'Survey Enumerator',
-    subtitle: 'Simulasi wawancara survei untuk enumerator · KPw BI Provinsi Riau',
+    subtitle: 'Simulasi wawancara survei untuk enumerator',
+    organizer: 'KPw BI Provinsi Riau',
     madeBy: 'by belajarlagi',
     dummyNote: 'Prototipe alat peraga. Instrumen, responden, dan angka hanya data dummy.',
   },

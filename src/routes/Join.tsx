@@ -65,7 +65,11 @@ export default function Join() {
           <h1 className="text-2xl font-semibold">{id.app.name}</h1>
           <span className="text-sm font-medium text-primary">{id.app.madeBy}</span>
         </div>
-        <p className="text-sm text-muted">{id.app.subtitle}</p>
+        <p className="text-sm text-muted">
+          {id.app.subtitle}
+          <br />
+          {id.app.organizer}
+        </p>
       </div>
 
       <Card>
